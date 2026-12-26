@@ -1,0 +1,4 @@
+source_id,city,address,bank_row,page,other_url,note
+way/235097451,Hakla,M-1 · Hakla North,41,3,https://www.golootlo.pk/kfc-37545,品牌目录将北区列在伊斯兰堡往白沙瓦方向。银行第 41 行和第 46 行分列北区和南区。旧点在南区，本次用北区服务区面质心，未定位柜台。
+way/230432958,Islamabad,Giga Mall · Food Court,75,6,https://stg.kfcpakistan.com/store-locator,品牌目录和银行第 75 行均列 WTC 的 Giga Mall 美食广场。取主楼质心，不含在建扩展楼。
+way/993878019,Rawalpindi,Mall of Pindi · Committee Chowk,37,3,https://www.foodpanda.pk/restaurant/gfhc/kfc-committee-chowk,品牌目录、银行第 37 行及订餐页均在 Committee Chowk 指向同一商场。取商场楼面质心。

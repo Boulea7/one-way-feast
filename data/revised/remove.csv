@@ -1,0 +1,151 @@
+id,reason,url,same_as,action,review_file,second_url
+k-01a4ec6a15752,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-068ceeac548c2,T0、T1、T2 各有两个 prepro 编号，集中在迪士尼度假区附近，无独立铺号。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-06be29174889b,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-0756f33d92a43,효령로 283 同门牌，保留离 1144 更近的旧点。,https://www.kfckorea.com/store/findStore/1144,k-f5408db76d2d6,omit,sources/field/krfood/conflicts.csv,
+k-08f36952b2e8f,家維商場 LG4–LG5 与保留点同店，本点在建筑外约 618 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-4fa47b00f4478,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/270495914
+k-09d556d90cf93,奧海城二期 G38–G39 与保留点同店，本点在建筑外约 557 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-3ae9394bdc951,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/26379409
+k-0a452d4b6bea6,T0、T1、T2 各有两个 prepro 编号，集中在迪士尼度假区附近，无独立铺号。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-0adff28b973ee,沿用商场内的地图点，补充分店地址。,https://www.festivalwalk.com.hk/en/shop/kfc,,edit,sources/field/hkcoords/corrections.csv,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-food-licences
+k-0bf3d1dac15a5,Esenler Atışalanı 16 同址目录标为不再经营。百胜批量关店后未在重开名录找到对应店，暂隔离。,https://yandex.com.tr/maps/org/kfc/62438248150/,,omit,sources/field/trfood/conflicts.csv,
+k-0ef0b04007a66,同名 방배역 旧点在 방배로 82 附近，官网与登记均为 105，沿用原 ID。官网列门店地址和营业时段。同品牌同门牌登记。,https://www.kfckorea.com/store/findStore/6965,,move,sources/field/krfood/review.csv,
+k-0fa1e54dfe4c2,新世紀廣場 130–131 与保留点同店，本点在建筑外约 503 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-1bffef0e64368,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/37517528
+k-110c9a7e0e068,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-11adb189c17db,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-13fa302a1f762,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-153b34d0e797d,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-17324478e49a0,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-1bffef0e64368,沿用地图点，用配对的分店资料核对地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/14500198910
+k-1c4fbb18edac5,Tamale 同一 Shell 站旁两个 KFC 节点相距 27 米，标签一致，未见第二独立铺位。保留有 FSQ Tamale 专名交叉支持的节点。,https://restaurantguru.com/KFC-Tamale,k-e2036921afeef,omit,sources/field/westafrica/conflicts.csv,https://www.pulse.com.gh/story/kfc-opens-its-first-store-in-the-northern-region-at-tamale-2024080117320776186
+k-1e45e77da7eca,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-22db71e313c1b,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-29bf08d7fb352,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-2abad48e7ab62,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-2c7d3fe7488b7,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-313e2e06e96f2,T0、T1、T2 各有两个 prepro 编号，集中在迪士尼度假区附近，无独立铺号。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-327574c229674,KFC천호동매장 2018-01-17 폐업。천호대로 1005 同址，现天户站店另在 천호옛길 88。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-32f45fc147365,Konak Pier 旧址被标为暂时关闭。百胜批量关店后未在重开名录找到对应店，暂隔离。,https://wanderlog.com/tr/place/details/3733517/kfc,,omit,sources/field/trfood/conflicts.csv,
+k-34c71ca4acc88,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-3537d1ed02091,同为 Adem Mall 3/1。品牌门牌写 3，商场内两点暂按一站计，保留离品牌标记更近的多来源点。未排除第二柜台。,https://www.kfc.kz/ru/stores,k-4a93d9a72a777,omit,sources/field/eurasia/conflicts.csv,https://almatnews.kz/places/kfc-restoran-bystrogo-pitaniya-v-tcz-adem/
+k-35ff8ebfbd5f6,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-3ae9394bdc951,沿用商场内的地图点，补充分店地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/14026393122
+k-414cb046ccc51,无门牌旧点在 Tema World 商业区内。旧运营商曾宣布在此开店，批量关店后未找到该店重开的可靠证据，暂隔离。,https://tr.linkedin.com/posts/isgida_kfc-markam%C4%B1z%C4%B1n-yeni-restoran%C4%B1-tema-world-activity-7271112289234108416-7c6r,,omit,sources/field/trfood/conflicts.csv,
+k-43a7e72ed1c29,중문관광로 90 同门牌，保留含分店全名且距同址登记约 10 米的旧点，营业待核。,https://www.data.go.kr/data/15083033/fileData.do,k-f54c38f3d0f57,omit,sources/field/krfood/conflicts.csv,
+k-44295a6c59594,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-4434720c1a940,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-44c55ac9e69ef,T0、T1、T2 各有两个 prepro 编号，集中在迪士尼度假区附近，无独立铺号。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-463832544e4ba,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-486b06acde0cb,명동중앙KFC 2017-05-23 폐업。명동7길 16 门牌相同，未见原址后续营业依据。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-491796891fcb9,按本批坐标的偏移规律估算，未核实店门。,https://www.chifulandmark.com/ct/dining,,move,sources/field/hkcoords/corrections.csv,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-food-licences
+k-4bc58bd777f6a,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-4d09a29261e30,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-4df1abd7ba8a7,两点均写 67/1A。保留肯德基独栋内标记，暂隔离落在另一幢主楼内的单来源点。未排除楼内第二柜台。,https://www.kfc.kz/ru/stores,k-c4ad6466ff3dc,omit,sources/field/eurasia/conflicts.csv,https://batyrmall.kz/project/kfc/
+k-4e52d1e0bb481,太安樓 G15 与保留点同店，本点在建筑外约 499 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-b611f7f6c6bcc,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/100012392
+k-4f8ab2f4e2a8e,Bülent Angın 139/B 在批量关店前已有记录，2026 年地图编辑沿用旧时段。重开名录仅列同区另一地址 Turgut Özal 159/A，暂隔离旧点。,https://www.openstreetmap.org/node/12340803904/history,,omit,sources/field/trfood/conflicts.csv,
+k-4fa47b00f4478,地图点在家维商场，旧地址误写为另一处训练设施。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/13132334813
+k-4fe19cf3c7330,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-50269986dec68,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-50d904a9d09dd,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-51c060dd6c3d0,海富中心 42–68 B單位 与保留点同店，本点在建筑外约 583 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-93755ded99efa,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/47117859
+k-553b0a2e5b383,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-560ee0f348f24,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-573ad66bc2af0,坐标在 INEGI 所列市域经度以东。电话簿把 López Portillo 718 列在 Acapulco 的 Emiliano Zapata，邮编 39700。品牌目录同区同邮编同门牌写 Vicente Guerrero 718，三源点在该市。远点两条记录同日同坐标且无本地店名，判断为异名误定位。,https://kfc.com.mx/stores/kfc-renacimiento-acapulco,k-37c00c2a480b3,omit,sources/conflicts/world/review.csv,https://www.guiatel.com.mx/empresas/kfc-emiliano-zapata-acapulco-de-juarez-guerrero
+k-588592ff7ebcc,旧点近同名 양산물금 的 범어로 72，官网现列 황산로 527，沿用原 ID。官网列门店地址和营业时段。坐标仅借用同门牌商户的楼址。,https://www.kfckorea.com/store/findStore/6698,,move,sources/field/krfood/review.csv,
+k-592060156bc82,场馆注明只在特定活动开放。坐标按同批偏移估算。,https://www.asiaworld-expo.com/zh-tc/our-services/food-beverage/kfc/,,move,sources/field/hkcoords/corrections.csv,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-food-licences
+k-5c172b0065bff,T0、T1、T2 各有两个 prepro 编号，集中在迪士尼度假区附近，无独立铺号。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-5d508ca36e2e2,同一 Keruen Mall。两点均在商场内，保留多来源位置。三楼线索仍可查，未排除第二柜台。,https://www.kfc.kz/ru/stores,k-b83531700c015,omit,sources/field/eurasia/conflicts.csv,https://keruen.kz/fudkort/fastfud/kfc?language=ru
+k-603da7fb61684,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-6118a99637466,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-645dcb413404c,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-65b27356b1733,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-66f040fc09c74,两条 Overture 记录均指 Vigan 的 Xentromall 一楼、Quezon Avenue、Barangay III。品牌地址和 Vigan 四源点吻合。,https://www.kfc.com.ph/stores/kfc_xentro_mall_vigan,k-000a8922c07e8,omit,sources/conflicts/world/review.csv,
+k-68876364bc02d,同为 Shymkent Plaza 3/1。商场列出三楼 323，保留楼内标记，暂隔离距楼面约 75 米的点。,https://www.kfc.kz/ru/stores,k-3b8a1e70c15a7,omit,sources/field/eurasia/conflicts.csv,https://www.shymkentplaza.kz/boutique/kfc/
+k-68d2e9b6ed808,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-6df1647da2043,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-7057f6ebcdf65,原坐标在 INEGI 所列 Reynosa 市域西界以西约 67 公里。100 和 1000 号无法断定为同一门店，暂时略过错位点，保留核查任务。,https://www.inegi.org.mx/contenidos/app/mexicocifras/datos_geograficos/28/28032.pdf#page=2,,omit,sources/field/second/conflicts.csv,
+k-70b02de05db2b,沿用地图点，用配对的分店资料核对地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/12430969926
+k-723d923ee7504,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-732b2aaefdcc0,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-748d9a1a44f79,带测试标记，地址写荔枝角曼克顿山，坐标却在大屿山迪士尼度假区内。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-790f80667b222,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-7a1bb942d4a9b,九龍行 555 号只计一次，保留楼内 OSM 节点并更正旧地址。,https://www.openstreetmap.org/way/695023081,k-aa952317035e6,omit,sources/field/hkcoords/conflicts.csv,https://www.openrice.com/en/hongkong/r-kentucky-fried-chicken-yau-ma-tei-american-r26374
+k-7c938383b89c5,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-7e070f9044aa0,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-7e28250c4d2fa,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-7ef466bb2deac,地图旧点在 2020 年批量补上品牌。北京发改委报道肯德基于 2026 年首次落地玉树，新店是否在旧址仍待核实。,https://fgw.beijing.gov.cn/fzggzl/zyhz/gzdt/yq/xggz/202607/t20260730_4799779.htm,,omit,sources/questions/points.json,https://www.openstreetmap.org/node/6787262985/history
+k-7f5f1902e25b8,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-7f8b89fa48e61,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-8912cccf7d70d,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-894b2ef22acc8,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-894d066768984,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-8b10c3771c617,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-8c4244e510b05,철산로 25 同门牌，保留距 2275 约 6 米的旧点。,https://www.kfckorea.com/store/findStore/2275,k-289f1ba6f9d7b,omit,sources/field/krfood/conflicts.csv,
+k-8f055ce3f7c96,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-8f995a67d2ba0,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-901540899b8cd,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-90da3fadece98,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-90f4917fd25e6,阿斯塔纳短码 5CG2+4W 与 98 号分店和已有三源点相符，与本点坐标相距约 2.05 公里。门牌与坐标矛盾，暂缓加入。,https://www.kfc.kz/ru/stores,,omit,sources/field/eurasia/conflicts.csv,https://www.openstreetmap.org/node/3301995161
+k-91e4cb6d15214,雅加达附近两条 Foursquare 记录分别写 Ambon 的 Wolter Monginsidi 和 Manokwari 的 Hadi Mall。前者见市政府餐饮表，后者见对照点原始地址。两地均已有三源点，归组内没有一条写雅加达。,https://ambon.go.id/wp-content/uploads/2025/11/Buku-Statistik-Sektoral-2024.pdf#page=213,k-541402108b8e1,omit,sources/conflicts/world/review.csv,https://www.openstreetmap.org/node/1945982800
+k-93755ded99efa,沿用地图点，用配对的分店资料核对地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/4867367984
+k-9470addeb53bd,에버랜드로 199 同园区，官网和登记只支持同一个星光餐厅点，保留明示餐厅名且距 1185 约 3 米的旧点。,https://www.kfckorea.com/store/findStore/1185,k-2c9e06b38ab37,omit,sources/field/krfood/conflicts.csv,
+k-948d1f2e00c37,莊士敦道112號 与保留点同店，本点在建筑外约 587 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-f69882640b95a,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/493774756
+k-95ceadb92f350,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-97269ad532c33,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-98b5e0a5a044e,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-99cc0dc27ca4f,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-9b4866be2dc30,带测试标记，地址写葵涌石篱商场，坐标却在大屿山迪士尼度假区内。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-9cc294457b402,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-9d4bad862c72a,智利活动门店表将 José Ignacio Zenteno 21 列在 Antofagasta/Calama。Antofagasta 已有同门牌地图点，原始表另有其他品牌同商场地址佐证位置。,https://www.ccu.cl/wp-content/uploads/2026/03/Para-firma-ECUSA-BASES-Activacion-Champions-KFC-24-mar-2026.pdf#page=5,k-963698dc5d764,omit,sources/conflicts/world/review.csv,https://www.openstreetmap.org/node/9701843607
+k-a12419a68eee6,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-a13c4b33c71e6,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-a347150539ad2,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-aa01bcdfb2fdd,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-aa952317035e6,地图点位于彌敦道 555 号九龍行。旧地址 546–548 号在对街，已停业。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/3653620925
+k-ab60609d4fb1e,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-ac24e635cdc8b,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-ace14eedac884,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-afb7cd79d6dc8,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-b0d8b2d454609,同址旧点偏移约 384 米，回到同门牌品牌登记位置。官网列门店地址和营业时段。同品牌同门牌登记。,https://www.kfckorea.com/store/findStore/5544,,move,sources/field/krfood/review.csv,
+k-b1e877d61b84c,地址只重复特殊门店代号，落在迪士尼度假区内，与测试点聚集。未见可区分的店址或园内餐饮目录记录。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-b3326a6e75626,同址旧点偏移约 525 米，回到同门牌品牌登记位置。官网列门店地址和营业时段。同品牌同门牌登记。,https://www.kfckorea.com/store/findStore/1859,,move,sources/field/krfood/review.csv,
+k-b611f7f6c6bcc,沿用地图点，用配对的分店资料核对地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/4848257000
+k-b755aec8e7c71,(주)케이에프씨코리아 KFC목동사거리점 2024-07-11 폐업。등촌로 19 同址同名，登记坐标距旧点 2 米，登记仍收录该旧址。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-b97375014c870,唯一来源是 2017 年的地图标注，英文名可能只表示类似肯德基的快餐。原记录没有品牌标签，尚未核实分店身份。,https://www.openstreetmap.org/node/4832662522/history,,omit,sources/questions/points.json,
+k-bc35296413f90,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-bcb18cc284664,又一城 L2-22 与保留点同店，本点在建筑外约 422 米。,https://www.festivalwalk.com.hk/en/shop/kfc,k-0adff28b973ee,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/26448717
+k-be22cefaac52b,KFC 동대문 2016-05-19 폐업。종로 294 门牌相同，未见原址后续营业依据。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-be47f231294e3,T0、T1、T2 各有两个 prepro 编号，集中在迪士尼度假区附近，无独立铺号。,https://www.hongkongdisneyland.com/en-hk/dining/,,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/relation/11806660
+k-be50835fea483,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-c034eaca438b3,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-c1cb00cfdd50f,美麗華廣場一期 G37、G37A 与保留点同店，本点在建筑外约 574 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-ef610f4009376,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/51256967
+k-c2253e90d6687,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-c25fbdd700065,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-c4646ff46f0af,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-ced0eaed2b48b,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-d47f5aae1fba5,Kadıköy Yenitepe 一期同址目录标为不再经营。百胜批量关店后未在重开名录找到对应店，暂隔离。,https://yandex.com.tr/maps/org/kfc/153731169426/,,omit,sources/field/trfood/conflicts.csv,
+k-d9226d0951e8c,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-db546f2aa3f96,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-dc5b6bba14169,케이에프씨(KFC) 왕십리역사 2012-04-30 폐업。행당동 168-1 同店名同地号，现站内 1180 在 168-151，另有旧编号覆盖。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-e2d0b0f76bb67,啟德零售館3 M3-104 与保留点同店，本点在建筑外约 608 米。,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,k-70b02de05db2b,omit,sources/field/harbour/conflicts.csv,https://www.openstreetmap.org/way/1138054764
+k-e39f527472c0d,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-ecb48fd3d404a,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-ed90f93c36ef9,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-ef610f4009376,沿用地图点，用配对的分店资料核对地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/14498089447
+k-f69882640b95a,沿用地图点，用配对的分店资料核对地址。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,edit,sources/field/hkcoords/corrections.csv,https://www.openstreetmap.org/node/3667237626
+k-f6e210034fa33,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-f76e1b5391ac4,地图英文名明确写着“非官方”。相距约 121 米的另一条记录只写了 Kfc 2，仍不足以认定这里有品牌分店。,https://www.openstreetmap.org/node/9608289418/history,,omit,sources/questions/points.json,
+k-f8f548cd60b2b,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-f9c613cea1f21,KFC목동현대매장 2018-01-15 폐업。목동동로 257 同门牌，现木洞店在 오목로 300。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-fc3e8adaccda9,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+k-fccdf37579b2d,KFC 사당역점 2026-04-03 폐업。방배동 444-3 同地号及店名，登记仍收录该旧址。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,,omit,sources/field/krfood/conflicts.csv,
+k-fcd8448cd55f9,按本批坐标的偏移规律估算，未核实店门。,https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences,,move,sources/field/hkcoords/corrections.csv,https://www.alltheplaces.xyz/
+m-0ca21b8b52548,旧点在晴朗商场 B 区外。麦当劳节点落在 B 区内，同组 Foursquare 地址列地下 B001 铺。,https://www.mcdonalds.com.hk/en/find-a-restaurant/303/,,move,sources/field/hkmcd/review.csv,https://www.openstreetmap.org/relation/12268635
+m-24f52d663997e,单条 Overture 与另一站两条记录共用同一 Meta 编号和金沙一楼铺号。相距 2.29 公里，此坐标无其他输入支持。,https://github.com/Boulea7/one-way-feast/blob/main/sources/overture/upstream.csv.gz,m-fdb0dcf73a801,omit,sources/conflicts/china/review.csv,
+m-2e653d0214ad0,原点与另两源的 Notodden 记录相隔不足 70 米。品牌名单核对门牌，替换误配到 Eidsvåg 的文字，旧参考号仅留在原表。,https://www.mcdonalds.com/content/dam/sites/no/nfl/documents/Tider%20ansiktsmaling%2024-26.%20okt.25.pdf#page=2,,edit,sources/field/second/review.csv,
+m-303b6202ad606,旧点在奥海城二期外。商场名录、OSM 节点和同组 Foursquare 均指地下 G40 至 G42。,https://www.mcdonalds.com.hk/en/find-a-restaurant/275/,,move,sources/field/hkmcd/review.csv,https://www.olympiancity.com.hk/en/Shop/156
+m-343d55793c652,品牌 264 号店位于 Malmö 的 Hyllie Stationstorg 17。四源点含该店号。远点两条记录同日同坐标，地址也写 Malmö，坐标却靠近 Karlstad。,https://www.mcdonalds.com/se/sv-se/location/malm/malm--hyllie/hyllie-stationstorg-17-21623-malm/264.html,m-5e567e7cde1f1,omit,sources/conflicts/world/review.csv,
+m-4fb4978a56b04,官网 0277 标记 T，2026-01-29 起暂时停业，未列恢复日，复业后重审。,https://www.mcdonalds.co.kr/kor/store/main,,omit,sources/field/krfood/conflicts.csv,
+m-54ddd7cce300b,青海坐标仅有同一 Foursquare 记录的两个副本。城市和三楼码头地址指向澳门，澳门已有对应站。,https://www.gcs.gov.mo/news/f/F25CUdNbjs/zh-hant/?refAK=N25CU0wwkb#page=9,m-d6609748ed33e,omit,sources/conflicts/china/review.csv|sources/questions/points.json,https://www.gov.mo/zh-hans/wp-content/uploads/sites/5/2025/03/2025%E5%B9%B4%E7%A4%BE%E5%8D%80%E6%B6%88%E8%B2%BB%E5%A4%A7%E5%A5%AC%E8%B3%9E_%E9%95%B7%E8%80%85%E5%8D%A1%E6%B6%88%E8%B2%BB%E7%AB%8B%E6%B8%9B%E5%84%AA%E6%83%A0_%E6%8B%8D%E5%8D%A1%E6%9C%8D%E5%8B%99%E9%BB%9E.pdf#page=9
+m-5d4eec72fb126,品牌名单确认旧点门牌和新提案商场为同址，沿用原编号，移至商场面质心。未核实铺位。,https://www.mcdonalds.com.cn/page/giftcard-available-stores/,,move,sources/cnmalls/review.csv,
+m-99cba99945efb,旧点落在二号会员看台。节点在大看台内并标注二号公众看台地下，入场和营业时间可能受限。,https://www.mcdonalds.com.hk/en/find-a-restaurant/145/,,move,sources/field/hkmcd/review.csv,https://www.openstreetmap.org/node/5431401719
+m-ec0df70cd2ba0,旧点在何文田广场外。取广场内麦当劳节点，同组 Foursquare 记录列佛光街 80 号广场 319 铺。,https://www.mcdonalds.com.hk/en/find-a-restaurant/198/,,move,sources/field/hkmcd/review.csv,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML

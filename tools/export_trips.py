@@ -1,6 +1,8 @@
 """Build self-contained itinerary CSVs and Google Earth KMZ maps from verified routes."""
 import argparse
 import csv
+from decimal import Decimal, ROUND_CEILING
+import hashlib
 import io
 import json
 import math
@@ -11,7 +13,8 @@ import zipfile
 import zlib
 from html import escape
 from pathlib import Path
-from urllib.parse import urlencode
+from typing import NamedTuple
+from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MODES = {"kfc": "肯德基", "mcd": "麦当劳", "both": "肯德基和麦当劳"}
@@ -21,6 +24,13 @@ FIELDS = ("seq brand name address city region country lat lon leg_km total_km "
 RECORD_FIELDS = FIELDS + "precision film_seq supplement_seq control_seq atlas_url visited_on notes".split()
 EXTRA_FIELDS = "seq id name city country lat lon source source_id basis url".split()
 REVIEW_FIELDS = EXTRA_FIELDS + "precision radius_m review_id note atlas_url".split()
+REVISED_FIELDS = RECORD_FIELDS + ["record_seq", "action"]
+REVISED_EXTRA = REVIEW_FIELDS + "brand action reason second_url record_seq review_file address flags".split()
+REMOVED_FIELDS = ("record_seq id brand name country city address lat lon sources ref "
+                  "action revised_seq same_as reason url second_url review_file atlas_url").split()
+CHANGE_FIELDS = ("id brand lat lon country city address name source source_id url "
+                 "precision reason basis action flags").split()
+ACTIONS = {"add": "新增", "move": "移位", "edit": "修订"}
 QUESTION_FIELDS = "seq id brand city country lat lon chapter tag history info url".split()
 WARNING = "品牌或位置待复核，未判定为已关闭。保留原站序、坐标和里程。"
 INDEX_FIELDS = ("chapter start_seq end_seq kfc mcd added buildings country_codes "
@@ -107,6 +117,148 @@ def questions():
     if sorted(q["brand"] for q in by_id.values()) != ["kfc", "kfc", "kfc", "mcd"]:
         raise ValueError("Expected three disputed KFC records and one McDonald's record")
     return by_id
+
+
+def change_rows(path, fields):
+    if not path.exists():
+        return
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        columns = reader.fieldnames or []
+        if len(set(columns)) != len(columns) or not set(fields) <= set(columns):
+            raise ValueError(f"Missing or duplicate headers in {path}")
+        for row in reader:
+            if None in row or None in row.values() or not re.fullmatch(r"[A-Za-z0-9_.-]+", row["id"]):
+                raise ValueError(f"Invalid change in {path} at {reader.line_num}")
+            for k in ("url", "second_url"):
+                link = row.get(k)
+                if not link:
+                    continue
+                url = urlsplit(link)
+                if url.scheme != "https" or not url.hostname or url.username or any(c.isspace() for c in link):
+                    raise ValueError(f"Invalid reference URL for {row['id']}")
+            yield row
+
+
+def revised_outlines(changes):
+    """Use only the survey's own OSM areas. Address and node references remain points."""
+    batches = {}
+    for s in changes:
+        if (s["source"] == "osm" and s["precision"] in ("building", "block")
+                and not s["source_id"].startswith("node/")):
+            batches.setdefault(s["review_file"], []).append(s)
+    if not batches:
+        return
+    from shapely import Point, Polygon, from_wkt
+
+    columns = {
+        "sources/cnroad/review.csv": "osm", "sources/cnmalls/review.csv": "osm",
+        "sources/field/cnextra/review.csv": "osm", "sources/field/cnrail/add.csv": "osm",
+        **{f"sources/field/{name}/review.csv": "source_id"
+           for name in ("harbour", "pkextra", "highway", "eurasia", "trfood")},
+    }
+    for survey, batch in batches.items():
+        if survey == "sources/field/westafrica/review.csv":
+            data = json.loads((ROOT/"sources/field/westafrica/osm.json").read_bytes())
+            shapes = {k: Polygon(r["xy"]) for k, r in data.items()
+                      if len(r["xy"]) >= 4 and r["xy"][0] == r["xy"][-1]}
+        else:
+            # Older change sheets without review_file referenced these three tables.
+            tables = [survey] if survey else ["sources/cnroad/review.csv", "sources/cnmalls/review.csv",
+                                              "sources/field/harbour/review.csv"]
+            shapes = {}
+            for table in tables:
+                if table not in columns:
+                    raise ValueError(f"Unknown polygon survey {table}")
+                path = (ROOT/table).with_name("geometry.csv")
+                if survey or path.exists():
+                    shapes.update({r[columns[table]]: from_wkt(r["wkt"]) for r in rows(path)})
+        sections = {}
+        if survey == "sources/field/highway/review.csv":
+            # The two licences at Puli cover opposite sides of one shared building.
+            sections = {r["site_id"]: r["building_id"] for r in rows(ROOT/survey) if r["licence"]}
+        for s in batch:
+            key = s["source_id"]
+            if key not in shapes or (key in sections and sections[key] not in shapes):
+                raise ValueError(f"Missing reference polygon for {s['id']}")
+            shape = shapes[key]
+            if key in sections:
+                shape = shape.intersection(shapes[sections[key]])
+            point = Point(float(s["lon"]), float(s["lat"]))
+            if shape.geom_type != "Polygon" or not shape.is_valid or not shape.contains(point):
+                raise ValueError(f"Invalid reference polygon for {s['id']}")
+            center = shape.centroid
+            if survey == "sources/field/eurasia/review.csv" and not shape.contains(center):
+                center = shape.representative_point()
+            if point.distance(center) >= 8e-8:
+                raise ValueError(f"Wrong polygon reference point for {s['id']}")
+            s["outline"] = shape.wkt
+
+
+def revised_stores(folder, stores):
+    """Apply removals before upserts. Return the active set and the old rows separately."""
+    current, removed = stores.copy(), {}
+    disputed = questions()
+    for r in change_rows(folder/"remove.csv", ["id"]):
+        key = r["id"]
+        old = current.pop(key, None)
+        if old is None:
+            raise ValueError(f"Repeated or unknown removal {key}")
+        q = disputed.get(key, {})
+        link = r.get("url") or q.get("url", "")
+        history = q.get("history", "")
+        removed[key] = dict(old, reason=r.get("reason") or q.get("info", ""), action=r.get("action", ""),
+                            review_file=r.get("review_file") or ("sources/questions/points.json" if q else ""),
+                            same_as=r.get("same_as", ""), url=link,
+                            second_url=r.get("second_url") or (history if history != link else ""))
+    changes = []
+    for r in change_rows(folder/"extra.csv", CHANGE_FIELDS):
+        key = r["id"]
+        old = removed.get(key)
+        if (key in current or r["brand"] not in ("mcd", "kfc") or r["precision"] not in PRECISION
+                or r["action"] not in ACTIONS or (r["action"] == "add") != (old is None)
+                or old and old["brand"] != r["brand"]
+                or not all(r[k].strip() for k in ("source", "source_id", "url", "reason", "basis"))):
+            raise ValueError(f"Invalid or repeated revision for {key}")
+        radius = r.get("radius_m")
+        if radius and (not math.isfinite(float(radius)) or float(radius) <= 0):
+            raise ValueError(f"Invalid radius_m for {key}")
+        if old:
+            moved = any(float(old[k]) != float(r[k]) for k in ("lat", "lon"))
+            if moved != (r["action"] == "move"):
+                raise ValueError(f"Correction action disagrees with coordinates for {key}")
+        item = dict({k: r[k] for k in CHANGE_FIELDS}, sources=r["source"], ref=r["source_id"],
+                    region=r.get("region", ""), review_file=r.get("review_file", ""),
+                    evidence="1", note=r.get("note", ""), second_url=r.get("second_url", ""),
+                    review_id=r.get("review_id", ""), radius_m=r.get("radius_m", ""))
+        changes.append(item)
+        current[key] = item
+    if not removed and len(current) == len(stores):
+        raise ValueError(f"No changes in {folder}")
+    for key, old in removed.items():
+        after = current.get(key)
+        action = after["action"] if after else "omit"
+        if old["action"] and old["action"] != action:
+            raise ValueError(f"Unpaired correction for {key}")
+        old["action"] = action
+        peer = old["same_as"]
+        if peer and (peer == key or peer not in current or old["brand"] != current[peer]["brand"]):
+            raise ValueError(f"Invalid same_as for {key}")
+    revised_outlines(changes)
+    return current, removed
+
+
+def revised_bounds(folder, mode, route):
+    """Check that the supplied certificate summary belongs to this route file."""
+    b = json.loads((folder/"bounds.json").read_bytes())[mode]
+    digest = hashlib.sha256((folder/f"{mode}.csv").read_bytes()).hexdigest()
+    low, high = Decimal(b["lower_km"]), Decimal(b["route_ceiling_km"])
+    if (b["n"] != len(route) or digest != b["route_sha256"]
+            or not 0 < low <= high or abs(high - Decimal(route[-1]["total_km"])) > Decimal("0.00001")
+            or (100*(high-low)/low).quantize(Decimal(".01"), rounding=ROUND_CEILING)
+            != Decimal(b["gap_ceiling_pct"])):
+        raise ValueError(f"Incorrect bounds for {mode}")
+    return b
 
 
 def safe_text(value):
@@ -228,6 +380,15 @@ def marker(s, endpoint=""):
             text.append(PRECISION[s["precision"]])
         if s.get("note"):
             text.append(s["note"])
+    if s.get("action"):
+        label = ACTIONS[s["action"]]
+        title = f"{label} · {title}"
+        text.extend([f'{label} · {s["reason"]}', s["basis"], f'{s["source"]} · {s["source_id"]}',
+                     s["review_file"]])
+        if s["review_id"]:
+            text.append(f'复核编号 · {s["review_id"]}')
+        if s["radius_m"]:
+            text.append(f'轮廓最远顶点约 {s["radius_m"]} 米')
     q = s.get("question")
     if q:
         title = "待复核 · " + escape(q["city"]) + " · " + title
@@ -236,6 +397,10 @@ def marker(s, endpoint=""):
     body = "<br/>".join(escape(line) for line in text if line)
     if "atlas_url" in s:
         body += f'<br/><a href="{escape(s["atlas_url"])}">在线查看本版第 {s["seq"]} 站</a>'
+    if s.get("action"):
+        for k, caption in (("url", "复核资料"), ("second_url", "补充资料")):
+            if s[k]:
+                body += f'<br/><a href="{escape(s[k])}">{caption}</a>'
     if q:
         if q["history"]:
             body += f'<br/><a href="{escape(q["history"])}">OSM 节点历史</a>'
@@ -266,7 +431,7 @@ def footprint(s):
         tag = "innerBoundaryIs" if i else "outerBoundaryIs"
         coords = " ".join(f"{x:.7f},{y:.7f}" for x,y in points)
         rings.append(f"<{tag}><LinearRing><coordinates>{coords}</coordinates></LinearRing></{tag}>")
-    return (f'<Placemark><name>第 {s["seq"]} 站 · {PRECISION["building"]}</name>'
+    return (f'<Placemark><name>第 {s["seq"]} 站 · {PRECISION[s["precision"]]}</name>'
             f'<description>© OpenStreetMap contributors · ODbL 1.0 · {escape(s["ref"])}</description>'
             f'<styleUrl>#reference</styleUrl><Polygon>{"".join(rings)}</Polygon></Placemark>')
 
@@ -303,7 +468,8 @@ def maps(archive, route, title, prefix=""):
         content = [line]
         outlines = [footprint(s) for s in chapter if "outline" in s]
         if outlines:
-            content.extend(["<Folder><name>楼宇轮廓 · 非入口</name>", *outlines, "</Folder>"])
+            kind = "楼宇与街区轮廓" if prefix == "revised/" else "楼宇轮廓"
+            content.extend([f"<Folder><name>{kind} · 非入口</name>", *outlines, "</Folder>"])
         for j in range(0, len(chapter), 100):
             group = chapter[j:j + 100]
             content.append(f'<Folder><name>{group[0]["seq"]}–{group[-1]["seq"]}</name>')
@@ -320,6 +486,9 @@ def maps(archive, route, title, prefix=""):
                          "</Folder>"])
         put(archive, prefix+"questions.csv",
             itinerary((s | s["question"] for s in disputed), QUESTION_FIELDS))
+    changes = [s for s in route[1:-1] if s.get("action")]
+    if changes:
+        overview.extend(["<Folder><name>本次复核变动</name>", *(marker(s) for s in changes), "</Folder>"])
     put(archive, prefix+"overview.kmz", kmz(title, overview))
 
 
@@ -330,13 +499,15 @@ def atlas(mode, stop=None, edition="record"):
     return ATLAS + "?" + urlencode(params)
 
 
-def annotate(mode, route, extended, record, control, edition):
+def annotate(mode, route, extended, record, control, edition, previous=None):
     """Attach the original and fixed-insertion ranks, even if the free order changes both ends."""
     film = {s["id"]:s["seq"] for s in route}
     plus = {s["id"]:s["seq"] for s in extended}
     free = {s["id"]:s["seq"] for s in control}
     ids = {s["id"] for s in record}
-    if not film.keys() <= plus.keys() == free.keys() <= ids or len(ids)!=len(record):
+    prior = {s["id"]:s["seq"] for s in previous} if previous is not None else None
+    retained = prior.keys() if prior is not None else ids
+    if not film.keys() <= plus.keys() == free.keys() <= retained or len(ids)!=len(record):
         raise ValueError("Incomplete or repeated reordered stops")
     for s in record:
         key = s["id"]
@@ -344,8 +515,14 @@ def annotate(mode, route, extended, record, control, edition):
             raise ValueError(f"Wrong brand for {key}")
         s.update(film_seq=film.get(key,""), supplement_seq=plus.get(key,""),
                  control_seq=free.get(key,""), atlas_url=atlas(mode,key,edition), visited_on="", notes="")
+        if prior is not None:
+            s.update(record_seq=prior.get(key, ""), action=s.get("action", ""))
+            if not s["film_seq"]:
+                s.setdefault("second_url", "")
+                s.setdefault("reason", "")
+                s.setdefault("review_file", "")
         s.setdefault("precision", "")
-        if s["precision"]=="building" and "outline" not in s:
+        if s["precision"]=="building" and "outline" not in s and not s.get("action"):
             raise ValueError(f"Missing building outline for {key}")
 
 
@@ -367,7 +544,23 @@ def chapter_index(record):
         before = distance
 
 
-def readme(title, route, extended=None, record=None, mode=None, control=None):
+class Revision(NamedTuple):
+    route: list
+    removed: list
+    bounds: dict
+
+
+def load_revised(folder, mode, stores, removed, record):
+    active = load_route(folder, mode, stores.values(), ".")
+    old = []
+    for s in record:
+        key = s["id"]
+        if key in removed:
+            old.append(dict(removed[key], record_seq=s["seq"], atlas_url=atlas(mode, key)))
+    return Revision(active, old, revised_bounds(folder, mode, active))
+
+
+def readme(title, route, extended=None, record=None, mode=None, control=None, revised=None):
     update = ""
     if extended:
         update = f"""
@@ -385,7 +578,7 @@ def readme(title, route, extended=None, record=None, mode=None, control=None):
 control/ 同点重排 · {len(control):,} 站 · {float(control[-1]['total_km']):,.2f} km。
 与补站版点位完全相同，允许重新排序。在线查看 {atlas(mode, edition="control")}
 
-record/ 扩展版（默认） · 在线查看 {atlas(mode)}
+record/ 扩展版{"" if revised else "（默认）"} · 在线查看 {atlas(mode)}
 扩展版 {len(record):,} 站 · {float(record[-1]['total_km']):,.2f} km · 共 {math.ceil(len(record)/CHAPTER)} 卷。
 起点 {endpoint(record[0])}
 终点 {endpoint(record[-1])}
@@ -402,11 +595,33 @@ radius_m 是参考点到所选轮廓最远顶点的近似米数，实际门店�
     if any(s.get("question") for s in route):
         update += f"""
 橙点与 flags 中的 question 标记待复核站。{WARNING}
-各版 questions.csv 按本版站次列出品牌、原始英文名或地址、复核意见和资料链接。
+{"含待复核站的版本中，" if revised else "各版 "}questions.csv 按本版站次列出品牌、原始英文名或地址、复核意见和资料链接。
 history 仅用于 OSM 节点历史，地址与坐标冲突的记录请查 url。
 总览和分卷都能点开查看。出发前请向品牌方确认门店身份、地址与营业状态。
 """
     default = "默认查看扩展版，请先打开 record/overview.kmz。包内共四版，以下为影片版基准。\n" if record else ""
+    if revised:
+        active, removed, bounds = revised
+        default = "默认查看复核版，请先打开 revised/overview.kmz。包内共五版，以下为影片版基准。\n"
+        update += f"""
+revised/ 复核版（默认） · 在线查看 {atlas(mode, edition="revised")}
+复核版 {len(active):,} 站 · {float(active[-1]['total_km']):,.2f} km · 共 {math.ceil(len(active)/CHAPTER)} 卷。
+起点 {endpoint(active[0])}
+终点 {endpoint(active[-1])}
+相对扩展版，撤下 {sum(s['action']=='omit' for s in removed)} 站，新增 {sum(s['action']=='add' for s in active)} 站，
+同编号移位 {sum(s['action']=='move' for s in active)} 站，修订 {sum(s['action']=='edit' for s in active)} 站。全程重新排序。
+revised/itinerary.csv 的 record_seq 为扩展版站次，空白表示该版未收录。action 仅记录本次变动。
+add 为新增，move 为移位，edit 为修订。总览标出变动站。分卷和逐站表使用本版站次。
+revised/extra.csv 收录仍保留的历次补站与本次变动站。reason 为复核理由，basis 和链接可供核查。
+revised/remove.csv 按扩展版站次列出撤下或替换的旧坐标。omit 表示撤下，未判定为已关闭。
+same_as 为对应保留编号，revised_seq 为同编号替换后的站次。此表 atlas_url 指向扩展版旧站。
+两张变动表中的 review_file 为仓库内复核资料路径。
+revised/chapters.csv 的 added 统计本卷中影片版未收录的站数。
+buildings 统计楼宇参考点，含仅有门牌坐标的站。分卷只绘制有面数据的轮廓，街区范围另标为街区参考点。
+复核版共 {sum(s['precision']=='building' for s in active)} 个楼宇参考点，其中 {sum(s['precision']=='building' and 'outline' in s for s in active)} 个有楼宇轮廓。
+revised/bounds.json 给出本版球面模型下的最短距离下界 {bounds['lower_km']} km，
+以及本路线相对最短距离的差距上限 {bounds['gap_ceiling_pct']}%。界限仅适用于本版点集。
+"""
     return f"""One Way Feast · {title}
 {default}{len(route):,} 站 · 单程 {float(route[-1]["total_km"]):,.2f} km · 2026-12-19 数据快照
 {update}
@@ -418,7 +633,7 @@ history 仅用于 OSM 节点历史，地址与坐标冲突的记录请查 url。
 表格用 UTF-8 BOM、逗号分隔。导入时可将 ref 列设为文本以保留前导零。
 seq 站次，brand 品牌，name 名称，address 地址，city 城市，region 州省，country 国家或地区代码。
 lat 纬度，lon 经度，leg_km 从上站到本站的公里数，total_km 累计公里数。
-id 可查项目 data/lineage.csv.gz，sources 为数据来源，evidence 为合并记录数，ref 为上游参考号。
+影片版的 id 可查项目 data/lineage.csv.gz，sources 为数据来源，evidence 为合并记录数，ref 为上游参考号。
 flags 用 | 分隔。single 单一来源，near 附近有同品牌点，displaced 来源坐标偏差较大，
 inferred 推定地区，coast 近岸匹配，check 建议复核，restricted 可能限制进入。
 
@@ -437,7 +652,20 @@ fsq · © 2026 Foursquare Labs, Inc. · https://opensource.foursquare.com/places
 """
 
 
-def build(target, mode, route, extended=None, record=None, control=None):
+def write_revised(archive, mode, revised):
+    active, removed, bounds = revised
+    maps(archive, active, MODES[mode]+" · 复核版", "revised/")
+    put(archive, "revised/itinerary.csv", itinerary(active, REVISED_FIELDS))
+    put(archive, "revised/chapters.csv", itinerary(chapter_index(active), INDEX_FIELDS))
+    added = (s for s in active if s["action"] or not s["film_seq"])
+    put(archive, "revised/extra.csv", itinerary(added, REVISED_EXTRA))
+    ranks = {s["id"]:s["seq"] for s in active if s["action"]}
+    old = (dict(s, revised_seq=ranks.get(s["id"], "")) for s in removed)
+    put(archive, "revised/remove.csv", itinerary(old, REMOVED_FIELDS))
+    put(archive, "revised/bounds.json", json.dumps({mode: bounds}, indent=2)+"\n")
+
+
+def build(target, mode, route, extended=None, record=None, control=None, revised=None):
     title = MODES[mode]
     if extended and [s["id"] for s in extended if not s["id"].startswith("add-")] != [s["id"] for s in route]:
         raise ValueError("Supplement changes base stop order")
@@ -446,11 +674,15 @@ def build(target, mode, route, extended=None, record=None, control=None):
             raise ValueError("Need supplement and control for the rank comparison")
         annotate(mode, route, extended, control, control, "control")
         annotate(mode, route, extended, record, control, "record")
+    if revised:
+        if not record:
+            raise ValueError("Need record edition for the revised rank comparison")
+        annotate(mode, route, extended, revised.route, control, "revised", record)
     disputed = questions()
-    for stops in (route, extended, control, record):
+    for stops in (route, extended, control, record, revised.route if revised else None):
         for s in stops or ():
             q = disputed.get(s["id"])
-            if q:
+            if q and not s.get("action"):
                 if (s["brand"] != q["brand"] or s["country"] != q["cc"]
                         or (not q["history"] and s["address"] != q["tag"])):
                     raise ValueError(f"Question mismatch for {s['id']}")
@@ -458,7 +690,7 @@ def build(target, mode, route, extended=None, record=None, control=None):
                 if "question" not in s["flags"].split("|"):
                     s["flags"] = (s["flags"] + "|question").strip("|")
     with zipfile.ZipFile(target, "w") as archive:
-        put(archive, "README.txt", readme(title, route, extended, record, mode, control))
+        put(archive, "README.txt", readme(title, route, extended, record, mode, control, revised))
         for name in LICENSES:
             put(archive, name, (ROOT / name).read_bytes())
         maps(archive, route, title)
@@ -475,14 +707,26 @@ def build(target, mode, route, extended=None, record=None, control=None):
                 put(archive, prefix+"chapters.csv", itinerary(chapter_index(stops), INDEX_FIELDS))
                 added = (s for s in stops if not s["film_seq"])
                 put(archive, prefix+"extra.csv", itinerary(added, REVIEW_FIELDS))
+        if revised:
+            write_revised(archive, mode, revised)
+
+
+def trip_args(description):
+    cli = argparse.ArgumentParser(description=description)
+    cli.add_argument("--folder", type=Path, default=ROOT / "data")
+    cli.add_argument("--output", type=Path, default=Path.home() / ".cache/one-way-feast/trips")
+    version = cli.add_mutually_exclusive_group()
+    version.add_argument("--legacy", action="store_true", help="Only film and fixed-insertion editions")
+    version.add_argument("--revised", nargs="?", type=Path, const=True, metavar="DIR",
+                         help="Include the revised edition, default DIR is <folder>/revised")
+    args = cli.parse_args()
+    if args.revised is True:
+        args.revised = args.folder/"revised"
+    return args
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--folder", type=Path, default=ROOT / "data")
-    cli.add_argument("--output", type=Path, default=Path.home() / ".cache/one-way-feast/trips")
-    cli.add_argument("--legacy", action="store_true", help="Only include film and fixed-insertion editions")
-    args = cli.parse_args()
+    args = trip_args(__doc__)
     stores = list(rows(args.folder / "stores.csv"))
     latest = stores + list(additions(args.folder))
     full = latest if args.legacy else latest + list(record_additions(args.folder))
@@ -490,6 +734,8 @@ def main():
         raise ValueError("Duplicate store ID")
     if not questions().keys() <= {s["id"] for s in stores}:
         raise ValueError("Missing disputed record")
+    if args.revised:
+        current, removed = revised_stores(args.revised, {s["id"]:s for s in full})
     args.output.mkdir(parents=True, exist_ok=True)
     for mode in MODES:
         path = args.output / f"feast-{mode}.zip"
@@ -497,11 +743,15 @@ def main():
         extended = load_route(args.folder, mode, latest, "updates")
         control = None if args.legacy else load_route(args.folder, mode, latest, "records/control")
         record = None if args.legacy else load_route(args.folder, mode, full, "records")
+        revised = load_revised(args.revised, mode, current, removed, record) if args.revised else None
         temp = path.with_suffix(".building.zip")
-        build(temp, mode, route, extended, record, control)
+        build(temp, mode, route, extended, record, control, revised)
         temp.replace(path)
         sizes = " → ".join(f"{len(q):,}" for q in (route, extended, control, record) if q)
+        if revised:
+            sizes += f" → {len(revised.route):,}"
         print(mode, sizes, "stops", path.stat().st_size, "bytes", path, flush=True)
+        del route, extended, control, record, revised
 
 
 if __name__ == "__main__":

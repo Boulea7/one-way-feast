@@ -2,33 +2,38 @@
 .new-stops svg,.show-updates svg{width:14px;height:14px}
 .new-stops{letter-spacing:.05em;border-bottom:1px solid var(--hair)}
 .new-stops:hover{border-color:currentColor}
-.update-page{--trial-accent:#ffc631}
-[data-theme=light] .update-page{--trial-accent:#b91b23}
+.update-page{font-variant-numeric:tabular-nums}
 .update-switch,.update-options,.trial-coords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.update-options{margin-top:12px}
-.update-options button,.update-intro,.insert-sketch,.show-updates{border:1px solid var(--hair);border-radius:15px;background-color:var(--chip)}
-.update-options button{flex-direction:column;align-items:start;padding:13px 14px;text-align:left;gap:8px}
-.update-options button:hover,.update-options button[aria-pressed=true]{border-color:var(--accent);background-color:var(--hover)}
-.update-options button[aria-pressed=true] strong{color:var(--accent)}
-.update-options button span{font-size:14px}
-.update-options button strong{font-size:clamp(17px,4.4vw,26px);letter-spacing:-.035em}
-.update-options small{font-size:.55em;letter-spacing:0}
-.update-switch{grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:13px;background:var(--hover);margin-bottom:20px}
-.update-switch button{justify-content:center;gap:6px;padding:10px;border-radius:10px;font-size:14px;font-weight:500}
-.update-switch button:hover{background:var(--hover)}
-.update-switch button[aria-pressed=true]{background:var(--raised);color:var(--ink);box-shadow:0 2px 9px #0001}
-.update-switch svg{height:15px;width:15px}
-.update-intro{padding:22px;background:radial-gradient(ellipse 65% 140% at 94% 0%,#ff668380,transparent),linear-gradient(135deg,#d6052b,#a20013);position:relative;overflow:hidden;color:#fff8f1}
-.update-intro:before{content:"";position:absolute;pointer-events:none;inset:0 0 -62% 25%;mask-image:linear-gradient(350deg,transparent 33%,#000);background:repeating-radial-gradient(ellipse at 94% 8%,transparent 0 19px,#f1efee26 20px 21px);transform:skew(-22deg)}
-.update-intro span,.trial-cost span{font-size:14px}
-.update-intro>div{color:white;margin:5px 0;font-size:17px}
-.update-intro>div strong{font-size:49px;line-height:1.1;letter-spacing:-.055em;margin-right:6px;color:inherit}
-.inside .update-intro p{margin:8px 0 0;max-width:460px;line-height:1.68;font-size:14px}
+.update-switch{grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--hover);margin-bottom:22px}
+.update-switch button{gap:7px;min-height:40px;border-radius:9px;font-size:14px;color:var(--dim)}
+.update-switch button:hover{color:var(--ink)}
+.update-switch button[aria-pressed=true]{background:var(--raised);color:var(--ink);font-weight:600;box-shadow:0 1px 4px #0001}
+.update-switch svg,.update-options svg,.update-main svg{height:16px;width:16px}
+.update-intro span,.trial-cost span{font-size:14px;color:var(--dim)}
+.update-intro>div{color:var(--ink);margin:4px 0;font-size:18px;font-weight:550}
+.update-intro>div strong{font-size:clamp(36px,8vw,48px);line-height:1.12;letter-spacing:-.045em;font-weight:620}
+.inside .update-intro p{margin:10px 0 0;line-height:1.65;font-size:14px}
+.update-options{margin:20px 0 15px;gap:8px}
+.update-options button{min-width:0;flex-direction:column;align-items:stretch;padding:11px 12px;text-align:left;gap:7px;border-radius:10px;border:1px solid var(--hair)}
+.update-options button:hover{background:var(--hover)}
+.update-options button[aria-pressed=true]{border-color:var(--ink);background:var(--chip)}
+.update-options button span{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.update-options button[aria-pressed=true] span{font-weight:650;color:var(--ink)}
+.update-options button strong{font-size:20px;letter-spacing:-.035em;white-space:nowrap}
+.update-options small{font-weight:450;font-size:12px;letter-spacing:0}
+.update-options i{display:block;height:4px;background:var(--hair);border-radius:4px}
+.update-options .mcd{background:var(--mcd)}
+.update-options .kfc{background:var(--kfc)}
+.update-options .both{background:var(--ink)}
 .update-main,.trial-cost,.show-updates{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .update-main{margin:16px 0}
+.update-main b,.update-main span{white-space:nowrap}
+.update-main>div{display:flex;flex-wrap:wrap;gap:3px 16px}
 .update-main b{color:var(--ink)}
-.update-main button{border-radius:10px;gap:6px;padding:11px 15px;font-size:14px;flex:none}
-.update-main svg{width:16px;height:16px}
+.update-main button{border-radius:10px;gap:6px;padding:11px 15px;min-height:44px;font-size:14px;flex:none}
+.update-page .rio-entry{border:0;border-block:1px solid var(--hair);background:none;border-radius:0;padding:14px 0;line-height:1.6}
+.update-page .rio-entry:hover{color:var(--accent)}
+.show-updates{border:1px solid var(--hair);border-radius:11px;background:var(--chip)}
 .update-list{border-top:1px solid var(--hair)}
 .update-list button{width:100%;text-align:left;gap:12px;border-bottom:1px solid var(--hair);padding:13px 1px}
 .update-list button:hover strong{color:var(--accent)}
@@ -42,11 +47,11 @@
 .trial-coords input,.trial-coords select{display:block;color:var(--ink);font-size:16px;width:100%;border-radius:10px;border:1px solid var(--stroke);background:var(--paper);padding:8px;height:44px;margin-top:6px}
 .trial-coords input:focus,.trial-coords select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .sample-choices{display:flex;align-items:center;gap:12px;font-size:13px}
-.sample-choices button{padding:5px 9px;background-color:var(--hover);border-radius:22px}
-.sample-choices button:hover{color:var(--accent)}
+.sample-choices button{padding:0 9px;min-height:38px;border-radius:9px;border:1px solid var(--hair)}
+.sample-choices button:hover,.sample-choices button[aria-pressed=true]{color:var(--ink);background:var(--hover);border-color:var(--stroke)}
 .trial-cost{margin:16px 0 10px}
-.trial-cost b{font-size:24px;color:var(--trial-accent);letter-spacing:-.035em}
-.insert-sketch{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:radial-gradient(ellipse 56% 165% at 21% 50%,#3a3633,#1b1918);color:#e0dddb}
+.trial-cost b{font-size:24px;color:var(--ink);letter-spacing:-.035em}
+.insert-sketch{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:#181b1e;border-radius:14px;color:#e0dddb}
 .insert-sketch svg{width:100%;height:auto;max-width:280px;justify-self:center}
 .insert-sketch svg text{fill:#e3e1df;font:12px var(--mono);paint-order:stroke;stroke-width:3px;stroke:#272522}
 .sketch-info{padding:18px 20px 18px 0;font-size:13px}
@@ -57,11 +62,12 @@
 .show-updates{display:flex;width:100%;padding:14px 16px;text-align:left;color:var(--accent);margin:16px 0;font-size:14px}
 .show-updates:hover{background:var(--hover)}
 @media(max-width:540px){
-  .update-intro{padding:15px}
-  .update-intro>div strong{font-size:39px}
   .update-options{gap:6px}
   .update-options button{padding:11px 8px}
-  .update-options button span{font-size:12px}
+  .update-options button span{font-size:13px}
+  .update-options button strong{font-size:clamp(14px,4.3vw,19px)}
+  .update-options small{display:block;margin-top:2px}
+  .update-options svg{height:14px;width:14px}
   .update-main{font-size:13px;gap:6px}
   .update-main button{padding:10px}
   .update-switch button{padding:9px 3px;font-size:13px}
@@ -72,15 +78,16 @@
   .sample-choices{gap:7px;flex-wrap:wrap}
   .insert-sketch svg text{font-size:17px}
   .update-list button{gap:9px}
-  .update-list button>span{font-size:11px}
-  .update-list small{font-size:11px}
+  .update-list button>span{font-size:12px}
+  .update-list small{font-size:12px}
   .trial-coords{grid-template-columns:1fr 1fr}
   .trial-coords label:first-child{grid-column:1 / -1;display:flex;align-items:center;gap:9px}
   .trial-coords label:first-child select{margin:0;width:120px}
 }
 @media(max-width:370px){
-  .update-main{flex-wrap:wrap}
-  .update-options small{display:block;margin-top:2px}
+  .update-options button{padding:10px 4px}
+  .update-options button span{font-size:12px}
+  .update-options svg{width:12px}
   .sample-choices{flex-wrap:wrap}
   .insert-sketch{grid-template-columns:1fr}
   .insert-sketch svg{max-width:210px}

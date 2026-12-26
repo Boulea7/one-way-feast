@@ -15,13 +15,13 @@ import {unzipSync} from 'fflate';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const {outputFiles} = await build({
   stdin: {
-    contents: 'export * from "./data"; export * from "./viewport"; export {project as projectGlobe,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
+    contents: 'export * from "./data"; export * from "./customRoute"; export * from "./review"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
     resolveDir: fileURLToPath(new URL('./src/', import.meta.url))
   },
   loader: {'.txt': 'text','.webp':'dataurl'}, platform: 'browser', format: 'esm', bundle: true, write: false
 });
 const api = await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
-const {unpack, totals, distance, fromIndex, zoomAt, scaleBar, baseRadius, nearbyTags, position, downloadRoute} = api;
+const {unpack, totals, distance, customRoute, cutRoute, zoomAt, scaleBar, baseRadius, nearbyTags, position, downloadRoute} = api;
 const close = (a,b,eps=1e-6) => assert.ok(Math.abs(a-b)<eps, `${a} ≠ ${b}`);
 
 // Feed the actual packaged payload to the browser decoder without executing the data file.
@@ -104,7 +104,7 @@ for(const route of ['kfc','mcd','both']){
     const original = data.orders[route].map(i=>data.nodes[i]);
     const seq = original.slice();
     for (const i of [0, Math.floor(seq.length/2), seq.length-1]) {
-      const result = fromIndex(seq,i);
+      const result = customRoute(seq,i);
       assert.equal(result[0], original[i]);
       assert.equal(result.length, seq.length);
       assert.deepEqual(new Set(result), new Set(original));
@@ -188,7 +188,8 @@ test('custom start chooses the shortest of the available two-cut rearrangements'
         lengths.push(totals(candidate).at(-1));
       }
     }
-    close(totals(fromIndex(seq,i)).at(-1),Math.min(...lengths));
+    close(totals(cutRoute(seq,i)).at(-1),Math.min(...lengths));
+    assert.ok(totals(customRoute(seq,i)).at(-1)<=Math.min(...lengths)+1e-6);
   }
 });
 
@@ -215,7 +216,7 @@ async function captureZip(seq,brand,edition) {
 }
 
 test('ZIP download preserves custom order, attribution, UTF-8 and CSV quoting', async () => {
-  const seq = fromIndex(data.ice.order.map(id=>byId.get(id)),3);
+  const seq = customRoute(data.ice.order.map(id=>byId.get(id)),3);
   seq[0] = {...seq[0], city:'城,市', name:'"店"', address:'  =1+1'};
   const {name,csv}=await captureZip(seq,'kfc');
   assert.equal(name,'one-way-feast-kfc-'+seq[0].id+'.zip');
@@ -386,14 +387,16 @@ const marketParent={
 };
 const editions={
   film:['routes',''], plus:['updates','.extra'],
-  control:['records/control','.extra'], record:['records','.records']
+  control:['records/control','.extra'], record:['records','.records'], revised:['revised',null]
 };
 const stats=JSON.parse(read('../data/records/summary.json'));
+stats.revised=JSON.parse(read('../data/revised/summary.json'));
 const lines=path=>read('../data/'+path+'.csv').trimEnd().split(/\r?\n/).slice(1);
 
-test('explicit editions win over historical links and new visits open the expanded route',()=>{
+test('explicit editions win over historical links and new visits open the reviewed route',()=>{
   const select=query=>api.firstEdition(new URLSearchParams(query));
-  for(const q of ['','edition=invalid','brand=kfc'])assert.equal(select(q),'record');
+  for(const q of ['','edition=invalid','brand=kfc'])assert.equal(select(q),'revised');
+  for(const q of ['view=rail','view=questions','view=interlocking','stop=add-5be4f7b9443a0'])assert.equal(select(q),'record');
   for(const q of ['stop='+data.nodes[0].id,'from=custom','view=flight','cut=mcd']){
     assert.equal(select(q),'film');
     assert.equal(select('edition=invalid&'+q),'film');
@@ -439,7 +442,7 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
   for(const brand of ['kfc','mcd','both']){
     test(edition+' '+brand+' matches every published step, certificate and market count',()=>{
       const r=data.editions.stats[edition].routes[brand];
-      const proof=JSON.parse(read('../data/bounds/regions/'+brand+certificate+'.json'));
+      const proof=edition==='revised'?JSON.parse(read('../data/revised/bounds.json'))[brand]:JSON.parse(read('../data/bounds/regions/'+brand+certificate+'.json'));
       const csv=read('../data/'+folder+'/'+brand+'.csv');
       assert.equal(createHash('sha256').update(csv).digest('hex'),r.route_sha256);
       const rows=csv.trimEnd().split(/\r?\n/);
@@ -447,12 +450,23 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
       const seq=api.routeFor(data,brand,edition);
       const points=new Map(byId);
       if(edition!=='film')for(const [id,p] of api.additions)points.set(id,p);
-      if(edition==='record')for(const p of data.editions.extra)points.set(p.id,p);
+      if(edition==='record'||edition==='revised')for(const p of data.editions.extra)points.set(p.id,p);
+      if(edition==='revised'){
+        for(const p of data.editions.removed)assert.ok(points.delete(p.id),'missing removal '+p.id);
+        for(const p of data.editions.changes){
+          assert.ok(!points.has(p.id),'duplicate replacement '+p.id);
+          points.set(p.id,p);
+        }
+      }
       if(brand!=='both')for(const [id,p] of points)if(p.brand!==brand)points.delete(id);
       for(const n of [points.size,proof.n,r.stops,rows.length])assert.equal(seq.length,n);
       assert.equal(r.first,seq[0].id);
       assert.equal(r.last,seq.at(-1).id);
       const acc=totals(seq),areas=new Set(),added={},markets=new Map();
+      const market=p=>brand==='both'?p.cc:marketParent[p.brand][p.cc]??p.cc;
+      if(edition==='revised')for(const p of byId.values())if(brand==='both'||brand===p.brand){
+        added[market(p)]=(added[market(p)]??0)-1;
+      }
       let changes=0;
       seq.forEach((p,i)=>{
         const [step,id,leg,total]=rows[i].split(',');
@@ -467,11 +481,12 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
           assert.equal(p.lat,+expected.lat);
           assert.equal(p.lon,+expected.lon);
           assert.equal(p.flags.includes('building'),expected.precision==='building',id);
-          assert.ok(p.search.includes('扩展')&&api.sources[p.source],id);
+          assert.ok(p.search.includes(expected.action?'复核':'扩展')&&api.sources[p.source],id);
         }
         if(i&&p.brand!==seq[i-1].brand)changes++;
         areas.add(p.cc);
-        if(!byId.has(id))added[p.cc]=(added[p.cc]??0)+1;
+        if(edition==='revised')added[market(p)]=(added[market(p)]??0)+1;
+        else if(!byId.has(id))added[p.cc]=(added[p.cc]??0)+1;
         const key=p.brand+'/'+(marketParent[p.brand][p.cc]??p.cc);
         markets.set(key,(markets.get(key)??0)+1);
         close(acc[i],+total);
@@ -479,10 +494,16 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
       });
       assert.equal(changes,r.brand_changes);
       assert.equal(areas.size,r.areas);
+      for(const k of Object.keys(added))if(!added[k])delete added[k];
       assert.deepEqual(added,r.additional_points);
       close(acc.at(-1),r.distance_km);
       close(acc.at(-1),+r.route_ceiling_km);
-      assert.equal(r.lower_km,proof.lower_cm/1e5);
+      assert.equal(r.lower_km,edition==='revised'?+proof.lower_km:proof.lower_cm/1e5);
+      if(edition==='revised'){
+        assert.equal(proof.route_sha256,r.route_sha256);
+        assert.equal(proof.route_ceiling_km,r.route_ceiling_km);
+        assert.equal(+proof.gap_ceiling_pct,r.gap_ceiling_pct);
+      }
       assert.ok(r.lower_km>0&&r.lower_km<=r.distance_km);
       if(edition==='film')close(r.distance_km,summary.routes[brand].distance_km);
       if(edition==='control')close(stats.plus.routes[brand].distance_km-r.distance_km,r.saved_km);
@@ -504,14 +525,16 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
     const route=api.routeFor(data,'both',edition);
     const seq=[route[0],route.at(-1)];
     if(edition!=='film')seq.splice(1,0,route.find(p=>api.additions.has(p.id)));
-    if(edition==='record')seq.splice(2,0,route.find(p=>p.flags.includes('building')));
+    if(edition==='record'||edition==='revised')seq.splice(2,0,route.find(p=>p.flags.includes('building')));
+    if(edition==='revised')seq.splice(3,0,route.find(p=>p.flags.includes('revised')));
     const {name,guide,csv}=await captureZip(seq,'both',edition);
     const suffix=edition==='film'?'':'-'+edition;
     assert.equal(name,'one-way-feast-both'+suffix+'-'+seq[0].id+'.zip');
     assert.ok(guide.includes(api.editionNames[edition]));
     if(edition!=='film')assert.ok(guide.includes('/data/updates'));
     if(edition==='control'||edition==='record')assert.ok(guide.includes('/data/records'));
-    if(edition==='record')assert.ok(guide.includes('building')&&csv.includes('building'));
+    if(edition==='record'||edition==='revised')assert.ok(guide.includes('building')&&csv.includes('building'));
+    if(edition==='revised')assert.ok(guide.includes('/data/revised')&&csv.includes('revised|'));
   });
 }
 
@@ -632,6 +655,9 @@ test('city labels stay inside the circular clip and yield to an earlier pin',()=
   assert.equal(api.placeLabel(330,200,400,104,[]),false);
   assert.equal(api.placeLabel(69,200,400,104,[]),true);
   assert.equal(api.placeLabel(390,36,400,140,[],true),null);
+  const small=[];
+  assert.equal(api.placeLabel(195,80,226,82,small,true,true),false);
+  assert.deepEqual(small,[[113,70,203,121]]);
   for(const size of [300,360,422,576,842,1200]){
     const boxes=[];
     for(let y=0;y<size;y+=19)for(let x=6;x<size;x+=23){
@@ -643,4 +669,280 @@ test('city labels stay inside the circular clip and yield to an earlier pin',()=
     }
     assert.ok(boxes.length>3);
   }
+});
+
+test('every field note joins to the correct versions and uses the documented compass scale',()=>{
+  const {list,active}=api.reviewCases(data);
+  const {changes,removed}=data.editions;
+  assert.equal(list.length,421);
+  assert.equal(new Set(list.map(r=>r.entry.id)).size,list.length);
+  assert.equal(list[0].entry.id,'m-5d4eec72fb126');
+  assert.equal(changes.length,362);
+  assert.equal(removed.length,150);
+  const ids=lines('revised/extra').map(row=>row.split(',',5));
+  assert.deepEqual(ids,changes.map(q=>[q.id,q.brand,q.lat,q.lon,q.country]));
+  assert.deepEqual(lines('revised/remove').map(row=>row.split(',',1)[0]),removed.map(r=>r.id));
+  const counts={};
+  const old=api.routeFor(data,'both','record');
+  for(const item of list){
+    const {before,after,entry,meters,paired}=item;
+    const a=entry.action;
+    counts[a]=1+(counts[a]??0);
+    assert.ok(entry.url.startsWith('https://')&&entry.reason);
+    assert.equal(!!before,a!=='add');
+    assert.equal(!!after,a!=='omit'||!!entry.same_as);
+    if(before)assert.equal(old[before.i].id,entry.id);
+    if(after)assert.equal(active[after.i].id,paired?entry.same_as:entry.id);
+    if(a==='move')assert.ok(meters>0);
+    if(a==='edit')assert.equal(meters,0);
+    if(api.showcase.includes(entry.id)||paired||meters>4000){
+      const {A,B,km,bar,bearing,pins}=api.neighborhood(active,item);
+      close(Math.hypot(B.x-A.x,B.y-A.y)*km*1000/bar,meters,.0001);
+      assert.ok(bar>0&&bar<=52.000001);
+      assert.ok(pins.every(p=>p.x>0&&p.y>0&&p.x<330&&p.y<246));
+      assert.ok(A.x>=5&&A.y>=5&&B.x<=325&&B.y<=241);
+      assert.equal(bearing==null,meters===0);
+    }
+  }
+  assert.deepEqual(counts,stats.revised.revision.actions);
+  assert.equal(list.filter(q=>q.paired).length,stats.revised.revision.same_as);
+  assert.equal(active.filter(p=>api.doubts.has(p.id)).length,0);
+  assert.equal(list.filter(q=>q.search.includes('海富中心')).length>=2,true);
+});
+
+test('the joint route visits the two Wroclavia references consecutively with a zero leg',()=>{
+  const seq=api.routeFor(data,'both','revised');
+  const a=seq.findIndex(p=>p.id==='k-cbf7063415c64');
+  const b=seq.findIndex(p=>p.id==='m-ab687618473bc');
+  assert.ok(a>=0&&b>=0);
+  assert.equal(Math.abs(a-b),1);
+  assert.equal(distance(seq[a],seq[b]),0);
+  assert.equal(seq[a].cc,'PL');
+  assert.equal(seq[b].cc,'PL');
+});
+
+test('station lookup covers the final page and accepts the same digits shown in the deck',()=>{
+  const route=api.routeFor(data,'both','revised');
+  const search=s=>api.findStops(route,0,s);
+  assert.deepEqual(search('#66,415'),[route.length-1]);
+  assert.deepEqual(search('＃６６，４１５'),[route.length-1]);
+  assert.deepEqual(search('#0'),[]);
+  assert.deepEqual(search('#66416'),[]);
+  assert.deepEqual(search('#1'),[0]);
+  const hits=search('北京');
+  assert.ok(hits.length>2*api.pageSize);
+  assert.equal(hits.length,route.filter(x=>x.search.includes('北京')).length);
+  assert.equal(api.pageFor(hits,null),1);
+  assert.equal(api.pageFor(hits,-1),1);
+  for(let i=0;i<hits.length;i++){
+    assert.equal(api.pageFor(hits,hits[i]),Math.floor(i/api.pageSize)+1);
+  }
+  assert.deepEqual(search(route[hits.at(-1)].id),[hits.at(-1)]);
+});
+
+test('exact places precede address matches without reordering stops within a tier',()=>{
+  const route=api.routeFor(data,'both','revised');
+  const byPlace=api.findStops(route,0,'  New    York ');
+  const first=route[byPlace[0]];
+  assert.equal(first.cc,'US');
+  const filmAddress=byPlace.find(i=>route[i].cc==='HK' && route[i].address.includes('New York'));
+  assert.ok(filmAddress!==undefined);
+  const ny=byPlace.filter(i=>api.normalize(route[i].city)==='new york');
+  assert.ok(ny.length>50);
+  assert.ok(byPlace.indexOf(ny.at(-1))<byPlace.indexOf(filmAddress));
+  assert.deepEqual(ny,[...ny].sort((a,b)=>a-b));
+  const qualified=api.findStops(route,0,'肯德基 New York');
+  assert.ok(qualified.length>10);
+  assert.ok(qualified.every(i=>route[i].brand==='kfc'));
+  assert.equal(route[qualified[0]].cc,'US');
+  const last=route.length-1;
+  assert.deepEqual(api.findStops(route,last,''),[last,0]);
+});
+
+test('brand queries include all translations of a business, not just English business names',()=>{
+  const route=api.routeFor(data,'both','revised');
+  const result=q=>api.findStops(route,0,q);
+  assert.deepEqual(result("McDonald’s 北京"),result('麦当劳北京'));
+  assert.deepEqual(result("KFC 纽约"),result('纽约肯德基'));
+  for(const brand of ['mcd','kfc']){
+    const ids=result(brand);
+    assert.ok(ids.length>20000);
+    assert.equal(ids.length,route.filter(s=>s.brand===brand).length);
+    assert.ok(ids.every(i=>route[i].brand===brand));
+  }
+});
+
+test('the initial HTML shows the three verified answers before any scripts run',()=>{
+  const raw=read('../docs/index.html');
+  assert.ok(!raw.includes('{{STOPS}}'));
+  assert.ok(raw.includes('复核版')&&raw.includes('全球最短仍未证明'));
+  for(const k of ['kfc','mcd','both']){
+    const row=raw.split('data-route="'+k+'"')[1]?.split('</tr>')[0];
+    const r=stats.revised.routes[k];
+    assert.ok(row?.includes(api.fmt(r.stops))&&row.includes(api.fmt(r.distance_km)));
+  }
+  assert.ok(!read('../docs/atlas.css').includes('data:image/webp'));
+  assert.match(read('../docs/atlas.css'),/terrain\/iceland\.webp\?v=[0-9a-f]+/);
+  assert.deepEqual(readFileSync(new URL('../docs/terrain/iceland.webp',import.meta.url)),readFileSync(new URL('./src/iceland.webp',import.meta.url)));
+});
+
+test('camera takes the short turn at a consistent speed across refresh rates and skips motion on request',()=>{
+  const {advanceCamera}=api;
+  const start={lon:167,lat:34,zoom:.89},goal={lon:-174,lat:-25,zoom:6};
+  const at=(frames,ms)=>Array.from({length:frames}).reduce(c=>advanceCamera(c,goal,ms/frames).camera,start);
+  for(const count of [1,3,7,12,24,33]){
+    const c=at(count,150);
+    assert.ok(c.lon>180&&c.lon<=186);
+    for(const key of ['lat','lon','zoom'])close(c[key],at(9,150)[key],1e-9);
+  }
+  assert.deepEqual(advanceCamera(start,goal,2000),{settled:true,camera:goal});
+  assert.deepEqual(advanceCamera(start,goal,0,true),{settled:true,camera:goal});
+  const reverse=advanceCamera(goal,start,20).camera;
+  assert.ok(reverse.lon<goal.lon&&reverse.lat>goal.lat&&reverse.zoom<goal.zoom);
+});
+
+test('track keeps the actual longest leg on every viewport and never hides isolated peaks',()=>{
+  const {histogram,columnsFor,stopAt}=api;
+  assert.deepEqual(histogram([],10),[]);
+  assert.deepEqual(histogram([0],97),[0]);
+  assert.deepEqual(histogram([0,0,0],0),[0]);
+  assert.deepEqual(histogram([0,1,2,50,51,52,53,54],4),[1,48,1,1]);
+  assert.deepEqual(histogram([0,1,2,50,51,52,53,54],2),[48,1]);
+  for(const width of [0,1,114,123,146,195,320,450,745,1024]){
+    const count=columnsFor(width);
+    assert.ok(count>=1&&count<=240);
+    for(const brand of ['mcd','kfc','both']){
+      const stats=data.editions.stats.revised.routes[brand],acc=totals(api.routeFor(data,brand,'revised'));
+      const {seq,km}=stats.top_legs[0],peaks=histogram(acc,count);
+      close(peaks[Math.floor((seq-1)*count/acc.length)],km,1e-5);
+      close(Math.max(...peaks),km,1e-5);
+    }
+  }
+  for(const x of [-5,0,50,100,170])assert.equal(stopAt(x,100,101),Math.max(0,Math.min(100,x)));
+  assert.equal(stopAt(35,0,3),0);
+  assert.equal(stopAt(200,200,66415),66414);
+});
+test('longest leg labels stay inside small circular outlines without covering a pin or each other',()=>{
+  for(const [a,b] of [[[56,127],[134,151]],[[122,148],[151,104]],[[64,81],[71,138]]]){
+    for(const size of [206,210,230,259,310,340,455,645,825]){
+      const ends=[a,b].map(([x,y])=>({x:x*size/210,y:y*size/210,width:66,height:42}));
+      const boxes=api.legLabelLayout(size,ends);
+      assert.equal(boxes.length,2);
+      for(const {left,top} of boxes){
+        for(const x of [left,left+66])for(const y of [top,top+42])assert.ok(Math.hypot(x-size/2,y-size/2)<=size/2);
+        for(const {x,y} of ends)assert.ok(x<=left-12||x>=left+78||y<=top-12||y>=top+54);
+      }
+      const [p,q]=boxes;
+      assert.ok(Math.abs(p.left-q.left)>=70||Math.abs(p.top-q.top)>=46);
+    }
+  }
+});
+test('independent verification links stay clickable, including both source files and supplementary citations',()=>{
+  const {list}=api.reviewCases(data);
+  assert.equal(list.filter(q=>q.entry.second_url).length,163);
+  for(const {entry} of list){
+    const refs=api.reviewLinks(entry.review_file,'核对表','review_file');
+    const evidence=api.evidenceLinks(entry);
+    assert.ok(refs.length&&evidence.length);
+    for(const r of refs){assert.ok(read('../'+r.href.split('/blob/main/')[1]).length>0)}
+    for(const r of [...evidence,...refs])assert.ok(new URL(r.href).protocol==='https:'&&!r.href.includes('|'));
+    if(entry.id==='m-54ddd7cce300b'){
+      assert.equal(refs.length,2);
+      assert.equal(new URL(entry.second_url).hostname,'www.gov.mo');
+    }
+    if(entry.url.includes('fgw.beijing.gov.cn'))assert.match(entry.second_url,/6787262985\/history$/);
+    if(entry.second_url)assert.ok(evidence.some(e=>e.href===entry.second_url));
+  }
+});
+
+test('store labels avoid duplicated jurisdictions and keep distinct districts',()=>{
+  const hk=api.routeFor(data,'kfc','revised').find(s=>s.id==='k-01a4ec6a15752');
+  assert.equal(api.locationName(hk),'中国香港');
+  assert.equal(api.locationName({...hk,city:'Hong Kong'}),'中国香港');
+  const mo={...hk,cc:'MO',country:api.countryName('MO')};
+  assert.equal(api.locationName({...mo,city:'澳門'}),'中国澳门');
+  assert.equal(api.locationName({...mo,city:'路氹'}),'中国澳门 · 路氹');
+  assert.equal(api.locationName({...hk,city:'鸭脷洲'}),hk.country+' · 鸭脷洲');
+  assert.equal(api.locationName({...hk,city:'',region:'',nearby:['沙田']}),hk.country+' · 沙田附近');
+});
+
+test('the mainland total uses matching Q3 disclosures, independent of older by-market tables',()=>{
+  const rows=read('../sources/brand/mainland.csv').trim().split('\n').slice(1).map(s=>s.split(','));
+  assert.deepEqual(rows.map(r=>r.slice(2,5)),[['kfc','14307','2026-09-30'],['mcd','8395','2026-09-30']]);
+  assert.equal(data.mainlandOfficial,rows.reduce((n,r)=>n+Number(r[3]),0));
+  assert.deepEqual(data.mainlandByBrand,Object.fromEntries(rows.map(r=>[r[2],Number(r[3])])));
+  const country=api.marketsFor(data,'revised').filter(row=>row[0]==='CN');
+  assert.deepEqual(country.map(([,brand,n,ref,date])=>[brand,n,ref,date,n-data.mainlandByBrand[brand]]).sort(),
+    [['kfc',3265,14307,'2026-09-30',-11042],['mcd',2986,7740,'2025-12-31',-5409]]);
+  assert.equal(country.reduce((sum,row)=>sum+row[2],0)-data.mainlandOfficial,-16451);
+});
+
+test('changing the start does not split the two Wrocław counters',()=>{
+  const all=api.routeFor(data,'both','revised'), ids=all.map(s=>s.id);
+  const i=ids.indexOf('k-cbf7063415c64');
+  assert.ok(i>0&&ids[i+1]==='m-ab687618473bc');
+  for(const origin of [i-1,i,i+1,i+2]){
+    const path=customRoute(all,origin);
+    assert.equal(path[0],all[origin]);
+    const a=path.indexOf(all[i]), b=path.indexOf(all[i+1]);
+    assert.equal(Math.abs(a-b),1);
+    if(origin===i||origin===i+1)assert.ok(a+b===1&&distance(path[0],path[1])===0);
+    assert.equal(new Set(path).size,all.length);
+    assert.ok(totals(path).at(-1)<=totals(cutRoute(all,origin)).at(-1)+1e-6);
+  }
+  assert.deepEqual(ids,all.map(s=>s.id));
+});
+test('custom paths preserve coincident stops, distinct neighbours and direction at the poles and the date line',()=>{
+  assert.deepEqual(customRoute([],0),[]);
+  const point=(lat,lon)=>({lat,lon,xyz:position(lat,lon)});
+  const p=point(65,179.8),q=point(65,179.8),r=point(65,179.8);
+  const b=point(64,-179.75),c=point(89.999,0),d=point(-89.999,1),e=point(65,179.8000001);
+  for(const seq of [[p],[p,q],[p,b],[p,q,r],[p,q,r,b,c,d,e],[b,c,p,q,r,e,d],[b,c,e,d,p,q,r],[p,e,q,c,r,d,b]]){
+    const original=seq.slice();
+    assert.throws(()=>customRoute(seq,-1),RangeError);
+    assert.throws(()=>customRoute(seq,seq.length),RangeError);
+    for(let i=0;i<seq.length;i++){
+      const plan=customRoute(seq,i);
+      assert.equal(plan[0],seq[i]);
+      assert.deepEqual(new Set(plan),new Set(original));
+      assert.equal(plan.length,seq.length);
+      const indices=[p,q,r].filter(s=>plan.includes(s)).map(s=>plan.indexOf(s));
+      assert.equal(Math.max(...indices)-Math.min(...indices),indices.length-1);
+      assert.ok(totals(plan).at(-1)<=totals(cutRoute(seq,i)).at(-1)+1e-7);
+      assert.deepEqual(customRoute(seq,i),plan);
+    }
+    assert.deepEqual(seq,original);
+  }
+});
+test('the extra search can shorten the two-cut path and is independent of the longitude seam',()=>{
+  const pts=[[0,0],[2,2],[4,0],[2,4],[4,4],[0,4],[1,3],[3,1],[0,1]];
+  for(const origin of [0,178]){
+    const seq=pts.map(([lat,x])=>{
+      const lon=(origin+x+540)%360-180;
+      return {lat,lon,xyz:position(lat,lon)};
+    });
+    const gains=seq.map((s,i)=>totals(cutRoute(seq,i)).at(-1)-totals(customRoute(seq,i)).at(-1));
+    assert.ok(gains.every(n=>n>=-1e-6)&&Math.max(...gains)>10,JSON.stringify(gains));
+  }
+});
+
+test('exact station jumps preserve pasted group separators and select only visits on this trip',()=>{
+  const get=raw=>api.readStation(raw,66_415);
+  assert.equal(get(' 1 '),0);
+  assert.equal(get('３０，４７８'),30477);
+  assert.equal(get('66,415'),66414);
+  for(const raw of ['', '0', '-8', '0.1', '１０，２３', 'x1', '2e4', '1 500', '99,999', '66,416', ',1', '25,5,30', '3,000,000']){
+    assert.equal(get(raw),null,raw);
+  }
+  for(const key of ['film','revised'])for(const brand of ['kfc','mcd','both']){
+    const route=api.routeFor(data,brand,key);
+    assert.equal(api.readStation(String(route.length),route.length),route.length-1);
+    assert.equal(api.readStation(String(route.length+1),route.length),null);
+  }
+  const v=api.routeFor(data,'both','revised');
+  const pair=[v[get('30,477')],v[get('30,478')]];
+  assert.equal(new Set(pair.map(p=>p.brand)).size,2);
+  assert.equal(pair[0].lat,pair[1].lat);
+  assert.equal(pair[0].lon,pair[1].lon);
+  assert.notEqual(pair[0].id,pair[1].id);
 });

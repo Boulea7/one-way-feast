@@ -1,4 +1,4 @@
-import {useRef} from 'react';
+import {useLayoutEffect,useRef} from 'react';
 import {ArrowDown,Play} from 'lucide-react';
 import {type Movie,type MovieMark,time} from './Film';
 import {cuts,flights,fps,type FlightMark} from './flight';
@@ -6,6 +6,7 @@ import {type Route} from './data';
 import './library.css';
 
 type Props={
+  memory:{top:number;selection:string};
   marks:Record<Movie,MovieMark>;
   tours:Record<Route,FlightMark>;
   play:(mode:Movie)=>void;
@@ -23,23 +24,38 @@ function Reel({name,title,label,seconds,position,select}:{
     name:string; title:string;label:string; seconds:number; position:number;select:()=>void;
   }){
   const started=position>=1&&position<seconds-.125;
-  return <button className="reel" onClick={select}
-    aria-label={title+'，'+label+'，'+(started?'从 '+time(position)+' 继续播放':'播放')}>
+  return <button className="reel" data-film={name} onClick={select}
+    aria-label={title+(/[？。！？]$/.test(title)?' ':'，')+label+'，'+(started?'从 '+time(position)+' 继续播放':'播放')}>
     <span className="reel-crop">
       <img alt="" width={800} height={450} src={'./screen/'+name+'.webp'}/>
       <span className="reel-play"><Play fill="currentColor" aria-hidden/></span>
-      <em>{started?'继续 '+time(position):time(seconds)}</em>
+      <em>{time(seconds)}</em>
       {started&&<span className="reel-line" style={{width:(position/seconds*100)+'%'}}/>}
     </span>
     <strong>{title}</strong>
-    <small>{label}</small>
+    <small>{label}{started&&<span className="reel-return">从 {time(position)} 继续</span>}</small>
   </button>
 }
 
-export function VideoLibrary({marks,tours,play,tour}:Props){
+export function VideoLibrary({marks,tours,play,tour,memory}:Props){
   const t=marks.ice.t;
   const preview=useRef<HTMLVideoElement>(null);
   const chapter=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const list=chapter.current?.closest<HTMLElement>('.inside');
+    if(!list||!memory.selection)return;
+    const tile=list.querySelector<HTMLButtonElement>('[data-film="'+memory.selection+'"]');
+    list.scrollTop=memory.top;
+    if(tile){
+      tile.focus({preventScroll:true});
+      const p=tile.getBoundingClientRect(),v=list.getBoundingClientRect();
+      if(p.top<v.top||p.bottom>v.bottom)tile.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+  },[memory]);
+  function remember(selection:string){
+    memory.top=chapter.current?.closest('.inside')?.scrollTop??0;
+    memory.selection=selection;
+  }
   function flightsSection(){
     const title=chapter.current!;
     title.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -52,7 +68,7 @@ export function VideoLibrary({marks,tours,play,tour}:Props){
     void v.play().catch(()=>{ /* A still cover is also available. */ });
   }
   return <>
-    <button className="screen-lead" aria-label={t>=1?'只差三十九米，从 '+time(t)+' 继续播放':'只差三十九米，播放 104 秒冰岛篇'} onClick={()=>play('ice')}
+    <button className="screen-lead" data-film="ice" aria-label={t>=1?'只差三十九米，从 '+time(t)+' 继续播放':'只差三十九米，播放 104 秒冰岛篇'} onClick={()=>{remember('ice');play('ice')}}
       onPointerEnter={e=>{if(e.pointerType==='mouse')depart()}}
       onPointerLeave={()=>preview.current?.pause()}
       onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))depart()}}
@@ -72,13 +88,13 @@ export function VideoLibrary({marks,tours,play,tour}:Props){
       </div>
       <div className="reel-row shorts">
         {films.map(([k,title,label,len])=><Reel key={k} name={k} title={title} label={label}
-          seconds={len} position={marks[k].t} select={()=>play(k)}/>)}
+          seconds={len} position={marks[k].t} select={()=>{remember(k);play(k)}}/>)}
       </div>
       <div className="shelf-name" tabIndex={-1} ref={chapter}><h3>路线长镜头</h3><small>FLIGHTS</small></div>
       <div className="reel-row">
         {cuts.map((k,i)=><Reel key={k} name={k} title={flights[k].name}
           label={'0'+(i+1)+'　配乐《'+flights[k].score+'》'}
-          seconds={flights[k].visits.length/fps} position={tours[k].frame/fps} select={()=>tour(k)}/>)}
+          seconds={flights[k].visits.length/fps} position={tours[k].frame/fps} select={()=>{remember(k);tour(k)}}/>)}
       </div>
       <p className="shelf-note">影片沿用拍摄时的站序。章节下方可定位门店、动手调度或打开对照表，再从原处续播。</p>
     </div>

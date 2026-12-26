@@ -5,6 +5,21 @@ type Camera={lon:number;lat:number;zoom:number};
 type Screen={x:number;y:number};
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 
+// Use elapsed time so that 24, 60 and 120 Hz displays follow the same arc.
+// Longitude takes the shorter turn across ±180°. Scale runs in log space.
+export function advanceCamera(old:Camera,goal:Camera,elapsedMs:number,reduced=false) {
+  let distance=(goal.lon-old.lon)%360;
+  if(distance>180)distance-=360;
+  if(distance< -180)distance+=360;
+  const elapsed=Math.max(0,elapsedMs);
+  const turn=Math.exp(-elapsed/84), scale=Math.exp(-elapsed/75);
+  const lon=old.lon+distance*(1-turn);
+  const lat=goal.lat+(old.lat-goal.lat)*turn;
+  const zoom=goal.zoom*Math.pow(old.zoom/goal.zoom,scale);
+  const settled=reduced||(Math.abs(distance)*turn+Math.abs(lat-goal.lat))*zoom<.035&&Math.abs(zoom-goal.zoom)<.003;
+  return {camera:settled?{...goal}:{lon,lat,zoom},settled};
+}
+
 // Invert an orthographic projection at a CSS pixel, then place the same point
 // at a second pixel. The second position may be the new midpoint of a pinch.
 export function zoomAt(old:Camera,zoom:number,size:number,anchor?:Screen,target=anchor):Camera {
@@ -76,6 +91,45 @@ export function legFrame(a:Stop,b:Stop){
   return {lat,lon,zoom:1.035};
 }
 
+// The two crossing labels must fit inside the disk together. Keep the usual
+// outward-facing labels where possible, then try the sides of each marker.
+type LegEnd=Screen & {width:number;height:number};
+export function legLabelLayout(size:number,ends:LegEnd[],radius=size/2){
+  if(ends.length!==2)return [];
+  const r=size/2,edge=radius-3,gap=17;
+  const choices=ends.map(({x,y,width:w,height:h})=>{
+    const above=y-gap-h,below=y+gap;
+    const vertical=(top:number)=>{
+      const dy=Math.max(Math.abs(top-r),Math.abs(top+h-r));
+      const half=Math.sqrt(Math.max(0,edge*edge-dy*dy));
+      // A large sideways shift would put the card over the arc itself.
+      const center=clamp(x,r-half+w/2,r+half-w/2);
+      return {left:clamp(center,x-6,x+6)-w/2,top};
+    };
+    return [
+      vertical(y<r?above:below),
+      {left:x-gap-w,top:y-h/2},
+      {left:x+gap,top:y-h/2},
+      vertical(y<r?below:above)
+    ].filter(({left,top})=>{
+      const right=left+w,bottom=top+h;
+      const dx=Math.max(Math.abs(left-r),Math.abs(right-r));
+      const dy=Math.max(Math.abs(top-r),Math.abs(bottom-r));
+      return dx*dx+dy*dy<=edge*edge+.01 && ends.every(p=>
+        p.x<=left-13||p.x>=right+13||p.y<=top-13||p.y>=bottom+13);
+    });
+  });
+  for(const a of choices[0])for(const b of choices[1]){
+    if(a.left+ends[0].width+4<=b.left||b.left+ends[1].width+4<=a.left||
+       a.top+ends[0].height+4<=b.top||b.top+ends[1].height+4<=a.top)return [a,b];
+  }
+  // In an exceptionally tight layout prefer a small overhang over hiding a
+  // restaurant. The true geographic disk sits inside the circular canvas.
+  if(radius<r)return legLabelLayout(size,ends,Math.min(r,radius+4));
+  // Very large accessibility fonts can exceed the space around either pin.
+  return ends.map(({width,height},i)=>choices[i][0]??{left:r-width/2,top:i?r+4:r-height-4});
+}
+
 /** Uniform in the angular direction, using unit-vector slerp. */
 export function arcPoints(a:Stop,b:Stop,count=48){
   const theta=Math.acos(clamp(a.xyz.reduce((sum,n,i)=>sum+n*b.xyz[i],0),-1,1));
@@ -94,8 +148,9 @@ export function arcPoints(a:Stop,b:Stop,count=48){
 // Try the outward leader first, then flip it inward near the rim. Bounds are
 // conservative CSS pixels, so the animation never measures layout on a frame.
 type LabelBox=[number,number,number,number];
-export function placeLabel(x:number,y:number,size:number,width:number,used:LabelBox[],start=false){
-  const r=size/2,edge=r-4, upper=y-(start?(size<460?41:50):16),lower=y+(start?10:16);
+export function placeLabel(x:number,y:number,size:number,width:number,used:LabelBox[],start=false,below=false){
+  const r=size/2,edge=r-4, flag=size<460?41:50;
+  const upper=y-(start?(below?10:flag):16),lower=y+(start?(below?flag:10):16);
   const outward=x>size*.55;
   for(const right of start?[x<r]:[outward,!outward]){
     const pad=start?(size<460?8:14):4;

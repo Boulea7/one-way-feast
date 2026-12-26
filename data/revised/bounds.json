@@ -1,0 +1,27 @@
+{
+  "kfc": {
+    "n": 24548,
+    "lower_km": "485865.35523000000000",
+    "route_sha256": "077f646c421251597059b17391ab482a9919dd9332b0201a9662380d39a9bdec",
+    "route_ceiling_km": "490082.51330635556999",
+    "gap_ceiling_pct": "0.87"
+  },
+  "mcd": {
+    "n": 41867,
+    "lower_km": "540631.78857000000000",
+    "route_sha256": "5887151b5b7be73fee49c2b6d077a3d0435097ae8206092e41ca16feba831097",
+    "route_ceiling_km": "545771.67669895723305",
+    "gap_ceiling_pct": "0.96"
+  },
+  "both": {
+    "n": 66415,
+    "lower_km": "658381.33890000000000",
+    "route_sha256": "c1a2e77458f51f670a0d1865f210982de0aa3eeecd14e277018c87737fe544de",
+    "route_ceiling_km": "664393.38618922286953",
+    "gap_ceiling_pct": "0.92"
+  },
+  "optimal_saving_pct": [
+    "35.27",
+    "36.45"
+  ]
+}

@@ -52,6 +52,44 @@ The cited business directories, corporate websites, address lists and
 reports retain their own terms. URLs and matching decisions are supplied
 for verification. No rights in the original sites are granted.
 
+Revised selection (data/revised/)
+Retained or corrected records and additional reference locations are
+documented in sources/field/. The machine-readable register is stops.csv,
+joined by id to the route, correction and removal tables. Reapply the
+changes to the prior data in this order: stores.csv, updates/extra.csv,
+records/extra.csv, revised/remove.csv, then revised/extra.csv. Previous
+snapshots remain available. Reference points include buildings and blocks.
+No endorsement, access permission or current opening status is implied.
+
+Korea: selected coordinates from 소상공인시장진흥공단 (SEMAS), 상가(상권)정보,
+2026-09-30, as credited above. Review and matching by One Way Feast,
+including comparisons to Seoul Open Data Plaza licence records.
+https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1
+
+出典：街区レベル位置参照情報　国土交通省（2025 年版）　抽出・加工 One Way Feast
+根室市、山形市、菊川市の街区代表点。測量や証明には使用できません。
+https://nlftp.mlit.go.jp/isj/agreement.html
+出典：Japan Food Facilities（各自治体・厚生労働省が公開する食品営業許可
+オープンデータを加工して作成）　https://food.japan-facilities.com/
+The index was compared by brand for coverage and address research.
+Its coordinates are not used in the itinerary.
+
+香港特別行政區政府食物環境衞生署 · DATA.GOV.HK · 空間數據共享平台
+Food and Environmental Hygiene Department, HKSAR Government. Restaurant
+and other food licences were matched to branch references. Government
+reference locations were used for cross-checking. Computed offsets,
+matching decisions and selections are those of One Way Feast. The
+Government and contributing bodies retain ownership of their data.
+https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences
+https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-food-licences
+https://data.gov.hk/tc/terms-and-conditions
+https://portal.csdi.gov.hk/csdi-webpage/doc/TNC
+
+Station screening includes data from Wikidata, CC0.
+https://www.wikidata.org/wiki/Wikidata:Licensing
+Station, building and service area geometry © OpenStreetMap contributors.
+Where supplied, reference radii describe geometry and not survey accuracy.
+
 Contains data © OpenStreetMap contributors, available under the Open
 Database License (ODbL) 1.0 from the OpenStreetMap Foundation.
 https://www.openstreetmap.org/copyright

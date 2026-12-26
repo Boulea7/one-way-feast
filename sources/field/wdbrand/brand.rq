@@ -1,0 +1,10 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?item ?brand ?p ?loc ?name WHERE {
+ VALUES ?brand {wd:Q38076 wd:Q524757}
+ VALUES ?p {wdt:P1716 wdt:P137 wdt:P127 wdt:P361 wdt:P31 wdt:P749}
+ ?item ?p ?brand ; wdt:P625 ?loc .
+ OPTIONAL { ?item rdfs:label ?name . FILTER(LANG(?name)="en") }
+ FILTER NOT EXISTS { ?item wdt:P576 ?closed }
+}

@@ -1,9 +1,14 @@
-import {useMemo,useState} from 'react';
+import {type ReactNode, useMemo, useState} from 'react';
+import {Tabs} from '@base-ui/react/tabs';
+import {Collapsible} from '@base-ui/react/collapsible';
+import {Input} from '@base-ui/react/input';
+import {RoutePicker, RouteSymbol} from './RoutePicker';
+import './evidence.css';
 import {marketsFor} from './additions';
 import {editionNames,type Edition} from './data';
 import {Changes} from './SwitchBudget';
 import pinPositions from './iceland.json';
-import {ArrowUpRight, ChevronRight, Download, FileText, RotateCcw, Undo2} from 'lucide-react';
+import {ArrowUpRight, ChevronDown, ChevronRight, Download, FileText, RotateCcw, Undo2, Route as RouteIcon, Search, ScanSearch, NotebookPen, MapPinPlus, BookOpen, ListChecks, type LucideIcon} from 'lucide-react';
 import { REPO,sources,countryName, distance, fmt, names, normalize, type Data, type Route } from './data';
 
 export function Puzzle({data,roads}:{data:Data;roads:()=>void}) {
@@ -76,68 +81,254 @@ function Bridge(){
   </div>
 }
 
-export function Research({data,b,custom,version,compare,roads}:{roads:()=>void;data:Data;b:Route;custom:boolean;version:Edition;compare:()=>void}){
-  const {routes,saving_km,optimal_saving_pct:bounds}=data.editions.stats[version];
-  const r=routes[b];
+// Base UI tabs use the coss underline layout. Each chapter has its own scroll area.
+function Chapters({label,sections,openAt}:{label:string;sections:[string,ReactNode][];openAt?:string}){
+  const first=Math.max(0,sections.findIndex(([name])=>name===openAt));
+  return <Tabs.Root className="ev-book" defaultValue={first}>
+    <Tabs.List aria-label={label} activateOnFocus className="ev-index">
+      {sections.map(([title],i)=><Tabs.Tab key={title} value={i}>{title}</Tabs.Tab>)}
+      <Tabs.Indicator/>
+    </Tabs.List>
+    {sections.map(([title,page],i)=><Tabs.Panel key={title} className="ev-page" value={i}>{page}</Tabs.Panel>)}
+  </Tabs.Root>;
+}
+
+type EditionProps={data:Data;version:Edition;compare:()=>void};
+function EditionLine({version,compare,children}:{version:Edition;compare:()=>void;children:ReactNode}){
+  return <div className="ev-edition">
+    <span><b>{editionNames[version]}</b> · {children}</span>
+    <button onClick={compare}>对比五个版本<ChevronRight/></button>
+  </div>;
+}
+
+function Topic({icon:Icon,action,title,children}:{icon:LucideIcon;action:()=>void;title:string;children:ReactNode}){
+  return <button className="ev-topic" onClick={action}>
+    <Icon aria-hidden="true"/><span><strong>{title}</strong>{children}</span><ChevronRight aria-hidden="true"/>
+  </button>;
+}
+
+// The graph shows the local interval in kilometres, not an axis starting at zero.
+// Bound labels use outward rounding so the displayed interval never gets narrower.
+function Distance({data,version,compare,choice,choose,custom}:EditionProps&{
+  choice:Route;choose:(r:Route)=>void;custom:boolean;
+}){
+  const r=data.editions.stats[version].routes[choice];
+  const lower=r.lower_km,upper='route_ceiling_km' in r?Number(r.route_ceiling_km):r.distance_km;
+  const min=(Math.floor(lower/1000)-1)*1000,max=(Math.ceil(upper/1000)+1)*1000;
+  const scale=(distance:number)=>100*distance/(max-min)+'%';
   return <>
-    <p className="lead">只走公路，全球无解。允许跨海连线，可以为这批点排出一条每店只停一次的行程。</p>
-    <button className="show-updates" onClick={compare}>{editionNames[version]} · 切换站序与数据范围<ChevronRight/></button>
-    <div className="compare">
-      <div><span>品牌</span><span>收录点</span><span>距离下界</span><span>候选路线</span><span>差距上限</span></div>
-      {(['mcd','kfc','both'] as Route[]).map(k=>{
-        const v=routes[k];
-        return <div className={k===b?'highlight':''} key={k}><span>{names[k]}</span><span>{fmt(v.stops)}</span><span>{fmt(Math.floor(v.lower_km))}</span><span>{fmt(Math.ceil(v.distance_km))}</span><span>{fmt(v.gap_ceiling_pct,2)}%</span></div>
-      })}
+    <EditionLine version={version} compare={compare}>{fmt(r.stops)} 站</EditionLine>
+    <RoutePicker which={choice} onChoose={choose} label="比较预设路线"/>
+    {custom&&<p className="ev-alert">你已自选起点。这里比较预设路线，不包含你在地图上重排的行程。</p>}
+    <section aria-live="polite" aria-atomic="true">
+      <h3 className="ev-metric">这条预设路线最多比最短路线长 <strong>{fmt(r.gap_ceiling_pct,2)}%</strong></h3>
+      <p>沿球面连接这 {fmt(r.stops)} 站，每站只去一次，终点不用回到起点。即使找到最短走法，最多还能省 <strong>{fmt(Math.ceil(upper-lower))} 公里</strong>。目前还没证明哪条路线最短。</p>
+      <figure className="ev-interval">
+        <figcaption>最短距离的可能范围 <span>局部放大 · 公里</span></figcaption>
+        <div className="ev-pair">
+          <span>下界<b>{fmt(Math.floor(lower*100)/100,2)}</b></span>
+          <span>可行上界<b>{fmt(Math.ceil(upper*100)/100,2)}</b></span>
+        </div>
+        <div className="ev-rule" aria-hidden="true">
+          <i style={{left:scale(lower-min),right:scale(max-upper)}}/>
+        </div>
+        <div className="ev-scale"><span>{fmt(min)}</span><span>{fmt(max)}</span></div>
+      </figure>
+    </section>
+    <div className="ev-definitions">
+      <p><b>下界</b>按同样的规则走完这些站，任何路线都至少要走这么远。</p>
+      <p><b>上界</b>预设路线已经能走完这些站，最短距离不会超过它。图中下界向下取值，上界向上取值，均保留两位小数。</p>
     </div>
-    <p className="fine">单位为公里。下界向下、候选路程向上取整。差距上限按未取整数据计算。{custom?'此表对比的是预计算路线，不包含你临时设置的起点。':''}</p>
-    <h3>最短还能短多少？</h3>
-    <p>球面半径取 6,371.0088 公里。把相邻两店沿最短大圆弧连接，起终点自由选择，末站不回首站。多次搜索和局部换序给出了可行路线。另一套程序放宽访问条件，给出了任何同口径路线都不可能短于的下界。</p>
-    <p>以{names[b]}为例，即使有更好的路线，也至多比当前预计算路线少 <strong>{fmt(Math.ceil(r.distance_km-r.lower_km))} 公里</strong>。这不代表还能节省这么多。全球最短尚未证明。</p>
-    <p>逐段核验了 {fmt(r.stops)} 个编号，{fmt(r.stops-1)} 对相邻门店没有重复。同坐标有 {fmt(r.co_located)} 段。对非零短弧的数值检查检出 {r.geometry.overlap_pairs} 对重叠、{r.geometry.crossing_pairs} 对内部交叉。每店一次以数据编号计，开放地图仍可能有漏店、旧址、同店多记或邻店合并。航班、开放时间、准入和实际路况不在模型内。</p>
-    <h3>两家一起吃，能少走多少？</h3>
-    <p>对比三条预设路线，联合线比两条单品牌路线加起来少 {fmt(saving_km)} 公里，共换品牌 {fmt(routes.both.brand_changes)} 次。如果三条都按理论最短路来算，节省比例在 <strong>{bounds[0]}% 至 {bounds[1]}%</strong> 之间。两趟之间的转场按零公里计算。</p>
-    <Changes data={data}/>
-    <Bridge/>
-    <button className="show-updates" onClick={roads}>放大冰岛路网 · 为什么只多开 39 米？<ChevronRight/></button>
-    <h3>为什么选择这种近似？</h3>
-    <p>它保留了顺序、距离和端点，能公平比较三个访问目标。按每天到访三站、全年无休估算，单是{names[b]}的这份清单就要约 {fmt(r.stops/3/365.2425,1)} 年，尚未另计旅途时间。期间门店会开、关或搬迁。</p>
-    <p className="fine">指定起点后，浏览器比较沿原路线两个方向出发、反转一段再接回剩余路线的方案。它会覆盖所有编号，未承诺固定起点最优。仓库支持指定起点重新搜索。</p>
-    <div className="actions"><a className="soft" href={REPO+'/tree/main/solver/path'} target="_blank" rel="noreferrer">求解方法<ArrowUpRight/></a>
-      <a className="soft" href={REPO+'/tree/main/solver/bound'} target="_blank" rel="noreferrer">下界证明<ArrowUpRight/></a></div>
+    <Collapsible.Root className="ev-more">
+      <Collapsible.Trigger>怎么算距离、怎么验证？<ChevronDown/></Collapsible.Trigger>
+      <Collapsible.Panel>
+        <p>取地球半径 6,371.0088 公里，把相邻两店沿最短大圆弧相连。起终点自由选，末站不回首站。多次搜索并局部调整站序，得到可行路线。差距上限按取整前的上界除以下界再减一，百分比向上取整到两位小数。</p>
+        <p>逐一核验了 {fmt(r.stops)} 个站点编号，{fmt(r.stops-1)} 对相邻编号没有重复。{r.co_located>0?<>其中 {fmt(r.co_located)} 段的起止坐标相同，距离为零。</>:'每段的起止坐标都不同。'}对非零短弧做数值检查，检出 {fmt(r.geometry.overlap_pairs)} 对重叠、{fmt(r.geometry.crossing_pairs)} 对内部交叉。</p>
+        <p>指定起点后，浏览器从原路线的两个方向试走，反转一段再接回余下站点。这样能覆盖所有编号，不能保证固定起点下的最短距离。仓库支持指定起点重新搜索。</p>
+        <p>球面模型保留顺序、距离和端点，方便比较三条路线。每天到访三站、全年无休，走完「{names[choice]}」也要约 {fmt(r.stops/3/365.2425,1)} 年，另计旅途时间。模型未考虑航班、路况、营业时间和准入要求。门店会开业、停业或搬迁，地图也可能漏记、重复、保留旧址或合并邻店。</p>
+      </Collapsible.Panel>
+    </Collapsible.Root>
+    <div className="ev-links">
+      <a href={REPO+'/tree/main/solver/'+(version==='revised'?'refine_path':'path')} target="_blank" rel="noreferrer">求解方法<ArrowUpRight/></a>
+      <a href={REPO+'/tree/main/solver/'+(version==='revised'?'refine_bound':'bound')} target="_blank" rel="noreferrer">下界证明<ArrowUpRight/></a>
+    </div>
   </>;
 }
 
-export function Coverage({data,updates,notices,directory,version,compare,questions}:{questions:()=>void;data:Data;version:Edition;compare:()=>void;directory:()=>void;updates:()=>void;notices:()=>void}){
-  const [query,setQ]=useState(''),[filter,setFilter]=useState<Route>('both');
-  const markets=marketsFor(data,version);
-  const rows=markets.filter(([cc,b])=>(b===filter||filter==='both')&&normalize(countryName(cc)+' '+cc).includes(normalize(query.trim())))
-    .sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3]));
-  const choice=data.selection;
+function Savings({data,version,compare,custom}:EditionProps&{custom:boolean}){
+  const {routes:{mcd,kfc,both},saving_km,saving_pct,optimal_saving_pct:bounds}=data.editions.stats[version];
+  const separate=mcd.distance_km+kfc.distance_km;
   return <>
-    <p className="lead">四个来源合计 {fmt(Object.values(choice.input).reduce((a,b)=>a+b,0))} 条候选记录，进入影片版路线的有 {fmt(data.nodes.length)} 个门店点。</p>
-    <button className="show-updates" onClick={compare}>{editionNames[version]}共 {fmt(data.editions.stats[version].routes.both.stops)} 个点 · 对比四份站序<ChevronRight/></button>
-    <button className="show-updates" onClick={updates}>查看首批补站，或输入坐标试加一站<ChevronRight/></button>
-    <button className="show-updates" onClick={questions}>查看四处存疑点 · 在立体地形图上试算<ChevronRight/></button>
-    <button className="show-updates" onClick={directory}>查看内地肯德基 {fmt(data.directory.places.length)} 个目录编号<ChevronRight/></button>
-    <button className="show-updates" onClick={notices}>查中国内地 {data.notices.length} 个地区的麦当劳公示<ChevronRight/></button>
-    <p>截至 2026 年 9 月 30 日，<a href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm" target="_blank" rel="noreferrer">麦当劳</a>与<a href="https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm" target="_blank" rel="noreferrer">百胜集团</a>合计披露 {fmt(data.official.both)} 家。地图与报表日期不同，重记和漏记也会相互抵消。两数之比不能当作逐店覆盖率。</p>
-    <div className="source-grid">{Object.entries(choice.input).map(([k,n])=>
-      <a href={REPO+'/tree/main/sources/'+k} key={k} target="_blank" rel="noreferrer"><span>{sources[k]}<ArrowUpRight/></span><b>{fmt(n)}</b></a>)}</div>
-    <p>同品牌近邻用坐标、店号和地址比对。{fmt(choice.flags.single)} 个影片版收录点只出现在一份数据中。不同来源可能共享上游。还有 {fmt(choice.review_clusters)} 组存疑点与 {fmt(data.unlocated)} 条缺少坐标的记录，单独保存供复核。</p>
-    <h3>分市场核对</h3>
-    <p className="fine">按{editionNames[version]}与披露数相差的绝对值排序。麦当劳按 2025 年末，肯德基按 2026 年 9 月末。部分地区按财报合并。正值表示地图点更多，负值表示点更少。</p>
-    <div className="market-filter"><input placeholder="国家、地区或代码" aria-label="筛选市场" value={query} onChange={e=>setQ(e.target.value)}/>
-      <select value={filter} aria-label="筛选品牌" onChange={e=>setFilter(e.target.value as Route)}><option value="both">两个品牌</option><option value="mcd">麦当劳</option><option value="kfc">肯德基</option></select></div>
-    <p className="fine">点击市场名下的链接核对门店。部分市场只有当地品牌或运营方资料，查询页也可能需要本地网络或应用。<a href={REPO+'/tree/main/sources/locators'} target="_blank" rel="noreferrer">核对入口说明 ↗</a></p>
-    <div className="market-table"><table><thead><tr><th>报告市场</th><th>品牌</th><th>地图点</th><th>披露数</th><th>相差</th></tr></thead><tbody>
-      {rows.map(([cc,b,n,ref])=>{
-        const link=data.links[b+'/'+cc];
-        return <tr key={cc+b}><td>{countryName(cc)}
-          {link&&<a className="directory-link" title={link[2]} target="_blank" rel="noreferrer" href={link[1]}>{link[0]==='brand'?'品牌资料':b==='mcd'&&cc==='MO'?'持牌查询':'查门店'} ↗</a>}</td><td>{names[b]}</td><td>{fmt(n)}</td><td>{fmt(ref)}</td><td>{n-ref>0?'+':''}{fmt(n-ref)}</td></tr>})}
-    </tbody></table>{!rows.length&&<p>没有匹配项。</p>}</div>
-    <p className="fine">收录信息以开放许可和可定位为前提。两品牌 2026 年三季度共披露中国内地 22,702 家，{editionNames[version]}收录 {fmt(markets.filter(r=>r[0]==='CN').reduce((v,r)=>v+r[2],0))} 个点。另有一份独立的<a target="_blank" rel="noreferrer" href={REPO+'/tree/main/sources/regional'}>中国内地目录</a>，坐标只到两位小数，未用于计算。<a target="_blank" rel="noreferrer" href={REPO+'/blob/main/sources/cn/README.md'}>核查记录 ↗</a> · <a href={REPO+'/blob/main/report/coverage.md'} target="_blank" rel="noreferrer">误差分析 ↗</a></p>
-    <div className="actions"><a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
-    <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases'}><Download/>下载成品</a></div>
+    <EditionLine version={version} compare={compare}>预设路线</EditionLine>
+    {custom&&<p className="ev-alert">比较的是三个预设站序，不包含你的自选起点。</p>}
+    <h3 className="ev-metric">两家一起吃，约少走 <strong>{fmt(saving_km)} <small>公里</small></strong></h3>
+    <p>分别走完两条单品牌路线，两趟之间的转场按零公里计算。和这两趟的总里程相比，合并路线省约 <strong>{fmt(saving_pct,2)}%</strong>，沿途共换品牌 {fmt(both.brand_changes)} 次。</p>
+    <figure className="ev-savings">
+      <figcaption>分两趟走 <strong>{fmt(separate,2)} 公里</strong></figcaption>
+      <div className="ev-band" aria-hidden="true">
+        <i style={{width:100*mcd.distance_km/separate+'%'}}/><i/>
+      </div>
+      <div className="ev-split">
+        <span><RouteSymbol brand="mcd"/>麦当劳 <b>{fmt(mcd.distance_km,2)}</b></span>
+        <span><RouteSymbol brand="kfc"/>肯德基 <b>{fmt(kfc.distance_km,2)}</b></span>
+      </div>
+      <figcaption>合成一趟 <strong>{fmt(both.distance_km,2)} 公里</strong></figcaption>
+      <div className="ev-band ev-joint" aria-hidden="true"><i style={{width:100*both.distance_km/separate+'%'}}/></div>
+    </figure>
+    <h3>如果三条路线都走到最短呢？</h3>
+    <p>用各自的距离上界和下界计算，与两趟最短距离之和相比，合并路线至少节省 <strong>{bounds[0]}%</strong>，最多节省 <strong>{bounds[1]}%</strong>。具体比例还不能确定。</p>
+  </>;
+}
+
+export function Research({data,b,custom,version,compare,roads,showRoads}:EditionProps&{showRoads?:boolean;roads:()=>void;b:Route;custom:boolean}){
+  const [choice,choose]=useState(b);
+  const shared={data,version,compare,custom};
+  return <Chapters label="研究主题" openAt={showRoads?'公路限制':undefined} sections={[
+    ['球面距离',<Distance {...shared} choice={choice} choose={choose}/>],
+    ['合并路线',<Savings {...shared}/>],
+    ['换牌实验',<Changes data={data}/>],
+    ['公路限制',<>
+      <Bridge/>
+      <Topic icon={RouteIcon} action={roads} title="放大冰岛路网">同样的 {fmt(data.ice.nodes.length)} 站，连路口都不重复要多开多远？</Topic>
+    </>]
+  ]}/>;
+}
+
+type CoverageProps=EditionProps&{
+  updates:()=>void;notices:()=>void;directory:()=>void;questions:()=>void;review:()=>void;
+};
+const signed=(value:number)=>(value>0?'+':'')+fmt(value);
+const compared=(n:number,ref:number)=>n===ref?'与披露数相同':'比披露数'+(n<ref?'少 ':'多 ')+fmt(Math.abs(n-ref));
+
+function CoverageSummary({data,version,compare}:EditionProps){
+  const routes=data.editions.stats[version].routes;
+  const count=routes.both.stops;
+  const max=Math.max(data.official.mcd,data.official.kfc,routes.mcd.stops,routes.kfc.stops);
+  return <>
+    <EditionLine version={version} compare={compare}>{routes.both.areas} 个国家和地区</EditionLine>
+    <h3 className="ev-metric">地图共收录 <strong>{fmt(count)} <small>条门店记录</small></strong></h3>
+    <p>截至 2026 年 9 月 30 日，<a href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm" target="_blank" rel="noreferrer">麦当劳</a>和<a href="https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm" target="_blank" rel="noreferrer">肯德基</a>合计披露 {fmt(data.official.both)} 家门店。地图记录数<strong>{compared(count,data.official.both)}</strong>。</p>
+    <figure className="ev-coverage">
+      {(['mcd','kfc'] as const).map(brand=>{
+        const n=routes[brand].stops,ref=data.official[brand];
+        return <div key={brand}>
+          <div className="ev-caption"><RouteSymbol brand={brand}/><b>{names[brand]}</b><span>{compared(n,ref)}</span></div>
+          <div className="ev-count">
+            <span>记录数</span><div><i className={'ev-'+brand} style={{width:100*n/max+'%'}}/></div><b>{fmt(n)}</b>
+          </div>
+          <div className="ev-count">
+            <span>披露数</span><div><i style={{width:100*ref/max+'%'}}/></div><b>{fmt(ref)}</b>
+          </div>
+        </div>;
+      })}
+    </figure>
+    <p><strong>仅凭总数差，无法确定漏了多少家。</strong>地图和财报日期不同，重复记录和漏记也会相互抵消。用记录数除以披露数，算不出逐店覆盖率。</p>
+    <div className="actions">
+      <a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases'}><Download/>下载成品</a>
+    </div>
     <p className="fine">数据库按 ODbL 1.0 共享。© OpenStreetMap contributors · Overture Maps Foundation · Foursquare · All The Places。地形来自 Natural Earth。<a href="./NOTICE.txt" target="_blank" rel="noreferrer">许可与署名 ↗</a></p>
   </>;
+}
+
+function SourceReview({data,version,review,updates,questions}:CoverageProps){
+  const choice=data.selection;
+  const inputs=Object.entries(choice.input).sort((a,b)=>b[1]-a[1]);
+  const total=inputs.reduce((sum,[,n])=>sum+n,0);
+  return <>
+    {version==='revised'&&<>
+      <h3>复核版核对了哪些记录？</h3>
+      <p>从扩展版的 {fmt(data.editions.stats.record.routes.both.stops)} 站出发，补入遗漏的点位，校正坐标和地址，移出重复或存疑的记录。部分位置只能确定到楼宇或街区。</p>
+      <Topic icon={NotebookPen} title="复核手记" action={review}>对照新旧坐标与资料</Topic>
+    </>}
+    <h3 className="ev-metric">影片版的 {fmt(inputs.length)} 个来源 <strong>{fmt(total)} <small>条候选记录</small></strong></h3>
+    <div className="ev-sources">
+      {inputs.map(([k,n])=><a href={REPO+'/tree/main/sources/'+k} key={k} target="_blank" rel="noreferrer">
+        <span>{sources[k]}</span><div><i style={{width:100*n/inputs[0][1]+'%'}}/></div><b>{fmt(n)}</b><ArrowUpRight/>
+      </a>)}
+    </div>
+    <p>按坐标、店号和地址比对同品牌的邻近记录，影片版最终收录 {fmt(data.nodes.length)} 个点。其中 {fmt(choice.flags.single)} 个只见于一份数据。不同来源也可能共用上游记录。</p>
+    <p className="fine">另存 {fmt(choice.review_clusters)} 组存疑点和 {fmt(data.unlocated)} 条缺坐标记录供复核。后续版本另有增补与修订。</p>
+    {version!=='revised'&&<Topic icon={NotebookPen} title="复核手记" action={review}>对照新旧坐标与资料</Topic>}
+    <Topic icon={MapPinPlus} title="首批补站" action={updates}>输入坐标，试加一站</Topic>
+    <Topic icon={ScanSearch} title="旧版存疑点" action={questions}>在立体地形图上试算绕行距离</Topic>
+  </>;
+}
+
+function MarketTable({data,version,compare}:EditionProps){
+  const [query,setQ]=useState(''),[filter,setFilter]=useState<Route>('both');
+  const term=normalize(query.trim());
+  const rows=marketsFor(data,version).filter(([cc,b])=>(b===filter||filter==='both')&&normalize(countryName(cc)+' '+cc).includes(term))
+    .sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3]));
+  return <div className="ev-markets">
+    <EditionLine version={version} compare={compare}><span role="status">{fmt(rows.length)} 项</span></EditionLine>
+    <p className="fine">按两家品牌各自的完整市场表比较，部分地区合并披露。相差为地图点数减披露数，按绝对值降序排列。</p>
+    <div className="ev-filters">
+      <label><Search aria-hidden="true"/><Input type="search" placeholder="国家、地区或代码" aria-label="筛选市场" value={query} onValueChange={setQ}/></label>
+      <select value={filter} aria-label="筛选品牌" onChange={e=>setFilter(e.target.value as Route)}>
+        <option value="both">两个品牌</option><option value="mcd">麦当劳</option><option value="kfc">肯德基</option>
+      </select>
+    </div>
+    <div className="market-table" key={filter+term} tabIndex={0} role="region" aria-label="各市场披露数和地图点数对照">
+      <table aria-label="分市场核对"><thead><tr>
+        <th>报告市场</th><th>品牌</th><th>地图点</th><th>披露数</th><th>相差</th>
+      </tr></thead><tbody>
+        {rows.map(([cc,b,n,ref,date])=>{
+          const link=data.links[b+'/'+cc];
+          const title=link&&(link[0]==='brand'?'品牌资料':b==='mcd'&&cc==='MO'?'持牌查询':'查门店');
+          return <tr key={cc+b}>
+            <td>{countryName(cc)}
+              {link&&<a className="directory-link" title={link[2]} aria-label={countryName(cc)+names[b]+title} target="_blank" rel="noreferrer" href={link[1]}>{title} ↗</a>}
+            </td>
+            <td>{names[b]}</td><td>{fmt(n)}</td><td>{fmt(ref)}<time dateTime={date} title={date}>{date.slice(0,7).replace('-','.')}</time></td><td>{signed(n-ref)}</td>
+          </tr>;
+        })}
+      </tbody></table>
+      {!rows.length&&<p>没有匹配项。试试其他地区或品牌。</p>}
+    </div>
+    {rows.some(([cc,b])=>cc==='CN'&&b==='mcd')&&<p className="fine ev-current">内地麦当劳在 2026 年 9 月末已披露 {fmt(data.mainlandByBrand.mcd)} 家。打开「中国内地」可按同一季度对照两家品牌。</p>}
+    <p className="fine">点市场名下的链接核对门店。部分市场只提供品牌或运营方资料，查询页可能需要当地网络或应用。<a href={REPO+'/tree/main/sources/locators'} target="_blank" rel="noreferrer">核对入口说明 ↗</a></p>
+  </div>;
+}
+
+function Mainland({data,version,compare,directory,notices}:CoverageProps){
+  const rows=marketsFor(data,version).filter(r=>r[0]==='CN');
+  const count=rows.reduce((v,r)=>v+r[2],0);
+  // September 2026 total for both brands. The market table's McDonald's column is from December 2025.
+  const disclosed=data.mainlandOfficial;
+  const rest=data.editions.stats[version].routes.both.stops-count;
+  const restRef=data.official.both-disclosed;
+  return <>
+    <EditionLine version={version} compare={compare}>中国内地</EditionLine>
+    <h3 className="ev-metric">内地收录 <strong>{fmt(count)} <small>个地图点</small></strong></h3>
+    <p>2026 年 9 月末，<a target="_blank" rel="noreferrer" href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm">麦当劳</a>与<a target="_blank" rel="noreferrer" href="https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results">肯德基</a>在内地合计披露 {fmt(disclosed)} 家门店。这里用同一季度的数字对比两家品牌。</p>
+    <table className="ev-region" aria-label="中国内地与内地以外数量对比">
+      <thead><tr><th>范围</th><th>地图点</th><th>披露数</th><th>相差</th></tr></thead>
+      <tbody>
+        {rows.map(([,b,n])=><tr key={b} className="ev-local">
+          <td><span><RouteSymbol brand={b}/>{names[b]}</span></td><td>{fmt(n)}</td>
+          <td>{fmt(data.mainlandByBrand[b])}</td><td>{signed(n-data.mainlandByBrand[b])}</td>
+        </tr>)}
+        <tr className="ev-subtotal"><td>内地合计</td><td>{fmt(count)}</td><td>{fmt(disclosed)}</td><td>{signed(count-disclosed)}</td></tr>
+        <tr><td>内地以外</td><td>{fmt(rest)}</td><td>{fmt(restRef)}</td><td>{signed(rest-restRef)}</td></tr>
+      </tbody>
+    </table>
+    {count<disclosed&&rest>restRef&&<p>内地的地图点少于披露数，其他地区合计却更多。两地的差额在全球总数里抵消了一部分。</p>}
+    <Topic icon={BookOpen} action={directory} title="中国内地肯德基目录">{fmt(data.directory.places.length)} 个目录编号</Topic>
+    <Topic icon={ListChecks} action={notices} title="中国内地麦当劳公示">{fmt(data.notices.length)} 个地区</Topic>
+    <p className="fine">路线只采用许可开放、可以定位的记录。独立的<a target="_blank" rel="noreferrer" href={REPO+'/tree/main/sources/regional'}>中国内地目录</a>坐标只到两位小数，未用于计算。公示条数也不能直接当作门店数。</p>
+    <div className="ev-links">
+      <a target="_blank" rel="noreferrer" href={REPO+'/blob/main/sources/cn/README.md'}>核查记录<ArrowUpRight/></a>
+      <a target="_blank" rel="noreferrer" href={REPO+'/blob/main/report/coverage.md'}>误差分析<ArrowUpRight/></a>
+    </div>
+  </>;
+}
+
+export function Coverage(props:CoverageProps&{showMarkets?:boolean}){
+  return <Chapters label="收录数据" openAt={props.showMarkets?'分市场':undefined} sections={[
+    ['收录概览',<CoverageSummary {...props}/>],
+    ['分市场',<MarketTable {...props}/>],
+    ['中国内地',<Mainland {...props}/>],
+    ['来源复核',<SourceReview {...props}/>]
+  ]}/>;
 }

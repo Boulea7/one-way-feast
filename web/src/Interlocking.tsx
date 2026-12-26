@@ -4,7 +4,7 @@ import {Collapsible} from '@base-ui/react/collapsible';
 import {ArrowRight,ArrowUpRight,ChevronDown,CirclePlay,RotateCcw} from 'lucide-react';
 import {fmt,REPO} from './data';
 import {bySeq,changes,diagram,entry,exit,saved,segment,separation,states,total,tracks,zones,
-        type State,type Block,type Zone} from './rail-points';
+        type State,type Block} from './rail-points';
 import './interlocking.css';
 
 type Props={go:(i:number)=>void;watch?:()=>void};

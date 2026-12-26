@@ -12,7 +12,10 @@ import unicodedata
 
 import numpy as np
 
-from geography import classify, DIGEST, URL
+if __package__:
+    from .geography import classify, DIGEST, URL
+else:
+    from geography import classify, DIGEST, URL
 
 ROOT = Path(__file__).resolve().parents[1]
 COLUMNS = "source source_id brand lat lon country region city address name confidence updated ref".split()

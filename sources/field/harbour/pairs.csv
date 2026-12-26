@@ -1,0 +1,10 @@
+omit_id,ref,keep_id,witness_source,witness_id,building,licence,place,note
+k-bcb18cc284664,251,k-0adff28b973ee,overture,be27c044-a17d-41f3-a72e-55b964115b0e,way/26448717,,又一城 L2-22,商场目录与关联的 Overture 记录均列 L2-22。
+k-0fa1e54dfe4c2,267,k-1bffef0e64368,overture,2dd120b2-8a4e-4632-9563-2f6d59116413,way/37517528,2262814946,新世紀廣場 130–131,关联的 Overture 记录列太子道西193号一楼130至131铺。
+k-09d556d90cf93,270,k-3ae9394bdc951,fsq,5eaea7493c961a00082008ef,way/26379409,2262814751,奧海城二期 G38–G39,关联的 Foursquare 记录列同一期和同组铺号。
+k-08f36952b2e8f,292,k-4fa47b00f4478,fsq,5aeaf062c0af57002cb6641e,way/270495914,2252806656,家維商場 LG4–LG5,保留点在马头围道46号家廉楼内，Foursquare 写马头围道44至47号。底表所附惩教署训练机构地址与此冲突，应改用牌照地址红磡马头围道44至46号家维商场 LG4–LG5。
+k-e2d0b0f76bb67,1850,k-70b02de05db2b,fsq,67a326d056ca06096371605a,way/1138054764,2252810224,啟德零售館3 M3-104,关联的 Foursquare 记录和 OSM 节点同列 M3-104。OSM 标记 Random pos，仅能确认楼栋。
+k-51c060dd6c3d0,1093,k-93755ded99efa,fsq,4c5ca9d16147be9a5b059009,way/47117859,2218818431,海富中心 42–68 B單位,关联的 Foursquare 记录列海富中心地下42至68铺。偏移点另附的庄士敦道资料与海富中心不符。
+k-4e52d1e0bb481,975,k-b611f7f6c6bcc,fsq,63fee149971dd9070d0a2344,way/100012392,2211810650,太安樓 G15,关联的 Foursquare 记录列筲箕湾道57至87号太安楼 G15 等铺位，保留点距太安楼轮廓约3米。
+k-c1cb00cfdd50f,250,k-ef610f4009376,overture,579e4fcf-ef25-4a6c-94c9-5c9508d8a560,way/51256967,2261819555,美麗華廣場一期 G37、G37A,关联的 Overture 记录列弥敦道132号一期地下 G37 和 G37A。
+k-948d1f2e00c37,281,k-f69882640b95a,fsq,4b5ae974f964a520fad928e3,way/493774756,2212235492,莊士敦道112號,关联的 Foursquare 记录列庄士敦道112号地下及一楼，OSM 楼层不同，仅认楼栋。

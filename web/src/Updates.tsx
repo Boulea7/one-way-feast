@@ -1,36 +1,38 @@
 import {useMemo,useState} from 'react';
-import {ArrowRight, ChevronRight, Download, MapPin, RotateCcw} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, Check, ChevronRight, Download, MapPin, MapPinPlus, RotateCcw} from 'lucide-react';
 import {type Data, type Stop,type Route,type Brand,REPO,names,fmt,distance,totals,downloadRoute} from './data';
 import {update,additions,ordered,single,offsets,manualStop} from './additions';
+import {routeOrder} from './RoutePicker';
 import './updates.css';
 
-const routes:Route[]=['kfc','mcd','both'];
 const plus=(b:Route)=>Number(update.routes[b].upper_added_km);
 const present=(km:number)=>km<.1?fmt(km*1000,1)+' 米':fmt(km,2)+' 公里';
 const title=(s:Stop)=>s.cc==='GB'?'Fraserburgh':s.cc==='JP'?'大阪 · 天満駅前店':s.name;
 type Change=(brand:Route,extended:boolean,at?:number)=>void;
 
-function Review({which,extended,change,rio}:{which:Route;extended:boolean;change:Change;rio:()=>void}){
-  const [b,show]=useState<Route>(which);
+const maxAdded=Math.max(...routeOrder.map(plus));
+
+function Review({b,show,extended,change,rio}:{b:Route;show:(b:Route)=>void;extended:boolean;change:Change;rio:()=>void}){
   const plan=update.routes[b];
-  const head=update.routes.both;
   return <>
-    <div className="update-intro">
-      <span>增加 {head.insertions.length} 站，联合路线多走</span>
-      <div><strong>{fmt(plus('both'),3)}</strong> 公里</div>
-      <p>巴西 23 家、韩国 10 家肯德基，苏格兰和大阪各 1 家麦当劳。沿用影片的先后顺序，计算在哪儿插入这些门店最省路。</p>
+    <div className="update-intro" aria-live="polite" aria-atomic="true">
+      <span>{names[b]} · 在影片版中加进 {plan.insertions.length} 站</span>
+      <div>多走 <strong>{fmt(plus(b),3)}</strong> 公里</div>
+      <p>{b!=='mcd'&&'巴西 23 家、韩国 10 家肯德基'}{b==='both'&&'，'}{b!=='kfc'&&'苏格兰和大阪各 1 家麦当劳'}。保留原来的站序，找出绕路最少的插入位置。</p>
     </div>
     <div role="group" aria-label="切换补站路线" className="update-options">
-      {routes.map(k=><button key={k} data-brand={k} aria-pressed={k===b} onClick={()=>show(k)}>
-        <span>{names[k]}</span><strong>+{fmt(plus(k),2)}<small> km</small></strong>
+      {routeOrder.map(k=><button key={k} aria-pressed={k===b} onClick={()=>show(k)}>
+        <span>{names[k]}{k===b&&<Check/>}</span>
+        <strong>+{fmt(plus(k),3)} <small>公里</small></strong>
+        <i aria-hidden="true"><i className={k} style={{width:plus(k)/maxAdded*100+'%'}}/></i>
       </button>)}
     </div>
     <div className="update-main">
-      <div><b>{fmt(plan.count)} 站</b>　{fmt(plan.distance_km,2)} 公里</div>
+      <div><b>{fmt(plan.count)} 站</b><span>{fmt(plan.distance_km,2)} 公里</span></div>
       <button onClick={()=>change(b,true)} className="action">看补站版<ArrowRight/></button>
     </div>
-    <button className="rio-entry" onClick={rio}><span>巴西的 23 家肯德基，为什么只多走 <b>1.92 公里</b>？</span><ChevronRight/></button>
-    <p className="fine">点开任一站查看证据。巴西点比对了商场范围和目录，韩国点有商铺登记与同址招聘，苏格兰有品牌目录和卫生登记，大阪采用街区代表点。营业与准入仍需确认。</p>
+    <button className="rio-entry" onClick={rio}><span>两家一起走，为什么加进巴西的 23 家肯德基只多走 <b>1.92 公里</b>？</span><ChevronRight/></button>
+    <p className="fine">点开任一站查看证据。{b!=='mcd'&&'巴西点比对了商场范围和目录，韩国点有商铺登记与同址招聘。'}{b!=='kfc'&&'苏格兰有品牌目录，大阪采用街区代表点。'}营业与准入仍需确认。</p>
     <div className="update-list">
       {plan.insertions.map(({seq,id})=>{
         const s=additions.get(id)!;
@@ -42,7 +44,7 @@ function Review({which,extended,change,rio}:{which:Route;extended:boolean;change
     <p className="fine">在保留旧站顺序的前提下，已验证这 {plan.insertions.length} 站的插法唯一最短。<b>允许重排所有门店时仍可能更短。</b> 原片、印刷图和研究图表继续采用 12 月 19 日版。<a target="_blank" rel="noreferrer" href={REPO+'/tree/main/data/updates'}>证据与计算 ↗</a></p>
     <div className="actions">
       <button className="soft" onClick={()=>change(b,false)}><RotateCcw/>{extended?'还原影片版':'查看影片版'}</button>
-      <a className="soft" href={REPO+'/blob/main/data/updates/'+b+'.csv'} target="_blank" rel="noreferrer">逐站表 ↗</a>
+      <a className="soft" href={REPO+'/blob/main/data/updates/'+b+'.csv'} target="_blank" rel="noreferrer">逐站表<ArrowUpRight/></a>
     </div>
   </>;
 }
@@ -99,7 +101,7 @@ function Trial({data}:{data:Data}){
       <span>试一试</span>
       {['GB','JP','KR','BR'].map(cc=>{
         const example=update.extra.find(x=>x.country===cc)!;
-        return <button key={cc} onClick={()=>{setLat(example.lat);setLon(example.lon);setBrand(example.brand as Brand)}}>{cc==='KR'?'龟尾':cc==='JP'?'大阪':cc==='BR'?'伊瓜苏':'弗雷泽堡'}</button>;
+        return <button key={cc} aria-pressed={lat===example.lat&&lon===example.lon&&brand===example.brand} onClick={()=>{setLat(example.lat);setLon(example.lon);setBrand(example.brand as Brand)}}>{cc==='KR'?'龟尾':cc==='JP'?'大阪':cc==='BR'?'伊瓜苏':'弗雷泽堡'}</button>;
       })}
     </div>
     <div className="trial-coords">
@@ -123,11 +125,14 @@ function Trial({data}:{data:Data}){
 
 export function Updates({data,which,extended,change,rio}:{data:Data;which:Route;extended:boolean;change:Change;rio:()=>void}){
   const [trial,setTrial]=useState(false);
+  const [route,choose]=useState(which);
+  const [started,start]=useState(false);
   return <div className="update-page">
     <div className="update-switch" role="group" aria-label="补站方式">
       <button aria-pressed={!trial} onClick={()=>setTrial(false)}><MapPin/>新收录 {update.extra.length} 站</button>
-      <button aria-pressed={trial} onClick={()=>setTrial(true)}>试加一站</button>
+      <button aria-pressed={trial} onClick={()=>{start(true);setTrial(true)}}><MapPinPlus/>试加一站</button>
     </div>
-    {trial?<Trial data={data}/>:<Review which={which} extended={extended} change={change} rio={rio}/>}
+    {!trial&&<Review b={route} show={choose} extended={extended} change={change} rio={rio}/>}
+    {started&&<div hidden={!trial}><Trial data={data}/></div>}
   </div>;
 }

@@ -1,0 +1,270 @@
+{
+  "routes": {
+    "kfc": {
+      "stops": 24548,
+      "areas": 154,
+      "first": "k-418a5a6e0d056",
+      "last": "k-88a153860b047",
+      "distance_km": 490082.51330635,
+      "lower_km": 485865.35523,
+      "route_ceiling_km": "490082.51330635556999",
+      "gap_ceiling_pct": 0.87,
+      "co_located": 0,
+      "median_km": 3.8202565,
+      "over_1000_km": 22,
+      "top_legs": [
+        {
+          "seq": 16,
+          "origin": "k-ee4ab8ca5299e",
+          "destination": "k-1527186915a3a",
+          "km": 3747.07616488
+        },
+        {
+          "seq": 10228,
+          "origin": "k-c4792d6be30ce",
+          "destination": "add-aecde1de5036d",
+          "km": 2861.60641677
+        },
+        {
+          "seq": 11711,
+          "origin": "k-34df3a43c0025",
+          "destination": "k-73fe38d3ee53d",
+          "km": 2461.81401198
+        },
+        {
+          "seq": 3684,
+          "origin": "k-7a6eb6120e41a",
+          "destination": "k-7f9578735f72d",
+          "km": 2334.81573329
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 24547,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10,
+        "pass_through_candidates": 74825,
+        "pass_through_sites": 0
+      },
+      "route_sha256": "077f646c421251597059b17391ab482a9919dd9332b0201a9662380d39a9bdec",
+      "additional_points": {
+        "AE": 22,
+        "AZ": 5,
+        "BR": 27,
+        "CL": -1,
+        "CN": 103,
+        "CO": 17,
+        "EC": 25,
+        "EG": 17,
+        "HK": -25,
+        "ID": -1,
+        "IN": 9,
+        "JO": 2,
+        "KR": 86,
+        "KZ": 17,
+        "LK": 13,
+        "MA": 3,
+        "MN": 4,
+        "MX": -2,
+        "NG": 8,
+        "PE": 12,
+        "PH": -1,
+        "PK": 11,
+        "SN": 2,
+        "TR": 37,
+        "VE": 2,
+        "VN": 30
+      },
+      "brand_changes": 0,
+      "sites": 24548
+    },
+    "mcd": {
+      "stops": 41867,
+      "areas": 110,
+      "first": "m-6b724e518a276",
+      "last": "m-5f87092bd554b",
+      "distance_km": 545771.67669895,
+      "lower_km": 540631.78857,
+      "route_ceiling_km": "545771.67669895723305",
+      "gap_ceiling_pct": 0.96,
+      "co_located": 0,
+      "median_km": 3.59292232,
+      "over_1000_km": 17,
+      "top_legs": [
+        {
+          "seq": 41405,
+          "origin": "m-e70e6fe06568d",
+          "destination": "m-8f5a5a14c9101",
+          "km": 5973.31594531
+        },
+        {
+          "seq": 73,
+          "origin": "m-3fb1a2bfc73b2",
+          "destination": "m-f3beeb0a0d2a7",
+          "km": 4159.87557966
+        },
+        {
+          "seq": 41833,
+          "origin": "m-a8491a7ab316d",
+          "destination": "m-90c305d28fac3",
+          "km": 2460.17539142
+        },
+        {
+          "seq": 22941,
+          "origin": "m-d7b11e015f533",
+          "destination": "m-1e2a38c2e7073",
+          "km": 2282.87748745
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 41866,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10,
+        "pass_through_candidates": 112600,
+        "pass_through_sites": 0
+      },
+      "route_sha256": "5887151b5b7be73fee49c2b6d077a3d0435097ae8206092e41ca16feba831097",
+      "additional_points": {
+        "BR": 1,
+        "CA": 1,
+        "CN": 105,
+        "GB": 1,
+        "HK": 1,
+        "ID": 3,
+        "IN": 18,
+        "JO": 7,
+        "JP": 4,
+        "KR": 4,
+        "MA": 3,
+        "MU": 1,
+        "NO": 1,
+        "SA": 1,
+        "SE": -1
+      },
+      "brand_changes": 0,
+      "sites": 41867
+    },
+    "both": {
+      "stops": 66415,
+      "areas": 164,
+      "first": "m-6b724e518a276",
+      "last": "k-188f8c34e1b97",
+      "distance_km": 664393.38618922,
+      "lower_km": 658381.3389,
+      "route_ceiling_km": "664393.38618922286953",
+      "gap_ceiling_pct": 0.92,
+      "co_located": 1,
+      "median_km": 2.23309597,
+      "over_1000_km": 28,
+      "top_legs": [
+        {
+          "seq": 88,
+          "origin": "m-3fb1a2bfc73b2",
+          "destination": "m-f3beeb0a0d2a7",
+          "km": 4159.87557966
+        },
+        {
+          "seq": 64407,
+          "origin": "m-2578e8bd9d62e",
+          "destination": "k-83b40ae44024b",
+          "km": 3001.729927
+        },
+        {
+          "seq": 92,
+          "origin": "m-fce53be55cca5",
+          "destination": "m-c0ee7739fb7c9",
+          "km": 2282.24348773
+        },
+        {
+          "seq": 3531,
+          "origin": "m-333e92d346d01",
+          "destination": "m-62133225ed266",
+          "km": 2226.81737717
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 66413,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10,
+        "pass_through_candidates": 194721,
+        "pass_through_sites": 0
+      },
+      "route_sha256": "c1a2e77458f51f670a0d1865f210982de0aa3eeecd14e277018c87737fe544de",
+      "additional_points": {
+        "AE": 22,
+        "AZ": 5,
+        "BR": 28,
+        "CA": 1,
+        "CL": -1,
+        "CN": 208,
+        "CO": 17,
+        "EC": 25,
+        "EG": 17,
+        "GB": 1,
+        "HK": -24,
+        "ID": 2,
+        "IN": 27,
+        "JO": 9,
+        "JP": 4,
+        "KR": 90,
+        "KZ": 17,
+        "LK": 13,
+        "MA": 6,
+        "MN": 4,
+        "MU": 1,
+        "MX": -2,
+        "NG": 8,
+        "NO": 1,
+        "PE": 12,
+        "PH": -1,
+        "PK": 11,
+        "SA": 1,
+        "SE": -1,
+        "SN": 2,
+        "TR": 37,
+        "VE": 2,
+        "VN": 30
+      },
+      "brand_changes": 29975,
+      "sites": 66414
+    }
+  },
+  "optimal_saving_pct": [
+    "35.27",
+    "36.45"
+  ],
+  "saving_km": 371460.803816,
+  "saving_pct": 35.860337,
+  "revision": {
+    "actions": {
+      "add": 271,
+      "edit": 11,
+      "move": 80,
+      "omit": 59
+    },
+    "same_as": 26,
+    "precision": {
+      "block": 85,
+      "building": 184,
+      "poi": 93
+    },
+    "sources": {
+      "atp": 72,
+      "fsq": 41,
+      "mlit": 3,
+      "osm": 113,
+      "overture": 37,
+      "semas": 96
+    },
+    "median_shift_m": 594.892,
+    "max_shift_m": 1935.956
+  }
+}

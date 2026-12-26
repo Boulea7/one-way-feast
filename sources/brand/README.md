@@ -9,6 +9,8 @@
 
 两期均含公司经营和加盟等门店。季度数分别取 10-Q 的 “Total Systemwide restaurants” 和 “KFC Division”。KFC 只取该品牌，已包含百胜中国系统内的肯德基。例如 [百胜中国三季度报告](https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results) 的 14,307 家与百胜全球工作表 China 行完全一致，不能再加一次。日期采用集团披露的报告期末，各运营商盘点日可能不同。
 
+[同日内地分项](mainland.csv)采用[麦当劳第三季度补表](https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm)的 8,395 家和[百胜中国季度报告](https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results)的 14,307 家肯德基，合计 22,702 家，已含在上述全球总数中。内地以外合计 59,273 家。比较地图时请同时看[各范围差额](../../report/coverage.md)。
+
 ## 怎么对照地图
 
 - [global.csv](global.csv) 给出上述两个时点，全球行的 `country` 留空。比较全球时先选定一个日期。

@@ -1,0 +1,11 @@
+qid,ref,city,address,review_id,note,gap_m
+Q111404875,243,Palembang,CitraGrand City,m-f8e3fd7381004,Foursquare 地址同为 CitraGrand City，印尼官网和 Bluebird 均列该店。,0.0000
+Q111754948,230,Medan,Jl. Williem Iskandar · Pancing,m-9fd55e222c0d9,Foursquare 只列 Medan Tembung，Bluebird 将 Pancing 店定位在该区的 Williem Iskandar 路。附近仅一个原始同牌候选。,0.0566
+Q111754970,258,Bogor,Parung · Lebak Wangi,,与 Bojongsari 分列，仍缺独立坐标佐证。,0.0000
+Q111754961,251,Palembang,Kenten · Jl. HM Noerdin Pandji,,目录列 Kenten，仍缺独立坐标佐证。,0.0111
+Q111754959,241,Tangerang,Sepatan · Jaya Imperial Park,,目录列 Sepatan，仍缺独立坐标佐证。,0.0111
+Q111404873,242,Jakarta Timur,Gandaria Pasar Rebo,,附近另有 Akses UI 地址的候选，不能确认同店。,0.0351
+Q111754957,239,Jakarta Barat,Jl. Meruya Ilir Raya 19,m-fcd1593e12fc0,Foursquare 具名 Meruya，Bluebird 列 Meruya Ilir Raya 19 号，与印尼官网分店相符。,0.0000
+Q111404882,247,Tasikmalaya,Jl. Ir. H. Djuanda,,旧站 m-6264b0c7cb8f3 已在同城同一路，无法排除重复。,0.0000
+Q111754956,238,Jakarta Timur,Sedayu City,,旧站 m-c55a6bbcddadd 已有同址 Bigbox 30–32，距此超过 1 公里，不能按距离新增。,0.0000
+Q111404877,244,Jakarta Pusat,Jl. Tambak,,附近另有 Manggarai 候选，缺独立坐标佐证。,0.0000

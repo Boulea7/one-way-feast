@@ -1,12 +1,12 @@
 # 单程食旅的数据与求解器
 
-v1.2.0 扩展版收录 **66,203 个站点编号**。联合行程全长约 **662,550.644 千米**。每个编号访问一次，起终点自由，末站不返程。里程按大圆短弧计算，不代表驾车距离或地面通行方案。数据可能漏收、误收或重复，无法确认每家店当前营业。
+v1.4.0 复核版收录 **66,415 个站点编号**。联合行程全长约 **664,393.386 千米**。每个编号访问一次，起终点自由，末站不返程。里程按大圆短弧计算，不代表驾车距离或地面通行方案。数据可能漏收、误收或重复，无法确认每家店当前营业。
 
 ## 从解压目录开始
 
-- **读取行程**。打开 `data/records/` 下的 `both.csv`、`kfc.csv` 或 `mcd.csv`。用 `id` 关联 `data/stores.csv`、`data/updates/extra.csv` 和 `data/records/extra.csv`。三表分别提供影片版 65,843 站、首批 35 站和第二批 325 站。`data/README.md` 有读取示例。
-- **检查来源**。`data/records/README.md` 说明如何查增补证据。影片底表可沿 `data/lineage.csv.gz` 查到 `data/inputs/` 中的候选记录。`sources/` 保存来源清单和判读依据，漏店与疑似误收见 `report/coverage.md`。
-- **比较版本**。`data/records/summary.json` 对照影片版、补站版、同站重排和扩展版。扩展版联合行程比同一批点的最短路线至多长 0.82%，详见 `solver/bound/REGIONS.md`。尚未证明自由排序时全局最短。
+- **读取行程**。打开 `data/revised/stops.csv`。联合行程按 `both_seq` 读取，单品牌先按 `brand` 筛选，再按 `single_seq` 排序。各路线的 `kfc.csv`、`mcd.csv`、`both.csv` 也可按 `id` 关联。`data/README.md` 有读取示例。
+- **检查来源**。`data/revised/README.md` 说明如何查增补证据。影片底表可沿 `data/lineage.csv.gz` 查到 `data/inputs/` 中的候选记录。`sources/` 保存来源清单和判读依据，漏店与疑似误收见 `report/coverage.md`。
+- **比较版本**。`data/records/summary.json` 记录前四版。`data/revised/summary.json` 载有本版的长度、端点和最优距离下界。已证明三条路线最多比各自最短路线长 0.87%、0.96% 和 0.92%，参见 `solver/refine_bound/README.md`。尚未证明全局最短。
 
 ## 离线复核
 
@@ -15,6 +15,10 @@ v1.2.0 扩展版收录 **66,203 个站点编号**。联合行程全长约 **662,
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python tools/revised_points.py --check
+.venv/bin/python tools/revised_summary.py
+.venv/bin/python solver/revised_path/run.py --changes data/revised --output data/revised --verify | diff -u data/revised/audit.jsonl -
+.venv/bin/python solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
 .venv/bin/python tools/record_points.py
 .venv/bin/python tools/editions.py
 .venv/bin/python -m solver.insert.records_insert --verify data/records/fixed-order.json --compare | diff -u data/records/comparison.json -

@@ -1,0 +1,62 @@
+id,decision,same_as,reason,url,evidence,permit_id
+k-01cc104d1b21f,hold,,最近官网店 3742 距此 9246.2 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/3742,unconfirmed,
+k-02b75507d769d,retain,,KFC 잠실 야구장 1층 在册 영업/정상。棒球场 올림픽로 25 同门牌，保留场内点，赛期开放情况未知。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,permit,3230000-104-2020-00096
+k-033733ee546bf,hold,,最近官网店 6538 距此 1433.4 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6538,unconfirmed,
+k-0756f33d92a43,omit,k-f5408db76d2d6,효령로 283 同门牌，保留离 1144 更近的旧点。,https://www.kfckorea.com/store/findStore/1144,duplicate,
+k-0c984df2ee9d4,hold,,最近官网店 1234 距此 1858.3 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/1234,unconfirmed,
+k-10ff400f34cbc,hold,,KFC 우이동 2017-08-24 폐업。삼양로 544 同址仍有登记，许可注销不足以排除后续换证。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,uncertain_permit,3090000-104-1989-03079
+k-195b266fe266e,hold,,最近官网店 7068 距此 2666.8 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/7068,unconfirmed,
+k-2a059f5877cc8,hold,,最近官网店 3876 距此 750.4 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/3876,unconfirmed,
+k-2aa5c00e150d1,hold,,最近官网店 1266 距此 1818.9 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/1266,unconfirmed,
+k-2c71f4d1cc217,hold,,最近官网店 3066 距此 311.1 米。하남대로 747 与现店 대청로 26 不同。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/3066,unconfirmed,
+k-327574c229674,omit,,KFC천호동매장 2018-01-17 폐업。천호대로 1005 同址，现天户站店另在 천호옛길 88。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3240000-104-1997-03792
+k-37b8c3fbd2445,retain,,东滩站同楼门牌 동탄역로 150 对应登记楼址距旧点约 41 米，旧地号有异。,https://www.kfckorea.com/store/findStore/6552,locator,
+k-43a7e72ed1c29,omit,k-f54c38f3d0f57,중문관광로 90 同门牌，保留含分店全名且距同址登记约 10 米的旧点，营业待核。,https://www.data.go.kr/data/15083033/fileData.do,duplicate,
+k-486b06acde0cb,omit,,명동중앙KFC 2017-05-23 폐업。명동7길 16 门牌相同，未见原址后续营业依据。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3010000-104-2011-00215
+k-4b261a9b430d3,retain,,东滩湖水公园同门牌。,https://www.kfckorea.com/store/findStore/5990,locator,
+k-4c2ccf9a27949,retain,,官网 3151 标明 12 月 12 日至 28 日短期装修，保留固定门店，核查日暂停营业。,https://www.kfckorea.com/store/findStore/3151,renovation,
+k-4fc5cf51c561b,hold,,KFC 교대역 2016-07-11 폐업。旧点距 서초중앙로 138 同名登记 13 米，许可注销可能涉及换证。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,uncertain_permit,3210000-104-2014-00218
+k-51e9b1e33af51,hold,,最近官网店 6537 距此 267.2 米。길주로 118 商场登记与现店 111 号不同。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6537,unconfirmed,
+k-5540f6c922bc2,hold,,KFC우장산역 매장 2016-05-18 폐업。旧门牌 강서로 242 与公示相符，附近另有同名登记，地号有异。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,uncertain_permit,3150000-104-2014-00151
+k-5954705f87339,hold,,最近官网店 1213 距此 2124.4 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/1213,unconfirmed,
+k-618d548d71481,hold,,最近官网店 5933 距此 2313.6 米。旧点公路 272 号写陆侧，5933 标为免税区，官网坐标偏远。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/5933,unconfirmed,
+k-6673164e7a5a4,hold,,最近官网店 7168 距此 688.2 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/7168,unconfirmed,
+k-6e1312a284114,hold,,最近官网店 1241 距此 1501.8 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/1241,unconfirmed,
+k-72427a75a285e,hold,,最近官网店 6292 距此 1143.1 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6292,unconfirmed,
+k-749710cd4f34e,hold,,最近官网店 6310 距此 860.6 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6310,unconfirmed,
+k-7df7a4ecc8a7e,hold,,最近官网店 5783 距此 878.9 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/5783,unconfirmed,
+k-7ed5e89497364,hold,,最近官网店 7120 距此 1980.0 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/7120,unconfirmed,
+k-8664c80b63223,hold,,KFC상암월드컵홈플러스 2018-08-28 폐업。旧点无门牌，距 월드컵로 240 同楼登记 MA010120220803778001 约 136 米，无法锁定场内铺位。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,uncertain_permit,3130000-104-2011-00108
+k-892d9a476cb1f,hold,,最近官网店 5933 距此 2532.0 米。旧点写免税区、公路 271 号，5933 门牌 272，暂不与陆侧合并。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/5933,unconfirmed,
+k-8c4244e510b05,omit,k-289f1ba6f9d7b,철산로 25 同门牌，保留距 2275 约 6 米的旧点。,https://www.kfckorea.com/store/findStore/2275,duplicate,
+k-92ce07c573eb6,hold,,最近官网店 3373 距此 178.2 米。주엽동 109 与官网地号 106-1 不同，同名不足以并点。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/3373,unconfirmed,
+k-9470addeb53bd,omit,k-2c9e06b38ab37,에버랜드로 199 同园区，官网和登记只支持同一个星光餐厅点，保留明示餐厅名且距 1185 约 3 米的旧点。,https://www.kfckorea.com/store/findStore/1185,duplicate,
+k-96a25500b6639,retain,,岭南大学同店名及地号 대동 214-1。,https://www.kfckorea.com/store/findStore/2830,locator,
+k-97f7f5c05d65c,hold,,最近官网店 3130 距此 1297.7 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/3130,unconfirmed,
+k-9d68c8c108b7a,hold,,最近官网店 1058 距此 551.8 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/1058,unconfirmed,
+k-aa47813003a1f,retain,,乐天世界同门牌。,https://www.kfckorea.com/store/findStore/4949,locator,
+k-aad476e2f1c0a,hold,,最近官网店 1122 距此 661.3 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/1122,unconfirmed,
+k-ad4c5d73dfd7b,hold,,最近官网店 6791 距此 1680.2 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6791,unconfirmed,
+k-b4ee99aa06573,hold,,最近官网店 7120 距此 32218.7 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/7120,unconfirmed,
+k-b755aec8e7c71,omit,,(주)케이에프씨코리아 KFC목동사거리점 2024-07-11 폐업。등촌로 19 同址同名，登记坐标距旧点 2 米，登记仍收录该旧址。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3150000-104-2014-00102
+k-be22cefaac52b,omit,,KFC 동대문 2016-05-19 폐업。종로 294 门牌相同，未见原址后续营业依据。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3000000-104-2013-00165
+k-c1cea7fed0061,hold,,最近官网店 3655 距此 1069.4 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/3655,unconfirmed,
+k-c21f784713710,hold,,最近官网店 1205 距此 1267.7 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/1205,unconfirmed,
+k-c7c31674f8755,hold,,最近官网店 6965 距此 5460.9 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/6965,unconfirmed,
+k-cd7e5da93e110,hold,,最近官网店 6605 距此 978.7 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6605,unconfirmed,
+k-d4ba7c9b72c0c,hold,,最近官网店 6653 距此 20666.6 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/6653,unconfirmed,
+k-dc5b6bba14169,omit,,케이에프씨(KFC) 왕십리역사 2012-04-30 폐업。행당동 168-1 同店名同地号，现站内 1180 在 168-151，另有旧编号覆盖。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3030000-104-2008-00044
+k-dfcc8a2b7639d,hold,,最近官网店 1243 距此 1019.8 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/1243,unconfirmed,
+k-f16c5f4a47c75,hold,,最近官网店 3639 距此 1143.9 米。금강로 1447 与现店 해밀예당1로 28 不同。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/3639,unconfirmed,
+k-f54c38f3d0f57,hold,,最近官网店 7047 距此 12983.5 米。同址重复已合并，仅有登记佐证。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/7047,unconfirmed,
+k-f5f852b6e6d68,hold,,最近官网店 1213 距此 872.1 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/1213,unconfirmed,
+k-f74a390f7ad3c,hold,,最近官网店 3380 距此 3082.3 米。附近有同品牌登记，未确认仍营业。,https://www.kfckorea.com/store/findStore/3380,unconfirmed,
+k-f9c613cea1f21,omit,,KFC목동현대매장 2018-01-15 폐업。목동동로 257 同门牌，现木洞店在 오목로 300。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3140000-104-2002-00085
+k-fb7e57f5eb4e0,hold,,最近官网店 2157 距此 954.1 米。未核到该点营业依据。,https://www.kfckorea.com/store/findStore/2157,unconfirmed,
+k-fccdf37579b2d,omit,,KFC 사당역점 2026-04-03 폐업。방배동 444-3 同地号及店名，登记仍收录该旧址。,https://data.seoul.go.kr/dataList/datasetView.do?infId=OA-23059&serviceKind=1,closed_permit,3210000-104-2021-00082
+m-2ed50597db3b3,hold,,最近官网店 0749 距此 297.3 米。商场 118 号与现店 81 号不同。附近有同品牌登记，未确认仍营业。,https://www.mcdonalds.co.kr/kor/store/main,unconfirmed,
+m-4fb4978a56b04,omit,,官网 0277 标记 T，2026-01-29 起暂时停业，未列恢复日，复业后重审。,https://www.mcdonalds.co.kr/kor/store/main,suspended,
+m-86f4bd2b7c1de,hold,,最近官网店 0655 距此 643.2 米。仅有道路名，不能据此并入 0655。未核到该点营业依据。,https://www.mcdonalds.co.kr/kor/store/main,unconfirmed,
+m-8c7566a4fa72a,hold,,最近官网店 0667 距此 202.9 米。旧点 511 号与 COEX 0667 的 513 号相邻，未证实同铺。未核到该点营业依据。,https://www.mcdonalds.co.kr/kor/store/main,unconfirmed,
+m-97a484adfb094,hold,,最近官网店 0419 距此 1649.1 米。原编号 0431 未列，不能套用邻近 0419。未核到该点营业依据。,https://www.mcdonalds.co.kr/kor/store/main,unconfirmed,
+m-c76c39a068f8a,hold,,最近官网店 0610 距此 1652.9 米。南浦洞旧址与影岛 0610 不同。未核到该点营业依据。,https://www.mcdonalds.co.kr/kor/store/main,unconfirmed,

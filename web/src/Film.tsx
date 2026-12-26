@@ -45,11 +45,11 @@ const brazil:[number,string,Topic][]=[
   [18,'一座商场','rioBoth'], [30,'两条路线','rio'], [38,'位置偏差','rio']
 ];
 const cuts={
-  ice:{marks:ice,title:'只差三十九米，104 秒冰岛篇',poster:'./ice.jpg',subtitles:[iceMandarin,iceEnglish]},
-  rail:{marks:rail,title:'两处换线，88 秒换线篇',poster:'./rail.jpg',subtitles:[railMandarin,railEnglish]},
-  film:{marks:feature,title:'单程食旅，84 秒短片',poster:'./cover.jpg',subtitles:[mandarin,english]},
-  vertical:{marks:trailer,title:'单程食旅，36 秒竖屏预告',poster:'./vertical.jpg',subtitles:[]},
-  brazil:{marks:brazil,title:'一座商场，两个答案，44 秒巴西篇',poster:'./brazil.jpg',subtitles:[brazilMandarin,brazilEnglish]}
+  ice:{marks:ice,title:'只差三十九米',label:'104 秒冰岛篇',poster:'./ice.jpg',subtitles:[iceMandarin,iceEnglish]},
+  rail:{marks:rail,title:'两处换线',label:'88 秒换线篇',poster:'./rail.jpg',subtitles:[railMandarin,railEnglish]},
+  film:{marks:feature,title:'吃遍全球，要走多远？',label:'84 秒正片',poster:'./cover.jpg',subtitles:[mandarin,english]},
+  vertical:{marks:trailer,title:'三条路线，一把尺',label:'36 秒竖屏预告',poster:'./vertical.jpg',subtitles:[]},
+  brazil:{marks:brazil,title:'一座商场，两个答案',label:'44 秒巴西篇',poster:'./brazil.jpg',subtitles:[brazilMandarin,brazilEnglish]}
 };
 const routeTopics: Route[]=['kfc','mcd','both'];
 
@@ -83,7 +83,7 @@ const brazilRelease=REPO+'/releases/download/v1.1.0/';
 
 export type MovieMark={t:number;lang:string};
 export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>void;mark:MovieMark}){
-  const {marks,title,poster,subtitles}=cuts[cut];
+  const {marks,title,label,poster,subtitles}=cuts[cut];
   const vertical=cut==='vertical';
   const src='./'+cut+'.mp4';
   const movie=useRef<HTMLVideoElement>(null);
@@ -149,7 +149,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
   }
   return <>
     <div className="movie-screen">
-    <video ref={movie} src={src} aria-label={title} controls autoPlay playsInline
+    <video ref={movie} src={src} aria-label={title+'，'+label} controls autoPlay playsInline
       preload="metadata" poster={poster} onError={()=>problem(true)}
       onLoadedMetadata={e=>{
         if(requested.current>0)e.currentTarget.currentTime=requested.current;
@@ -165,13 +165,12 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
     <Buffering pending={pending}/>
     </div>
     <div className="film-info">
-      {vertical&&<div className="vertical-title"><div className="kicker"><i/> ONE WAY FEAST</div><h3>一条路，吃遍全球？</h3></div>}
-      {error?<p>当前浏览器无法加载影片，可下载后观看。</p>:<>
-        <div className="chapters" role="group" aria-label="影片章节">
-          {marks.map(([s,name],i)=><button key={name} aria-pressed={i===section} onClick={()=>go(s)}>
-            <em>{time(s)}</em>{name}</button>)}
-        </div>
-        <div className="film-tools">
+      <div className="film-tools">
+        <h3>{title}</h3>
+        {!error&&<>
+          {!vertical&&<label><Subtitles/><select value={language} onChange={e=>choose(e.currentTarget.value)} aria-label="字幕语言">
+            <option value="zh">简体中文</option><option value="en">English</option><option value="">关闭字幕</option>
+          </select></label>}
           <button onPointerEnter={e=>{if(e.pointerType==='mouse')lock(target)}}
             onPointerLeave={e=>{if(!e.currentTarget.matches(':focus-visible'))lock(null)}}
             onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))lock(target)}}
@@ -182,11 +181,13 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
               el.pause();
               explore(destination);
             }}><MapPin/>{topics[destination]}<ChevronRight/></button>
-          {!vertical&&<label><Subtitles/><select value={language} onChange={e=>choose(e.currentTarget.value)} aria-label="字幕语言">
-            <option value="zh">简体中文</option><option value="en">English</option><option value="">关闭字幕</option>
-          </select></label>}
-        </div>
-      </>}
+        </>}
+      </div>
+      {error?<p>当前浏览器无法加载影片，可下载后观看。</p>:
+        <div className="chapters" role="group" aria-label="影片章节">
+          {marks.map(([s,name],i)=><button key={name} aria-pressed={i===section} onClick={()=>go(s)}>
+            <em>{time(s)}</em>{name}</button>)}
+        </div>}
       {vertical?<><div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>
         <a className="soft" href={release+'feast-soundtrack.zip'}>原声与分轨<ArrowDownToLine/></a>
@@ -198,7 +199,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
         <a className="soft" href={iceRelease+'one-way-feast-ice-4k.mp4'}>4K 双音轨<ArrowDownToLine/></a>
         <a className="soft" href={iceRelease+'feast-ice.zip'}>Blender 场景与原声<ArrowDownToLine/></a>
       </div>
-      <p className="fine">《只差三十九米》104 秒 · 原创配乐《晨星下的八个音》 · 合成普通话旁白。极光公路为创作场景。街道实验限冰岛西南八店、采样路网及指定接入点。字幕下载　<a href="./ice.vtt" download>简体中文</a>　<a href="./ice.en.vtt" download>English</a></p>
+      <p className="fine">原创配乐《晨星下的八个音》 · 合成普通话旁白。极光公路为创作场景。街道实验限冰岛西南八店、采样路网及指定接入点。字幕下载　<a href="./ice.vtt" download>简体中文</a>　<a href="./ice.en.vtt" download>English</a></p>
       </>:cut==='rail'?<>
       <div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Rail.mp4"><ArrowDownToLine/>下载换线篇</a>
@@ -206,14 +207,14 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
         <a className="soft" href={railRelease+'one-way-feast-rail-4k.mp4'}>4K 双音轨<ArrowDownToLine/></a>
         <a className="soft" href={railRelease+'feast-rail.zip'}>Blender 场景与原声<ArrowDownToLine/></a>
       </div>
-      <p className="fine">《两处换线》88 秒 · 原创配乐《灯阵》 · 合成普通话旁白。调度台展示补站版的 24,159 个肯德基点，里程表比较同一批点重新排序前后，秘鲁案例取自扩展版。字幕下载　<a href="./rail.vtt" download>简体中文</a>　<a href="./rail.en.vtt" download>English</a></p>
+      <p className="fine">原创配乐《灯阵》 · 合成普通话旁白。调度台展示补站版的 24,159 个肯德基点，里程表比较同一批点重新排序前后，秘鲁案例取自扩展版。字幕下载　<a href="./rail.vtt" download>简体中文</a>　<a href="./rail.en.vtt" download>English</a></p>
       </>:cut==='brazil'?<>
       <div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Brazil.mp4"><ArrowDownToLine/>下载巴西篇</a>
         <a className="soft" href={brazilRelease+'one-way-feast-brazil-4k.mp4'}>4K 巴西篇<ArrowDownToLine/></a>
         <a className="soft" href={brazilRelease+'feast-brazil.zip'}>Blender 场景与原声<ArrowDownToLine/></a>
       </div>
-      <p className="fine">《一座商场，两个答案》44 秒 · 合成普通话旁白。保留原站序，按坐标计算球面增程。商场内部为示意，实际步行距离未知。字幕下载　<a href="./brazil.vtt" download>简体中文</a>　<a href="./brazil.en.vtt" download>English</a></p>
+      <p className="fine">合成普通话旁白。保留原站序，按坐标计算球面增程。商场内部为示意，实际步行距离未知。字幕下载　<a href="./brazil.vtt" download>简体中文</a>　<a href="./brazil.en.vtt" download>English</a></p>
       </>:<>
       <div className="actions">
         <a className="action" href={src} download="One-Way-Feast.mp4"><ArrowDownToLine/>下载短片</a>
@@ -221,7 +222,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
         <a className="soft" href={release+'one-way-feast-4k-clean.mp4'}>4K 双音轨<ArrowDownToLine/></a>
         <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/latest'}>Blender 场景与原声<ArrowUpRight/></a>
       </div>
-      <p className="fine">全片 84 秒 · 原创三维动画、配乐与拟音 · 合成普通话旁白。双音轨版可切换纯配乐与拟音。字幕下载　<a href="./film.vtt" download>简体中文</a>　<a href="./film.en.vtt" download>English</a></p>
+      <p className="fine">原创三维动画、配乐与拟音 · 合成普通话旁白。双音轨版可切换纯配乐与拟音。字幕下载　<a href="./film.vtt" download>简体中文</a>　<a href="./film.en.vtt" download>English</a></p>
       </>}
     </div>
   </>;

@@ -1,0 +1,249 @@
+import {useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {Input} from '@base-ui/react/input';
+import {Button} from '@base-ui/react/button';
+import {findStops,pageFor,pageSize} from './storeSearch';
+import {Collapsible} from '@base-ui/react/collapsible';
+import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Search, SearchX, TriangleAlert, X} from 'lucide-react';
+import {type Data, type Stop, doubts, fmt, locationName, names, normalize, sources} from './data';
+import {update} from './additions';
+import {evidenceLinks} from './review';
+import burger from './burger.webp';
+import bucket from './bucket.webp';
+
+const generic=(s:Stop)=>!s.name||/^(?:kfc|mcdonald['’]?s|麦当劳|肯德基|mcd)$/i.test(s.name.trim());
+const item=(s:Stop)=>s.address||(!generic(s)?s.name:s.ref?'来源编号 '+s.ref:
+  Math.abs(s.lat).toFixed(4)+'°'+(s.lat<0?'S':'N')+' · '+Math.abs(s.lon).toFixed(4)+'°'+(s.lon<0?'W':'E'));
+const nearbyName=(s:Stop)=>s.city||s.region||s.country;
+const km=(d:number)=>d<1?fmt(d*1000)+' 米':fmt(d,d<10?2:1)+' 公里';
+const photo=(s:Stop)=>s.brand==='mcd'?burger:bucket;
+
+export type SearchMemory={term:string;scroll:number;selected:number|null;origin:number};
+type SearchProps={seq:Stop[];at:number;choose:(i:number)=>void;start:(i:number)=>void;memory:SearchMemory};
+
+export function StoreSearch({seq,at,choose,start,memory}:SearchProps){
+  const [term,setTerm]=useState(memory.term);
+  const [query,setQuery]=useState(memory.term);
+  const composing=useRef(false);
+  const [origin]=useState(memory.selected==null?at:memory.origin);
+  const input=useRef<HTMLInputElement>(null);
+  const results=useRef<HTMLUListElement>(null);
+  const selected=useRef<HTMLButtonElement>(null);
+  const matches=useMemo(()=>findStops(seq,origin,query),[seq,origin,query]);
+  const [page,setPage]=useState(()=>pageFor(matches,memory.selected));
+  const [draft,setDraft]=useState<string|null>(null);
+  const pages=Math.ceil(matches.length/pageSize);
+  const offset=(page-1)*pageSize;
+  const visible=matches.slice(offset,offset+pageSize);
+  const focusAfter=useRef<{row:number;action:boolean}|null>(null);
+
+  useLayoutEffect(()=>{
+    if(results.current&&selected.current){
+      results.current.scrollTop=memory.scroll;
+      selected.current.focus({preventScroll:true});
+    }else input.current?.focus({preventScroll:true});
+  },[memory]);
+
+  function edit(value:string){
+    setTerm(value);
+    if(composing.current)return;
+    memory.term=value;
+    memory.selected=null;
+    memory.scroll=0;
+    setPage(1);
+    setDraft(null);
+    if(results.current)results.current.scrollTop=0;
+    setQuery(value);
+  }
+  function open(i:number){
+    memory.origin=origin;
+    memory.selected=i;
+    memory.scroll=results.current?.scrollTop??0;
+    choose(i);
+  }
+  function focusRow(row:number,action=false){
+    if(row<0){input.current?.focus();return}
+    const node=results.current?.children[row];
+    node?.querySelector<HTMLButtonElement>(action?'.sf-start':'.sf-result')?.focus();
+  }
+  function turn(next:number,row?:number,action=false){
+    if(next<1||next>pages)return;
+    setDraft(null);
+    if(row!==undefined){
+      if(next===page){focusRow(row,action);return}
+      focusAfter.current={row,action};
+    }
+    if(results.current)results.current.scrollTop=0;
+    setPage(next);
+  }
+  useLayoutEffect(()=>{
+    const target=focusAfter.current;
+    if(target){
+      focusAfter.current=null;
+      focusRow(target.row,target.action);
+    }
+  },[page]);
+  function jump(){
+    const target=Number(normalize(draft??String(page)).trim());
+    setDraft(null);
+    if(Number.isInteger(target)&&target>0)turn(Math.min(target,pages),0);
+  }
+
+  return <div className="sf-finder">
+    <div className="sf-field" role="search">
+      <Search aria-hidden="true"/>
+      <Input ref={input} type="search" autoComplete="off" enterKeyHint="search" spellCheck={false}
+        aria-label="搜索城市或门店" placeholder="城市、地址、门店 ID 或 #站序"
+        value={term} onValueChange={edit}
+        onCompositionStart={()=>{composing.current=true}}
+        onCompositionEnd={e=>{composing.current=false;edit(e.currentTarget.value)}}
+        onKeyDown={e=>{
+          if(composing.current||e.nativeEvent.isComposing||e.keyCode===229||!visible.length)return;
+          if(e.key==='Enter'){e.preventDefault();open(visible[0])}
+          if(e.key==='ArrowDown'){e.preventDefault();focusRow(0)}
+          if(e.key==='PageDown'||e.key==='PageUp'){
+            e.preventDefault();turn(page+(e.key==='PageDown'?1:-1));
+          }
+        }}/>
+      {term&&<button aria-label="清空搜索" onClick={()=>{edit('');input.current?.focus()}}><X/></button>}
+    </div>
+    <div className="sf-summary">
+      <span role="status">{!query.trim()?'当前站、起终点和沿途门店':'找到 '+fmt(matches.length)+' 项'}{pages>1&&' · 第 '+page+' / '+pages+' 页'}</span>
+      <span>含 25 公里内的参考地名</span>
+    </div>
+    <ul className="sf-results" aria-label="当前路线的门店" ref={results}>
+      {visible.map((i,row)=>{
+        const s=seq[i],chosen=memory.selected===i;
+        return <li key={s.id} onKeyDown={e=>{
+          if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+          const action=e.target instanceof HTMLElement&&e.target.classList.contains('sf-start');
+          if(e.key==='PageDown'||e.key==='PageUp'){
+            e.preventDefault();turn(page+(e.key==='PageDown'?1:-1),0,action);
+          }else if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+            e.preventDefault();
+            const next=row+(e.key==='ArrowUp'?-1:1);
+            if(next<0&&page>1)turn(page-1,pageSize-1,action);
+            else if(next===visible.length)turn(page+1,0,action);
+            else focusRow(next,action);
+          }
+        }}>
+          <button className="sf-result" onClick={()=>open(i)} ref={chosen?selected:undefined} aria-current={i===at?'step':undefined}>
+            <img src={photo(s)} alt=""/>
+            <span>
+              <span className="sf-meta"><em>#{fmt(i+1)}</em> {names[s.brand]} · {locationName(s)}</span>
+              <strong dir="auto">{item(s)}</strong>
+            </span>
+          </button>
+          <button className="sf-start" onClick={()=>start(i)} aria-label={'从这出发，第 '+(i+1)+' 站，'+item(s)}>
+            从这出发<ArrowRight aria-hidden="true"/>
+          </button>
+        </li>;
+      })}
+    </ul>
+    {pages>1&&<div className="sf-pages" role="group" aria-label="门店搜索分页">
+      <Button aria-label="上一页" disabled={page===1} focusableWhenDisabled onClick={()=>turn(page-1)}><ArrowLeft/></Button>
+      <label>第<Input aria-label="跳转页码" inputMode="numeric" enterKeyHint="go" value={draft??String(page)}
+        onFocus={e=>e.currentTarget.select()} onValueChange={setDraft}
+        onKeyDown={e=>{
+          if(e.key==='Enter'&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();jump()}
+        }}/> / {pages} 页</label>
+      <Button onClick={jump}>跳转</Button>
+      <Button aria-label="下一页" disabled={page===pages} focusableWhenDisabled onClick={()=>turn(page+1)}><ArrowRight/></Button>
+    </div>}
+    {!matches.length&&<div className="sf-empty">
+      <SearchX aria-hidden="true"/><strong>这条路线里没有匹配的门店</strong>
+      <p>试试国家、当地文字的地址或门店编号。部分门店没有城市名。</p>
+    </div>}
+  </div>;
+}
+
+const cautions:Record<string,string>={
+    'k-c8efa75dbfb72':'旧地址写着 Premium Plaza，坐标落在 El Tesoro 商场内。两处相距约 3.7 公里，请以现场核对为准。',
+    'k-ac1d7fca82ca3':'与 k-5d3dc7e4f9805 同属 Santafé 商场，铺号相似，暂不能排除重复。',
+    'k-5d3dc7e4f9805':'与 k-ac1d7fca82ca3 同属 Santafé 商场，铺号相似，暂不能排除重复。'
+  };
+const flags:Record<string,string>={revised:'本版复核',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进站要求待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'有来源记录经位置校正'};
+
+type InfoProps={
+  seq:Stop[];acc:Float64Array;at:number;links:Data['links'];
+  extra:Data['editions']['extra'];changes:Data['editions']['changes'];
+  setStart:()=>void;go:(i:number)=>void;review:()=>void;showCase:()=>void;
+};
+
+export function StoreInfo({seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
+  const s=seq[at];
+  const link=links[s.brand+'/'+s.cc];
+  const clue=doubts.get(s.id);
+  const correction=s.flags.startsWith('revised|')?changes.find(q=>q.id===s.id):undefined;
+  const flagLabel=(k:string)=>k==='inferred'&&correction&&s.cc==='HK'&&s.brand==='kfc'
+    ?'按同批坐标偏移估算位置':flags[k]||k;
+  const added=!correction?extra.find(q=>q.id===s.id):undefined;
+  const fresh=!correction&&(added||update.extra.find(q=>q.id===s.id));
+  const warnings=s.flags.split('|').filter(k=>['restricted','access_unknown','event','displaced'].includes(k)).map(k=>flags[k]);
+  const title=useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(()=>{
+    const scroll=title.current?.closest('.inside');
+    if(scroll)scroll.scrollTop=0;
+    title.current?.focus({preventScroll:true});
+  },[s.id]);
+
+  return <article className="sf-stop" key={s.id}>
+    <div className="sf-place">
+      <img src={photo(s)} alt=""/>
+      <div>
+        <div className="sf-meta"><em>#{fmt(at+1)}</em> {names[s.brand]} · 累计 {km(acc[at])}</div>
+        <h3 ref={title} tabIndex={-1} aria-label={'第 '+(at+1)+' 站，'+names[s.brand]+'，'+locationName(s)+'，'+item(s)}>{locationName(s)}</h3>
+        <strong dir="auto">{item(s)}</strong>
+        {!generic(s)&&s.name!==item(s)&&<span dir="auto">{s.name}</span>}
+      </div>
+    </div>
+    {clue&&<div className="sf-warning">
+      <strong><TriangleAlert aria-hidden="true"/>记录存疑 · {clue.tag}</strong><p>{clue.info}</p>
+      <button onClick={review}>跳过这站，看看里程差多少<ChevronRight aria-hidden="true"/></button>
+    </div>}
+    {!correction&&cautions[s.id]&&<p className="sf-warning">{cautions[s.id]}</p>}
+    {warnings.length>0&&<p className="sf-warning">{warnings.join(' · ')}</p>}
+    {added?.precision==='building'&&<p className="sf-warning">只定位到建筑范围。标记取楼宇中心，距最远的外轮廓点约 {fmt(+added.radius_m)} 米，柜台和入口位置待核。</p>}
+    {correction&&correction.precision!=='poi'&&<p className="sf-warning">
+      {correction.precision==='block'?'仅定位到街区或设施范围':'仅定位到建筑范围'}{correction.radius_m?'，参考半径约 '+fmt(+correction.radius_m)+' 米':''}，入口位置待查。
+    </p>}
+    <div className="sf-actions">
+      <button className="action" onClick={setStart} disabled={at===0}><Flag aria-hidden="true"/>{at===0?'当前起点':'从这家出发'}</button>
+      <a className="soft" href={'https://www.openstreetmap.org/?mlat='+s.lat+'&mlon='+s.lon+'#map=18/'+s.lat+'/'+s.lon} target="_blank" rel="noreferrer"><MapPinned aria-hidden="true"/>周边地图<ArrowUpRight aria-hidden="true"/></a>
+    </div>
+    <p className="fine sf-hint">{at!==0&&'更改起点会在本地重排所有站点。'}点位为历史快照，出发前请确认营业状态和准入要求。</p>
+
+    <div className="sf-neighbors" role="group" aria-label="相邻门店">
+      {[at-1,at+1].map(i=>{
+        const n=seq[i],forward=i>at;
+        if(!n)return <span key={i}>{forward?'已到终点':'这是起点'}</span>;
+        return <button key={i} onClick={()=>go(i)}>
+          <span>{!forward&&<ArrowLeft aria-hidden="true"/>}{forward?'下一站':'上一站'} · {km(Math.abs(acc[at]-acc[i]))}{forward&&<ArrowRight aria-hidden="true"/>}</span>
+          <strong>{names[n.brand]} · {nearbyName(n)}</strong>
+          <small dir="auto">{item(n)}</small>
+        </button>;
+      })}
+    </div>
+    {correction&&<div className="sf-note">
+      <b>复核版 · {{add:'新增点位',move:'校正位置',edit:'修订信息'}[correction.action]}</b>
+      <p>{correction.reason}</p>
+      <button onClick={showCase}>查看复核手记<ChevronRight aria-hidden="true"/></button>
+      <div className="rv-links">{evidenceLinks(correction,correction.basis).map(({href,title})=>
+        <a key={href} href={href} target="_blank" rel="noreferrer">{title}<ArrowUpRight aria-hidden="true"/></a>)}</div>
+    </div>}
+    {fresh&&<p className="fine">{fresh.evidence.replace(/。$/,'')}。<a href={fresh.url} target="_blank" rel="noreferrer">{fresh.basis} ↗</a></p>}
+    {link&&<p className="fine sf-local"><a target="_blank" rel="noreferrer" href={link[1]}>{link[0]==='brand'?'查看当地品牌资料':'查询当地门店'} ↗</a>　{link[2]}</p>}
+    <Collapsible.Root className="sf-record">
+      <Collapsible.Trigger><FileText aria-hidden="true"/>坐标与数据来源<ChevronDown aria-hidden="true"/></Collapsible.Trigger>
+      <Collapsible.Panel>
+        <dl>
+          <dt>纬度，经度</dt><dd>{s.lat.toFixed(6)}, {s.lon.toFixed(6)}</dd>
+          {s.nearby&&<><dt>参考地名</dt><dd>距 {s.nearby[0]} 的地图标记约 {fmt(s.nearby[2],1)} 公里</dd></>}
+          <dt>门店 ID</dt><dd>{s.id}</dd>
+          {s.ref&&<><dt>来源编号</dt><dd>{s.ref}</dd></>}
+          <dt>数据来源</dt><dd>{s.source.split('|').map(k=>sources[k]||k).join(' · ')}</dd>
+          {s.flags&&<><dt>核对提示</dt><dd>{s.flags.split('|').map(flagLabel).join(' · ')}</dd></>}
+        </dl>
+      </Collapsible.Panel>
+    </Collapsible.Root>
+  </article>;
+}

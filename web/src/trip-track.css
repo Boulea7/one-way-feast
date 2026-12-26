@@ -1,0 +1,58 @@
+.odometer{container:trip-track / inline-size}
+
+/* Collapse the total before removing the qualifier. */
+.reading .track-current{display:none}
+@container trip-track (max-width:248px){
+  .reading .track-total{display:none}
+  .reading .track-current{display:inline}
+}
+@container trip-track (max-width:188px){
+  .reading .track-prefix{display:none}
+  .odometer .reading{font-size:clamp(10.5px,7.4cqi,11.5px);gap:3px;letter-spacing:-.02em}
+}
+@media(max-width:820px){
+  .odometer .reading{font-size:clamp(10.5px,7.4cqi,11.5px)}
+  .odometer .terrain{margin-inline:5px}
+}
+
+.odometer .ticks{gap:1px}
+.odometer .terrain:focus-within{outline:none}
+.odometer .terrain:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+.odometer .terrain input{
+  appearance:none;
+  background:none;
+  padding:0;
+  border:none;
+  touch-action:pan-y pinch-zoom;
+}
+/* A native thumb normally shortens the usable rail by its width. The visible
+   playhead is separate, so the input and the hover calculation can share 0–100%. */
+.odometer input::-webkit-slider-thumb{appearance:none;width:0;height:44px}
+.odometer input::-moz-range-thumb{width:0;height:44px;border:none}
+.odometer .hair,.track-guide{pointer-events:none}
+.odometer .hair::before{
+  background:var(--mcd);
+  box-shadow:0 0 0 1.5px var(--ink),0 0 0 3px var(--raised);
+}
+.odometer .hair[data-place=kfc]::before{background:var(--kfc);border-radius:1.5px}
+.track-guide{
+  position:absolute;top:0;bottom:-1px;
+  border-left:1px dashed var(--ink);
+  opacity:.72;
+}
+
+.hint-bubble.track-tip{
+  padding:8px 12px;
+  max-width:min(260px,80vw);
+  text-wrap:nowrap;
+  pointer-events:none;
+}
+.track-tip .track-station{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:450;font-variant-numeric:tabular-nums;
+}
+.track-tip strong{
+  display:block;
+  margin-top:2px;font-size:14px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}

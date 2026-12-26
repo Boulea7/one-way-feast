@@ -1,0 +1,6 @@
+store,decision,source_id,version,building,old_building,fsq_id,unit,second_url,basis,note
+95,hold,way/520728661,5,way/520728661,way/99149401,6693647af21fc857db2cbb45,Kowloon Park,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_OtherFood_TC.XML,九龙公园拱廊 2261188477 与中央小食亭 3261198194,旧点在体育馆内。公园另有中央小食亭的冰冻甜点牌照，无法判定 OSM 建筑与哪张牌照对应。暂不移动或增站。
+145,move,node/5431401719,7,way/1356276114,way/1356276118,,,https://www.openstreetmap.org/node/5431401719,官网 145 与 OSM 节点均指二号公众看台地下,旧点落在二号会员看台。节点在大看台内并标注二号公众看台地下，入场和营业时间可能受限。
+198,move,node/4860217304,5,way/197733645,,4bee93863686c9b6e7a3246e,319,https://www.fehd.gov.hk/tc_chi/licensing/license/text/LP_Restaurants_TC.XML,官网 198 与食环署 2252260456,旧点在何文田广场外。取广场内麦当劳节点，同组 Foursquare 记录列佛光街 80 号广场 319 铺。
+275,move,node/4862257565,9,way/26379409,,4b89275af964a520b21f32e3,G40-42,https://www.olympiancity.com.hk/en/Shop/156,官网 275、奥海城商户页与食环署 2262808035,旧点在奥海城二期外。商场名录、OSM 节点和同组 Foursquare 均指地下 G40 至 G42。
+303,move,node/2668679573,7,way/182967005,,53c3a336498e03a1e165b15c,B001,https://www.openstreetmap.org/relation/12268635,官网 303 与食环署 2252804331,旧点在晴朗商场 B 区外。麦当劳节点落在 B 区内，同组 Foursquare 地址列地下 B001 铺。

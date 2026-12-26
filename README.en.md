@@ -14,17 +14,17 @@ We also solved a geometric version. Each stop ID must occur exactly once. A leg 
 
 ## Choose a journey
 
-Click a title to explore the updated globe. Each leg uses the destination's symbol. McDonald's gets a solid gold line and circles, KFC a dashed red line and squares. Use the `record/` folder in each download for the expanded routes. The 84-second film, the three tracking shots and the PDF retain the original December 19 snapshot. The map packages contain the ordered stops, coordinates, cumulative distances, source information, an overview and chapters of up to 500 stops each.
+Click a title to explore the updated globe. Each leg uses the destination's symbol. McDonald's gets a solid gold line and circles, KFC a dashed red line and squares. Use the `revised/` folder in each download for the reviewed routes. The 84-second film, the three tracking shots and the PDF retain the original December 19 snapshot. The map packages contain the ordered stops, coordinates, cumulative distances, source information, an overview and chapters of up to 500 stops each.
 
-| Expanded routes, 26 Dec 2026 | Stops | Distance | At most this far above the optimum | CSV + KMZ |
+| Reviewed routes | Stops | Distance | At most this far above the optimum | CSV + KMZ |
 |---|---:|---:|---:|---|
-| [KFC](https://boulea7.github.io/one-way-feast/?edition=record&route=kfc) | 24,375 | 486,832.77 km | 0.83% | [Download](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-kfc.zip) |
-| [McDonald’s](https://boulea7.github.io/one-way-feast/?edition=record&route=mcd) | 41,828 | 544,446.18 km | 0.96% | [Download](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-mcd.zip) |
-| [Both](https://boulea7.github.io/one-way-feast/?edition=record&route=both) | 66,203 | 662,550.64 km | 0.82% | [Download](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-both.zip) |
+| [KFC](https://boulea7.github.io/one-way-feast/?edition=revised&route=kfc) | 24,548 | 490,082.51 km | 0.87% | [Download](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-kfc.zip) |
+| [McDonald’s](https://boulea7.github.io/one-way-feast/?edition=revised&route=mcd) | 41,867 | 545,771.68 km | 0.96% | [Download](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-mcd.zip) |
+| [Both](https://boulea7.github.io/one-way-feast/?edition=revised&route=both) | 66,415 | 664,393.39 km | 0.92% | [Download](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-both.zip) |
 
-The joint route is 368,728 km shorter than our two single-brand journeys combined. Its longest leg, between Hawaiʻi and Tahiti, is about 4,160 km. Visiting three stops a day would take roughly 60.4 years. If we could solve all three exactly, combining the journeys would save between 35.18% and 36.28%.
+The combined route saves **371,461 km** (35.86%) and switches chains 29,975 times. Its [longest leg](https://boulea7.github.io/one-way-feast/?edition=revised&view=leg) connects Hawaiʻi to Tahiti, about 4,160 km. Three stops a day would take 60.6 years with no travel time. If all three journeys were optimized exactly, combining them would save [35.27% to 36.45%](data/revised/bounds.json).
 
-The [optimizer](solver/path/TRANSFER.md) supplies feasible routes. [Separate lower bounds](solver/bound/REGIONS.md) cover all pairs of stops, so the worst-case excess is bounded by `route length / lower bound − 1`. We round this percentage up. Global optimality remains open. Our geometric checks found no repeated IDs or undirected edges, no interior crossings and no positive-length overlaps. Two consecutive IDs in the joint route share a coordinate. In [Iceland](https://boulea7.github.io/one-way-feast/?view=game), eight KFC stops are small enough to [enumerate all 40,320 orders](report/iceland.md).
+The [optimizer](solver/refine_path/) supplies feasible routes. [Separate lower bounds](solver/refine_bound/) cover all pairs of stops, so the worst-case excess is bounded by `route length / lower bound − 1`. We round this percentage up. Global optimality remains open. Our geometric checks found no repeated IDs or undirected edges, no interior crossings and no positive-length overlaps. [Two counters](https://boulea7.github.io/one-way-feast/?edition=revised&view=stop&stop=k-cbf7063415c64) in the same Polish mall share a coordinate. Click the stop number above the timeline on the combined route, enter `30477`, and advance once. The brand changes while the odometer stays still. These checks apply to the three presets. The map can also estimate a route from a custom start. In [Iceland](https://boulea7.github.io/one-way-feast/?view=game), eight KFC stops are small enough to [enumerate all 40,320 orders](report/iceland.md).
 
 ## Coverage matters
 
@@ -33,7 +33,9 @@ We combined 265,246 geolocated candidate records from Overture, Foursquare, All 
 The [26 December supplement](data/updates/) adds 35 independently reviewed points from Brazil, South Korea, the UK and Japan. Each map package contains a complete `supplement/` edition. The [joint update](https://boulea7.github.io/one-way-feast/?edition=plus) has 65,878 stops and covers 665,857.85 km. We certify the unique shortest insertions under the condition that all original stops keep their relative order. [Move a point in a Brazilian mall](https://boulea7.github.io/one-way-feast/?view=rio) to see how a 60 metre change can alter the result.
 
 
-The [expanded dataset](data/records/) adds 325 more points. The four editions can be [compared directly](https://boulea7.github.io/one-way-feast/?view=editions). Mainland China has 6,189 reference points against a quarterly total of 22,702 units. Compare those points with the [separate coarse directory](https://boulea7.github.io/one-way-feast/?view=directory). Try [skipping four disputed locations](https://boulea7.github.io/one-way-feast/?view=questions), where a mislabeled restaurant or a distant coordinate can change the result.
+The [expanded dataset](data/records/) adds 325 more points. The five editions can be [compared directly](https://boulea7.github.io/one-way-feast/?view=editions). In that edition mainland China has 6,189 reference points against a quarterly total of 22,702 units. Compare those points with the [separate coarse directory](https://boulea7.github.io/one-way-feast/?view=directory). Try [skipping four disputed locations](https://boulea7.github.io/one-way-feast/?view=questions), where a mislabeled restaurant or a distant coordinate can change the result.
+
+The [reviewed register](data/revised/) adds 271 IDs, removes 59, moves 80 and edits 11. [Read the 421 notes](https://boulea7.github.io/one-way-feast/?view=review) or [download the database](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-data.zip). The register lists 66,415 IDs, including 6,251 in mainland China. This is 15,560 fewer records worldwide than the disclosed restaurant count. A count difference cannot tell us exactly which outlets are missing.
 
 ## The Switches
 
@@ -61,7 +63,7 @@ The [Iceland street experiment](solver/iceland/) allows one-way streets and mode
 
 In São José do Rio Preto, adding one KFC takes the KFC tour 161.68 km out of its way. The combined tour already stops at a McDonald’s in the same mall. The same KFC adds just 8.62 metres. These are increases in spherical distance with the original stops in order. Walking distances inside the mall are unknown.
 
-Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all eight films](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-offline.zip).
+Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all eight films](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-offline.zip).
 
 ## Reproduce the work
 

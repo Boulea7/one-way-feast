@@ -1,39 +1,54 @@
-import {useRef, useState} from 'react';
-import {ArrowDownToLine, Download, ZoomIn, ZoomOut} from 'lucide-react';
-import {type Route, REPO, names} from './data';
+import {useRef, useState, type MouseEvent} from 'react';
+import {BookOpen, Download, Files, MapPinned, ZoomIn, ZoomOut} from 'lucide-react';
+import {type Data, type Route, REPO, fmt, names} from './data';
+import {RoutePicker} from './RoutePicker';
 
-const modes:Route[]=['kfc','mcd','both'];
 const assets=REPO+'/releases/latest/download/';
 
-export function Plates({which}:{which:Route}){
+export function Plates({data,which}:{data:Data;which:Route}){
   const [plate,pick]=useState(which);
+  const {stops,distance_km}=data.editions.stats.film.routes[plate];
   const [zoom,setZoom]=useState(false);
   const area=useRef<HTMLDivElement>(null);
-  function change(){
-    if(!zoom && area.current){
+  function change(event?:MouseEvent<HTMLButtonElement>){
+    if(!zoom&&area.current){
       const view=area.current;
+      // The poster is contained inside a shorter viewport on landscape screens.
+      const img=view.querySelector('img')!;
+      const rect=img.getBoundingClientRect();
+      const ratio=img.naturalWidth/img.naturalHeight;
+      const width=Math.min(rect.width,rect.height*ratio);
+      const height=Math.min(rect.height,rect.width/ratio);
+      const x=event?.detail&&width?(event.clientX-rect.left-rect.width/2)/width+.5:.5;
+      const y=event?.detail&&height?(event.clientY-rect.top-rect.height/2)/height+.5:.5;
       requestAnimationFrame(()=>{
-        view.scrollTop=(view.scrollHeight-view.clientHeight)/2;
-        view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;
+        view.scrollTop=y*view.scrollHeight-view.clientHeight/2;
+        view.scrollLeft=x*view.scrollWidth-view.clientWidth/2;
       });
     }
     setZoom(!zoom);
   }
   return <>
-    <div className="plate-tabs">
-      {modes.map(b=><button key={b} data-brand={b} aria-pressed={b===plate} onClick={()=>{pick(b);setZoom(false)}}>{names[b]}</button>)}
-      <button onClick={change}>{zoom?<ZoomOut/>:<ZoomIn/>}{zoom?'全图':'放大'}</button>
+    <div className="plate-tools">
+      <RoutePicker which={plate} label="选择印刷地图" onChoose={b=>{pick(b);setZoom(false)}}/>
+      <button className="plate-zoom" onClick={()=>change()} aria-label={zoom?'查看全图':'放大地图'}>
+        {zoom?<ZoomOut/>:<ZoomIn/>}<span>{zoom?'全图':'放大'}</span>
+      </button>
     </div>
     <div ref={area} className={'print-area'+(zoom?' zoomed':'')}>
-      <button onClick={change} aria-label={zoom?'缩小印刷地图':'放大印刷地图'}>
+      <button onClick={change} aria-label={(zoom?'缩小':'放大')+names[plate]+'印刷地图'}>
         <img src={'./plates/'+plate+'.jpg'} alt={names[plate]+' · 世界门店路线图与局部放大'}/>
       </button>
     </div>
-    <div className="actions">
-      <a className="action" href={assets+'one-way-feast-atlas.pdf'}><ArrowDownToLine/>全本图册 · 12 页 PDF</a>
-      <a className="soft" href={assets+'feast-plates.zip'}><ArrowDownToLine/>三张印刷地图 · PDF + PNG</a>
-      <a className="soft" href={REPO+'/releases/download/v1.2.0/feast-'+plate+'.zip'}><Download/>{names[plate]} · CSV + KMZ</a>
+    <div className="plate-caption" aria-live="polite">
+      <b>影片版 · {fmt(stops)} 站 · {fmt(distance_km)} 公里</b>
+      <span>{zoom?'滚动查看细节，点击还原':'点击地图放大局部'}</span>
     </div>
-    <p className="fine">海报和地球仪文件使用预先求得的访问顺序。自选起点后，点播放器上的“导出”即可下载自定义行程。地图为等面积投影，球面路径仅用于比较距离。</p>
+    <div className="plate-files">
+      <a href={assets+'one-way-feast-atlas.pdf'}><BookOpen/><span>全本图册<small>12 页 PDF</small></span><Download/></a>
+      <a href={assets+'feast-plates.zip'}><Files/><span>三张印刷地图<small>PDF + PNG</small></span><Download/></a>
+      <a href={REPO+'/releases/download/v1.4.0/feast-'+plate+'.zip'}><MapPinned/><span>{names[plate]}<small>五版 CSV + KMZ</small></span><Download/></a>
+    </div>
+    <p className="fine">图册与海报采用等面积投影。自选起点后，可在首页播放器导出重排后的行程。</p>
   </>
 }

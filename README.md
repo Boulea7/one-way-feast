@@ -16,15 +16,15 @@
 
 地球上按下一家店的品牌给路线着色。麦当劳是金黄实线和圆点，肯德基是红色虚线和方点。点「起点」查看第一站。也可以搜索地址，选一家店重新出发。
 
-下表是 **12 月 26 日扩展版**。点路线在地球上逐站查看，下载后从 `record/` 打开逐站表和 Google Earth 地图。每包保留四份站序。[切换四版](https://boulea7.github.io/one-way-feast/?view=editions) · [下载说明](report/exports.md)
+下表为 **[复核版](data/revised/)**。点路线可逐站查看，下载后从 `revised/` 打开逐站表和 Google Earth 地图。[比较五个版本](https://boulea7.github.io/one-way-feast/?view=editions) · [下载说明](report/exports.md)
 
 | 路线 | 起点 → 终点 | 站数 | 里程 | 至多比最短路长 | 行程包 |
 |---|---|---:|---:|---:|---|
-| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=record&route=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,375 | 486,832.77 km | 0.83% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-kfc.zip) |
-| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=record&route=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Beau Vallon 附近 | 41,828 | 544,446.18 km | 0.96% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-mcd.zip) |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=record&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 66,203 | 662,550.64 km | 0.82% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-both.zip) |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=revised&route=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,548 | 490,082.51 km | 0.87% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-kfc.zip) |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=revised&route=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Beau Vallon 附近 | 41,867 | 545,771.68 km | 0.96% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-mcd.zip) |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=revised&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 66,415 | 664,393.39 km | 0.92% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-both.zip) |
 
-联合路线比两趟单品牌行程加起来短 **368,728 公里**。其中最长的一段，夏威夷到塔希提，约 4,160 公里。若每天只去三家，走完要 **60.4 年**。假如三条都能找到绝对最短路线，合并两趟的节省比例可以限定在 **35.18% 至 36.28%**。[距离与证书](data/records/)
+联合路线比两趟分开吃少走 **371,461 公里**，缩短 35.86%。途中换了 29,975 次品牌。[最长一跳](https://boulea7.github.io/one-way-feast/?edition=revised&view=leg)从夏威夷到塔希提岛，约 4,160 公里。即使赶路不占时间，每天吃三家，也要 **60.6 年**。若三条路线都能求到理论最短，合走可节省 **35.27% 到 36.45%**。[距离与证明](data/revised/bounds.json)
 
 84 秒正片、三条长镜头、下方印刷地图和图册记录的是 12 月 19 日影片版，共 65,843 个点。[原起终点核对](report/endpoints.md) · [原版里程拆解](report/journey.md)
 
@@ -32,6 +32,7 @@
 
 ### 可以自己试的几个问题
 
+- **两站之间能是零米吗？** [第 30,477 站](https://boulea7.github.io/one-way-feast/?edition=revised&view=stop&stop=k-cbf7063415c64)和[下一站](https://boulea7.github.io/one-way-feast/?edition=revised&view=stop&stop=m-ab687618473bc)是波兰同一商场里的两家店。在「两家一起」复核版点进度条上方的站号，输入 `30477`，前进一步。里程表没动，因为地图坐标一样，实际去两个柜台仍要走路。
 - **从我家旁边那家出发呢？** 在[地球](https://boulea7.github.io/one-way-feast/)上按 `/` 搜城市、地址、编号或 `#站号`，点「从这家出发」。网页会重排行程并更新里程，可直接导出。自选起点的结果没有最短保证。
 - **能不能只换一次品牌？** [拖动换店次数](https://boulea7.github.io/one-way-feast/?view=changes)，看少换品牌的代价。要走得和影片的联合路线一样短，至少要换 12,742 次。[证明](solver/switch/)
 - **最短到底能不能证明？** [冰岛八站挑战](https://boulea7.github.io/one-way-feast/?view=game)可以亲手连线。八家肯德基只有 40,320 种排列，全部算完最短是 94.23 公里。[穷举记录](report/iceland.md)
@@ -40,19 +41,21 @@
 
 ## 还有多少店没有上图？
 
-截至 2026 年 9 月 30 日，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm)披露 46,554 家，[百胜集团](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm)披露肯德基 35,421 家，合计 **81,975 家**。影片快照从 Overture、Foursquare、All The Places 和 OpenStreetMap 的 265,246 条带坐标候选中归并筛出 **65,843 个门店编号**，分布于 164 个国家和地区。两数相除得到 80.32%，不能解释为逐店覆盖率。漏店、重记、迁址、非独立柜台和数据日期都会影响比较。
+截至 2026 年 9 月 30 日，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm)披露 46,554 家，[百胜集团](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm)披露肯德基 35,421 家，合计 **81,975 家**。地图复核版收录 66,415 个编号，比披露总数少 15,560。早期影片快照从 Overture、Foursquare、All The Places 和 OpenStreetMap 的 265,246 条带坐标候选中归并筛出 **65,843 个门店编号**，分布于 164 个国家和地区。复核版的编号数相当于两家披露合计的 81.02%，仅凭总数无法算出逐店覆盖率。漏店、重记、迁址、非独立柜台和数据日期都会影响比较。
 
-中国内地缺口最明显。同期两家品牌共披露 22,702 家，影片里有 6,043 个点。我们复查了[麦当劳官网 314 个地区的 8,620 条公示](https://boulea7.github.io/one-way-feast/?view=notices)，并整理肯德基的[重点补查区域](sources/regional/blindspots.md)。无法可靠定位的记录单独保留。[249 组市场对照](data/markets.csv) · [覆盖与误差](report/coverage.md) · [追溯任一站](data/)
+中国内地缺口最明显。同期两家品牌共披露 [22,702 家](sources/brand/mainland.csv)，复核版有 6,251 个点。我们复查了[麦当劳官网 314 个地区的 8,620 条公示](https://boulea7.github.io/one-way-feast/?view=notices)，并整理肯德基的[重点补查区域](sources/regional/blindspots.md)。无法可靠定位的记录单独保留。[249 组市场对照](data/markets.csv) · [覆盖与误差](report/coverage.md) · [追溯任一站](data/)
 
 **12 月 26 日补站版**在巴西、韩国、英国和日本补入 35 个有独立佐证的参考点。[只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=plus&route=kfc) 24,159 站、486,775.23 公里。[只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=plus&route=mcd) 41,719 站、547,125.26 公里。[联合路线](https://boulea7.github.io/one-way-feast/?edition=plus) 65,878 站、665,857.85 公里。保留旧站相对顺序时，三套[新增站的插入方法](solver/insert/)都已证明唯一最短。[逐店证据与试加一站](https://boulea7.github.io/one-way-feast/?view=updates)
 
-**扩展版**再补入 325 个编号，其中 26 个取建筑轮廓的中心。内地现有 6,189 个点，仍有很大缺口。[单独查询内地粗定位目录](https://boulea7.github.io/one-way-feast/?view=directory) · [查看坐标证据](data/records/review.csv) · [复核删点和漏点](report/coverage.md)
+**扩展版**再补入 325 个编号，其中 26 个取建筑轮廓的中心。这一版在内地有 6,189 个点，仍有很大缺口。[单独查询内地粗定位目录](https://boulea7.github.io/one-way-feast/?view=directory) · [查看坐标证据](data/records/review.csv) · [复核删点和漏点](report/coverage.md)
+
+**复核版**在扩展版上新增 271 个编号、移出 59 个，另有 80 个位置校正和 11 个资料更新。[421 条复核手记](https://boulea7.github.io/one-way-feast/?view=review)可按品牌和地区筛选，查看变动前后的站次、坐标与来源。
 
 ## 怎么判断还能短多少？
 
-半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[多起点搜索和局部精确重排](solver/path/TRANSFER.md)找出可行上界 `U`，另用[完整图下界、梳状割和分区证明](solver/bound/REGIONS.md)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。三条全球路线都还没有证明绝对最短。
+半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[逐站插入与重排](solver/revised_path/)和[局部重排](solver/refine_path/)找出可行上界 `U`，另用[全图下界证书](solver/refine_bound/)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。三条全球路线都还没有证明绝对最短。
 
-[独立核验](solver/path/audit_relay.py)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
+[独立核验](data/revised/audit.jsonl)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。上述检验针对三条预设路线。自选起点会快速重排，未经同样的几何核验。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
 
 ## 两处换线
 
@@ -94,11 +97,11 @@
 | 换线篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [五个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) |
 | 冰岛篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k.mp4) · [四个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-ice.zip) |
 | 桌上的地球 | [自包含 Blender 地球仪与三张 4K 封面](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip) · [建模过程与图钉](studio/dispatch/) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-data.zip) · [行程说明](report/exports.md) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 
-只想离线使用时，解压离线包或直接打开 `docs/index.html`。浏览器若限制本地脚本，用 `python3 web/preview.py` 启动本机预览。复核发布数字需要 Python 3.13、支持 C++17 的 GCC 或 Clang、Node.js 和 npm。以下命令在仓库根目录执行。
+离线包解压后打开 `index.html`，使用源码时打开 `docs/index.html`。若浏览器限制本地脚本，在离线包目录运行 `python3 preview.py`，或在仓库根目录运行 `python3 web/preview.py`。复核发布数字需要 Python 3.13、支持 C++17 的 GCC 或 Clang、Node.js 和 npm。以下命令在仓库根目录执行。
 
 ```sh
 python3 -m venv .venv

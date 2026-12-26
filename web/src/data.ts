@@ -20,11 +20,19 @@ export type Summary = {
   geometry:{overlap_pairs:number;crossing_pairs:number};
   top_legs:{km:number;seq:number;origin:string;destination:string}[];
 };
-export type Edition='film'|'plus'|'control'|'record';
-export const editionNames={film:'影片版',plus:'补站版',control:'同点重排',record:'扩展版'};
+export type Edition='film'|'plus'|'control'|'record'|'revised';
+export const editionNames={film:'影片版',plus:'补站版',control:'同点重排',record:'扩展版',revised:'复核版'};
 export type Additional=typeof import('../../data/updates/plan.json').extra[number]&{
   precision:'poi'|'building'; radius_m:string; review_id:string; directory:string;
 };
+export type EditKind='add'|'move'|'edit'|'omit';
+type Evidence={id:string; reason:string; url:string; second_url?:string; review_file:string};
+export type Correction=Evidence & {
+  action:Exclude<EditKind,'omit'>; brand:Brand; country:string; city:string; name:string; address:string;
+  lat:string; lon:string; source:string; source_id:string; precision:'poi'|'building'|'block';
+  basis:string; flags:string; radius_m:string; review_id:string;
+};
+export type Removal=Evidence & {action:Exclude<EditKind,'add'>; same_as:string};
 export type RouteStats=Summary & {
   first:string;last:string;brand_changes:number;additional_points:Record<string,number>;
   route_sha256:string;saved_km?:number;changed_links?:number;removed_links?:number;
@@ -33,23 +41,31 @@ export type Data = {
   editions:{
     stats:Record<Edition,{routes:Record<Route,RouteStats>;optimal_saving_pct:[string,string];saving_km:number;saving_pct:number}>;
     extra:Additional[];
-    plans:Record<'control'|'record',Record<Route,number[]>>;
+    plans:Record<'control'|'record'|'revised',Record<Route,number[]>>;
+    changes:Correction[];removed:Removal[];
   };
   directory:import('./china-directory').DirectoryRows;
   notices:[string,number,number,number,string][];
   links:Links; nodes:Stop[]; orders:Record<Route,number[]>; markets:Market[];
   summary:{snapshot:string; routes:Record<Route,Summary>};
   selection:{input:Record<string,number>; decisions:Record<string,number>; flags:Record<string,number>;review_clusters:number};
-  official:Record<Route,number>; unlocated:number;
+  official:Record<Route,number>; mainlandOfficial:number; mainlandByBrand:Record<Brand,number>; unlocated:number;
   ice:{nodes:string[]; order:string[]; distance_km:number; permutations:number; median_km:number;max_km:number};
 };
 export const REPO='https://github.com/Boulea7/one-way-feast';
 export const names={both:'两家一起',mcd:'麦当劳',kfc:'肯德基'};
 export const sources: Record<string,string>={atp:'All The Places',osm:'OpenStreetMap',overture:'Overture',fsq:'Foursquare',semas:'韩国 SEMAS',mlit:'日本国土交通省 · 街区',local:'自填坐标'};
 const places = new Intl.DisplayNames(['zh-Hans'],{type:'region'});
-export const countryName = (cc:string) => cc==='CN'?'中国大陆':places.of(cc)||cc;
+const labels:Record<string,string>={CN:'中国大陆',HK:'中国香港',MO:'中国澳门'};
+export const countryName = (cc:string) => labels[cc]||places.of(cc)||cc;
 export const fmt=(n:number,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-export const locationName=(p:Stop)=>[p.country,p.city||(p.nearby?p.nearby[0]+'附近':p.region)].filter(Boolean).join(' · ');
+export function locationName(p:Stop){
+  const detail=p.city||(p.nearby?p.nearby[0]+'附近':p.region);
+  if(!detail||detail===p.country)return p.country;
+  if(p.cc==='HK'&&/^(?:香港(?:特别行政区)?|hong kong)$/iu.test(detail))return p.country;
+  if(p.cc==='MO'&&/^(?:澳[门門](?:特别行政区)?|maca[ou])$/iu.test(detail))return p.country;
+  return p.country+' · '+detail;
+}
 export const radians = Math.PI/180;
 export function position(lat:number,lon:number):[number,number,number] {
   const a=lat*radians,b=lon*radians;
@@ -86,29 +102,6 @@ export function totals(list:Stop[]) {
   return acc;
 }
 
-// Visit all indices once. Keep either half of the original path, then reverse the other.
-// Check every possible second cut too, as it can avoid a long jump between the two ends.
-export function fromIndex(list:Stop[],start:number) {
-  const n=list.length;
-  if(start===0) return list;
-  if(start===n-1) return list.slice().reverse();
-  const d=(a:number,b:number)=>distance(list[a],list[b]);
-  let min=Infinity, cut=0, reverse=false;
-  // Endpoints are free. Try starting in either direction, then join the two remaining pieces.
-  for(const rev of [false,true]) {
-    const p=rev?n-1-start:start;
-    const at=(i:number)=>rev?n-1-i:i;
-    const km=(a:number,b:number)=>d(at(a),at(b));
-    for(let j=p;j<n;j++){
-      const delta=km(j,p-1)-km(p-1,p)+(j<n-1?km(0,j+1)-km(j,j+1):0);
-      if(delta < min){min=delta;cut=j;reverse=rev}
-    }
-  }
-  const a=reverse?list.slice().reverse():list;
-  const p=reverse?n-1-start:start;
-  return a.slice(p,cut+1).concat(a.slice(0,p).reverse(),a.slice(cut+1));
-}
-
 function cell(value:string|number) {
   let s=String(value);
   if(typeof value==='string' && /^[\s\uFEFF]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;
@@ -119,7 +112,7 @@ export function downloadRoute(seq:Stop[],acc:Float64Array,brand:Route,version?:E
   seq.forEach((s,i)=>text.push([i+1,s.id,s.brand,s.cc,s.city,s.address,s.name,s.lat,s.lon,
     (acc[i]-(acc[i-1]||0)).toFixed(6),acc[i].toFixed(6),s.source,s.flags].map(cell).join(',')));
   const trial=seq.some(s=>s.flags==='hypothetical'), update=seq.some(s=>s.id.startsWith('add-'));
-  const edition=trial?'-trial':version==='record'||version==='control'?'-'+version:update?'-plus':'';
+  const edition=trial?'-trial':version==='record'||version==='control'||version==='revised'?'-'+version:update?'-plus':'';
   const guide=[
     '单程食旅 · '+names[brand]+' · '+fmt(seq.length)+' 个门店点',
     '首站 '+seq[0].id+'，末站 '+seq[seq.length-1].id+'。请按 seq 列从小到大读取。',
@@ -128,7 +121,10 @@ export function downloadRoute(seq:Stop[],acc:Float64Array,brand:Route,version?:E
     ...(seq.some(s=>doubts.has(s.id))?['question 表示品牌或地址存疑，保留原站位用于复算。',...seq.filter(s=>doubts.has(s.id)).map(s=>s.id+' '+doubts.get(s.id)!.info),REPO+'/tree/main/sources/questions']:[]),
     ...(version?['底表版本为'+editionNames[version]+'。如改变了起点，实际顺序以本文件为准。']:[]),
     ...(update?['含补站。新增编号以 add- 开头，第一批资料见 '+REPO+'/tree/main/data/updates'] : []),
-    ...(edition==='-record'||edition==='-control'?['重排证据与编号见 '+REPO+'/tree/main/data/records',
+    ...(edition==='-revised'?['复核版变动和证据见 '+REPO+'/tree/main/data/revised',
+       'revised 表示本批更正或新增。poi 为餐厅参考点，building 为楼宇，block 为街区或服务区。',
+       '地点无法精确到入口，车站内的餐厅可能需要进站凭证。']:[]),
+    ...(edition==='-record'||edition==='-control'||edition==='-revised'?['重排证据与编号见 '+REPO+'/tree/main/data/records',
        'building 标记表示采用建筑参考点。点位不能代替入口或营业状态核验。']:[]),
     ...(trial?['含一个假设位置。trial- 为本地试算坐标，未经核验。请在分享文件前检查坐标。']:[]),
     '© OpenStreetMap contributors | ODbL 1.0 | Overture Maps | Foursquare | All The Places',

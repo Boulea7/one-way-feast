@@ -1,0 +1,11 @@
+id,decision,same_as,reason,url,second_url,branch_id,status,way_id,branch_m,peer_m
+k-9df0d42789cd5,hold,,官网标注暂时关闭。273 与 273/2 略有差别，坐标接近，保留复核。,https://www.kfc.kz/ru/stores,https://www.kfc.kz/ru/stores,75,temporary,,4,
+k-3537d1ed02091,omit,k-4a93d9a72a777,同为 Adem Mall 3/1。品牌门牌写 3，商场内两点暂按一站计，保留离品牌标记更近的多来源点。未排除第二柜台。,https://www.kfc.kz/ru/stores,https://almatnews.kz/places/kfc-restoran-bystrogo-pitaniya-v-tcz-adem/,81,listed,127625263,148,127.9
+k-2fb2787be61f9,hold,,官网标注暂时关闭。ЦУМ 62 楼内有匹配，保留，出发前应复核。,https://www.kfc.kz/ru/stores,https://www.openstreetmap.org/node/7670738840,87,temporary,112931261,29,
+k-5d508ca36e2e2,omit,k-b83531700c015,同一 Keruen Mall。两点均在商场内，保留多来源位置。三楼线索仍可查，未排除第二柜台。,https://www.kfc.kz/ru/stores,https://keruen.kz/fudkort/fastfud/kfc?language=ru,93,listed,108096984,78,118.4
+k-90f4917fd25e6,omit,,阿斯塔纳短码 5CG2+4W 与 98 号分店和已有三源点相符，与本点坐标相距约 2.05 公里。门牌与坐标矛盾，暂缓加入。,https://www.kfc.kz/ru/stores,https://www.openstreetmap.org/node/3301995161,98,listed,,2050,
+k-f3f2900ed036e,hold,,官网标注暂时关闭。7 号楼内的纯品牌节点与之较近，保留，出发前应复核。,https://www.kfc.kz/ru/stores,https://astanews.kz/mesta/fastfud-kfc-prospekt-respubliki-astana/,101,temporary,158630924,8,
+k-83357a1c2b7e9,hold,,混合品牌名与门牌冲突，未确认和 101 同店，保留原点，暂不套用临时关店标签。,https://www.kfc.kz/ru/stores,https://astanews.kz/mesta/fastfud-kfc-prospekt-respubliki-astana/,101,temporary,158630924,63,
+k-4df1abd7ba8a7,omit,k-c4ad6466ff3dc,两点均写 67/1A。保留肯德基独栋内标记，暂隔离落在另一幢主楼内的单来源点。未排除楼内第二柜台。,https://www.kfc.kz/ru/stores,https://batyrmall.kz/project/kfc/,113,listed,462075855,126,135.1
+k-68876364bc02d,omit,k-3b8a1e70c15a7,同为 Shymkent Plaza 3/1。商场列出三楼 323，保留楼内标记，暂隔离距楼面约 75 米的点。,https://www.kfc.kz/ru/stores,https://www.shymkentplaza.kz/boutique/kfc/,115,listed,466723281,131,159.9
+k-859269c096f41,hold,,官网 139 标注暂时关闭，候选点相距 63 米，门牌写法不同。关联存疑，保留复核。,https://www.kfc.kz/ru/stores,https://www.kfc.kz/ru/stores,139,temporary,,63,

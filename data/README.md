@@ -4,12 +4,29 @@
 
 | 版本 | 路线目录 | 肯德基 | 麦当劳 | 联合 | 所需点表 |
 |---|---|---:|---:|---:|---|
+| v1.4.0 复核版 | [revised/](revised/) | 24,548 | 41,867 | 66,415 | [完整点表](revised/stops.csv) |
 | v1.2.0 扩展版 | [records/](records/) | 24,375 | 41,828 | 66,203 | 底表 + 两批增补 |
 | 同站重排对照 | [records/control/](records/control/) | 24,159 | 41,719 | 65,878 | 底表 + 首批增补 |
 | 补站版 | [updates/](updates/) | 24,159 | 41,719 | 65,878 | 底表 + 首批增补 |
 | 影片版 | [routes/](routes/) | 24,126 | 41,717 | 65,843 | 底表 |
 
 每个目录的 `kfc.csv`、`mcd.csv`、`both.csv` 分别给出肯德基、麦当劳和联合行程。联合行程将两组点一起排序。每个编号代表一个推定门店或参考点，仍可能有漏收、误收、重复或迁址，无法保证今天营业或允许公众入内。
+**直接取最新路线。** [stops.csv](revised/stops.csv)已将联合行程和两条单品牌行程合在一张表。看联合行程按 `both_seq` 排序，单品牌行程先筛选 `brand` 再按 `single_seq` 排序。第一个路段的长度为零。
+
+```python
+import csv
+from pathlib import Path
+
+with Path("data/revised/stops.csv").open(encoding="utf-8-sig", newline="") as f:
+    rows = list(csv.DictReader(f))
+for brand in ("kfc", "mcd", "both"):
+    stops = rows if brand == "both" else [s for s in rows if s["brand"] == brand]
+    prefix = "both_" if brand == "both" else "single_"
+    plan = sorted(stops, key=lambda s: int(s[prefix + "seq"]))
+    print(brand, len(plan), plan[0]["id"], plan[-1]["id"], plan[-1][prefix + "total_km"])
+```
+
+### 对照旧版
 
 [底表](stores.csv)冻结于 2026 年 12 月 19 日。[首批增补](updates/extra.csv)含 35 站，[第二批增补](records/extra.csv)含 325 站。三表的列不同，请按列名读取。下例只用 Python 3 标准库，按访问顺序取出扩展版联合行程的坐标。
 

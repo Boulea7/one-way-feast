@@ -1,0 +1,155 @@
+/* Keep labels and leaders legible on both map surfaces. */
+.sphere {
+  touch-action:none;
+  --map:#fffefaf2;
+  --on-map:#20292e;
+  --leader:#334d58b5;
+  --tag-edge:#253d4a30;
+  --tag-shadow:0 2px 4px #263e4914,0 5px 12px #253b4514;
+  --marker:#273942;
+  --marker-inner:#fff;
+}
+.sphere[data-earth=night] {
+  --map:#11212ef2;
+  --on-map:#f4f7f8;
+  --leader:#d7e8f4a8;
+  --tag-edge:#ddf0fc37;
+  --tag-shadow:0 3px 9px #04111a40;
+  --marker:#fff;
+  --marker-inner:#1c2b36;
+}
+.sphere::before {
+  box-shadow:1.3cqw 3.55cqw 4.9cqw -2.8cqw #191e1d66,.22cqw .64cqw 1.8cqw -.78cqw #272b2842;
+}
+.sphere[data-earth=night]::before {
+  box-shadow:0 2.6cqw 5cqw -1.8cqw #040e1766;
+}
+.sphere .city-tag {
+  color:var(--on-map);
+  text-shadow:none;
+}
+.sphere .city-tag i {
+  width:7px;
+  height:7px;
+  background:var(--marker);
+  border:1.5px solid var(--marker-inner);
+  box-shadow:0 0 0 1px #14263354;
+  position:relative;
+  left:-3.5px;
+  margin-right:-3.5px;
+}
+.sphere .city-tag.left i {
+  left:3.5px;
+  margin-right:0;
+  margin-left:-3.5px;
+}
+.sphere .city-tag b {
+  background:var(--leader);
+  width:clamp(10px,2.3cqw,26px);
+}
+.sphere .city-tag.lower b {
+  width:18px;
+  transform-origin:left;
+  transform:skewY(45deg);
+}
+.sphere .city-tag.lower.left b {
+  transform-origin:right;
+  transform:skewY(-45deg);
+}
+.sphere .city-tag.lower span {transform:translateY(18px)}
+.sphere .city-tag span,
+.sphere .leg-arc span {
+  background:var(--map);
+  color:var(--on-map);
+  border:1px solid var(--tag-edge);
+  border-radius:5px;
+  box-shadow:var(--tag-shadow);
+  backdrop-filter:none;
+}
+.sphere .ruler {
+  font:500 11px/1.25 var(--mono);letter-spacing:-.015em;
+  padding:1px 4px 4px;border-radius:3px;
+  color:var(--on-map);background:color-mix(in srgb,var(--map) 82%,transparent);
+}
+.sphere .ruler::after{height:3px;margin-top:1px}
+.sphere .city-tag span {
+  font-weight:500;
+  border-radius:4px;
+  letter-spacing:.025em;
+  font-size:clamp(11px,1.67cqw,13px);
+  line-height:1.32;
+  padding:.29em .49em;
+}
+.sphere .city-tag:is(:hover,:focus-visible) span,
+.sphere .leg-arc button:is(:hover,:focus-visible) span {
+  border-color:var(--marker);
+  background:var(--marker-inner);
+  color:var(--marker);
+}
+.sphere .departure span {
+  border-radius:4px;
+  padding:.36em .64em;
+  font-weight:650;
+  box-shadow:0 1px 2px #1928391f,0 4px 12px #1928391f,inset 0 0 0 1px #48250019;
+}
+.sphere .departure::before {
+  width:2px;
+  left:calc(50% - 1px);
+  box-shadow:0 0 0 1px #42332133;
+}
+.sphere .departure.below span {top:calc(50% + 15px);bottom:auto}
+.sphere .departure.below::before {top:50%;bottom:auto}
+.sphere .departure i {
+  height:11px;
+  width:11px;
+  box-shadow:0 0 0 1px #27323c66,0 2px 5px #162c3b44;
+}
+.sphere .departure[data-place=kfc] i {
+  border-radius:2px;
+}
+.sphere .current-marker {
+  --flag:var(--mcd);
+  border:2px solid var(--marker);
+  background:var(--marker-inner);
+  box-shadow:0 0 0 3px #fffe,0 4px 10px #09182355;
+}
+.sphere .current-marker[data-place=kfc] {
+  --flag:var(--kfc);
+}
+.sphere .current-marker i {
+  height:13px;
+  width:13px;
+  background:var(--flag);
+  box-shadow:0 0 0 1px #45290620;
+}
+.sphere .current-marker[data-place=kfc] i {
+  border-radius:2px;
+}
+.sphere .leg-arc {
+  --arrival:var(--mcd);
+}
+.sphere .leg-arc:not(.ready) button {visibility:hidden}
+.sphere .leg-arc button span {
+  top:50%;
+  left:50%;
+  width:max-content;
+}
+.sphere .leg-arc[data-arrival=kfc] {
+  --arrival:#f42c43;
+}
+.sphere .leg-arc path:nth-child(2) {
+  stroke:var(--arrival);
+  filter:none;
+}
+.sphere .leg-arc button::before,
+.sphere .leg-arc button::after {
+  border-color:#fff;
+  box-shadow:0 1px 5px #17223088;
+}
+.sphere .leg-arc button::before {background:var(--marker)}
+.sphere .leg-arc button::after {background:var(--mcd)}
+.sphere .leg-arc button[data-place=kfc]::after {
+  background:var(--kfc);
+  border-radius:2px;
+}
+.sphere .leg-arc em {color:var(--on-map);opacity:.8}

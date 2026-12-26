@@ -1,9 +1,11 @@
 import {useState,useMemo,useRef,useLayoutEffect,useEffect} from 'react';
-import {ArrowUpRight,Check,ChevronRight,MapPinned,RotateCcw,Mountain,Layers2} from 'lucide-react';
+import {ArrowUpRight,ChevronRight,MapPinned,RotateCcw,Mountain,Layers2,LoaderCircle,Route as RouteIcon} from 'lucide-react';
 import {type Data,type Route,type Stop,type Edition,names,editionNames,doubts,fmt,REPO,countryName} from './data';
 import {routeFor} from './additions';
 import {relief,projectRelief} from './relief';
 import {cases,study,bypass,lens,loadMap,texturePaths,type Study} from './geography';
+import {RoutePicker,RouteSymbol} from './RoutePicker';
+import {HintButton} from './HintButton';
 import './questions.css';
 
 type Pack=Awaited<ReturnType<typeof loadMap>>;
@@ -19,7 +21,8 @@ const label=(p:Stop)=>doubts.get(p.id)?.city||(places[p.id]??(p.nearby?.[0]||p.c
 const editions:Edition[]=['record','control','plus','film'];
 const signpost=['上一站','待核点','下一站'];
 const stamp:Record<string,string>={'玉树':'YUSHU','达哈布':'DAHAB','山罗':'SƠN LA','青海':'QINGHAI'};
-const km=(d:number)=>d<1?fmt(d*1000)+' 米':fmt(d,2)+' 公里';
+const mileage=(d:number)=>d<1?[fmt(d*1000),'米']:[fmt(d,2),'公里'];
+const km=(d:number)=>mileage(d).join(' ');
 
 export function useAngle(value:number){
   const [show,set]=useState(0);
@@ -40,6 +43,13 @@ export function useAngle(value:number){
     return ()=>cancelAnimationFrame(raf);
   },[value]);
   return show;
+}
+
+function MapKey({area,skip}:{area:Study;skip:boolean}){
+  return <div className="land-key">
+    <span className={!skip?'on':''}>经过 {km(area.first+area.last)}</span>
+    <span className={skip?'on':''}>直连 {km(area.direct)}</span>
+  </div>;
 }
 
 function Landscape({area,skip,pack,open}:{area:Study;skip:boolean;pack:Pack;open:()=>void}){
@@ -94,32 +104,38 @@ function Landscape({area,skip,pack,open}:{area:Study;skip:boolean;pack:Pack;open
       </g>)}
     </svg>
     <span className="land-mark">{stamp[area.clue.city]} <span>/ {area.stops[1].lat.toFixed(2)}° N</span></span>
-    <div className="land-tilt">{gpu&&<button aria-pressed={depth} onClick={()=>toggle(x=>!x)}>
-      {depth?<Layers2/>:<Mountain/>}{depth?'俯视':'立体'}</button>}</div>
-    <button className="land-focus" style={{left:pins[1][0],top:pins[1][1]}}
+    <div className="land-tilt">{gpu&&<HintButton onClick={()=>toggle(x=>!x)}
+      hint={depth?'切换到俯视地图':'查看起伏放大的立体地形'}>
+      {depth?<Layers2/>:<Mountain/>}{depth?'俯视':'立体'}</HintButton>}</div>
+    <HintButton className="land-focus" style={{left:pins[1][0],top:pins[1][1]}}
+      hint={'查看'+area.clue.city+'的原始站点'}
       aria-label={`在地球上查看${area.clue.city}记录`} onClick={open}/>
-    <div className="land-key"><span className={!skip?'on':''}>经过 {km(area.first+area.last)}</span>
-      <span className={skip?'on':''}>直连 {km(area.direct)}</span>
-    </div>
+    <MapKey area={area} skip={skip}/>
   </div>;
 }
 
 function MapStudy({area,skip,open}:{area:Study;skip:boolean;open:()=>void}){
   const [photo,set]=useState<Pack|null>(null),[failed,error]=useState(false);
+  const [attempt,retry]=useState(0);
   const place=area.clue.key;
   useEffect(()=>{
     let valid=true;
     loadMap(place).then(p=>{if(valid)set(p)},()=>{if(valid)error(true)});
     return ()=>{valid=false};
-  },[place]);
+  },[place,attempt]);
   if(!photo)return <div className="land-view land-load">
-    {failed?'地形资料未载入，仍可核对站序和里程。':'正在展开地形…'}</div>;
+    <div className="land-status" role="status">
+      {failed?<><Mountain/>地形未载入，仍可试算里程</>:<><LoaderCircle/>正在载入{area.clue.city}地形…</>}
+    </div>
+    {failed&&<button onClick={()=>{error(false);retry(n=>n+1)}}><RotateCcw/>重试</button>}
+    <MapKey area={area} skip={skip}/>
+  </div>;
   return <Landscape area={area} skip={skip} pack={photo} open={open}/>;
 }
 
 type Props={data:Data;which:Route;version:Edition;initial:string;apply:(r:Route,v:Edition,i:number)=>void};
 export function Questions({data,which,version,initial,apply}:Props){
-  const [brand,choose]=useState<Route>(which),[v,select]=useState(version);
+  const [brand,choose]=useState<Route>(which),[v,select]=useState<Edition>(version==='revised'?'record':version);
   const [focus,show]=useState(initial),[gone,omit]=useState<string[]>([]);
   const seq=useMemo(()=>routeFor(data,brand,v),[data,brand,v]);
   const batch=useMemo(()=>study(seq),[seq]);
@@ -131,6 +147,7 @@ export function Questions({data,which,version,initial,apply}:Props){
     return study(rest).find(s=>s.clue.id===clue.id)!;
   },[clue.id,gone,seq]);
   const skip=gone.includes(clue.id);
+  const [amount,unit]=mileage(area.saved);
   const swap=(key:string)=>omit(g=>g.includes(key)?g.filter(id=>id!==key):[...g,key]);
   const total=data.editions.stats[v].routes[brand].distance_km;
   function change(b:Route){
@@ -139,13 +156,17 @@ export function Questions({data,which,version,initial,apply}:Props){
     if(b!=='both'&&!clue.id.startsWith(b[0]))show(cases.find(q=>q.id.startsWith(b[0]))!.id);
   }
   const open=()=>apply(brand,v,index);
-  return <section className="land-page">
+  return <section className="land-page" data-brand={brand}>
     <div className="land-controls">
-      <div className="land-radios" role="group" aria-label="选择要核查的路线">{(['both','kfc','mcd'] as Route[]).map(key=>
-        <button key={key} data-brand={key} aria-pressed={brand===key} onClick={()=>change(key)}>{names[key]}</button>)}</div>
-      <select value={v} aria-label="核查的站序" onChange={e=>select(e.target.value as Edition)}>
-        {editions.map(x=><option key={x} value={x}>{editionNames[x]}</option>)}
-      </select>
+      <RoutePicker which={brand} label="选择要核查的路线" onChoose={change}/>
+      <div className="land-version">
+        <label><span><span className="land-verb">当前</span>查看</span>
+          <select value={v} aria-label="查看旧版站序" onChange={e=>select(e.target.value as Edition)}>
+            {editions.map(x=><option key={x} value={x}>{editionNames[x]}</option>)}
+          </select>
+        </label>
+        <p className="fine land-note">复核版已移出这 {batch.length} 处</p>
+      </div>
     </div>
     <div className="land-picks" role="group" aria-label="选择待核地点">
       {batch.map(({clue:q},i)=>
@@ -154,30 +175,35 @@ export function Questions({data,which,version,initial,apply}:Props){
         </button>)}
     </div>
     <div className="land-main">
-      <div>
+      <div className="land-choice">
+        <div aria-live="polite" aria-atomic="true">
+          <span>{skip?'恢复':'跳过'}{clue.city}{skip?'会多走':'可少走'}</span>
+          <strong>{amount} <small>{unit}</small></strong>
+        </div>
+        <HintButton onClick={()=>swap(clue.id)} data-skipped={skip}
+          aria-label={skip?'恢复本站，'+clue.city:'试着跳过'+clue.city}
+          hint={skip?'将本站放回原来的站序':'直连前后两站，仅在此页试算'}>
+          {skip?<RotateCcw/>:<RouteIcon/>}{skip?'恢复本站':'试着跳过'}
+        </HintButton>
+      </div>
+      <div className="land-map">
         <MapStudy key={clue.key} area={area} skip={skip} open={open}/>
         <div className="land-neighbors">
-          {area.stops.map((p,i)=><button key={p.id} onClick={()=>apply(brand,v,seq.indexOf(p))}>
+          {area.stops.map((p,i)=><HintButton key={p.id} onClick={()=>apply(brand,v,seq.indexOf(p))}
+            hint={'切换到'+editionNames[v]+'，查看'+label(p)+'的原始站点'}>
             <small>{['A','?','B'][i]} · {signpost[i]}</small>
             <b>{label(p)}</b>
-          </button>)}
+          </HintButton>)}
         </div>
       </div>
       <div className="land-card">
-        <div className="land-id">{countryName(clue.cc)}　/　{names[area.stops[1].brand]}　/　#{fmt(index+1)}</div>
+        <div className="land-id"><RouteSymbol brand={area.stops[1].brand}/>{names[area.stops[1].brand]} · {countryName(clue.cc)} · #{fmt(index+1)}</div>
         <h3>{clue.tag}</h3>
         <p>{clue.info}</p>
         <div className="land-links">
           <a target="_blank" rel="noreferrer" href={clue.url}>{clue.url.includes('openstreetmap')?'原始标注':clue.osm?'开店报道':'澳门名单'}<ArrowUpRight/></a>
           {clue.osm&&!clue.url.includes('openstreetmap')&&<a target="_blank" rel="noreferrer" href={'https://www.openstreetmap.org/node/'+clue.osm+'/history'}>原始标注<ArrowUpRight/></a>}
-          <button onClick={open}><MapPinned/>到站查看</button>
-        </div>
-        <div className="land-choice">
-          <div>{skip?'恢复本站会多走':'略过本站可少走'}</div>
-          <strong>{km(area.saved)}</strong>
-          <button onClick={()=>swap(clue.id)} aria-pressed={skip}>
-            {skip?<Check/>:<ChevronRight/>}{skip?'已略过 · 点此恢复':'试着跳过'+clue.city}
-          </button>
+          <HintButton hint={'切换到'+editionNames[v]+'，查看第 '+fmt(index+1)+' 站'} onClick={open}><MapPinned/>到站查看</HintButton>
         </div>
       </div>
     </div>
@@ -187,7 +213,7 @@ export function Questions({data,which,version,initial,apply}:Props){
         <b>{result.n===seq.length?'尚未跳过任何站':'跳过 '+(seq.length-result.n)+' 站，共少走 '+km(total-result.km)}</b>
       </div>
       {result.n!==seq.length?<button onClick={()=>omit([])}><RotateCcw/>重置</button>:
-        <button onClick={()=>omit(batch.map(b=>b.clue.id))}>全部略过<ChevronRight/></button>}
+        <button onClick={()=>omit(batch.map(b=>b.clue.id))}>全部跳过<ChevronRight/></button>}
     </div>
     <p className="fine">试算只改动所选站点，保留其余站序。跳过相邻两站时会重新连接前后两端。这里使用各版原始起点，不改变地球上的行程。
       <a href={REPO+'/tree/main/sources/questions'} target="_blank" rel="noreferrer">核对记录</a> ·

@@ -53,9 +53,29 @@ def supplements(folder, stores):
             raise ValueError("Unexpected source URL")
         r.update({k:checks[r["id"]][k] for k in ("precision","radius_m","review_id","directory")})
     stats = json.loads((root/"summary.json").read_text())
+    reviewed = folder / "revised"
+    revision = csv_rows(reviewed / "extra.csv")
+    removals = csv_rows(reviewed / "remove.csv")
+    old = stores + first + extra
+    remove_ids = {r["id"] for r in removals}
+    if len(remove_ids) != len(removals) or not remove_ids <= {p["id"] for p in old}:
+        raise ValueError("Unknown or repeated removal")
+    for r in revision + removals:
+        links = r["url"].split("|")
+        if r.get("second_url"):
+            links.extend(r["second_url"].split("|"))
+        for link in links:
+            url = urlsplit(link)
+            if (url.scheme != "https" or not url.hostname or url.username is not None
+                    or any(c.isspace() for c in link)):
+                raise ValueError("Unexpected evidence URL")
+    # Keep the JS wire order in sync with additions.ts. Indices address
+    # contiguous retained rows first, then the normalized replacement ledger.
+    updated = [p for p in old if p["id"] not in remove_ids] + revision
+    stats["revised"] = json.loads((reviewed / "summary.json").read_text())
     plans = {}
-    for name, base in (("control",root/"control"),("record",root)):
-        items = stores + first + (extra if name=="record" else [])
+    for name, base, items in (("control", root/"control", stores + first),
+                              ("record", root, old), ("revised", reviewed, updated)):
         index = {r["id"]:i for i, r in enumerate(items)}
         if len(index)!=len(items):
             raise ValueError("Reused point ID")
@@ -69,7 +89,7 @@ def supplements(folder, stores):
             if set(order)!=expect or len(order)!=len(expect):
                 raise ValueError("Broken route")
             plans[name][key]=order
-    return dict(stats=stats, extra=extra, plans=plans)
+    return dict(stats=stats, extra=extra, plans=plans, changes=revision, removed=removals)
 
 
 def package(folder, dest):
@@ -100,9 +120,15 @@ def package(folder, dest):
     totals = {r["brand"]:int(r["stores"]) for r in csv_rows(ROOT/"sources/brand/global.csv")
               if r["as_of"]=="2026-09-30"}
     totals["both"] = totals["mcd"]+totals["kfc"]
+    mainland = csv_rows(ROOT/"sources/brand/mainland.csv")
+    if (sorted(r["brand"] for r in mainland)!=["kfc","mcd"] or
+            any(r["country"]!="CN" or r["as_of"]!="2026-09-30" for r in mainland)):
+        raise ValueError("Expected one mainland China Q3 count for each chain")
     data = dict(nodes=nodes,cities=cities,links=links,orders=routes,markets=markets,summary=summary,notices=disclosures(),directory=directory(),
                 editions=supplements(folder, stores),
                 selection=json.loads((folder/"selection.json").read_text()),official=totals,
+                mainlandOfficial=sum(int(r['stores']) for r in mainland),
+                mainlandByBrand={r["brand"]:int(r["stores"]) for r in mainland},
                 ice=json.loads((folder/"iceland.json").read_text()),unlocated=len(csv_rows(folder/"unlocated.csv")))
     blob = json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
     compressed = gzip.compress(blob,compresslevel=9,mtime=0)

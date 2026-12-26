@@ -1,0 +1,3 @@
+decision,review_id,brand,lat,lon,country,city,address,name,url,note,source,source_id,basis,precision,secondary_url
+edit,m-2e653d0214ad0,mcd,59.5662590,9.2212860,NO,Notodden,Tuvenbøygen 2,McDonald's · Notodden,https://www.mcdonalds.com/content/dam/sites/no/nfl/documents/Tider%20ansiktsmaling%2024-26.%20okt.25.pdf#page=2,原点与另两源的 Notodden 记录相隔不足 70 米。品牌名单核对门牌，替换误配到 Eidsvåg 的文字，旧参考号仅留在原表。,atp,atp:N9ZhjLWSq1YFjI4lRb9-UcIL9rM=,品牌活动表与同组原始记录,poi,
+propose,k-59e4dcb759da5,kfc,-3.0307653,-59.9779170,BR,Manaus,Av. Noel Nutels 1762 · Sumaúma Park Shopping,KFC · Sumaúma Park Shopping,https://linktr.ee/kfc_redesaudavel,当地订餐页列出商场名，商场和企业登记的 1762 号与原始记录一致。位置在同名商场范围内，未区分同址相邻铺号。,fsq,67ad4eadd34789290ea9029c,餐厅原点与商场范围、企业登记、当地订餐页,poi,https://cnpj.biz/70494990000147

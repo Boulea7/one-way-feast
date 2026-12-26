@@ -1,0 +1,12 @@
+id,decision,same_as,reason,url,listing,osm_node
+k-08c9403871846,retain,,官网列 MaviBahçe。旧坐标在该商场范围内，旧门牌及楼层不沿用作导航依据。,https://www.openstreetmap.org/relation/5960237,48,14380867798
+k-0bf3d1dac15a5,omit,,Esenler Atışalanı 16 同址目录标为不再经营。百胜批量关店后未在重开名录找到对应店，暂隔离。,https://yandex.com.tr/maps/org/kfc/62438248150/,,14105825979
+k-299861bdaf0ea,retain,,官网列 Agora。旧坐标在该商场内，OSM 本地调查也指向一层。旧路号与官网有异。,https://www.openstreetmap.org/changeset/186243118,44,13472940863
+k-32f45fc147365,omit,,Konak Pier 旧址被标为暂时关闭。百胜批量关店后未在重开名录找到对应店，暂隔离。,https://wanderlog.com/tr/place/details/3733517/kfc,,12809974901
+k-414cb046ccc51,omit,,无门牌旧点在 Tema World 商业区内。旧运营商曾宣布在此开店，批量关店后未找到该店重开的可靠证据，暂隔离。,https://tr.linkedin.com/posts/isgida_kfc-markam%C4%B1z%C4%B1n-yeni-restoran%C4%B1-tema-world-activity-7271112289234108416-7c6r,,14061510565
+k-4f8ab2f4e2a8e,omit,,Bülent Angın 139/B 在批量关店前已有记录，2026 年地图编辑沿用旧时段。重开名录仅列同区另一地址 Turgut Özal 159/A，暂隔离旧点。,https://www.openstreetmap.org/node/12340803904/history,,12340803904
+k-6d4bb39dee5da,retain,,Tuzla Evora 的道路和 7R 与官网一致，首批重开公告也列此店。,https://www.kfcturkiye.com/restoranlar,26,13763465901
+k-74e35ca8a9ad0,retain,,Torium 商场所在的 68. Sokak 50 与官网一致。,https://www.kfcturkiye.com/restoranlar,17,14304686259
+k-99bb6c28c1eb0,hold,,Katip Celebi 官网写 8788/11 巷 14D 和 14E，旧点写 8788 街 56。相近但未证明同址，待核且不另加。,https://www.kfcturkiye.com/restoranlar,46,12353643622
+k-d47f5aae1fba5,omit,,Kadıköy Yenitepe 一期同址目录标为不再经营。百胜批量关店后未在重开名录找到对应店，暂隔离。,https://yandex.com.tr/maps/org/kfc/153731169426/,,14001065231
+k-e3cd402c62cbf,retain,,官网与旧表均指向 Avcılar 大学区 Firuzköy 大道 22 号，铺号 3H 与 3K 不同，只认楼栋。,https://www.kfcturkiye.com/restoranlar,2,14301247123

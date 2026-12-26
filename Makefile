@@ -5,7 +5,7 @@ export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 export VECLIB_MAXIMUM_THREADS = 1
 
-.PHONY: verify test check records rebuild-data trips web web-check preview pack
+.PHONY: verify test check records reviewed rebuild-data trips web web-check preview pack
 verify:
 	$(PYTHON) tools/verify.py
 	$(PYTHON) tools/audit.py --savings
@@ -56,7 +56,20 @@ records:
 	$(PYTHON) solver/path/audit_relay.py --extra data/updates/extra.csv --seed-folder data/updates --folder data/records/control
 	$(PYTHON) solver/path/audit_relay.py --extra data/updates/extra.csv --extra data/records/extra.csv --seed-folder data/updates --folder data/records
 
-check: verify test web-check records
+reviewed:
+	@for f in cnextra cnrail eurasia harbour highway hkcoords hkmcd indiak jpfood krfood pkextra second trfood wdbrand westafrica; do \
+		echo "sources/field/$$f"; $(PYTHON) sources/field/$$f/audit.py || exit 1; done
+	$(PYTHON) sources/field/eurasia/check_legacy.py
+	$(PYTHON) sources/field/krfood/check_matches.py
+	$(PYTHON) sources/field/trfood/check_previous.py
+	$(PYTHON) tools/revised_points.py --check
+	$(PYTHON) tools/revised_summary.py
+	$(PYTHON) solver/revised_path/run.py --changes data/revised --output data/revised --verify | diff -u data/revised/audit.jsonl -
+	$(PYTHON) -m pytest -q solver/revised_path solver/refine_path solver/revised_dual
+	$(PYTHON) solver/refine_bound/test_refine.py
+	$(PYTHON) solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
+
+check: verify test web-check records reviewed
 
 rebuild-data:
 	$(PYTHON) tools/resolve.py --output .local/replay
@@ -64,8 +77,8 @@ rebuild-data:
 		cmp data/$$f .local/replay/$$f || exit 1; done
 
 trips:
-	$(PYTHON) tools/export_trips.py --output "$(OUT)"
-	$(PYTHON) tools/check_trips.py --output "$(OUT)"
+	$(PYTHON) tools/export_trips.py --output "$(OUT)" --revised
+	$(PYTHON) tools/check_trips.py --output "$(OUT)" --revised
 
 web:
 	$(PYTHON) tools/package_web.py

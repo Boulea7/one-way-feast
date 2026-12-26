@@ -25,12 +25,12 @@ function Player({cut,mark,locate}:PlayerProps){
     const cancel=followFrames(el,visits.length,setFrame);
     return ()=>{
       cancel();
-      mark.playing=!el.paused;
+      mark.playing=el.ended||!el.paused;
       el.pause();
     };
   },[mark,visits]);
-  // Save only the frame whose station buttons actually made it to the screen.
-  useLayoutEffect(()=>{mark.frame=frame},[frame,mark]);
+  // Keep the last station on screen at the end, but resume from the beginning.
+  useLayoutEffect(()=>{mark.frame=movie.current?.ended?0:frame},[frame,mark]);
 
   function jump(i:number){
     const el=movie.current!;
@@ -43,6 +43,7 @@ function Player({cut,mark,locate}:PlayerProps){
     <video ref={movie} src={'./flights/'+cut+'.mp4'} poster={'./flights/'+cut+'.jpg'}
       controls autoPlay={initial.playing} playsInline preload="metadata"
       aria-label={name+'，84 秒路线长镜头'} onError={()=>setError(true)}
+      onEnded={()=>{mark.frame=0}}
       onLoadedMetadata={e=>{
         if(initial.frame>0)e.currentTarget.currentTime=initial.frame/fps+.001;
       }}/>
@@ -86,8 +87,8 @@ export default function RouteFilm({cut,choose,custom,mark,locate}:Props){
     </div>
     <Player key={cut} cut={cut} mark={mark} locate={locate}/>
     <div className="flight-foot">
-      <p className="fine">变速演示收录的 {fmt(visits.at(-1)!)} 家门店。地名标注固定地标，当前站跟随画面。
-        {custom&&<><br/>查看门店会将地球切回影片的预设顺序。</>}
+      <p className="fine">影片版 · {fmt(visits.at(-1)!)} 站。当前站跟随画面，地标站对应标注的地名。
+        {custom&&<><br/>查看门店时，地球会切回影片版站序。</>}
       </p>
       <div className="actions">
         <a className="action" href={'./flights/'+cut+'.mp4'} download={'one-way-feast-'+cut+'.mp4'}><ArrowDownToLine/>1080p</a>

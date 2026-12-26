@@ -1,10 +1,9 @@
-"""Re-open the four editions, checking ranks, sources, distances, footprints and every map."""
-import argparse
+"""Re-open the itinerary editions, checking ranks, sources, distances, footprints and every map."""
 import csv
 from html import escape
 import io
+import json
 import math
-from pathlib import Path
 import re
 from zipfile import ZipFile
 import xml.etree.ElementTree as ET
@@ -66,7 +65,7 @@ def distance(a,b):
     return 12742.0176*math.asin(min(1,math.sqrt(h)))
 
 
-def check_points(document, chapter, endpoints=False):
+def check_points(document, chapter, endpoints=False, stores=None):
     markers = document.findall(".//{*}Placemark[{*}Point]")
     expect(len(markers)==len(chapter), "Point count")
     for i,(tag,s) in enumerate(zip(markers,chapter)):
@@ -88,6 +87,17 @@ def check_points(document, chapter, endpoints=False):
                    ('OSM 节点历史' in body) == bool(q["history"]) and
                    ("OSM name:en · " if q["history"] else "原始地址 · ") + escape(q["tag"]) in body,
                    f"Missing review details for {key}")
+        if s.get("action"):
+            raw = stores[key]
+            label = trips.ACTIONS[s["action"]]
+            expect(tag.findtext("{*}name").startswith(label + " · ")
+                   and tag.findtext("{*}Point/{*}coordinates") == f'{raw["lon"]},{raw["lat"]}'
+                   and all(escape(raw[k]) in body for k in ("name", "address", "flags", "reason", "basis",
+                                                            "source_id", "note", "review_file"))
+                   and (not raw["review_id"] or f'复核编号 · {escape(raw["review_id"])}' in body)
+                   and (not raw["radius_m"] or f'轮廓最远顶点约 {raw["radius_m"]} 米' in body)
+                   and all(f'href="{escape(raw[k])}"' in body for k in ("url", "second_url") if raw[k])
+                   and trips.PRECISION[raw["precision"]] in body, f"Review details for {key}")
         if "atlas_url" in s:
             expect(f'href="{escape(s["atlas_url"])}"' in body, f"Atlas URL for {key}")
             if s["precision"] in ("block","building"):
@@ -96,10 +106,19 @@ def check_points(document, chapter, endpoints=False):
 
 def check_footprints(document, chapter, stores):
     tags = document.findall(".//{*}Placemark[{*}Polygon]")
-    sites = [s for s in chapter if s.get("precision")=="building"]
-    expect(len(tags)==len(sites), "Wrong reference footprint count")
+    sites = []
+    for s in chapter:
+        if s.get("action"):
+            if (s["sources"] == "osm" and s["precision"] in ("building", "block")
+                    and s["ref"].startswith(("way/", "relation/"))):
+                sites.append(s)
+        elif s.get("precision") == "building":
+            sites.append(s)
+    expect(len(document.findall(".//{*}Polygon")) == len(tags) == len(sites), "Wrong reference footprint count")
     for s,tag in zip(sites,tags):
-        expect(s["ref"] in tag.findtext("{*}description") and "非入口" in tag.findtext("{*}name"),
+        expect("outline" in stores[s["id"]] and s["ref"] in tag.findtext("{*}description")
+               and tag.findtext("{*}styleUrl") == "#reference"
+               and tag.findtext("{*}name") == f'第 {s["seq"]} 站 · {trips.PRECISION[s["precision"]]}',
                f"Incorrect outline for {s['id']}")
         poly = tag.find("{*}Polygon")
         rings = re.findall(r"\(([^()]+)\)",stores[s["id"]]["outline"])
@@ -120,7 +139,7 @@ def check_index(row, stops, before):
     fields = dict(chapter=first["chapter"], start_seq=first["seq"], end_seq=last["seq"],
                   kfc=str(sum(s["brand"]=="kfc" for s in stops)),
                   mcd=str(sum(s["brand"]=="mcd" for s in stops)),
-                  added=str(sum("add-" in s["id"] for s in stops)),
+                  added=str(sum(not s["film_seq"] for s in stops)),
                   buildings=str(sum(s["precision"]=="building" for s in stops)),
                   country_codes="|".join(dict.fromkeys(s["country"] for s in stops)),
                   total_km=last["total_km"], first_id=first["id"], last_id=last["id"],
@@ -146,9 +165,11 @@ def check_maps(archive,prefix,route,stores,members):
             expected = stop | q | {"history": history}
             expect(all(row[k] == trips.safe_text(expected[k]) if k not in ("lat","lon")
                        else row[k] == expected[k] for k in row), f"Wrong review for {stop['id']}")
-    check_points(overview,[route[0],route[-1],*(s for s in route[1:-1] if s.get("question"))],endpoints=True)
+    middle = route[1:-1]
+    check_points(overview, [route[0], route[-1], *(s for s in middle if s.get("question")),
+                            *(s for s in middle if s.get("action"))], endpoints=True, stores=stores)
     index = None
-    if prefix in ("control/", "record/"):
+    if prefix in ("control/", "record/", "revised/"):
         index = verify_data(archive,prefix+"chapters.csv",trips.INDEX_FIELDS)
         members.add(prefix+"chapters.csv")
         expect(len(index)==math.ceil(total/width), "Incomplete chapter index")
@@ -160,7 +181,7 @@ def check_maps(archive,prefix,route,stores,members):
         name = prefix+relative
         members.add(name)
         document = kml(archive,name)
-        check_points(document,part)
+        check_points(document,part,stores=stores)
         check_footprints(document,part,stores)
         if index:
             check_index(index[i//width],part,float(route[i-1]["total_km"]) if i else 0.)
@@ -188,7 +209,7 @@ def check_stops(mode,route,source_file,stores,ranks):
     for i,(s,orig) in enumerate(zip(route,trips.rows(source_file),strict=True)):
         key = s["id"]
         src = stores[key]
-        if key in questions:
+        if key in questions and not src.get("action"):
             q = questions[key]
             expect(src["brand"] == q["brand"] and src["country"] == q["cc"]
                    and ("osm" in q or src["address"] == q["tag"]), f"Wrong disputed stop {key}")
@@ -202,7 +223,10 @@ def check_stops(mode,route,source_file,stores,ranks):
         expect(abs(float(s["leg_km"])-length)<1e-6 and abs(float(s["total_km"])-total)<1e-5,
                f"Geodesic mismatch at {key}")
         if len(ranks)>=2:
-            edition = "control" if len(ranks)==2 else "record"
+            edition = {2: "control", 3: "record", 4: "revised"}[len(ranks)]
+            if edition == "revised":
+                expect(s["record_seq"] == ranks[3].get(key, "") and s["action"] == src.get("action", ""),
+                       f"Record rank or revision at {key}")
             expect(s["control_seq"] == (s["seq"] if edition=="control" else ranks[2].get(key,"")),
                    f"Bad control rank for {key}")
             expect(s["film_seq"]==ranks[0].get(key,"") and s["supplement_seq"]==ranks[1].get(key,""),
@@ -214,7 +238,41 @@ def check_stops(mode,route,source_file,stores,ranks):
     return {s["id"]:s["seq"] for s in route}
 
 
-def verify_archive(file,data,mode,legacy=False):
+def verify_revised(archive, folder, mode, stores, ranks, members, readme):
+    current, removed = trips.revised_stores(folder, stores)
+    route = verify_data(archive, "revised/itinerary.csv", trips.REVISED_FIELDS)
+    positions = check_stops(mode, route, folder/f"{mode}.csv", current, ranks)
+    members.update({"revised/itinerary.csv", "revised/extra.csv", "revised/remove.csv", "revised/bounds.json"})
+    extras = verify_data(archive, "revised/extra.csv", trips.REVISED_EXTRA)
+    expected = (s for s in route if s["id"] not in ranks[0] or s["id"] in removed)
+    for s, row in zip(expected, extras, strict=True):
+        src = current[s["id"]]
+        for k in trips.REVISED_EXTRA:
+            value = s[k] if k in s else trips.safe_text(src.get(k, ""))
+            expect(row[k] == value, f"Revised evidence {k} for {s['id']}")
+    deleted = verify_data(archive, "revised/remove.csv", trips.REMOVED_FIELDS)
+    old = (key for key in ranks[3] if key in removed)
+    for key, row in zip(old, deleted, strict=True):
+        src = dict(removed[key], record_seq=ranks[3][key], action=current.get(key, {}).get("action", "omit"),
+                   revised_seq=positions.get(key, ""), atlas_url=trips.atlas(mode, key))
+        for k, value in row.items():
+            expect(value == (src[k] if k in ("lat", "lon") else trips.safe_text(src[k])),
+                   f"Removal {k} for {key}")
+    bounds = trips.revised_bounds(folder, mode, route)
+    expect(json.loads(archive.read("revised/bounds.json")) == {mode: bounds}, "Changed bounds")
+    summary = f"{len(route):,} 站 · {float(route[-1]['total_km']):,.2f} km"
+    buildings = [s for s in route if s["precision"] == "building"]
+    outlines = sum("outline" in current[s["id"]] for s in buildings)
+    expect(all(k in readme for k in ("默认查看复核版", "revised/overview.kmz",
+                                    trips.atlas(mode, edition="revised"), summary,
+                                    f"复核版共 {len(buildings)} 个楼宇参考点，其中 {outlines} 个有楼宇轮廓",
+                                    f"{bounds['lower_km']} km", f"{bounds['gap_ceiling_pct']}%",
+                                    route[0]["id"], route[-1]["id"])), "Wrong revised summary")
+    volumes = check_maps(archive, "revised/", route, current, members)
+    print(mode, "revised", summary, volumes, "chapters checked", flush=True)
+
+
+def verify_archive(file,data,mode,legacy=False,revised=None):
     with ZipFile(file) as archive:
         expect(archive.testzip() is None, file)
         members = {"README.txt", *trips.LICENSES}
@@ -226,7 +284,7 @@ def verify_archive(file,data,mode,legacy=False):
                     ("supplement/","updates",trips.additions(data))]
         if not legacy:
             versions.extend([("control/","records/control",()), ("record/","records",trips.record_additions(data))])
-            expect("默认查看扩展版" in readme and "record/overview.kmz" in readme and
+            expect((revised or ("默认查看扩展版" in readme and "record/overview.kmz" in readme)) and
                    all(trips.atlas(mode, edition=e) in readme for e in ("record","control")), "Wrong default or URL")
         for prefix,source,entries in versions:
             for record in entries:
@@ -257,14 +315,12 @@ def verify_archive(file,data,mode,legacy=False):
                 expect(all(s["id"] in readme for s in (route[0],route[-1])), "Endpoint mismatch")
             print(file.name,source,summary,length,volumes,"chapters checked",flush=True)
             del route
+        if revised:
+            verify_revised(archive, revised, mode, stores, ranks, members, readme)
         expect(sorted(members)==sorted(archive.namelist()),"Unexpected or duplicate file")
 
 
 if __name__=="__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--folder", type=Path, default=trips.ROOT/"data")
-    parser.add_argument("--output", type=Path, default=Path.home()/".cache/one-way-feast/trips")
-    parser.add_argument("--legacy", action="store_true", help="Verify two-edition archives")
-    args = parser.parse_args()
+    args = trips.trip_args(__doc__)
     for mode in trips.MODES:
-        verify_archive(args.output/f"feast-{mode}.zip",args.folder,mode,args.legacy)
+        verify_archive(args.output/f"feast-{mode}.zip", args.folder, mode, args.legacy, args.revised)
