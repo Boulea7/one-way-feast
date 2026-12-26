@@ -17,29 +17,29 @@ export function Plan({metres}:{metres:number}){
   return <svg viewBox="0 0 330 364" role="img" aria-label="巴西购物中心平面轮廓与两家店的公开坐标。北向上，西向左。">
     <defs>
       <pattern id="rio-grid" width="25" height="25" patternUnits="userSpaceOnUse" x="18" y="20">
-        <path d="M0 25V0H25" stroke="#a0e1ef" strokeWidth=".65" strokeOpacity=".25" fill="none"/>
+        <path d="M0 25V0H25" stroke="#d7d4d1" strokeWidth=".65" strokeOpacity=".25" fill="none"/>
       </pattern>
       <pattern id="rio-roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
-        <path d="M0 7V0" stroke="#8ae0db" strokeWidth="1.2" opacity=".38"/>
+        <path d="M0 7V0" stroke="#d0cdc9" strokeWidth="1.2" opacity=".38"/>
       </pattern>
     </defs>
     <rect width="330" height="364" fill="url(#rio-grid)"/>
-    <polygon points={outline} transform="translate(3,6)" fill="#081420" stroke="#598b93" strokeWidth="1.2"/>
-    <polygon points={outline} fill="#214759" stroke="#8be4dd" strokeWidth="1.6"/>
+    <polygon points={outline} transform="translate(3,6)" fill="#141211" stroke="#a39c92" strokeWidth="1.2"/>
+    <polygon points={outline} fill="#6d5e54" stroke="#fff1da" strokeWidth="1.6"/>
     <polygon points={outline} fill="url(#rio-roof)"/>
-    <path d="M298 37L302 24L306 37L302 35Z" fill="#a8d3e7"/>
+    <path d="M298 37L302 24L306 37L302 35Z" fill="#cfcbc8"/>
     <text x="302" y="52" textAnchor="middle">N</text>
-    <path d="M22 320v6h50v-6" stroke="#b0c8db" strokeWidth="1.5" fill="none"/>
+    <path d="M22 320v6h50v-6" stroke="#c9c4c1" strokeWidth="1.5" fill="none"/>
     <text x="22" y="345">50 m</text>
-    <path d="M133 145H193" stroke="#dfe6ee" strokeDasharray="3 3"/>
+    <path d="M133 145H193" stroke="#e7e5e3" strokeDasharray="3 3"/>
     <path d={`M${mx} ${my}l21 -44h34`} className="rio-mc" fill="none"/>
-    <text x="214" y="85" fill="#ffd791">麦当劳</text>
+    <text x="214" y="85" fill="#ffc833">麦当劳</text>
     <path d={`M${x} 145L113 211H78`} className="rio-kfc" fill="none"/>
-    <text x="71" y="232" fill="#ffb499">肯德基</text>
-    <circle cx={mx} cy={my} r="5" stroke="#081528" strokeWidth="2" fill="#ffd188"/>
+    <text x="71" y="232" fill="#ff7587">肯德基</text>
+    <circle cx={mx} cy={my} r="5" stroke="#151413" strokeWidth="2" fill="#ffbc0d"/>
     {metres>6&&<circle cx="193" cy="145" r="4" fill="none" stroke="white" opacity=".66"/>}
-    <circle cx={x} cy="145" r="15" fill="#ff7861" opacity=".25"/>
-    <circle cx={x} cy="145" r="5" stroke="#081528" strokeWidth="2" fill="#ff795b"/>
+    <circle cx={x} cy="145" r="15" fill="#ff344c" opacity=".25"/>
+    <circle cx={x} cy="145" r="5" stroke="#151413" strokeWidth="2" fill="#ff344c"/>
   </svg>;
 }
 

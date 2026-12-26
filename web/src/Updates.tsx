@@ -21,7 +21,7 @@ function Review({which,extended,change,rio}:{which:Route;extended:boolean;change
       <p>巴西 23 家、韩国 10 家肯德基，苏格兰和大阪各 1 家麦当劳。沿用影片的先后顺序，计算在哪儿插入这些门店最省路。</p>
     </div>
     <div role="group" aria-label="切换补站路线" className="update-options">
-      {routes.map(k=><button key={k} aria-pressed={k===b} onClick={()=>show(k)}>
+      {routes.map(k=><button key={k} data-brand={k} aria-pressed={k===b} onClick={()=>show(k)}>
         <span>{names[k]}</span><strong>+{fmt(plus(k),2)}<small> km</small></strong>
       </button>)}
     </div>
@@ -54,17 +54,17 @@ function Sketch({seq,index,q}:{seq:Stop[];index:number;q:Stop}){
   const xy=raw.map(p=>({x:132+95*p.x/r,y:112+95*p.y/r}));
   const old=a&&b?distance(a,b):0;
   const numbers=[a&&distance(a,q),b&&distance(q,b)];
-  const ink=q.brand==='mcd'?'#ffc470':'#ff8060';
+  const ink=q.brand==='mcd'?'#ffbc0d':'#ff344c';
   return <div className="insert-sketch">
     <svg viewBox="0 0 264 224" role="img" aria-label="以新站为圆心的等距投影，正北向上。虚线是原路线，实线是新路线。">
-      {[24,48,72,96].map(ring=><circle key={ring} cx="132" cy="112" r={ring} fill="none" stroke="#b3e0ff2b"/>)}
-      <path d="M132 16V208M36 112H228" stroke="#b3e0ff38" strokeDasharray="2 3"/>
-      <path d="M236 38L241 23L246 38L241 35Z" fill="#a1bacb"/>
+      {[24,48,72,96].map(ring=><circle key={ring} cx="132" cy="112" r={ring} fill="none" stroke="#dcd9d62b"/>)}
+      <path d="M132 16V208M36 112H228" stroke="#dcd9d638" strokeDasharray="2 3"/>
+      <path d="M236 38L241 23L246 38L241 35Z" fill="#bbb6b1"/>
       <text x={241} y={18} textAnchor="middle">N</text>
-      {xy.length===2&&<line x1={xy[0].x} x2={xy[1].x} y1={xy[0].y} y2={xy[1].y} stroke="#a2b6c5" strokeWidth="1.5" strokeDasharray="4 4"/>}
+      {xy.length===2&&<line x1={xy[0].x} x2={xy[1].x} y1={xy[0].y} y2={xy[1].y} stroke="#b8b3ae" strokeWidth="1.5" strokeDasharray="4 4"/>}
       {xy.map(({x,y},i)=><g key={i}>
         <path d={'M132 112L'+x+' '+y} fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" pathLength="1"/>
-        <circle cx={x} cy={y} r="5" fill="#f9f6e9" stroke="#0f2435" strokeWidth="1.75"/>
+        <circle cx={x} cy={y} r="5" fill="#f9f6e9" stroke="#23211f" strokeWidth="1.75"/>
         <text x={x+(i||!a?10:-10)} y={y+4} textAnchor={i||!a?'start':'end'}>{i||!a?'B':'A'}</text>
       </g>)}
       <circle cx="132" cy="112" r="15" fill={ink} fillOpacity=".2"/>

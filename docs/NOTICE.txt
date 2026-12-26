@@ -103,8 +103,10 @@ by Náttúrufræðistofnun, used under Creative Commons Attribution 4.0.
 https://www.natt.is/en/resources/open-data
 https://www.natt.is/en/resources/geospatial-data/base-map-data
 https://creativecommons.org/licenses/by/4.0/
-Cropped, resampled, shaded and recoloured for the interactive puzzle
-and adapted to 3D with exaggerated heights for the film.
+Cropped, resampled, shaded and recoloured for the puzzle and interactive
+road experiment, with heights exaggerated in 3D and in the films.
+The new road view includes a local height grid and shaded relief derived
+from these sources. See tools/roadview.py and studio/icefield/.
 The separate terrain layer does not supply any restaurant locations.
 
 The separate Iceland road experiment is based on © OpenStreetMap

@@ -12,10 +12,10 @@ type Car=ReturnType<typeof segment>;
 
 function Rail({path,loop=false}:{path:string;loop?:boolean}){
   return <g className={loop?'rail-loop':'rail-main'}>
-    <path d={path} stroke="#03121a" strokeWidth="11"/>
+    <path d={path} stroke="#110f0e" strokeWidth="11"/>
     <path d={path} stroke="currentColor" strokeWidth="13" strokeDasharray="2 6" opacity=".42"/>
     <path d={path} stroke="currentColor" strokeWidth="7"/>
-    <path d={path} stroke="#0a202a" strokeWidth="4"/>
+    <path d={path} stroke="#1e1c1a" strokeWidth="4"/>
     <path d={path} className="rail-spark" strokeLinecap="round" strokeWidth="4" stroke="currentColor"
           pathLength="100" strokeDasharray="3 97"/>
   </g>;
@@ -49,10 +49,10 @@ function Schematic({state,selected,select,go,toggle}:DiagramProps){
             const next=cars[i+1];
             if(c.pitch-carWidth<12||c.y!==next?.y)return null;
             return <path key={c.name} transform={'translate('+((c.x+next.x)/2)+' '+c.y+') scale('+(next.x>c.x?1:-1)+' 1)'}
-              d="M-5 -6 5 0 -5 6 -2 0Z" fill={c.detached?'#ff8675':'#ffe18f'} stroke="#0b2333" strokeWidth="1"/>;
+              d="M-5 -6 5 0 -5 6 -2 0Z" fill={c.detached?'#ff7587':'#ffc833'} stroke="#211f1d" strokeWidth="1"/>;
           })}
-          {!loop&&<path d={'M'+(width-start.x-6)+' 76l6 10 6-10-6 2Z'} fill="#ffe18f"/>}
-          {loop&&!state.valid&&<path d={'M'+(width/2+4)+(wide?' 91':' 154')+'l-10 6 10 6-2-6Z'} fill="#ff8675"/>}
+          {!loop&&<path d={'M'+(width-start.x-6)+' 76l6 10 6-10-6 2Z'} fill="#ffc833"/>}
+          {loop&&!state.valid&&<path d={'M'+(width/2+4)+(wide?' 91':' 154')+'l-10 6 10 6-2-6Z'} fill="#ff7587"/>}
         </g>
       </svg>
       {ports.map(({x,y,label,seq})=>
@@ -167,16 +167,16 @@ function PanelMap({zone,on,toggle}:{zone:typeof zones[number];on:boolean;toggle:
     <figcaption><b>{zone.name}</b><span>{on?'换线后':'原线'} {fmt(on?new_km:old_km,2)} km</span></figcaption>
     <svg viewBox="0 0 320 168" role="img" aria-label={zone.name+' '+coords.length+' 个点，实线是当前连接，虚线是另一方案'}>
       <g fill="none" strokeWidth="2" strokeLinecap="round">
-        <path d={on?original:replacement} stroke="#9cb3c3" strokeDasharray="4 5"/>
-        <path d={on?replacement:original} stroke={on?'#87eee2':'#fcd997'} strokeWidth="3"/>
+        <path d={on?original:replacement} stroke="#b5afaa" strokeDasharray="4 5"/>
+        <path d={on?replacement:original} stroke={on?'#ffd14a':'#fcd997'} strokeWidth="3"/>
       </g>
       {coords.map(({x,y,seq,city})=>{
         const dir=leftLabels.has(seq)?-1:seq===1943||seq===1950?0:1;
         const nearest=seq===1963||seq===1377;
-        return <g key={seq} transform={'translate('+x+' '+y+')'} fill={nearest?'#ffcb73':'#e7f6fa'}>
+        return <g key={seq} transform={'translate('+x+' '+y+')'} fill={nearest?'#ffbc0d':'#f4f3f2'}>
           <title>#{seq} {city}</title>
           {nearest&&<circle r="9" fillOpacity=".28"/>}
-          <circle r={nearest?5.5:4.5} stroke="#0c2435" strokeWidth="2"/>
+          <circle r={nearest?5.5:4.5} stroke="#23201e" strokeWidth="2"/>
           <text x={10*dir} y={seq===1943?20:seq===1950?-10:4}
                 textAnchor={dir===0?'middle':dir<0?'end':'start'}>#{seq}</text>
         </g>;

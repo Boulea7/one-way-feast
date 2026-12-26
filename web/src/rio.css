@@ -1,25 +1,25 @@
 .rio-case .kicker{color:var(--accent);letter-spacing:.1em;font-size:12px}
 .rio-case p b{color:var(--ink)}
-.rio-board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;background:radial-gradient(ellipse 55% 135% at 24% 40%,#123346,#071a2a 99%);border:1px solid var(--hair);border-radius:20px;overflow:hidden;color:#f9f3e9}
+.rio-board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;background:radial-gradient(ellipse 55% 135% at 24% 40%,#312d2a,#191716 99%);border:1px solid var(--hair);border-radius:20px;overflow:hidden;color:#f9f3e9}
 .rio-plan{padding:7px 0}
 .rio-plan svg{width:100%;height:auto;display:block;stroke-width:1;max-height:320px}
-.rio-board text{fill:#c1d5e4;paint-order:stroke;stroke:#0c2333;stroke-width:4;stroke-linejoin:round;font:14px var(--mono)}
+.rio-board text{fill:#d5d2cf;paint-order:stroke;stroke:#221f1d;stroke-width:4;stroke-linejoin:round;font:14px var(--mono)}
 .rio-board text[fill]{font:600 17px var(--body-font,sans-serif);fill:#fff1d9}
-.rio-mc{stroke:#ffcc74;stroke-width:1.5}
-.rio-kfc{stroke:#ff8060;stroke-width:1.5}
+.rio-mc{stroke:#ffbc0d;stroke-width:1.5}
+.rio-kfc{stroke:#ff344c;stroke-width:1.5}
 .rio-meters{display:flex;flex-direction:column;padding:15px 8px 15px 19px}
-.rio-meters span,.rio-meters div{color:#afc6d7;font-size:14px;line-height:1.6}
+.rio-meters span,.rio-meters div{color:#c7c2be;font-size:14px;line-height:1.6}
 .rio-meters strong{font-size:clamp(22px,5.1vw,35px);letter-spacing:-.035em;font-weight:600;font-variant-numeric:tabular-nums;margin:.04em 0 .68em}
-.rio-meters strong:first-of-type{color:#ffa17e}
-.rio-meters strong:nth-of-type(2){color:#ffdb95}
+.rio-meters strong:first-of-type{color:#ff7587}
+.rio-meters strong:nth-of-type(2){color:#ffc833}
 .rio-meters small{font-size:.47em;font-weight:500}
 .rio-meters b{color:#fff7e1}
-.rio-slider{grid-column:1/-1;background:#d4f9ff09;border-top:1px solid #a4e0ef24;padding:16px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:5px}
-.rio-slider button{display:flex;gap:6px;justify-self:end;font-size:13px;min-height:25px;color:#8ce2df}
+.rio-slider{grid-column:1/-1;background:#f2f1f009;border-top:1px solid #d7d4d124;padding:16px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:5px}
+.rio-slider button{display:flex;gap:6px;justify-self:end;font-size:13px;min-height:25px;color:#d2cfcc}
 .rio-slider button:disabled{opacity:.6}
 .rio-slider button svg{width:14px}
-.rio-slider input{grid-column:1/-1;width:100%;height:30px;accent-color:#ff926d;cursor:ew-resize}
-.rio-slider span{font-size:13px;color:#d3e0ea}
+.rio-slider input{grid-column:1/-1;width:100%;height:30px;accent-color:#ff344c;cursor:ew-resize}
+.rio-slider span{font-size:13px;color:#e0dedc}
 .rio-visit{border-bottom:1px solid var(--hair)}
 .rio-visit button{width:100%;text-align:left;gap:8px;min-height:76px;border-top:1px solid var(--hair);color:var(--ink)}
 .rio-visit button:hover b,.rio-visit button:hover svg{color:var(--accent)}

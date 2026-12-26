@@ -17,6 +17,8 @@ import {ChinaDirectory} from './ChinaDirectory';
 import {Notices} from './Notices';
 import {Changes} from './SwitchBudget';
 import {Updates} from './Updates';
+import {Roads} from './Roads';
+import {modes,type Rule} from './roadSurvey';
 import {Questions} from './Questions';
 import {doubts} from './data';
 import {Interlocking} from './Interlocking';
@@ -27,9 +29,9 @@ import burger from './burger.webp';
 import bucket from './bucket.webp';
 import './style.css';
 
-const panels={questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'四份站序，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
+const panels={roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'四份站序，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
 type Panel=keyof typeof panels;
-const isMovie=(p:Panel|null):p is Movie=>p==='film'||p==='vertical'||p==='brazil'||p==='rail';
+const isMovie=(p:Panel|null):p is Movie=>p==='film'||p==='vertical'||p==='brazil'||p==='rail'||p==='ice';
 const isFilm=(p:Panel|null)=>isMovie(p)||p==='flight';
 const types:Route[]=['both','mcd','kfc'];
 const crossings={
@@ -59,7 +61,7 @@ function Git(){
 
 function Scope({which,onChoose}:{which:Route;onChoose:(key:Route)=>void}){
   return <div className="scope" role="group" aria-label="选择品牌">
-    {types.map(k=><button className={k+' '+(k===which?'chosen':'')} key={k} aria-pressed={k===which} onClick={()=>onChoose(k)}>
+    {types.map(k=><button data-brand={k} className={k+' '+(k===which?'chosen':'')} key={k} aria-pressed={k===which} onClick={()=>onChoose(k)}>
       {k==='both'?<Globe2/>:<img src={k==='mcd'?burger:bucket} alt=""/>}
       {names[k]}
     </button>)}
@@ -180,13 +182,14 @@ function App({data}:{data:Data}){
     return stop?Math.max(0,seq.findIndex(s=>s.id===stop)):0;
   });
   const [tab,setTab]=useState<Panel|null>(firstPanel);
-  const movies=useRef({film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'},rail:{t:0,lang:'zh'}});
+  const [rule,roadRule]=useState<Rule>(()=>modes.find(k=>k===entry.get('rule'))||'strict');
+  const movies=useRef({ice:{t:0,lang:'zh'},film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'},rail:{t:0,lang:'zh'}});
   const [cut,setCut]=useState<Route>(()=>initialCut(entry,which));
   const flightMarks=useRef({kfc:newMark(),mcd:newMark(),both:newMark()});
   const [resume,setResume]=useState<Movie|'flight'|null>(null);
   const resumeLabel=resume?'继续看 · '+time(resume==='flight'?flightMarks.current[cut].frame/fps:movies.current[resume].t):'';
   const [active,setActive]=useState(!!offset || tab==='stop' || at!==0);
-  const [dark,setDark]=useState(()=>{try{return localStorage.getItem('feast-theme')!=='light'}catch{return true}});
+  const [dark,setDark]=useState(()=>{try{return localStorage.getItem('feast-theme-v2')==='dark'}catch{return false}});
   const [playing,setPlaying]=useState(false);
   const [speed,setSpeed]=useState(60);
   const orbit=useRef<Orbit|null>(null);
@@ -200,18 +203,19 @@ function App({data}:{data:Data}){
   useEffect(()=>{
     if(!/^https?:$/.test(location.protocol))return;
     const url=new URL(location.href);
-    const values={route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version};
+    const values={route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version,rule:tab==='roads'?rule:''};
     for(const [key,value] of Object.entries(values)){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
     }
     if(url.href!==location.href)history.replaceState(null,'',url);
-  },[which,custom,first.id,tab,stopId,leg,cut,version]);
+  },[which,custom,first.id,tab,stopId,leg,cut,version,rule]);
   const gap=custom?Math.ceil((total/stats.lower_km-1)*1e4)/100:stats.gap_ceiling_pct;
   useLayoutEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light';
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#06121c':'#f3f3ea');
-    try{localStorage.setItem('feast-theme',dark?'dark':'light')}catch{}
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#191818':'#fffdf8');
+    try{localStorage.setItem('feast-theme-v2',dark?'dark':'light')}catch{}
   },[dark]);
+  useLayoutEffect(()=>{document.documentElement.dataset.route=which},[which]);
   useEffect(()=>{
     const len=stats.distance_km;
     if(Math.abs(len-totals(base).at(-1)!)>.0001)throw Error('Route length mismatch');
@@ -239,7 +243,11 @@ function App({data}:{data:Data}){
     setAt(data.editions.stats[v].routes[b].top_legs[0].seq-1);setActive(true);setLeg(true);
   }
   function explore(t:Topic){
-    if(isMovie(tab)&&(tab==='rail'||tab==='brazil'||movies.current[tab].t>0))setResume(tab);
+    if(t==='roads'&&tab==='ice'){
+      const t0=movies.current.ice.t;
+      roadRule(t0<12?'strict':t0<20?'sphere':t0<48?'baseline':t0<64?'strict':t0<76?'detour':t0<92?'near':'strict');
+    }
+    if(isMovie(tab)&&(tab==='ice'||tab==='rail'||tab==='brazil'||movies.current[tab].t>0))setResume(tab);
     if(t==='pacific'){
       crossing('both','film');
     }else if(t==='iquitos'){
@@ -370,10 +378,10 @@ function App({data}:{data:Data}){
         </div>
         </>}
       </section>
-      <Globe seq={seq} at={at} dark={dark} orbit={orbit} leg={leg?crossings[which].places:undefined}
+      <Globe seq={seq} start={region(first)} at={at} dark={dark} orbit={orbit} leg={leg?crossings[which].places:undefined}
         onSelect={i=>seek(i,true,-1)} onDrag={()=>{setLeg(false);setPlaying(false);setActive(false)}} active={active}/>
-      <div className="legend">
-        {which!=='kfc'&&<span><i/> 麦当劳</span>}{which!=='mcd'&&<span className="kfc"><i/> 肯德基</span>}
+      <div className="legend" role="group" aria-label="路线按下一站的品牌标记">
+        {which!=='kfc'&&<span><i/> 麦当劳<span className="shape-note">，圆点实线</span></span>}{which!=='mcd'&&<span className="kfc"><i/> 肯德基<span className="shape-note">，方点虚线</span></span>}
       </div>
     </div>
     <section className="player" aria-label="路线播放器">
@@ -402,11 +410,12 @@ function App({data}:{data:Data}){
     <Dialog.Root open={!!tab} onOpenChange={v=>{if(!v)setTab(null)}}>
       <Dialog.Portal><Dialog.Backdrop className="veil"/><Dialog.Popup className={'sheet '+(isFilm(tab)&&tab!=='film'?'film '+tab:tab??'')} aria-describedby={undefined}>
         <div className="sheet-title"><Dialog.Title className={isFilm(tab)?'movie-project':undefined}>{tab&&panels[tab]}</Dialog.Title>
-        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　07</span>}
+        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　08</span>}
         {resume&&<button className="resume-link" onClick={()=>panel(resume)}><CirclePlay/>{resumeLabel}</button>}
         {isFilm(tab)&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
         {isFilm(tab)&&<div className="cut-select" role="group" aria-label="影片版本">
           <button aria-label="正片 · 84 秒" aria-pressed={tab==='film'} onClick={()=>panel('film')}>正片<span> · 84 秒</span></button>
+          <button aria-label="冰岛篇 · 104 秒" aria-pressed={tab==='ice'} onClick={()=>panel('ice')}>冰岛<span>篇 · 104 秒</span></button>
           <button aria-label="换线篇 · 88 秒" aria-pressed={tab==='rail'} onClick={()=>panel('rail')}>换线<span>篇 · 88 秒</span></button>
           <button aria-label="竖屏 · 36 秒" aria-pressed={tab==='vertical'} onClick={()=>panel('vertical')}>竖屏<span> · 36 秒</span></button>
           <button aria-label="路线长镜头" aria-pressed={tab==='flight'} onClick={()=>panel('flight')}><span>路线</span>长镜头</button>
@@ -415,7 +424,7 @@ function App({data}:{data:Data}){
         <Dialog.Close aria-label="关闭"><X/></Dialog.Close></div>
         <div className="inside" key={tab??'closed'}>
           {tab==='plates'&&<Plates which={which}/>}
-          {tab==='research'&&<Research data={data} b={which} custom={custom} version={version} compare={()=>panel('editions')}/>}
+          {tab==='research'&&<Research roads={()=>panel('roads')} data={data} b={which} custom={custom} version={version} compare={()=>panel('editions')}/>}
           {tab==='questions'&&<Questions data={data} which={which} version={version} initial={current.id} apply={chooseVersion}/>}
           {tab==='changes'&&<Changes data={data}/>}
           {tab==='interlocking'&&<Interlocking go={i=>edition('kfc',true,i)} watch={resume==='rail'?undefined:()=>panel('rail')}/>}
@@ -426,7 +435,8 @@ function App({data}:{data:Data}){
           {tab==='notices'&&<Notices data={data} back={()=>panel('coverage')}/>}
           {tab==='updates'&&<Updates data={data} which={which} extended={extended} change={edition} rio={()=>panel('rio')}/>}
           {tab==='rio'&&<Rio data={data} go={locateMall} all={()=>panel('updates')} watch={resume==='brazil'?undefined:()=>panel('brazil')}/>}
-          {tab==='game'&&<Puzzle data={data}/>}
+          {tab==='game'&&<Puzzle data={data} roads={()=>panel('roads')}/>}
+          {tab==='roads'&&<Roads rule={rule} change={roadRule} watch={resume==='ice'?undefined:()=>panel('ice')} puzzle={()=>panel('game')}/>}
           {tab==='search'&&<StoreSearch seq={seq} at={at} choose={i=>seek(i,true,2.4)} start={start}/>}
           {tab==='stop'&&<StoreInfo review={()=>panel('questions')} extra={data.editions.extra} links={data.links} seq={seq} at={at} acc={acc} setStart={()=>start(at)} go={i=>seek(i,true,2.4)}/>}
           {tab==='watch'&&<VideoLibrary marks={movies.current} tours={flightMarks.current}

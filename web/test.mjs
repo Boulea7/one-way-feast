@@ -1,6 +1,7 @@
 // Run from any directory after npm ci in web/. No files are generated.
 import './interlocking.test.mjs';
 import './relief.test.mjs';
+import './roads.test.mjs';
 import {inflateSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -14,10 +15,10 @@ import {unzipSync} from 'fflate';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const {outputFiles} = await build({
   stdin: {
-    contents: 'export * from "./data"; export * from "./viewport"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
+    contents: 'export * from "./data"; export * from "./viewport"; export {project as projectGlobe,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
     resolveDir: fileURLToPath(new URL('./src/', import.meta.url))
   },
-  loader: {'.txt': 'text'}, platform: 'browser', format: 'esm', bundle: true, write: false
+  loader: {'.txt': 'text','.webp':'dataurl'}, platform: 'browser', format: 'esm', bundle: true, write: false
 });
 const api = await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 const {unpack, totals, distance, fromIndex, zoomAt, scaleBar, baseRadius, nearbyTags, position, downloadRoute} = api;
@@ -581,5 +582,65 @@ test('map, store cards, zip files and route sensitivity use the same four disput
         }
       }
     }
+  }
+});
+
+test('the globe assigns every arc to its destination and preserves the antimeridian and coincident visits',()=>{
+  const stop=(lon,brand)=>({lon,lat:0,xyz:api.position(0,lon),brand});
+  const route=[stop(179,'mcd'),stop(-179,'kfc'),stop(-179,'mcd'),stop(-172,'mcd')];
+  const [points,line]=api.buildData(route);
+  assert.equal(points.length,route.length*5);
+  assert.equal(line.length%6,0);
+  let previous=-1,along=0,leg=0;
+  const ends=[];
+  for(let i=0;i<line.length;i+=6){
+    const [x,y,z,brand,order,distance]=line.subarray(i,i+6);
+    assert.ok(order>previous);
+    previous=order;
+    if(leg!==Math.ceil(order)){leg=Math.ceil(order);along=0}
+    assert.equal(brand,Number(route[leg].brand==='kfc'));
+    assert.ok(distance>=along);
+    along=distance;
+    assert.ok(z<-.98);
+    if(!Number.isInteger(order))continue;
+    assert.ok(Math.abs(1-Math.hypot(x,y,z))<1e-6);
+    ends.push(order);
+    assert.ok(Math.abs(distance-[0,2,0,7][order]*Math.PI/180)<1e-6);
+  }
+  assert.deepEqual(ends,[0,1,2,3]);
+  assert.equal(api.buildData([stop(0,'kfc')])[1].length,6);
+});
+
+test('flight altitude flattens continuously through 2× and the same store wins a projected click',()=>{
+  assert.equal(api.flattenFactor(.82),0);
+  assert.equal(api.flattenFactor(1800),1);
+  assert.ok(api.flattenFactor(2.00001)-api.flattenFactor(1.99999)<.0001);
+  let last=-1;
+  for(let z=.82;z<4;z+=.033){
+    const f=api.flattenFactor(z);
+    assert.ok(f>=last&&f<=1);
+    last=f;
+  }
+  const view={lat:0,lon:0,size:630,zoom:1};
+  const pair=[{xyz:api.position(0,180)},{xyz:api.position(0,0)}];
+  assert.deepEqual(api.projectGlobe(view,pair[1].xyz),[315,315,1]);
+  assert.equal(api.pick(view,pair,315,315),1);
+  assert.equal(api.pick(view,pair,0,0),-1);
+});
+
+test('city labels stay inside the circular clip and yield to an earlier pin',()=>{
+  assert.equal(api.placeLabel(330,200,400,104,[]),false);
+  assert.equal(api.placeLabel(69,200,400,104,[]),true);
+  assert.equal(api.placeLabel(390,36,400,140,[],true),null);
+  for(const size of [300,360,422,576,842,1200]){
+    const boxes=[];
+    for(let y=0;y<size;y+=19)for(let x=6;x<size;x+=23){
+      const placed=api.placeLabel(x,y,size,75,boxes);
+      if(placed===null)continue;
+      assert.equal(api.placeLabel(x,y,size,75,boxes),null);
+      const [l,t,r,b]=boxes.at(-1);
+      for(const X of [l,r])for(const Y of [t,b])assert.ok(Math.hypot(X-size/2,Y-size/2)<=size/2-4);
+    }
+    assert.ok(boxes.length>3);
   }
 });

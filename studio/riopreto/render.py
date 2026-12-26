@@ -42,11 +42,14 @@ def render(art,key,args,shots=SHOTS):
     for first in range(1,shots[key]+1,args.batch):
         last=min(first+args.batch-1,shots[key])
         frames=list(range(first,last+1))
-        if all(verify(path(i)) for i in frames):
+        missing = [i for i in frames if not verify(path(i))]
+        if not missing:
             print(key,'checked through',last,flush=True)
             continue
         if args.check:
             raise ValueError(f'Incomplete {key} {first}..{last}')
+        # A stopped Blender process may already have saved most of the batch.
+        first, last = missing[0], missing[-1]
         cmd=['blender','-b','--factory-startup','--disable-autoexec',str(blend),'-t',str(args.threads),
              '--python-exit-code','1','-o',str(directory/'shot_####'),'-F','PNG','-s',str(first),'-e',str(last),'-a']
         if args.queue:

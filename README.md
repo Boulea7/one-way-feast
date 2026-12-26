@@ -2,15 +2,19 @@
 
 **从一家店出发，一路不折返，能吃遍全球的麦当劳和肯德基吗？**　[English](README.en.md)
 
-[![单程食旅 · 点击观看 84 秒影片](docs/cover.jpg)](https://boulea7.github.io/one-way-feast/?view=film)
+[![在红金地球仪上选择一条路线](docs/tabletop.jpg)](https://boulea7.github.io/one-way-feast/)
 
-[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[看换线篇](https://boulea7.github.io/one-way-feast/?view=rail)　·　[七部短片](https://boulea7.github.io/one-way-feast/?view=watch)　·　[看巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases)
+[地图数据 © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [拍摄桌面与两色路线](studio/dispatch/)
+
+[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[看换线篇](https://boulea7.github.io/one-way-feast/?view=rail)　·　[看冰岛篇](https://boulea7.github.io/one-way-feast/?view=ice)　·　[八部短片](https://boulea7.github.io/one-way-feast/?view=watch)　·　[看巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases)
 
 沿公路走，三条路线都无解。夏威夷与美国本土没有公路相连。即使只走加拿大，三条各有一个出口的支路也容不下只有两个端点的行程。影片把这道题摆成了一座[可以看见回头路的微缩路网](report/roads.md)。
 
 如果允许沿地球表面两点间的最短弧跨海，就可以排出一条单程路线。我们分别求解三次，起点、终点自由，每个门店编号恰好访问一次。**这是一份仍有缺口的地理研究，实际交通不能照图走。**
 
 ## 选一条路线
+
+地球上按下一家店的品牌给路线着色。麦当劳是金黄实线和圆点，肯德基是红色虚线和方点。点「起点」查看第一站。也可以搜索地址，选一家店重新出发。
 
 下表是 **12 月 26 日扩展版**。点路线在地球上逐站查看，下载后从 `record/` 打开逐站表和 Google Earth 地图。每包保留四份站序。[切换四版](https://boulea7.github.io/one-way-feast/?view=editions) · [下载说明](report/exports.md)
 
@@ -58,7 +62,15 @@
 
 第 54 秒的里程表比较同一批 65,878 个点重排前后的距离。第 64 秒的秘鲁伊基托斯来自扩展版。[画面与声音](studio/railway/) · [原创配乐《灯阵》](studio/score/SIGNAL.md)
 
-## 如果真的沿街道走
+## 只差三十九米
+
+[![点开 104 秒冰岛篇](docs/ice.jpg)](https://boulea7.github.io/one-way-feast/?view=ice)
+
+从雷克雅未克附近的八家肯德基里选一家出发。允许重走时，最短路线会在同一座环岛上重复行驶 17.676 米。如果要求同一段路只过一次，该从另一家店出发，还是绕开环岛？
+
+[按五种规则试走](https://boulea7.github.io/one-way-feast/?view=roads) · [放大那座环岛](https://boulea7.github.io/one-way-feast/?view=roads&rule=baseline) · [听八站组成的旋律](studio/score/ICE.md) · [看四个 Blender 场景](studio/aurora/)
+
+点「听八站」后，地图会按站序播放八个音符。试着切换「允许重走」与「路段不重」，注意第一声和最后一声怎样变化。
 
 在[冰岛八站街道模型](solver/iceland/)里，允许重走时最短 122.012 公里。禁止重复路段就要换起点，多走 39.158 米。连路口都不许重复时又换回原起点，多走 106.035 米。把接入点换到更近的停车场道路，三处单出口就让无重复路径无解。结论只限截取路网与选定接入点。[独立验证](solver/iceland/INDEPENDENT.md)
 
@@ -80,7 +92,9 @@
 | 原创音乐与声音 | [配乐、拟音、合成普通话旁白分轨](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-soundtrack.zip) · [合成器与曲谱](studio/score/) |
 | 巴西篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) · [五个场景、剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) |
 | 换线篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [五个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-data.zip) · [行程说明](report/exports.md) |
+| 冰岛篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k.mp4) · [四个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-ice.zip) |
+| 桌上的地球 | [自包含 Blender 地球仪与三张 4K 封面](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip) · [建模过程与图钉](studio/dispatch/) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 

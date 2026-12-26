@@ -52,10 +52,16 @@ in vec2 uv;
 in float shade;
 uniform sampler2D plate;
 uniform float tilt;
+uniform bool soften;
 out vec4 color;
 void main(){
   vec3 ink=texture(plate,uv).rgb;
-  color=vec4(ink*(1.+tilt*shade),1.);
+  float cover=1.;
+  if(soften){
+    vec2 edge=min(uv,1.-uv);
+    cover=smoothstep(0.,.055,edge.x)*smoothstep(0.,.145,edge.y);
+  }
+  color=vec4(ink*(1.+tilt*shade)*cover,cover);
 }`;
 
 function surface({cols,rows,mesh,w,h}:Field){
@@ -82,7 +88,7 @@ function surface({cols,rows,mesh,w,h}:Field){
   return {vertices,indices};
 }
 
-export function relief(canvas:HTMLCanvasElement,img:HTMLImageElement,field:Field){
+export function relief(canvas:HTMLCanvasElement,img:HTMLImageElement,field:Field,soften=false){
   const gl=canvas.getContext('webgl2',{alpha:true,depth:true,antialias:true});
   if(!gl)return null;
   const program=gl.createProgram(),vao=gl.createVertexArray(),texture=gl.createTexture();
@@ -109,6 +115,8 @@ export function relief(canvas:HTMLCanvasElement,img:HTMLImageElement,field:Field
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program) || 'Terrain link failed');
     const transform=gl.getUniformLocation(program,'camera'),center=gl.getUniformLocation(program,'center');
     const tilt=gl.getUniformLocation(program,'tilt');
+    gl.useProgram(program);
+    gl.uniform1i(gl.getUniformLocation(program,'soften'),soften?1:0);
     const {vertices,indices}=surface(field),count=indices.length;
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER,points);

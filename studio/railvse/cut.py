@@ -1,4 +1,4 @@
-"""Assemble the railway film in Blender's Video Editing workspace."""
+"""Assemble a short film in Blender's Video Editing workspace."""
 import json
 from pathlib import Path
 import sys
@@ -7,15 +7,15 @@ import bpy
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reel import HERE, MIXER, MOVIE, OPEN
+from reel import HERE, MOVIE, EPISODES, mixer
 
 sys.path.insert(0, str(HERE.parent / 'timeline'))
 from assemble import setup, workspace
 
-GUIDE = """单程食旅   /   两处换线
-ONE WAY FEAST   /   THE SWITCHES
+GUIDE = """单程食旅   /   {title}
+ONE WAY FEAST   /   {english}
 
-4K   •   24 FPS   •   01:28
+4K   •   24 FPS   •   {running}
 
 鼠标移到下方时间线。
 Home 展开，空格播放。
@@ -28,8 +28,8 @@ Shift + ← 回到片头。
 06   画面  ·  7 段
 05   普通话全混音
 04   音乐与拟音
-03   普通话旁白  ·  17 段
-02   灯阵  ·  配乐
+03   普通话旁白  ·  {takes} 段
+02   {music}  ·  配乐
 01   拟音
 
 字幕轨只开一条。
@@ -50,7 +50,7 @@ or 01–03 to remix.
 移动工程请保留整套目录。
 详见 EDIT.md  /  See EDIT.md
 
-球面示意，不能用于导航。
+{model}，不能用于导航。
 © OpenStreetMap contributors
 ODbL 1.0  ·  See NOTICE.txt
 github.com/Boulea7/one-way-feast
@@ -74,17 +74,20 @@ def create(plan, target):
     workspace()
     guide = bpy.data.texts['开始剪辑 · Start here']
     guide.clear()
-    guide.write(GUIDE)
+    episode = EPISODES[plan['slug']]
+    running = '%02d:%02d' % divmod(episode['seconds'],60)
+    guide.write(GUIDE.format(**episode,english=episode['name'].upper(),running=running))
+    opening = plan['title_frames'][0]
     guide.current_line_index = guide.current_character = 0
-    scene.name = ('TEST ONLY  /  ' if plan['proof'] else '') + '两处换线  ·  The Switches'
-    scene.render.filepath = '//renders/One-Way-Feast-Rail-'
+    scene.name = ('TEST ONLY  /  ' if plan['proof'] else '') + episode['title'] + '  ·  ' + episode['name']
+    scene.render.filepath = '//renders/One-Way-Feast-' + plan['slug'].title() + '-'
     scene.frame_end = plan['length']
     ed = scene.sequence_editor_create()
     assert not ed.strips
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(target), compress=True)
 
-    labels = [row[0] for row in MIXER] + ['两处换线', '中文原画', 'English', '中文改字', 'Edit EN']
+    labels = [row[0] for row in mixer(episode)] + [episode['title'], '中文原画', 'English', '中文改字', 'Edit EN']
     for lane, name in enumerate(labels, 1):
         ed.channels[lane].name = name
         ed.channels[lane].mute = lane not in (5, 6, 7)
@@ -100,7 +103,7 @@ def create(plan, target):
         strip.blend_type = 'REPLACE'
         strip.color_tag = f'COLOR_{color:02d}'
         strip.select = False
-        if left <= OPEN < right:
+        if left <= opening < right:
             ed.active_strip = strip
     for f, title in plan['markers']:
         scene.timeline_markers.new(title, frame=f).select = False
@@ -121,7 +124,7 @@ def create(plan, target):
         text.outline_color = (.012, .036, .078, .98)
         text.outline_width = .055
         caption_strip(text, left, right, 4 if lane == 7 else 5)
-    scene.frame_set(OPEN)
+    scene.frame_set(opening)
     assert all(p.startswith('//') for p in bpy.utils.blend_paths())
     bpy.ops.wm.save_as_mainfile(filepath=str(target), compress=True)
 

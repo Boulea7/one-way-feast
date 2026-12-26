@@ -21,7 +21,7 @@ export function Plates({which}:{which:Route}){
   }
   return <>
     <div className="plate-tabs">
-      {modes.map(b=><button key={b} aria-pressed={b===plate} onClick={()=>{pick(b);setZoom(false)}}>{names[b]}</button>)}
+      {modes.map(b=><button key={b} data-brand={b} aria-pressed={b===plate} onClick={()=>{pick(b);setZoom(false)}}>{names[b]}</button>)}
       <button onClick={change}>{zoom?<ZoomOut/>:<ZoomIn/>}{zoom?'全图':'放大'}</button>
     </div>
     <div ref={area} className={'print-area'+(zoom?' zoomed':'')}>

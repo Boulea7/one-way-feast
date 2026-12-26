@@ -38,7 +38,7 @@ export function Editions({data,which,version,apply,updates,research,interlocking
   const pages=Math.max(1,Math.ceil(list.length/step));
   return <div className="ed-page">
     <div className="ed-options" role="group" aria-label="选择对比品牌">
-      {routes.map(k=><button key={k} aria-pressed={focus===k} onClick={()=>{setFocus(k);find('')}}>{names[k]}</button>)}
+      {routes.map(k=><button key={k} data-brand={k} aria-pressed={focus===k} onClick={()=>{setFocus(k);find('')}}>{names[k]}</button>)}
     </div>
     <div className="ed-score">
       <div><span>同样的 {fmt(kept.stops)} 站，换个顺序</span>

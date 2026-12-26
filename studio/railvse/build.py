@@ -1,4 +1,4 @@
-"""Assemble and validate the 88-second portable Blender editing project for The Switches."""
+"""Assemble and validate one portable Blender editing project."""
 import argparse
 import json
 import os
@@ -13,13 +13,12 @@ from PIL import Image
 import soundfile as sf
 
 sys.dont_write_bytecode = True
-from reel import HERE, ROOT, MOVIE, MIXER, SIZE, schedule
+from reel import HERE, ROOT, MOVIE, EPISODES, SIZE, mixer, schedule
 
 sys.path.insert(0, str(HERE.parent / 'timeline'))
 from package import audit_scene
 
 CACHE = Path.home() / '.cache/one-way-feast'
-MASTER = ROOT / '.local/deliverables/one-way-feast-rail-4k.mp4'
 FF = ['ffmpeg', '-v', 'error', '-nostdin', '-threads', '2', '-filter_threads', '1']
 
 
@@ -45,13 +44,13 @@ def picture(path, plan, source=False):
     return subprocess.check_output([*FF, '-i', path, '-map', '0:v:0', '-c:v', 'copy', '-f', 'hash', '-'])
 
 
-def make_leader(work, movie):
+def make_leader(work, movie, seconds):
     # A two-second generator for the optional smoke test. This file cannot pass
     # the publishable project's video checks, and never leaves the scratch area.
     leader = work / 'test-only.mp4'
     subprocess.run([*FF, '-n', '-f', 'lavfi', '-i', 'testsrc2=size=192x108:rate=24:duration=2',
                     '-c:v', 'libx264', '-preset', 'ultrafast', '-threads:v', '1', leader], check=True)
-    subprocess.run([*FF, '-n', '-stream_loop', '43', '-i', leader, '-c:v', 'copy', movie], check=True)
+    subprocess.run([*FF, '-n', '-stream_loop', str(seconds//2 - 1), '-i', leader, '-c:v', 'copy', movie], check=True)
 
 
 def fill(kit, plan, args):
@@ -60,14 +59,14 @@ def fill(kit, plan, args):
 
     (kit / 'media').mkdir()
     if args.proof:
-        make_leader(kit.parent, kit / MOVIE)
+        make_leader(kit.parent, kit / MOVIE, EPISODES[plan['slug']]['seconds'])
     else:
         original = picture(args.master, plan, True)
         subprocess.run([*FF, '-n', '-i', args.master, '-map', '0:v:0', '-c:v', 'copy', '-map_metadata', '-1',
                         '-map_chapters', '-1', '-movflags', '+faststart', kit / MOVIE], check=True)
         assert picture(kit / MOVIE, plan) == original, 'Compressed picture stream changed'
         print('Picture', original.decode().strip(), flush=True)
-    for lane, (_, _, path, _) in enumerate(MIXER, 1):
+    for lane, (_, _, path, _) in enumerate(mixer(EPISODES[plan['slug']]), 1):
         target = kit / path
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(args.art / path, target)
@@ -91,8 +90,8 @@ def blender(work, queue, *args):
                     '--python-exit-code', '1', *args], env=env, check=True)
 
 
-def audio_check(kit, qa):
-    for lane, (_, _, source, _) in enumerate(MIXER, 1):
+def audio_check(kit, qa, plan):
+    for lane, (_, _, source, _) in enumerate(mixer(EPISODES[plan['slug']]), 1):
         x, sr = sf.read(kit / source, dtype='float32', always_2d=True)
         y, rate = sf.read(qa / f'channel-{lane}.wav', dtype='float32')
         assert sr == rate == 48000 and len(x) <= len(y) <= len(x)+512
@@ -135,9 +134,10 @@ def main():
     if not __debug__:
         raise RuntimeError('Validation requires Python assertions.')
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--master', type=Path, default=MASTER)
+    parser.add_argument('--film', choices=EPISODES, default='rail')
+    parser.add_argument('--master', type=Path)
     parser.add_argument('--art', type=Path, default=CACHE / 'art')
-    parser.add_argument('--output', type=Path, default=CACHE / 'railvse')
+    parser.add_argument('--output', type=Path)
     queue = CACHE / 'art/blender_queued.py'
     parser.add_argument('--queue', type=Path, default=queue if queue.is_file() else None,
                         help='Python wrapper serializing Blender on a shared renderer')
@@ -145,12 +145,15 @@ def main():
     kind.add_argument('--check', action='store_true', help='Verify the existing project against the master')
     kind.add_argument('--proof', action='store_true', help='Test the layout on a tiny video in a private work area')
     args = parser.parse_args()
-    out = args.output.resolve()
+    episode = EPISODES[args.film]
+    if not args.master:
+        args.master = ROOT / f'.local/deliverables/one-way-feast-{args.film}-4k.mp4'
+    out = (args.output or CACHE / (args.film + 'vse')).resolve()
     out.mkdir(exist_ok=True, parents=True)
-    names = ('edit.blend', 'media', 'signal')
+    names = ('edit.blend', 'media', episode['sound'])
     if not args.check and not args.proof and any((out / name).exists() for name in names):
         raise FileExistsError('Use a fresh output directory or --check.')
-    plan = schedule((out if args.check else args.art) / MIXER[2][2])
+    plan = schedule((out if args.check else args.art) / mixer(episode)[2][2], args.film)
     plan['proof'] = args.proof
     if args.proof:
         plan['frames'] = plan['title_frames']
@@ -167,12 +170,12 @@ def main():
         fill(stage, plan, args)
         blender(work, args.queue, '--app-template', 'Video_Editing', '-P', HERE / 'cut.py', '--',
                 manifest, stage / 'edit.blend')
-        kit = work / ('TEST ONLY' if args.proof else 'Rail assembly')
+        kit = work / ('TEST ONLY' if args.proof else episode['name'] + ' assembly')
         stage.rename(kit)
     audit_scene(kit / 'edit.blend', False)
     qa = work / 'qa'
     blender(work, args.queue, kit / 'edit.blend', '-P', HERE / 'verify.py', '--', manifest, qa)
-    audio_check(kit, qa)
+    audio_check(kit, qa, plan)
     visual_check(kit, qa, plan)
     if not args.check and not args.proof:
         for name in names:

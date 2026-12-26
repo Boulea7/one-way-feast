@@ -6,6 +6,8 @@ import mandarin from '../../docs/film.vtt';
 import english from '../../docs/film.en.vtt';
 import brazilMandarin from '../../docs/brazil.vtt';
 import brazilEnglish from '../../docs/brazil.en.vtt';
+import iceMandarin from '../../docs/ice.vtt';
+import iceEnglish from '../../docs/ice.en.vtt';
 import railMandarin from '../../docs/rail.vtt';
 import railEnglish from '../../docs/rail.en.vtt';
 
@@ -18,6 +20,7 @@ const trailer:[number,string][]=[
   [14,'只吃麦当劳'], [18,'两家一起吃'], [22,'跨越太平洋'], [26,'每天三家']
 ];
 const topics={
+  roads:'放大冰岛路网，换条路试试',
   plates:'看三张路线地图', research:'试试三条支路', coverage:'查各市场收录数', game:'挑战冰岛八站',
   kfc:'看肯德基路线', mcd:'看麦当劳路线', both:'看合并路线', pacific:'定位最长跨洋段',
   interlocking:'试着扳动两处开关', editions:'对比重排前后里程',iquitos:'看伊基托斯的门店',
@@ -25,7 +28,12 @@ const topics={
   rioKfc:'看肯德基线的商场站', rioBoth:'看合并线的商场站'
 };
 export type Topic=keyof typeof topics;
-export type Movie='film'|'vertical'|'brazil'|'rail';
+export type Movie='film'|'vertical'|'brazil'|'rail'|'ice';
+const ice:[number,string][]=[
+  [0,'极光公路'],[8,'只走一次'],[12,'八个音'],[20,'沿着路开'],[28,'四颗路钉'],[36,'下一桶炸鸡'],
+  [42,'又是这个弯'],[48,'换起点'],[59,'两处路口'],[64,'只改末段'],[76,'再靠近点'],[80,'三个出口'],
+  [87,'第三家呢'],[92,'天亮以后']
+];
 const rail:[number,string,Topic][]=[
   [0,'夜发','interlocking'], [8,'两地相距','interlocking'], [16,'八块磁片','interlocking'],
   [24,'左开关','interlocking'], [32,'右开关','interlocking'], [40,'一起换','interlocking'],
@@ -37,6 +45,7 @@ const brazil:[number,string,Topic][]=[
   [18,'一座商场','rioBoth'], [30,'两条路线','rio'], [38,'位置偏差','rio']
 ];
 const cuts={
+  ice:{marks:ice,title:'只差三十九米，104 秒冰岛篇',poster:'./ice.jpg',subtitles:[iceMandarin,iceEnglish]},
   rail:{marks:rail,title:'两处换线，88 秒换线篇',poster:'./rail.jpg',subtitles:[railMandarin,railEnglish]},
   film:{marks:feature,title:'单程食旅，84 秒短片',poster:'./cover.jpg',subtitles:[mandarin,english]},
   vertical:{marks:trailer,title:'单程食旅，36 秒竖屏预告',poster:'./vertical.jpg',subtitles:[]},
@@ -45,6 +54,7 @@ const cuts={
 const routeTopics: Route[]=['kfc','mcd','both'];
 
 function topic(cut:Movie,t:number):Topic{
+  if(cut==='ice')return 'roads';
   if(cut==='rail')return rail.filter(([s])=>s<=t).at(-1)![2];
   if(cut==='brazil')return brazil.filter(([s])=>s<=t).at(-1)![2];
   const vertical=cut==='vertical';
@@ -67,6 +77,7 @@ function topic(cut:Movie,t:number):Topic{
 
 export const time=(n:number)=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 const release=REPO+'/releases/latest/download/';
+const iceRelease=REPO+'/releases/download/v1.3.0/';
 const railRelease=REPO+'/releases/download/v1.2.0/';
 const brazilRelease=REPO+'/releases/download/v1.1.0/';
 
@@ -78,6 +89,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
   const movie=useRef<HTMLVideoElement>(null);
   const pending=useBuffering(movie);
   const [initial]=useState(mark.t);
+  const requested=useRef(initial);
   const [initialLang]=useState(mark.lang);
   const [section,select]=useState(()=>marks.filter(([s])=>s<=initial).length-1);
   const [target,showTopic]=useState<Topic>(()=>topic(cut,initial));
@@ -90,7 +102,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
     if(!subtitles.length)return;
     // Local blob URLs let the atlas load the captions from a file:// ZIP extract.
     const urls=subtitles.map((text,i)=>{
-      const level=cut==='rail'?(i===0?86:80):cut==='brazil'?(i===0?86:84):(i===0?85:79);
+      const level=(cut==='rail'||cut==='ice')?(i===0?86:80):cut==='brazil'?(i===0?86:84):(i===0?85:79);
       const cues=text.replace(/(--> [\d:.]+)/g,'$1 line:'+level+'%');
       return URL.createObjectURL(new Blob([cues],{type:'text/vtt;charset=utf-8'}));
     });
@@ -129,6 +141,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
   function go(t:number){
     const el=movie.current;
     if(!el||error)return;
+    requested.current=t;
     el.currentTime=t;
     // Make the chapter action available even while its media range is buffering.
     syncPosition(el);
@@ -139,7 +152,8 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
     <video ref={movie} src={src} aria-label={title} controls autoPlay playsInline
       preload="metadata" poster={poster} onError={()=>problem(true)}
       onLoadedMetadata={e=>{
-        if(initial>0)e.currentTarget.currentTime=initial;
+        if(requested.current>0)e.currentTarget.currentTime=requested.current;
+        requested.current=0;
         if(!vertical)choose(initialLang);
       }}
       onEnded={()=>{mark.t=0}}
@@ -177,7 +191,15 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>
         <a className="soft" href={release+'feast-soundtrack.zip'}>原声与分轨<ArrowDownToLine/></a>
       </div>
-      <p className="fine">三个餐点转台共用一把里程尺，一圈是 70 万公里。竖版由原创配乐《子午线》和拟音串联，无旁白。</p></>:cut==='rail'?<>
+      <p className="fine">三个餐点转台共用一把里程尺，一圈是 70 万公里。竖版由原创配乐《子午线》和拟音串联，无旁白。</p></>:cut==='ice'?<>
+      <div className="actions">
+        <a className="action" href={src} download="One-Way-Feast-Ice.mp4"><ArrowDownToLine/>下载冰岛篇</a>
+        <a className="soft" href={iceRelease+'one-way-feast-ice-4k-zh.mp4'}>4K 中文字幕<ArrowDownToLine/></a>
+        <a className="soft" href={iceRelease+'one-way-feast-ice-4k.mp4'}>4K 双音轨<ArrowDownToLine/></a>
+        <a className="soft" href={iceRelease+'feast-ice.zip'}>Blender 场景与原声<ArrowDownToLine/></a>
+      </div>
+      <p className="fine">《只差三十九米》104 秒 · 原创配乐《晨星下的八个音》 · 合成普通话旁白。极光公路为创作场景。街道实验限冰岛西南八店、采样路网及指定接入点。字幕下载　<a href="./ice.vtt" download>简体中文</a>　<a href="./ice.en.vtt" download>English</a></p>
+      </>:cut==='rail'?<>
       <div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Rail.mp4"><ArrowDownToLine/>下载换线篇</a>
         <a className="soft" href={railRelease+'one-way-feast-rail-4k-zh.mp4'}>4K 中文字幕<ArrowDownToLine/></a>

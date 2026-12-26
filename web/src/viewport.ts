@@ -89,3 +89,22 @@ export function arcPoints(a:Stop,b:Stop,count=48){
     return a.xyz.map((n,k)=>(n*alpha+b.xyz[k]*beta)*lift);
   });
 }
+
+// City labels live inside a circular clipping region, including while zooming.
+// Try the outward leader first, then flip it inward near the rim. Bounds are
+// conservative CSS pixels, so the animation never measures layout on a frame.
+type LabelBox=[number,number,number,number];
+export function placeLabel(x:number,y:number,size:number,width:number,used:LabelBox[],start=false){
+  const r=size/2,edge=r-4, upper=y-(start?(size<460?41:50):16),lower=y+(start?10:16);
+  const outward=x>size*.55;
+  for(const right of start?[x<r]:[outward,!outward]){
+    const pad=start?(size<460?8:14):4;
+    const l=x-(right?pad:width),h=x+(right?width:pad);
+    const dx=Math.max(Math.abs(l-r),Math.abs(h-r)),dy=Math.max(Math.abs(upper-r),Math.abs(lower-r));
+    if(dx*dx+dy*dy>edge*edge)continue;
+    if(used.some(([a,b,c,d])=>a<h+8&&c>l-8&&b<lower+5&&d>upper-5))continue;
+    used.push([l,upper,h,lower]);
+    return right;
+  }
+  return null;
+}

@@ -54,8 +54,11 @@ def parse(path,*,seconds=SECONDS,chapters=CHAPTERS):
 
 def decode_picture(ff, sheet,*,seconds=SECONDS,times=TIMES):
     width, height = 400, 225
-    album = Image.new("RGB", (4*width, 5*height)) if sheet else None
     picks = [round(t*FPS) for t in times]
+    if sheet:
+        expect(picks and len(set(picks)) == len(picks), "Review times must resolve to distinct frames")
+        expect(min(picks) >= 0 and max(picks) < FPS * seconds, "Review time outside movie")
+    album = Image.new("RGB", (4*width, ((len(picks)+3)//4)*height)) if sheet else None
     cmd = ff + ["-v", "error", "-map", "0:v:0", "-vf", f"scale={width}:{height}:flags=lanczos",
                 "-pix_fmt", "rgb24", "-threads:v", "1", "-fps_mode", "passthrough",
                 "-f", "rawvideo", "-"]
@@ -66,7 +69,7 @@ def decode_picture(ff, sheet,*,seconds=SECONDS,times=TIMES):
             expect(len(frame) == width * height * 3, f"Truncated frame at {n}")
             a = np.frombuffer(frame, dtype=np.uint8).reshape(height, width, 3)
             # Intentional dips at the head, the cut to credits, and the final fade.
-            if a.max() < 48 and min(abs(n - t*FPS) for t in (0, 80, seconds)) > 6:
+            if a.max() < 48 and min(abs(n - t*FPS) for t in ((0, 80, seconds) if seconds == SECONDS else (0, seconds))) > 6:
                 dark.append(n)
             if album is not None and n in picks:
                 i = picks.index(n)

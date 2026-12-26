@@ -7,24 +7,25 @@ import bpy
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reel import MIXER, MOVIE, OPEN, SIZE
+from reel import EPISODES, MOVIE, SIZE, mixer
 
 
 def inspect(plan, folder):
+    episode = EPISODES[plan['slug']]
     root = Path(bpy.data.filepath).resolve().parent
     sc = bpy.context.scene
     r, ed = sc.render, sc.sequence_editor
     assert not bpy.data.libraries and r.filepath.startswith('//')
     assert (r.resolution_x, r.resolution_y) == SIZE and r.resolution_percentage == 100
     assert r.fps / r.fps_base == plan['fps'] and (sc.frame_start, sc.frame_end) == (1, plan['length'])
-    assert sc.frame_current == OPEN
+    assert sc.frame_current == plan['title_frames'][0]
     assert r.use_sequencer and r.ffmpeg.audio_codec == 'AAC' and r.ffmpeg.audio_mixrate == 48000
     assert sc.view_settings.view_transform == 'Standard'
     assert sum(area.type == 'SEQUENCE_EDITOR' for area in bpy.context.screen.areas) == 2
-    assert any(area.type == 'TEXT_EDITOR' and 'THE SWITCHES' in area.spaces.active.text.as_string()
+    assert any(area.type == 'TEXT_EDITOR' and episode['name'].upper() in area.spaces.active.text.as_string()
                for area in bpy.context.screen.areas)
     paths = set(bpy.utils.blend_paths())
-    assert paths == {'//' + MOVIE} | {'//' + row[2] for row in MIXER} | {'//' + row[4] for row in plan['cards']}
+    assert paths == {'//' + MOVIE} | {'//' + row[2] for row in mixer(episode)} | {'//' + row[4] for row in plan['cards']}
     for p in paths:
         f = Path(bpy.path.abspath(p)).resolve()
         assert f.is_relative_to(root) and f.is_file()
@@ -47,7 +48,7 @@ def inspect(plan, folder):
         assert (strip.elements[0].orig_width, strip.elements[0].orig_height) == expected
     for plate, text, card in zip(clips('IMAGE'), clips('TEXT'), plan['cards'], strict=True):
         lane, start, end, _, path, words = card
-        assert (plate.channel, plate.left_handle, plate.right_handle) == (lane, start, end)
+        assert (plate.channel, plate.left_handle, plate.right_handle) == (lane, start, end), card
         assert plate.directory + plate.elements[0].filename == '//' + path
         assert (text.channel, text.left_handle, text.right_handle) == (lane+2, start, end)
         assert text.text == words and plate.blend_type == text.blend_type == 'ALPHA_OVER'

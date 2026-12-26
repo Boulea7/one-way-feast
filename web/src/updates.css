@@ -2,8 +2,8 @@
 .new-stops svg,.show-updates svg{width:14px;height:14px}
 .new-stops{letter-spacing:.05em;border-bottom:1px solid var(--hair)}
 .new-stops:hover{border-color:currentColor}
-.update-page{--teal:#7be1cd}
-[data-theme=light] .update-page{--teal:#006b60}
+.update-page{--trial-accent:#ffc631}
+[data-theme=light] .update-page{--trial-accent:#b91b23}
 .update-switch,.update-options,.trial-coords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .update-options{margin-top:12px}
 .update-options button,.update-intro,.insert-sketch,.show-updates{border:1px solid var(--hair);border-radius:15px;background-color:var(--chip)}
@@ -18,10 +18,10 @@
 .update-switch button:hover{background:var(--hover)}
 .update-switch button[aria-pressed=true]{background:var(--raised);color:var(--ink);box-shadow:0 2px 9px #0001}
 .update-switch svg{height:15px;width:15px}
-.update-intro{padding:22px;background:radial-gradient(ellipse 65% 140% at 94% 0%,#1e77654a,transparent),linear-gradient(135deg,#102334,#0a1a2c);position:relative;overflow:hidden;color:#d4e5ef}
-.update-intro:before{content:"";position:absolute;pointer-events:none;inset:0 0 -62% 25%;mask-image:linear-gradient(350deg,transparent 33%,#000);background:repeating-radial-gradient(ellipse at 94% 8%,transparent 0 19px,#c8fbf726 20px 21px);transform:skew(-22deg)}
+.update-intro{padding:22px;background:radial-gradient(ellipse 65% 140% at 94% 0%,#ff668380,transparent),linear-gradient(135deg,#d6052b,#a20013);position:relative;overflow:hidden;color:#fff8f1}
+.update-intro:before{content:"";position:absolute;pointer-events:none;inset:0 0 -62% 25%;mask-image:linear-gradient(350deg,transparent 33%,#000);background:repeating-radial-gradient(ellipse at 94% 8%,transparent 0 19px,#f1efee26 20px 21px);transform:skew(-22deg)}
 .update-intro span,.trial-cost span{font-size:14px}
-.update-intro>div{color:#8ce5d5;margin:5px 0;font-size:17px}
+.update-intro>div{color:white;margin:5px 0;font-size:17px}
 .update-intro>div strong{font-size:49px;line-height:1.1;letter-spacing:-.055em;margin-right:6px;color:inherit}
 .inside .update-intro p{margin:8px 0 0;max-width:460px;line-height:1.68;font-size:14px}
 .update-main,.trial-cost,.show-updates{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -34,7 +34,7 @@
 .update-list button:hover strong{color:var(--accent)}
 .update-list button>span{font:12px var(--mono);color:var(--dim);min-width:7.2ch}
 .update-list i{width:7px;height:7px;background:var(--gold);border-radius:50%;flex:none}
-.update-list i.kfc{background:var(--red)}
+.update-list i.kfc{background:var(--kfc);border-radius:1px}
 .update-list small{display:block;line-height:1.5;color:var(--dim);margin-top:4px}
 .update-list svg{margin-left:auto;flex:none;width:16px}
 .trial-coords{margin:16px 0 13px;grid-template-columns:.85fr 1fr 1fr}
@@ -45,15 +45,15 @@
 .sample-choices button{padding:5px 9px;background-color:var(--hover);border-radius:22px}
 .sample-choices button:hover{color:var(--accent)}
 .trial-cost{margin:16px 0 10px}
-.trial-cost b{font-size:24px;color:var(--teal);letter-spacing:-.035em}
-.insert-sketch{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:radial-gradient(ellipse 56% 165% at 21% 50%,#143e51,#091c2d);color:#d2dfed}
+.trial-cost b{font-size:24px;color:var(--trial-accent);letter-spacing:-.035em}
+.insert-sketch{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:radial-gradient(ellipse 56% 165% at 21% 50%,#3a3633,#1b1918);color:#e0dddb}
 .insert-sketch svg{width:100%;height:auto;max-width:280px;justify-self:center}
-.insert-sketch svg text{fill:#d1e4ec;font:12px var(--mono);paint-order:stroke;stroke-width:3px;stroke:#0f293a}
+.insert-sketch svg text{fill:#e3e1df;font:12px var(--mono);paint-order:stroke;stroke-width:3px;stroke:#272522}
 .sketch-info{padding:18px 20px 18px 0;font-size:13px}
-.sketch-info span{color:#ffce87;font-size:15px;font-weight:500}
-.sketch-info div{display:flex;justify-content:space-between;border-bottom:1px solid #d5e9ff22;margin:12px 0;padding-bottom:6px}
+.sketch-info span{color:#ffc833;font-size:15px;font-weight:500}
+.sketch-info div{display:flex;justify-content:space-between;border-bottom:1px solid #e8e7e522;margin:12px 0;padding-bottom:6px}
 .sketch-info b{color:#fff9ee;font-weight:500}
-.sketch-info small{color:#97acbf}
+.sketch-info small{color:#afa9a3}
 .show-updates{display:flex;width:100%;padding:14px 16px;text-align:left;color:var(--accent);margin:16px 0;font-size:14px}
 .show-updates:hover{background:var(--hover)}
 @media(max-width:540px){

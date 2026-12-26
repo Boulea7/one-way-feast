@@ -6,7 +6,7 @@ import pinPositions from './iceland.json';
 import {ArrowUpRight, ChevronRight, Download, FileText, RotateCcw, Undo2} from 'lucide-react';
 import { REPO,sources,countryName, distance, fmt, names, normalize, type Data, type Route } from './data';
 
-export function Puzzle({data}:{data:Data}) {
+export function Puzzle({data,roads}:{data:Data;roads:()=>void}) {
   const [given,setGiven]=useState<string[]>([]),[reveal,setReveal]=useState(false);
   const nodes=useMemo(()=>data.ice.nodes.map(id=>data.nodes.find(s=>s.id===id)!),[data]);
   const coords=nodes.map(s=>(pinPositions as Record<string,number[]>)[s.id]);
@@ -46,6 +46,7 @@ export function Puzzle({data}:{data:Data}) {
     {finished&&<p className="result">{Math.abs(length(given)-data.ice.distance_km)<1e-7?'你找到了最短路线！':
     '你的路线长 '+fmt(length(given),2)+' 公里，比最短路线多走 '+fmt(length(given)-data.ice.distance_km,2)+' 公里。'}</p>}
     {reveal&&<p>逐一比较全部 {fmt(data.ice.permutations)} 种顺序，最短 <strong>{fmt(data.ice.distance_km,2)} 公里</strong>。正走、反走都可以。所有排列的距离中位数为 {fmt(data.ice.median_km,2)} 公里。</p>}
+    <button className="show-updates" onClick={roads}>上路试试 · 连路口都不重复要开多远？<ChevronRight/></button>
     <div className="puzzle-stops">{(reveal?data.ice.order:data.ice.nodes).map((id,i)=>{
       const p=nodes[data.ice.nodes.indexOf(id)];
       return <span key={id}><b>{reveal?i+1:String.fromCharCode(65+i)}</b>{p.address||p.city}</span>
@@ -75,7 +76,7 @@ function Bridge(){
   </div>
 }
 
-export function Research({data,b,custom,version,compare}:{data:Data;b:Route;custom:boolean;version:Edition;compare:()=>void}){
+export function Research({data,b,custom,version,compare,roads}:{roads:()=>void;data:Data;b:Route;custom:boolean;version:Edition;compare:()=>void}){
   const {routes,saving_km,optimal_saving_pct:bounds}=data.editions.stats[version];
   const r=routes[b];
   return <>
@@ -97,6 +98,7 @@ export function Research({data,b,custom,version,compare}:{data:Data;b:Route;cust
     <p>对比三条预设路线，联合线比两条单品牌路线加起来少 {fmt(saving_km)} 公里，共换品牌 {fmt(routes.both.brand_changes)} 次。如果三条都按理论最短路来算，节省比例在 <strong>{bounds[0]}% 至 {bounds[1]}%</strong> 之间。两趟之间的转场按零公里计算。</p>
     <Changes data={data}/>
     <Bridge/>
+    <button className="show-updates" onClick={roads}>放大冰岛路网 · 为什么只多开 39 米？<ChevronRight/></button>
     <h3>为什么选择这种近似？</h3>
     <p>它保留了顺序、距离和端点，能公平比较三个访问目标。按每天到访三站、全年无休估算，单是{names[b]}的这份清单就要约 {fmt(r.stops/3/365.2425,1)} 年，尚未另计旅途时间。期间门店会开、关或搬迁。</p>
     <p className="fine">指定起点后，浏览器比较沿原路线两个方向出发、反转一段再接回剩余路线的方案。它会覆盖所有编号，未承诺固定起点最优。仓库支持指定起点重新搜索。</p>

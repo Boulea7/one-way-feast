@@ -175,11 +175,11 @@ function labelCities(ctx:CanvasRenderingContext2D,dots:Dot[],w:number,h:number){
         if(busy)continue;
         labels.push({x,y,left,right,ty:oy});
         ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ox-8*direction,oy);ctx.lineTo(ox,oy);
-        ctx.lineWidth=.85;ctx.strokeStyle='#cceeffa6';ctx.stroke();
+        ctx.lineWidth=.85;ctx.strokeStyle='#eae8e7a6';ctx.stroke();
         ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);
-        ctx.fillStyle='#fff2c9';ctx.fill();ctx.strokeStyle='#113144';ctx.stroke();
-        ctx.lineWidth=2;ctx.lineJoin='round';ctx.strokeStyle='#082237ec';
-        ctx.strokeText(c.name,left,oy);ctx.fillStyle='#eefbff';ctx.fillText(c.name,left,oy);
+        ctx.fillStyle='#fff2c9';ctx.fill();ctx.strokeStyle='#2f2c29';ctx.stroke();
+        ctx.lineWidth=2;ctx.lineJoin='round';ctx.strokeStyle='#201e1cec';
+        ctx.strokeText(c.name,left,oy);ctx.fillStyle='#f9f8f8';ctx.fillText(c.name,left,oy);
         placed=true;
         break;
       }
@@ -208,13 +208,13 @@ export function drawDirectory(canvas:HTMLCanvasElement,groups:Group[]):Dot[]{
     const {x,y}=map(lats[0]+i*step*(lats.length-1)/64,lon);
     if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
   }
-  ctx.strokeStyle='#97d2eb23';ctx.lineWidth=.8;ctx.stroke();
-  ctx.fillStyle='#9ddbf044';
+  ctx.strokeStyle='#cbc7c423';ctx.lineWidth=.8;ctx.stroke();
+  ctx.fillStyle='#d3cfcc44';
   for(const lat of lats)for(const lon of lons){
     const {x,y}=map(lat,lon);
     ctx.fillRect(x-.75,y-.75,1.5,1.5);
   }
-  const warm=glow('#ff9746'),cool=glow('#2eafeb');
+  const warm=glow('#e30027'),cool=glow('#fff7e1');
   const spread=Math.max(1,Math.min(3,15/Math.sqrt(dots.length)));
   // Limit additive glow by screen area, not by city population. Every
   // coordinate is drawn at its own projected location below.
@@ -235,7 +235,7 @@ export function drawDirectory(canvas:HTMLCanvasElement,groups:Group[]):Dot[]{
     const n=group.items.length;
     const r=n===1?.83:1.05+.22*Math.sqrt(n);
     const radius=r*spread*(dense?Math.min(.8,w/550):1);
-    ctx.fillStyle=n>1?'#ffd288ef':'#88dff5db';
+    ctx.fillStyle=n>1?'#ff4f5ef8':'#fffdf2df';
     ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
   }
   labelCities(ctx,dots,w,h);

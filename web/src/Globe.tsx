@@ -3,11 +3,12 @@ import { Crosshair, Minus, Plus, Route as PathIcon, RotateCcw, LocateFixed } fro
 import {type Stop,position,locationName,radians} from './data';
 import {initPlanet,project,pick, type Planet,type View} from './planet';
 
-import {nearbyTags,zoomAt,scaleBar,arcPoints,legFrame} from './viewport';
+import {baseRadius,nearbyTags,zoomAt,scaleBar,arcPoints,legFrame,placeLabel} from './viewport';
 
 export type Orbit={focus:(index:number,zoom?:number)=>void; reset:()=>void};
-type Props={seq:Stop[]; at:number; dark:boolean; orbit:React.RefObject<Orbit|null>; onSelect:(at:number)=>void; onDrag:()=>void;active:boolean; leg?:readonly string[]};
-const defaultCam={lon:106,lat:26,zoom:1};
+type Props={seq:Stop[]; start:string; at:number; dark:boolean; orbit:React.RefObject<Orbit|null>; onSelect:(at:number)=>void; onDrag:()=>void;active:boolean; leg?:readonly string[]};
+// Include the Hawaiian departure point and East Asia in a single hemisphere.
+const defaultCam={lon:132,lat:25,zoom:1};
 const clamp=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x));
 const cities:[string,number,number][]=[
   ['东京',35.68,139.7],['新加坡',1.32,103.84],['悉尼',-33.88,151.21],['迪拜',25.2,55.26],
@@ -16,7 +17,7 @@ const cities:[string,number,number][]=[
   ['檀香山',21.3,-157.85],['温哥华',49.28,-123.11],['雷克雅未克',64.13,-21.89],['奥克兰',-36.85,174.75],
   ['孟买',19.07,72.88],['开罗',30.04,31.23],['布宜诺斯艾利斯',-34.6,-58.39],
 ];
-export function Globe({seq,at,dark,orbit,onSelect,onDrag,active,leg}:Props) {
+export function Globe({seq,start,at,dark,orbit,onSelect,onDrag,active,leg}:Props) {
   const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null);
   const engine=useRef<Planet|null>(null), frame=useRef(0);
   const cam=useRef({...defaultCam}),goal=useRef({...defaultCam});
@@ -58,7 +59,8 @@ export function Globe({seq,at,dark,orbit,onSelect,onDrag,active,leg}:Props) {
       const {dark,seq,at,active,lines,leg}=props.current;
       const size=wrap.clientWidth;
       if(size<=0)return;
-      Object.assign(v,cam.current,{size,dim:dark,lines,step:active&&!leg?at:-1});
+      Object.assign(v,cam.current,{size,dim:dark,lines,fast:!skip||contacts.current.size>0,step:active&&!leg?at:-1});
+      wrap.style.setProperty('--inset',(50-50*baseRadius*v.zoom).toFixed(3)+'%');
       engine.current?.paint(v);
       if(arc.current&&leg&&points.current.length){
         const line=points.current.map(q=>project(v,q));
@@ -92,7 +94,9 @@ export function Globe({seq,at,dark,orbit,onSelect,onDrag,active,leg}:Props) {
           setNearby(signature?nearbyTags(v,size,seq):[]);
         }
       }
-      const occupied:number[][]=active?[[size/2,size/2]]:[];
+      const r=size/2;
+      const occupied:[number,number,number,number][]=[[size-23,r-116,size,r+122]];
+      if(active)occupied.push([r-25,r-25,r+25,r+25]);
       if(locations.current&&!leg){
         const children=[...locations.current.children] as HTMLButtonElement[];
         for(const btn of children){
@@ -100,12 +104,22 @@ export function Globe({seq,at,dark,orbit,onSelect,onDrag,active,leg}:Props) {
           if(!s)continue;
           const [x,y,z]=project(v,s.xyz);
           const local=btn.dataset.local==='true';
-          const isRight=x>size*.55;
-          const tooNear=occupied.some(([u,t])=>Math.abs(x-u)<(local?157:130)&&Math.abs(y-t)<70);
-          const show=(local?v.zoom>2.4&&skip:(!active||v.zoom<1.3)&&v.zoom<=2.4)&&z>.40&&x>66&&x<size-66&&y>65&&y<size-65&&!tooNear&&occupied.length<(size<550?3:4);
-          btn.style.display=show?'flex':'none';
-          if(!show)continue;
-          occupied.push([x,y]);
+          if(btn.dataset.start){
+            const show=!active&&v.zoom<1.35&&z>.15&&y>54&&y<size-32
+              &&placeLabel(x,y,size,Math.min(148,size*.36),occupied,true)!==null;
+            btn.style.display=show?'flex':'none';
+            if(show){
+              btn.classList.toggle('east',x<size/2);
+              btn.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
+            }
+            continue;
+          }
+          const eligible=(local?v.zoom>2.4&&skip:(!active||v.zoom<1.3)&&v.zoom<=2.4)
+            &&z>.40&&x>15&&x<size-15&&y>40&&y<size-52&&occupied.length<(size<550?4:5);
+          const width=(local?124:Math.ceil((btn.textContent?.length||0)*13.5)+21)+Math.min(48,.039*size+11);
+          const isRight=eligible?placeLabel(x,y,size,width,occupied):null;
+          btn.style.display=isRight===null?'none':'flex';
+          if(isRight===null)continue;
           btn.classList.toggle('left',!isRight);
           btn.style.transform='translate('+x+'px,'+y+'px) '+(isRight?'':'translateX(-100%)');
         }
@@ -233,13 +247,17 @@ export function Globe({seq,at,dark,orbit,onSelect,onDrag,active,leg}:Props) {
       <canvas ref={canvas} className={hint?'hits':''} aria-label="三维地球，拖动旋转，滚轮或双指缩放，点击门店查看详情"
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={()=>{setHint('');hoverId.current=-1}} />
       <div className="cities" ref={locations} hidden={!!leg}>
+        <button className="departure" data-start="true" data-i="0" data-place={seq[0].brand}
+          onClick={()=>onSelect(0)} aria-label={'查看起点，'+start}>
+          <i/><span>起点 · {start}</span>
+        </button>
         {labels.map(({name,index})=><button key={name} data-i={index} onClick={()=>onSelect(index)}
           aria-label={'前往'+name+'附近门店'} className="city-tag"><i/><b/><span>{name}</span></button>)}
         {nearby.map(({name,index})=><button key={'area'+index} data-local="true" data-i={index} onClick={()=>onSelect(index)}
           aria-label={'查看'+name+'附近门店'} className="city-tag"><i/><b/><span>{name}</span></button>)}
       </div>
-      {leg&&<div className="leg-arc" ref={arc} key={seq[at].id}>
-        <svg aria-hidden="true"><path/><path pathLength="1"/><path pathLength="1"/></svg>
+      {leg&&<div className="leg-arc" data-arrival={seq[at].brand} ref={arc} key={seq[at].id}>
+        <svg aria-hidden="true" style={{visibility:lines?'visible':'hidden'}}><path/><path pathLength="1"/><path pathLength="1"/></svg>
         {leg.map((name,i)=><button key={name} onClick={()=>onSelect(at-1+i)} aria-label={name+'，第 '+(at+i)+' 站'}>
           <span><em>#{(at+i).toLocaleString('en-US')}</em>{name}</span>
         </button>)}

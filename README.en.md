@@ -2,9 +2,11 @@
 
 [简体中文](README.md)
 
-[![Watch the 84-second film with English captions](docs/cover.jpg)](https://boulea7.github.io/one-way-feast/?view=film)
+[![Explore the globe, burger and bucket in One Way Feast](docs/tabletop-en.jpg)](https://boulea7.github.io/one-way-feast/)
 
-[Explore the globe](https://boulea7.github.io/one-way-feast/) · [Watch with English captions](https://boulea7.github.io/one-way-feast/?view=film) · [Download the 4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
+[Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Build the desk atlas](studio/dispatch/) · [Blender file and three 4K stills](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip)
+
+[Explore the globe](https://boulea7.github.io/one-way-feast/) · [Watch with English captions](https://boulea7.github.io/one-way-feast/?view=film) · [Download the 4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [The Iceland film](https://boulea7.github.io/one-way-feast/?view=ice) · [All eight films](https://boulea7.github.io/one-way-feast/?view=watch) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
 
 **Can one traveler visit every McDonald’s or KFC in a single journey without turning back?** A continuous drive is impossible for all three versions of the question. Hawaiʻi has no road connection to the continental United States. Even within Canada, three separate road branches would each need an endpoint if the traveler could never reuse a physical road segment. One open path only has two. [Road evidence](report/roads.md)
 
@@ -12,7 +14,7 @@ We also solved a geometric version. Each stop ID must occur exactly once. A leg 
 
 ## Choose a journey
 
-Click a title to explore the updated globe. Use the `record/` folder in each download for the expanded routes. The 84-second film, the three tracking shots and the PDF retain the original December 19 snapshot. The map packages contain the ordered stops, coordinates, cumulative distances, source information, an overview and chapters of up to 500 stops each.
+Click a title to explore the updated globe. Each leg uses the destination's symbol. McDonald's gets a solid gold line and circles, KFC a dashed red line and squares. Use the `record/` folder in each download for the expanded routes. The 84-second film, the three tracking shots and the PDF retain the original December 19 snapshot. The map packages contain the ordered stops, coordinates, cumulative distances, source information, an overview and chapters of up to 500 stops each.
 
 | Expanded routes, 26 Dec 2026 | Stops | Distance | At most this far above the optimum | CSV + KMZ |
 |---|---:|---:|---:|---|
@@ -41,7 +43,15 @@ Reconnecting a set of stops in Oklahoma can strand part of a route in a loop. Wh
 
 [4K film with English captions](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [Five Blender scenes, editor and score](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) · [Download the four datasets and proofs](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-data.zip) · [Screening room](https://boulea7.github.io/one-way-feast/?view=watch)
 
-## What if I cannot reuse a road?
+## Thirty-nine metres
+
+[![Play the Iceland film with English captions](docs/ice.jpg)](https://boulea7.github.io/one-way-feast/?view=ice)
+
+Can you visit eight Icelandic KFCs without driving the same stretch of road twice? The shortest drive repeats 17.676 metres on a roundabout. Changing the starting restaurant lets you avoid that repetition for less than the length of a swimming pool.
+
+[Compare five routing rules](https://boulea7.github.io/one-way-feast/?view=roads) · [Locate the repeated arcs](https://boulea7.github.io/one-way-feast/?view=roads&rule=baseline) · [4K with English captions](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k.mp4) · [Four Blender scenes, editable timeline and original score](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-ice.zip)
+
+Each stop has a pitch. Play the eight notes, change the driving rule and listen for a different opening. [Editing guide](studio/aurora/EDIT.md#english-guide)
 
 The [Iceland street experiment](solver/iceland/) allows one-way streets and models turns. At the same eight access points, forbidding repeated road edges adds just 39.158 metres. Forbidding repeated junctions as well adds 106.035 metres over the baseline. Moving the access points into the parking roads changes the answer again. Three single exits rule out an edge-simple path. These conclusions only apply to the extracted graph. [Independent check](solver/iceland/INDEPENDENT.md)
 
@@ -51,7 +61,7 @@ The [Iceland street experiment](solver/iceland/) allows one-way streets and mode
 
 In São José do Rio Preto, adding one KFC takes the KFC tour 161.68 km out of its way. The combined tour already stops at a McDonald’s in the same mall. The same KFC adds just 8.62 metres. These are increases in spherical distance with the original stops in order. Walking distances inside the mall are unknown.
 
-Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all seven films](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-offline.zip).
+Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all eight films](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-offline.zip).
 
 ## Reproduce the work
 

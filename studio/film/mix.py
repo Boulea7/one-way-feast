@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import tempfile
 
 import numpy as np
 import pyloudnorm as pyln
@@ -51,7 +52,11 @@ def take(path,start,end,tempo):
         cmd=["ffmpeg","-v","error","-threads","1","-filter_threads","1",
              "-f","f32le","-ar","24000","-ac","1","-i","pipe:0",
              "-af",f"atempo={tempo}","-f","f32le","pipe:1"]
-        x=np.frombuffer(subprocess.check_output(cmd,input=x.astype("<f4").tobytes()),dtype="<f4")
+        # Avoid simultaneous blocking writes to the two audio pipes on macOS.
+        with tempfile.TemporaryFile() as pcm:
+            pcm.write(x.astype("<f4").tobytes())
+            pcm.seek(0)
+            x=np.frombuffer(subprocess.check_output(cmd,stdin=pcm,timeout=60),dtype="<f4")
     return signal.resample_poly(x,2,1)
 
 

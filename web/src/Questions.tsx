@@ -21,7 +21,7 @@ const signpost=['上一站','待核点','下一站'];
 const stamp:Record<string,string>={'玉树':'YUSHU','达哈布':'DAHAB','山罗':'SƠN LA','青海':'QINGHAI'};
 const km=(d:number)=>d<1?fmt(d*1000)+' 米':fmt(d,2)+' 公里';
 
-function useAngle(value:number){
+export function useAngle(value:number){
   const [show,set]=useState(0);
   const last=useRef(0);
   useEffect(()=>{
@@ -82,15 +82,15 @@ function Landscape({area,skip,pack,open}:{area:Study;skip:boolean;pack:Pack;open
     <div className="land-shade"/>
     <svg className="land-routes" viewBox={`0 0 ${width} ${height}`} role="img"
       aria-label={`${area.stops.map(label).join('、')}。当前${skip?'跳过':'经过'}中间一站。`}>
-      {[skip?0:1,skip?1:0].map((idx,j)=><g key={idx} className={j?'land-bright':'land-other'} stroke={idx?'#86fcd9':'#ffc577'} fill="none" strokeLinejoin="round" strokeLinecap="round">
-        <path d={lines[idx]} stroke="#111725" strokeOpacity={.59} strokeWidth={j?6:4}/>
+      {[skip?0:1,skip?1:0].map((idx,j)=><g key={idx} className={j?'land-bright':'land-other'} stroke={idx?'#fffdf8':'#fbcd49'} fill="none" strokeLinejoin="round" strokeLinecap="round">
+        <path d={lines[idx]} stroke="#191715" strokeOpacity={.59} strokeWidth={j?6:4}/>
         <path d={lines[idx]} strokeWidth={j?3:2} strokeDasharray={j?'':'3 6'}/>
         {j===1&&<path className="land-flow" d={lines[idx]} stroke="#fff" strokeWidth="2.5" pathLength={70} strokeDasharray="2 68"/>}
       </g>)}
       {pins.map(([x,y],i)=><g key={i} transform={`translate(${x},${y})`}>
-        {i===1&&<circle r="21" fill="#36211688" stroke="#ffdb95" strokeDasharray="1 4" strokeWidth={2}/>}
-        <circle r={i===1?12:10} fill={i===1?'#ffcb7f':'#f5fbff'} stroke="#131e29" strokeWidth={2}/>
-        <text x={0} y={4.3} textAnchor="middle" fill="#0c2632" fontWeight="700" fontSize="13">{['A','?','B'][i]}</text>
+        {i===1&&<circle r="21" fill="#36211688" stroke="#ffc833" strokeDasharray="1 4" strokeWidth={2}/>}
+        <circle r={i===1?12:10} fill={i===1?'#ffcb7f':'#fafafa'} stroke="#1f1d1b" strokeWidth={2}/>
+        <text x={0} y={4.3} textAnchor="middle" fill="#24211f" fontWeight="700" fontSize="13">{['A','?','B'][i]}</text>
       </g>)}
     </svg>
     <span className="land-mark">{stamp[area.clue.city]} <span>/ {area.stops[1].lat.toFixed(2)}° N</span></span>
@@ -142,7 +142,7 @@ export function Questions({data,which,version,initial,apply}:Props){
   return <section className="land-page">
     <div className="land-controls">
       <div className="land-radios" role="group" aria-label="选择要核查的路线">{(['both','kfc','mcd'] as Route[]).map(key=>
-        <button key={key} aria-pressed={brand===key} onClick={()=>change(key)}>{names[key]}</button>)}</div>
+        <button key={key} data-brand={key} aria-pressed={brand===key} onClick={()=>change(key)}>{names[key]}</button>)}</div>
       <select value={v} aria-label="核查的站序" onChange={e=>select(e.target.value as Edition)}>
         {editions.map(x=><option key={x} value={x}>{editionNames[x]}</option>)}
       </select>

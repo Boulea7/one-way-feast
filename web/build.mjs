@@ -1,3 +1,4 @@
+import {deflateSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {copyFile,readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -18,6 +19,13 @@ for(const key of ['yushu','sonla','dahab']){
   const payload={...grids[key],url:'data:image/webp;base64,'+bitmap.toString('base64')};
   await writeFile('../docs/terrain/'+key+'.js','(window.FEAST_LAND ||= {})["'+key+'"]='+JSON.stringify(payload)+';\n');
 }
+const roadData=await readFile('src/land/roads.json');
+const roads={
+  data:deflateSync(roadData,{level:9}).toString('base64'),
+  bells:deflateSync(await readFile('src/land/bells.pcm'),{level:9}).toString('base64'),
+  url:'data:image/webp;base64,'+(await readFile('src/land/roads.webp')).toString('base64')
+};
+await writeFile('../docs/terrain/roads.js','window.FEAST_ROADS='+JSON.stringify(roads)+';\n');
 let html=await readFile('index.html','utf8');
 for(const file of ['atlas.js','tour.js','atlas.css','icon.svg']){
   const hash=createHash('sha256').update(await readFile('../docs/'+file)).digest('hex').slice(0,12);
