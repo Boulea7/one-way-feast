@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1500" width="1600" height="1500" role="img" aria-labelledby="title desc">
+<title id="title">两组换边，缺一不可</title>
+<desc id="desc">单独改变美国两地的连接，会分别留下 211 站或 714 站的孤立环。两处同时调整后，全部肯德基站点仍然连通，距离减少 17.06 公里。</desc>
+<defs>
+<radialGradient id="sea" cx="80%" cy="3%" r="105%">
+<stop stop-color="#132f42"/><stop offset=".5" stop-color="#091927"/><stop offset="1" stop-color="#05101b"/>
+</radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+<path d="M0 36V0H36" fill="none" stroke="#436175" stroke-width="1"/>
+</pattern>
+</defs>
+<rect width="1600" height="1500" fill="url(#sea)"/>
+<g font-family="Helvetica Neue, Arial, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="64" y="62" text-anchor="start" font-size="23" font-weight="600" fill="#8ce3f3">ONE WAY FEAST     /     KFC      •      24,159 STOPS</text>
+<text x="60" y="153" text-anchor="start" font-size="69" font-weight="700" fill="#fff8ec">两组换边，缺一不可</text>
+<text x="1537" y="73" text-anchor="end" font-size="27" font-weight="500" fill="#b7ccdb">两地同时改线可节省</text>
+<text x="1453" y="163" text-anchor="end" font-size="104" font-weight="700" fill="#ffbf60">17.06</text>
+<text x="1537" y="161" text-anchor="end" font-size="40" font-weight="500" fill="#ffbf60">km</text>
+<text x="64" y="212" text-anchor="start" font-size="30" font-weight="400" fill="#b7ccdb">两组门店中最接近的两家相隔 929.69 公里。只改其中一组，就会丢下一整圈门店。</text>
+<rect x="64" y="261" width="270" height="194" rx="10" fill="url(#grid)" stroke="#2e495c"/>
+<path d="M273.63 390.79L219.95 407.13" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M134.16 433.5L206.16 366.24" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M277.21 331.4L221.48 282.5" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M120.79 284.35L120.87 352.69" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M273.63 390.79L277.21 331.4" fill="none" stroke="#ffbf60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M219.95 407.13L206.16 366.24" fill="none" stroke="#ffbf60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M134.16 433.5L120.87 352.69" fill="none" stroke="#ffbf60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M221.48 282.5L120.79 284.35" fill="none" stroke="#ffbf60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="273.63" cy="390.79" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="219.95" cy="407.13" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="134.16" cy="433.5" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="206.16" cy="366.24" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="277.21" cy="331.4" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="221.48" cy="282.5" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="120.79" cy="284.35" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="120.87" cy="352.69" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<text x="364" y="291" text-anchor="start" font-size="23" font-weight="600" fill="#ffbf60">01    /    OK</text>
+<text x="364" y="342" text-anchor="start" font-size="33" font-weight="600" fill="#fff8ec">俄克拉何马州</text>
+<text x="364" y="393" text-anchor="start" font-size="27" font-weight="400" fill="#b7ccdb">替换 4 条连接</text>
+<text x="364" y="438" text-anchor="start" font-size="29" font-weight="600" fill="#ffbf60">298.98  →  285.94 km</text>
+<rect x="814" y="261" width="270" height="194" rx="10" fill="url(#grid)" stroke="#2e495c"/>
+<path d="M840.5 409.27L914.15 363.37" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M914.15 363.37L864.97 341.86" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M942.53 289.51L1057.5 294.5" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M1051.22 403.48L1024.12 355.4" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M996.87 386.31L963.98 426.49" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M840.5 409.27L864.97 341.86" fill="none" stroke="#8ce3f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M914.15 363.37L942.53 289.51" fill="none" stroke="#8ce3f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M914.15 363.37L963.98 426.49" fill="none" stroke="#8ce3f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1057.5 294.5L1024.12 355.4" fill="none" stroke="#8ce3f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1051.22 403.48L996.87 386.31" fill="none" stroke="#8ce3f3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="840.5" cy="409.27" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="914.15" cy="363.37" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="864.97" cy="341.86" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="942.53" cy="289.51" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="1057.5" cy="294.5" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="1051.22" cy="403.48" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="1024.12" cy="355.4" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="996.87" cy="386.31" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<circle cx="963.98" cy="426.49" r="6" fill="#061422" stroke="#fff8ec" stroke-width="3"/>
+<text x="1114" y="291" text-anchor="start" font-size="23" font-weight="600" fill="#8ce3f3">02    /    WI   +   MI</text>
+<text x="1114" y="342" text-anchor="start" font-size="33" font-weight="600" fill="#fff8ec">威斯康星州与密歇根州</text>
+<text x="1114" y="393" text-anchor="start" font-size="27" font-weight="400" fill="#b7ccdb">替换 5 条连接</text>
+<text x="1114" y="438" text-anchor="start" font-size="29" font-weight="600" fill="#8ce3f3">381.97  →  377.96 km</text>
+<path d="M65 507H129" fill="none" stroke="#b7ccdb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<text x="145" y="516" text-anchor="start" font-size="24" font-weight="400" fill="#b7ccdb">原连接</text>
+<path d="M279 507H343" fill="none" stroke="#ffbf60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="359" y="516" text-anchor="start" font-size="24" font-weight="400" fill="#b7ccdb">新连接</text>
+<text x="1536" y="516" text-anchor="end" font-size="24" font-weight="400" fill="#86a3b8">局部经纬度投影，北向上。仅画改动的连接，两图比例不同。</text>
+<path d="M64 560H1536" fill="none" stroke="#315066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="64" y="626" text-anchor="start" font-size="39" font-weight="600" fill="#fff8ec">一条路，还是多出一个环？</text>
+<text x="1536" y="623" text-anchor="end" font-size="25" font-weight="400" fill="#b7ccdb">色块内为站数，箭头向左表示这一段倒序通过。</text>
+<text x="64" y="717" text-anchor="start" font-size="32" font-weight="600" fill="#fff8ec">补站原序</text>
+<text x="64" y="759" text-anchor="start" font-size="26" font-weight="400" fill="#b7ccdb">24,159 站相连</text>
+<path d="M363 722H1520" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="363" cy="722" r="8" fill="#071927" stroke="#fff8ec" stroke-width="4"/>
+<path d="M1508 712l12 10 -12 10" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="410" y="692" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="423" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">A</text>
+<text x="500" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">1</text>
+<rect x="547" y="692" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="560" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">B</text>
+<text x="637" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">5</text>
+<rect x="684" y="692" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="697" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">C</text>
+<text x="774" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">559</text>
+<rect x="821" y="692" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="834" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">D</text>
+<text x="911" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">7</text>
+<rect x="958" y="692" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="971" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">E</text>
+<text x="1048" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">13</text>
+<rect x="1095" y="692" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="1108" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">F</text>
+<text x="1185" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">133</text>
+<rect x="1232" y="692" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="1245" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">G</text>
+<text x="1322" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">2</text>
+<rect x="1369" y="692" width="104" height="60" rx="9" fill="#8ce3f3"/>
+<text x="1382" y="732" text-anchor="start" font-size="29" font-weight="700" fill="#091621">H</text>
+<text x="1459" y="732" text-anchor="end" font-size="27" font-weight="500" fill="#091621">76</text>
+<text x="64" y="878" text-anchor="start" font-size="32" font-weight="600" fill="#ffbf60">只改 01</text>
+<text x="64" y="920" text-anchor="start" font-size="26" font-weight="400" fill="#b7ccdb">23,948 站相连</text>
+<path d="M363 883H1037" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="363" cy="883" r="8" fill="#071927" stroke="#fff8ec" stroke-width="4"/>
+<path d="M1025 873l12 10 -12 10" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="410" y="853" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="423" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">A</text>
+<text x="500" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">1</text>
+<rect x="529" y="853" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="542" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">B</text>
+<text x="619" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">5</text>
+<rect x="648" y="853" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="661" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">C</text>
+<text x="738" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">559</text>
+<rect x="767" y="853" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="780" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">E</text>
+<text x="857" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">13</text>
+<path d="M841 837h-44l9 -8m-9 8l9 8" fill="none" stroke="#ffbf60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="886" y="853" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="899" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">D</text>
+<text x="976" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">7</text>
+<path d="M1183 883H1421q86 0 86 34t-86 34H1183q-86 0 -86 -34t86 -34" fill="none" stroke="#ff886d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1193.0" y="930" width="218" height="40" rx="20" fill="#42282c"/>
+<text x="1302.0" y="960" text-anchor="middle" font-size="24" font-weight="600" fill="#ff886d">211 站独立成环</text>
+<rect x="1131" y="853" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="1144" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">F</text>
+<text x="1221" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">133</text>
+<rect x="1250" y="853" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="1263" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">G</text>
+<text x="1340" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">2</text>
+<rect x="1369" y="853" width="104" height="60" rx="9" fill="#8ce3f3"/>
+<text x="1382" y="893" text-anchor="start" font-size="29" font-weight="700" fill="#091621">H</text>
+<text x="1459" y="893" text-anchor="end" font-size="27" font-weight="500" fill="#091621">76</text>
+<text x="64" y="1039" text-anchor="start" font-size="32" font-weight="600" fill="#8ce3f3">只改 02</text>
+<text x="64" y="1081" text-anchor="start" font-size="26" font-weight="400" fill="#b7ccdb">23,445 站相连</text>
+<path d="M363 1044H799" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="363" cy="1044" r="8" fill="#071927" stroke="#fff8ec" stroke-width="4"/>
+<path d="M787 1034l12 10 -12 10" fill="none" stroke="#fff8ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="410" y="1014" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="423" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">B</text>
+<text x="500" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">5</text>
+<rect x="529" y="1014" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="542" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">A</text>
+<text x="619" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">1</text>
+<rect x="648" y="1014" width="104" height="60" rx="9" fill="#8ce3f3"/>
+<text x="661" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">H</text>
+<text x="738" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">76</text>
+<path d="M945 1044H1421q86 0 86 34t-86 34H945q-86 0 -86 -34t86 -34" fill="none" stroke="#ff886d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1074.0" y="1091" width="218" height="40" rx="20" fill="#42282c"/>
+<text x="1183.0" y="1121" text-anchor="middle" font-size="24" font-weight="600" fill="#ff886d">714 站独立成环</text>
+<rect x="893" y="1014" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="906" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">C</text>
+<text x="983" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">559</text>
+<rect x="1012" y="1014" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="1025" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">D</text>
+<text x="1102" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">7</text>
+<rect x="1131" y="1014" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="1144" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">E</text>
+<text x="1221" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">13</text>
+<rect x="1250" y="1014" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="1263" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">F</text>
+<text x="1340" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">133</text>
+<rect x="1369" y="1014" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="1382" y="1054" text-anchor="start" font-size="29" font-weight="700" fill="#091621">G</text>
+<text x="1459" y="1054" text-anchor="end" font-size="27" font-weight="500" fill="#091621">2</text>
+<path d="M1443 998h-44l9 -8m-9 8l9 8" fill="none" stroke="#ff886d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="64" y="1200" text-anchor="start" font-size="32" font-weight="600" fill="#92e7bb">两处都改</text>
+<text x="64" y="1242" text-anchor="start" font-size="26" font-weight="400" fill="#b7ccdb">24,159 站相连</text>
+<path d="M363 1205H1520" fill="none" stroke="#92e7bb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="363" cy="1205" r="8" fill="#071927" stroke="#92e7bb" stroke-width="4"/>
+<path d="M1508 1195l12 10 -12 10" fill="none" stroke="#92e7bb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="410" y="1175" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="423" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">B</text>
+<text x="500" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">5</text>
+<rect x="547" y="1175" width="104" height="60" rx="9" fill="#b7ccdb"/>
+<text x="560" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">A</text>
+<text x="637" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">1</text>
+<rect x="684" y="1175" width="104" height="60" rx="9" fill="#8ce3f3"/>
+<text x="697" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">H</text>
+<text x="774" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">76</text>
+<rect x="821" y="1175" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="834" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">F</text>
+<text x="911" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">133</text>
+<rect x="958" y="1175" width="104" height="60" rx="9" fill="#ff886d"/>
+<text x="971" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">G</text>
+<text x="1048" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">2</text>
+<path d="M1032 1159h-44l9 -8m-9 8l9 8" fill="none" stroke="#ff886d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1095" y="1175" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="1108" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">C</text>
+<text x="1185" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">559</text>
+<rect x="1232" y="1175" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="1245" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">E</text>
+<text x="1322" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">13</text>
+<path d="M1306 1159h-44l9 -8m-9 8l9 8" fill="none" stroke="#ffbf60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1369" y="1175" width="104" height="60" rx="9" fill="#ffbf60"/>
+<text x="1382" y="1215" text-anchor="start" font-size="29" font-weight="700" fill="#091621">D</text>
+<text x="1459" y="1215" text-anchor="end" font-size="27" font-weight="500" fill="#091621">7</text>
+<path d="M64 1280H1536" fill="none" stroke="#315066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="64" y="1336" text-anchor="start" font-size="26" font-weight="400" fill="#b7ccdb">A–H 对应补站原序中的连续区间。第 1–1,377 站和第 2,174–24,159 站保持原序，图中省略。</text>
+<text x="64" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#b7ccdb">A</text>
+<text x="96" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">1378</text>
+<text x="249" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#b7ccdb">B</text>
+<text x="281" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">1379–1383</text>
+<text x="434" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#ffbf60">C</text>
+<text x="466" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">1384–1942</text>
+<text x="619" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#ffbf60">D</text>
+<text x="651" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">1943–1949</text>
+<text x="804" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#ffbf60">E</text>
+<text x="836" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">1950–1962</text>
+<text x="989" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#ff886d">F</text>
+<text x="1021" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">1963–2095</text>
+<text x="1174" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#ff886d">G</text>
+<text x="1206" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">2096–2097</text>
+<text x="1359" y="1393" text-anchor="start" font-size="26" font-weight="700" fill="#8ce3f3">H</text>
+<text x="1391" y="1393" text-anchor="start" font-size="22" font-weight="400" fill="#fff8ec">2098–2173</text>
+<text x="64" y="1464" text-anchor="start" font-size="21" font-weight="500" fill="#86a3b8">单程食旅   /   2026.12.26   /   球面距离</text>
+<text x="1536" y="1464" text-anchor="end" font-size="21" font-weight="400" fill="#86a3b8">© OpenStreetMap contributors   ·   ODbL   ·   github.com/Boulea7/one-way-feast</text>
+</g>
+</svg>

@@ -10,6 +10,14 @@ const result=await build({
   loader:{'.vtt':'text','.txt':'text','.svg':'dataurl','.webp':'dataurl','.woff2':'dataurl'},define:{'process.env.NODE_ENV':'"production"'}
 });
 await copyFile('public/icon.svg','../docs/icon.svg');
+// Lazy, single-file relief sheets also work on file:// without a CORS exception.
+const grids=JSON.parse(await readFile('src/land/grids.json','utf8'));
+await mkdir('../docs/terrain',{recursive:true});
+for(const key of ['yushu','sonla','dahab']){
+  const bitmap=await readFile('src/land/'+key+'.webp');
+  const payload={...grids[key],url:'data:image/webp;base64,'+bitmap.toString('base64')};
+  await writeFile('../docs/terrain/'+key+'.js','(window.FEAST_LAND ||= {})["'+key+'"]='+JSON.stringify(payload)+';\n');
+}
 let html=await readFile('index.html','utf8');
 for(const file of ['atlas.js','tour.js','atlas.css','icon.svg']){
   const hash=createHash('sha256').update(await readFile('../docs/'+file)).digest('hex').slice(0,12);

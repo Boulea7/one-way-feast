@@ -1,0 +1,6 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?name ?coord WHERE {
+ ?place osmkey:highway "services" ; osmkey:name ?name ; geo:hasGeometry/geo:asWKT ?coord .
+ FILTER (CONTAINS(STR(?name), "服务区"))
+}

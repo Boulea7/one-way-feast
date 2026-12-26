@@ -1,0 +1,75 @@
+decision,review_id,city,address,name,url,note,basis,also,soneri_row,osm_url
+hold,k-dddd6bc8d6c9b,Turbat,,KFC - Kech Food Centre,,原名展开为 Kech Food Centre，不能按缩写判断是肯德基。,原始归组,,,
+propose,k-8d40858dc07a2,Quetta,Gulistan Road · Bolan Apartments,KFC · Gulistan Road · Bolan Apartments,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=8,银行商户表与餐厅原记录都写明公寓旁，订餐页列奎达分店。原点在商场轮廓内，离所列道路约 39 米。,Soneri 商户表,https://www.foodpanda.pk/restaurant/s3up/kfc-quetta,121,https://www.openstreetmap.org/way/202022441|https://www.openstreetmap.org/way/653789258
+hold,k-e62fcdbe40c8f,Monaragala,Tissa Road,KFC · Tissa Road,https://es.restaurantguru.com/KFC-Monaragala-Monaragala,评价页有此店，但原点距 Tissa Road 约 247 米，未找到精确地址的第二项佐证。,顾客评价页,,,https://www.openstreetmap.org/way/157356554|https://www.openstreetmap.org/way/233529838
+hold,k-f0376c0920dcd,تحصیل تونسہ,near Purani Sabz Mandi,Kahf Food Club (KFC),,原名为 Kahf Food Club，未见属于肯德基品牌的证据。,原始归组,,,
+propose,k-239b56604ada3,Badulla,Bandarawela Road,KFC · Bandarawela Road,https://www.ubereats.com/lk/store/kfc-badulla/VnabhshlVQiMHlmppby5Yw,订餐页列本市分店，原点距同名道路约 16 米。当地名录有不同门牌，保留街道级位置。,斯里兰卡订餐页,https://branches.lk/listing/kfc-badulla-restaurant-branch-details/,,https://www.openstreetmap.org/way/252993891
+hold,k-cd07e8887bb14,Dambulla,Tikiri Mawatha,KFC · Tikiri Mawatha,https://restaurantguru.com/KFC-DAMBULLA-Dambulla,原点距 Tikiri Mawatha 约 7 米、超市约 8 米。门店和超市评价可能同源，暂未找到独立订餐或商户资料。,顾客评价页,https://wanderlog.com/hi/place/details/13420855/cargills-food-city-dambulla-2,,https://www.openstreetmap.org/way/660422684|https://www.openstreetmap.org/way/776462530
+propose,k-4c66e6e856cae,Chilaw,Chilaw–Colombo Road,KFC · Chilaw–Colombo Road,https://www.ubereats.com/lk/store/kfc-chilaw/PNORPK5QU3eSWHZbQu-NCA,订餐页列 Chilaw 至 Colombo 干道，原点距穿过该市的 A3 约 3 米，附近有 Cargills 超市。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/667533164|https://www.openstreetmap.org/node/3655105469
+propose,k-301dd37f176bd,Bandarawela,Welimada Road,KFC · Welimada Road,https://www.ubereats.com/lk/store/kfc-bandarawela/zZ83O8NfUP6uHM8Z9_kcQA,订餐页列 Welimada Road，原点距该道路约 2 米，离 Cargills 超市轮廓约 11 米。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/438878879|https://www.openstreetmap.org/way/244937428
+propose,k-11080e767cfb6,Tandlianwala,M-3 · Jaranwala North,KFC · M-3 · Jaranwala North,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=4,银行与原店名均指 Tandlianwala 的 M-3 服务区。地图标作 Jaranwala 北侧，旅客记录亦见两种称法。原点在北侧面内，未核实能否从普通道路进入。,Soneri 商户表,https://wanderlog.com/place/details/14111881/kfc,53,https://www.openstreetmap.org/way/812601323|https://www.openstreetmap.org/way/707544164
+propose,k-20ff90793c217,Tangalle,Tangalle · A2,KFC · Tangalle · A2,https://offercabin.com/business/kfc,优惠目录和本地促销页均列 Tangalle。目录位置短码与餐厅原点吻合至约 10 米，原点距 A2 约 30 米。未核到门牌。,斯里兰卡优惠目录,https://www.foodbevg.com/LK/Tangalle/395899730277219/KFC-Tangalle,,https://www.openstreetmap.org/way/1481110928
+propose,k-3dcf319e9148f,Avissawella,175 Colombo Road · Ukwatta,KFC · 175 Colombo Road · Ukwatta,https://branches.lk/listing/kfc-avissawella-restaurant-branch-details/,同组两条原记录与当地名录的 175 号一致，原点在 Colombo Road 旁约 8 米。,斯里兰卡分店名录,https://offercabin.com/business/kfc,,https://www.openstreetmap.org/way/452810081
+hold,k-9f54738feff33,Ratnapura,Main Street,KFC,,记录地名与点位所在海岸地区不符，未找到相符门店。,原始归组,,,
+propose,k-d12b42ce14a0c,Welipenna,Canowin Arcade,KFC · Canowin Arcade,https://canowin.lk/service-providers/,服务区目录的公开索引与当地报道都提及肯德基。原点在服务区内，距商业楼约 4 米。仅计一处，未核验两侧通行条件。,服务区餐饮目录,https://canowin.lk/service-providers-3/|https://spiceup.lk/canowin-arcade/,,https://www.openstreetmap.org/way/198426668|https://www.openstreetmap.org/way/377733884
+propose,k-ba805305b9408,Aluthgama,Kaluwamodara · Galle Road,KFC · Kaluwamodara · Galle Road,https://www.ubereats.com/lk/store/kfc-aluthgama/8jcj1BeHUaqfx5dSdX772g,订餐页列 Galle Road 分店，原点离同名道路约 11 米，距 Aluthgama 公交车场约 253 米。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/98399583|https://www.openstreetmap.org/way/222104674
+propose,k-56aee6ebf243e,Hakla,M-1 · Hakla South,KFC · M-1 · Hakla South,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=4,银行与优惠页列 Hakla South，原组亦见 Hakla 地名。取 M-1 旁服务区内的原点，原地址所写高速名称有出入，未核实通行方向。,Soneri 商户表,https://www.golootlo.pk/kfc-35505,46,https://www.openstreetmap.org/way/235097445|https://www.openstreetmap.org/way/23017944
+propose,k-4b66ed4d516f2,Wennappuwa,Chilaw–Colombo Road,KFC · Chilaw–Colombo Road,https://www.ubereats.com/lk/store/kfc-wennappuwa/XgJLnRZIXbSv0VHXmVbnUQ,订餐页与原店名的城镇吻合，原点距穿过当地的 A3 公路约 21 米。未核到入口。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/867918297
+propose,k-512d9c2faf97f,Mawanella,Kandy–Colombo Road,KFC · Kandy–Colombo Road,https://www.ubereats.com/lk/store/kfc-%E2%80%93-mawanella/uJgEfh-nV6WRxhVH32jQtQ,订餐页与分店名录均列 25 号，后者明确写 New Kandy Road。原点距该路约 13 米。,斯里兰卡订餐页,https://branches.lk/listing/kfc-mawanella-restaurant-branch-details/,,https://www.openstreetmap.org/way/225071841|https://www.openstreetmap.org/way/1556734915
+hold,k-6d9fc535b36f1,Lahore,Multan Road,KFC · Multan Road,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=7,银行给出特定路段及 Metro 地标，原记录仅列较长道路，无法证明两者位置相同。,Soneri 商户表,,91,https://www.openstreetmap.org/way/317001987
+hold,k-6dd84c4032929,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+hold,k-8fe24b3b82317,Kaduwela,New Kandy Road,KFC · New Kandy Road,https://www.ubereats.com/lk/store/kfc-kothalawala/DJerATt_XpOMr5hkhJhTLQ,原点在 Kaduwela 桥北，附近道路同名，但距离 Kothalawala 地标超过 800 米，原记录又无分店名。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/345480630|https://www.openstreetmap.org/node/4242158452
+propose,k-e38d2eb077ae7,Kaduwela,Avissawella Road,KFC · Avissawella Road,https://www.ubereats.com/lk/store/kfc-kaduwela/dK12zzBER5-VeMaG30Pk4g,订餐页和当地商户页均指该街，门牌分别为 125A 和 131，后者与原记录相符。原点离街道中心线约 48 米，未核到入口。,斯里兰卡订餐页,https://magicpin.com/sri-lanka/Colombo/Kaduwela/Restaurant/Kfc-Kaduwela/store/235789c,,https://www.openstreetmap.org/way/354662900
+hold,k-550dc8f4fde2e,Makola,Makola Road,KFC · Makola Road,https://lankan.lk/verified/business/kfc-kiribathgoda,原点靠近 Makola 道路，但名录仅给地区且明确未获店方验证。,斯里兰卡名录,,,https://www.openstreetmap.org/way/50177894
+propose,k-8a03a6c0ed35e,Faisalabad,Lyallpur Galleria,KFC · Lyallpur Galleria,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=4,商户表的楼层、铺号和商场一致，另有独立订餐页。原点距商场轮廓约 28 米，不能定位柜台。,Soneri 商户表,https://www.foodpanda.pk/restaurant/n1jl/kfc-lyllpur-galleria,58,https://www.openstreetmap.org/way/1082012969|https://www.openstreetmap.org/way/785958909
+propose,k-31c7ba2e4b7c6,Faisalabad,Misaq ul Mall,KFC · Misaq ul Mall,https://misaqulmall.com/about-us/,商场、银行与订餐页均列该分店，原点距所列道路约 44 米，离商场标记约 58 米。,商场商户介绍,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=5|https://www.foodpanda.pk/restaurant/u8qq/kfc-misaq-mall,71,https://www.openstreetmap.org/way/230925851|https://www.openstreetmap.org/node/5267806224
+hold,k-6de240bc4b80d,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+propose,k-589bfa8e3ac96,Hyderabad,Qasim Chowk · Jamshoro Road,KFC · Qasim Chowk · Jamshoro Road,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=5,商户表指向 Qasim Banquet 旁，订餐页和原点均指 Jamshoro Road。该点离宴会厅标记约 45 米。,Soneri 商户表,https://www.foodpanda.pk/restaurant/u3ox/kfc-hyderabad-3,67,https://www.openstreetmap.org/way/290623184|https://www.openstreetmap.org/node/5253792524
+propose,k-7e72e88de3562,Kandana,Negombo Road,KFC · Negombo Road,https://www.ubereats.com/lk/store/kfc-kandana/pkeWLKrtWO2FOqeCx413Eg,订餐页列 Kandana 的 Negombo Road，原点离路约 48 米、离 Cargills 店标约 33 米。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/318900140|https://www.openstreetmap.org/node/1515048362
+hold,k-bf2a8ca1fedd6,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+hold,k-be6878e424520,Kadawatha,Kadawatha Link Road,KFC · Kadawatha Link Road,https://www.ubereats.com/lk/store/kfc-kadawatha/w5Z91s1aQXeN857atkgCRA,订餐页给出地区而没有门牌。附近房产信息指向 Ragama 路一侧，相距约 160 米，不能确认原点。,斯里兰卡订餐页,https://rodrigorealtors.com/property/220-perch-valuable-commercial-land-for-sale-in-the-heart-of-kadawatha-town/,,https://www.openstreetmap.org/way/580831267|https://www.openstreetmap.org/way/192091302
+propose,k-5a7e9b4327d68,Islamabad,PWD Road,KFC · PWD Road,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=4,银行、订餐页与当地名录列 PWD 分店。原点在 PWD 区内，距同名道路约 15 米，仅核到街道。,Soneri 商户表,https://www.foodpanda.pk/restaurant/k05a/kfc-pwd|https://www.branchcontacts.com/kfc-pwd-islamabad,50,https://www.openstreetmap.org/way/461653158|https://www.openstreetmap.org/way/899731818
+hold,k-1a8af1167a50f,Hyderabad Sindh,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+propose,k-2fb0194796cf5,Karachi,Hassan Square · Farah Center,KFC · Hassan Square · Farah Center,https://b2c.com.pk/company/kfc-gulshan-e-iqbal-2-karachi,名录的商业中心与街区对应原地址，另有 Gulshan 2 订餐页。原点在 Farah Center 轮廓外约 2 米。约 400 米外另一个无门牌候选暂不计。,巴基斯坦企业名录,https://www.foodpanda.pk/restaurant/s3gf/kfc-gulshan-2|https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=9,133,https://www.openstreetmap.org/way/524053702|https://www.openstreetmap.org/way/522829211
+hold,k-6179fb112b78f,Karachi,Gulshan-e-Iqbal,KFC · Gulshan-e-Iqbal,https://b2c.com.pk/company/kfc-gulshan-e-iqbal-2-karachi,与另一个有详细门牌的 Hassan Square 候选同街区，间距约 400 米，无足够依据另计。,巴基斯坦企业名录,,,https://www.openstreetmap.org/way/519857918
+hold,k-e7fe6167e2ad5,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+hold,k-2ebaf2a7b281c,Moratuwa,Galle Rd.,KFC,,原址写 Galle Road，点位与海岸同名街道明显不符。,原始归组,,,
+hold,k-67aa48eed27cc,,,KFC,,旧点已有靠近 Chenab Bridge 的分店，候选缺门牌，无法证明是另一家。,原始归组,,,
+hold,k-e0e27eba1b4dd,Lahore,Shalimar Link Road,KFC · Shalimar Link Road,https://kfcmenupk.com/kfc-lahore/gt-road/,餐饮页提到附近道路，但地址指向原有的 Baghbanpura 分店。没有核到另一独立门牌。,当地餐饮信息,,,https://www.openstreetmap.org/way/321568976
+hold,k-3459e6f76fd58,Anywhere,Insise The Bucket,KFC,,原地址是玩笑式文字，无法判断街段。,原始归组,,,
+hold,k-dc6845d9aa561,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+hold,k-8ee0a01c728a9,Lahore,Y Block,KFC,,原记录只有分区文字，未查到与位置相符的独立店址。,原始归组,,,
+hold,k-756feb2395572,Moratuwa,Galle Road,KFC · Galle Road,https://www.ubereats.com/lk/store/kfc-moratuwa/oH4ljo_GSGOcTrXYU4yGhw,原点和既有店都指向 Galle Road，订餐页列 Old Galle Road，未确认独立分店。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/51086286
+hold,k-ecbf6e7668b51,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+hold,k-2ec6c0791aae7,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+propose,k-f2122dc1f568b,Nawala,Nawala Road,KFC · Nawala Road,https://www.ubereats.com/lk/store/kfc-nawala/wNtR7XqGRKat3Gsqlg5yqw,订餐平台将 Nawala 与原有 Nugegoda 分列，分店名录列 Nawala Road。原点距该路约 18 米，原有店在 High Level Road。,斯里兰卡订餐页,https://branches.lk/listing/kfc-nawala-restaurant-branch-details/|https://www.ubereats.com/lk/store/kfc-nugegoda/Qmd8F2xbT8iSxFqaa_PWNg,,https://www.openstreetmap.org/way/23185505|https://www.openstreetmap.org/node/1143295796
+hold,k-27aff4e38780d,Karachi,Kayani Shaheed Road,KFC · Kayani Shaheed Road,https://restaurantguru.com/KFC-Karachi-2,原地址与评价页同路，尚未查到独立订餐页或商户资料。,顾客评价页,,,https://www.openstreetmap.org/way/757112697
+propose,k-59ec0abea35e8,Pepiliyana,426 Sunethradevi Road,KFC · 426 Sunethradevi Road,https://www.ubereats.com/lk/store/kfc-pepiliyana/cA0CnkFQRXSvC8Y4pnOQ7A,订餐页与当地名录均印证原地址的 426 号。原点距 B84 约 18 米、距 Pepiliyana Mawatha 约 53 米，未核到入口。,斯里兰卡订餐页,https://branches.lk/listing/kfc-pepiliyana-restaurant-branch-details/,,https://www.openstreetmap.org/way/55090838|https://www.openstreetmap.org/way/345490204
+hold,k-e73222c97df23,Sargodha,"Behra, M2",KFC,,原地址指向 M-2，但点位却在城内。,原始归组,,,
+hold,k-796dfaf4b37fa,Lahore,Johar Town,KFC · Johar Town,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=4,银行列出 Johar Town 不止一家店，但原点只有城区资料，无法区别具体位置。,Soneri 商户表,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=7,45,https://www.openstreetmap.org/way/785020693
+hold,k-bbc75bfec8ba3,,,KFC,,缺少足以确认原点的门牌和门店资料。,原始归组,,,
+hold,k-b8986e23e9a09,Karachi,Korangi Industrial Area,KFC · Korangi Industrial Area,https://soneri-bank.nyc3.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/18090004/Active-Merchants.pdf#page=10,与旧点相距超过一公里，但原记录写 16 区、点位在 17 区。旧点已列 27、28 号，重记风险高。,Soneri 商户表,https://www.foodpanda.pk/restaurant/t6ly/kfc-delco-korangi-t6ly,141,https://www.openstreetmap.org/way/543436563
+hold,k-06a0b614ea97e,Sargodha,University Road,KFC,,旧点已有 University Road 地址，无法确认另一家。,原始归组,,,
+hold,k-c980fe793b4ad,Karachi,Askari IV,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-0982fa3cc5e9b,Kandy,Katugastota Road,KFC · Katugastota Road,https://rainbowpages.lk/other/branches/kfc-kandy-2/,原记录有 271 号，旧点也写相同道路，未查到另一独立分店的依据。,当地黄页,,,https://www.openstreetmap.org/way/304324924
+hold,k-c3340d308722f,Trincomalee,Linganagar,KFC · Linganagar,https://branches.lk/listing/kfc-trincomalee-restaurant-branch-details/,与旧点同名且原地址均含 Linganagar，暂不另计。,斯里兰卡分店名录,,,https://www.openstreetmap.org/way/108292355
+hold,k-6acd1da955032,Wellawatte,55th Lane,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-4c5570cabb91d,Colombo,Havelock City Mall,KFC · Havelock City Mall,https://www.ubereats.com/lk/store/kfc-havelock-city-mall/gDAOdqSoWe-bU2f5TqkOOg,商场店有订餐页，但原点与商场建筑面相距约 694 米。,斯里兰卡订餐页,,,https://www.openstreetmap.org/way/1132625007
+hold,k-4bc33bd8ff22f,Colombo,,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-b0db2d7e56a09,Karachi,"Dolmen City Mall, Sea View Rd",KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-d1a5d2a04eeff,Karachi,Tariq Rd,KFC,,原记录与旧点均指 Tariq Road，无法确认具体分店。,原始归组,,,
+hold,k-54259beb0c41a,,,Kentucky Fried Chicken,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-6cf3b64257c1f,,,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-da8a02ec93e06,,,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-d7d9333496712,Colombo,Racecourse Shopping Complex,KFC · Racecourse Shopping Complex,,原点在 CCC Ground 面内，旧点已有 Race Course 对应记录。,原始归组,,,https://www.openstreetmap.org/way/48800545
+hold,k-94617539963a5,تعلقہ لطیف آباد,Auto Bahn Rd,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-7393b7f1fb357,,,KFC (Kareem food court),,原名称含 Kareem food court，品牌不明。,原始归组,,,
+hold,k-a8c0edd5639fa,,,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-3a51b7ac6467b,Galle,Wackwella Road,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-86b65aa9d1fc4,,,k.f.c kothena,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-c12d65b6ea2ba,,"Main Street, Kegalle",KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-45234edf61a4a,Kegalle,,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-cc3462b27082b,Lahore,Y Block,KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-5ee01ffb6502d,Lahore,50'Rd Food Court Bahria Town,Kentucky Fried Chicken,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-0f2f18b2aa094,Pakistan,University Rd,KFC | Peshawar,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,
+hold,k-6834007b2d29e,تحصیل لاہور شہر,"208, Emporium Mall, Abdul Haque Rd",KFC,,靠近同品牌旧点，未找到可区分的门牌。,原始归组,,,

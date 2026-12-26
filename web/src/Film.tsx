@@ -6,6 +6,8 @@ import mandarin from '../../docs/film.vtt';
 import english from '../../docs/film.en.vtt';
 import brazilMandarin from '../../docs/brazil.vtt';
 import brazilEnglish from '../../docs/brazil.en.vtt';
+import railMandarin from '../../docs/rail.vtt';
+import railEnglish from '../../docs/rail.en.vtt';
 
 const feature:[number,string][]=[
   [0,'开场'], [14,'三条支路'], [24,'数据筛选'], [44,'冰岛八站'],
@@ -18,16 +20,24 @@ const trailer:[number,string][]=[
 const topics={
   plates:'看三张路线地图', research:'试试三条支路', coverage:'查各市场收录数', game:'挑战冰岛八站',
   kfc:'看肯德基路线', mcd:'看麦当劳路线', both:'看合并路线', pacific:'定位最长跨洋段',
-  updates:'查看全部补站', rio:'试试坐标西移 60 米',
+  interlocking:'试着扳动两处开关', editions:'对比重排前后里程',iquitos:'看伊基托斯的门店',
+  updates:'查看首批补站', rio:'试试坐标西移 60 米',
   rioKfc:'看肯德基线的商场站', rioBoth:'看合并线的商场站'
 };
 export type Topic=keyof typeof topics;
-export type Movie='film'|'vertical'|'brazil';
+export type Movie='film'|'vertical'|'brazil'|'rail';
+const rail:[number,string,Topic][]=[
+  [0,'夜发','interlocking'], [8,'两地相距','interlocking'], [16,'八块磁片','interlocking'],
+  [24,'左开关','interlocking'], [32,'右开关','interlocking'], [40,'一起换','interlocking'],
+  [48,'九段线','interlocking'], [54,'总里程','editions'], [64,'伊基托斯','iquitos'],
+  [70,'亚马孙河','iquitos'], [80,'晨行','research']
+];
 const brazil:[number,string,Topic][]=[
   [0,'小票','rio'], [6,'巴西补站','updates'], [11,'肯德基的绕行','rioKfc'],
   [18,'一座商场','rioBoth'], [30,'两条路线','rio'], [38,'位置偏差','rio']
 ];
 const cuts={
+  rail:{marks:rail,title:'两处换线，88 秒换线篇',poster:'./rail.jpg',subtitles:[railMandarin,railEnglish]},
   film:{marks:feature,title:'单程食旅，84 秒短片',poster:'./cover.jpg',subtitles:[mandarin,english]},
   vertical:{marks:trailer,title:'单程食旅，36 秒竖屏预告',poster:'./vertical.jpg',subtitles:[]},
   brazil:{marks:brazil,title:'一座商场，两个答案，44 秒巴西篇',poster:'./brazil.jpg',subtitles:[brazilMandarin,brazilEnglish]}
@@ -35,6 +45,7 @@ const cuts={
 const routeTopics: Route[]=['kfc','mcd','both'];
 
 function topic(cut:Movie,t:number):Topic{
+  if(cut==='rail')return rail.filter(([s])=>s<=t).at(-1)![2];
   if(cut==='brazil')return brazil.filter(([s])=>s<=t).at(-1)![2];
   const vertical=cut==='vertical';
   const start=vertical?10:54;
@@ -56,6 +67,7 @@ function topic(cut:Movie,t:number):Topic{
 
 export const time=(n:number)=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 const release=REPO+'/releases/latest/download/';
+const railRelease=REPO+'/releases/download/v1.2.0/';
 const brazilRelease=REPO+'/releases/download/v1.1.0/';
 
 export type MovieMark={t:number;lang:string};
@@ -78,7 +90,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
     if(!subtitles.length)return;
     // Local blob URLs let the atlas load the captions from a file:// ZIP extract.
     const urls=subtitles.map((text,i)=>{
-      const level=cut==='brazil'?(i===0?86:84):(i===0?85:79);
+      const level=cut==='rail'?(i===0?86:80):cut==='brazil'?(i===0?86:84):(i===0?85:79);
       const cues=text.replace(/(--> [\d:.]+)/g,'$1 line:'+level+'%');
       return URL.createObjectURL(new Blob([cues],{type:'text/vtt;charset=utf-8'}));
     });
@@ -165,7 +177,15 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>v
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>
         <a className="soft" href={release+'feast-soundtrack.zip'}>原声与分轨<ArrowDownToLine/></a>
       </div>
-      <p className="fine">三个餐点转台共用一把里程尺，一圈是 70 万公里。竖版由原创配乐《子午线》和拟音串联，无旁白。</p></>:cut==='brazil'?<>
+      <p className="fine">三个餐点转台共用一把里程尺，一圈是 70 万公里。竖版由原创配乐《子午线》和拟音串联，无旁白。</p></>:cut==='rail'?<>
+      <div className="actions">
+        <a className="action" href={src} download="One-Way-Feast-Rail.mp4"><ArrowDownToLine/>下载换线篇</a>
+        <a className="soft" href={railRelease+'one-way-feast-rail-4k-zh.mp4'}>4K 中文字幕<ArrowDownToLine/></a>
+        <a className="soft" href={railRelease+'one-way-feast-rail-4k.mp4'}>4K 双音轨<ArrowDownToLine/></a>
+        <a className="soft" href={railRelease+'feast-rail.zip'}>Blender 场景与原声<ArrowDownToLine/></a>
+      </div>
+      <p className="fine">《两处换线》88 秒 · 原创配乐《灯阵》 · 合成普通话旁白。调度台展示补站版的 24,159 个肯德基点，里程表比较同一批点重新排序前后，秘鲁案例取自扩展版。字幕下载　<a href="./rail.vtt" download>简体中文</a>　<a href="./rail.en.vtt" download>English</a></p>
+      </>:cut==='brazil'?<>
       <div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Brazil.mp4"><ArrowDownToLine/>下载巴西篇</a>
         <a className="soft" href={brazilRelease+'one-way-feast-brazil-4k.mp4'}>4K 巴西篇<ArrowDownToLine/></a>

@@ -1,0 +1,174 @@
+/* The directory is a separate source. Its schematic uses a fixed ink-blue ground in both themes. */
+.sheet.directory{width:min(1050px,95vw)}
+.directory .cnk{--line:clamp(52px,6.9dvh,64px);--pane:calc(5 * var(--line) + 132px);--mint:#80e0d7}
+[data-theme=light] .directory .cnk{--mint:#006e6b}
+.cnk-tools,.cnk-detail,.cnk-source,.cnk-pager,.cnk-compare,.cnk-list-label,.cnk-title{display:flex;align-items:center}
+.cnk-tools,.cnk-detail{gap:10px;margin-bottom:17px}
+.cnk-tools .searchbox{position:static;top:auto;padding:4px 13px;min-height:44px;margin:0}
+.cnk-tools .searchbox svg{flex:none;width:18px}
+.cnk-region{display:flex;align-items:center;position:relative;flex:none}
+.cnk-region select{appearance:none;height:44px;border:1px solid var(--stroke);border-radius:13px;padding:0 42px 0 16px;background:var(--chip);color:var(--ink);font-size:15px}
+.cnk-region select:hover{border-color:var(--accent)}
+.cnk-region svg{position:absolute;top:50%;transform:translateY(-50%);right:14px;pointer-events:none;width:16px;color:var(--dim)}
+.cnk-reset{height:40px;width:40px;border-radius:50%;background:var(--chip);color:var(--dim)}
+.cnk-reset:hover,.cnk-return:hover,.cnk-source button:hover{color:var(--accent)}
+.cnk-main{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(18px,2.25vw,29px)}
+.cnk-film{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;height:var(--pane);background:radial-gradient(ellipse 87% 85% at 65% 70%,#0b4255,#0a2235 60%,#071728),#08182a;color:#d8eaf6;border:1px solid #6fa7c94a;display:flex;flex-direction:column}
+.cnk-film::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url("./stars.svg");opacity:.41}
+.cnk-film::after{content:"";pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 1px #b4d8ea13,inset 0 -14px 22px #030a141b;border-radius:inherit}
+.cnk-metrics,.cnk-key{display:flex;align-items:center;padding-inline:21px;gap:20px}
+.cnk-metrics{padding-top:18px;font-size:13px;color:#c3dbe7}
+.cnk-metrics div{white-space:nowrap}
+.cnk-film .cnk-metrics strong{color:#ffd694}
+.cnk-metrics strong{font:600 clamp(24px,2.6vw,32px)/1.08 var(--font);letter-spacing:-.04em}
+.cnk-film .cnk-metrics div+div strong{color:#ecf7ff}
+.cnk-metrics span{margin-left:auto;white-space:pre;font:12px var(--mono);color:#b8d6e4;letter-spacing:.06em}
+.cnk-plate{flex:1;position:relative;isolation:isolate;margin-block:4px}
+.cnk-plate canvas{position:absolute;width:100%;height:100%;inset:0;cursor:crosshair}
+.cnk-plate::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07172850,transparent 10%,transparent 90%,#07172850);z-index:1}
+.cnk-blank{position:absolute;inset:0;display:grid;place-items:center;color:#c3dbe7}
+.cnk-lens{position:absolute;pointer-events:none;z-index:2;width:0;height:0;filter:drop-shadow(0 3px 7px #020c18a0)}
+.cnk-lens::before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:1px solid #fff9d5;box-shadow:0 0 0 4px #ffea8a28;transform:translate(-50%,-50%)}
+.cnk-lens span{display:block;width:max-content;text-align:center;padding:5px 8px;border-radius:7px;font-size:12px;background:#fff5d9;color:#11293a}
+.cnk-key{font-size:12px;padding-block:5px 16px}
+.cnk-key span{white-space:nowrap;display:flex;align-items:center;gap:7px}
+.cnk-key span:last-child{margin-left:auto;color:#b8d6e4}
+.cnk-key span:not(:last-child)::before{content:"";display:block;width:6px;height:6px;background:currentColor;border-radius:50%;color:#88edff;box-shadow:0 0 7px}
+.cnk-key span:nth-child(2)::before{color:#ffcb80}
+.cnk-list{display:flex;flex-direction:column;min-width:0;height:var(--pane)}
+.cnk-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--hover);padding:4px;gap:4px;border-radius:14px}
+.cnk-filters button{flex-direction:column;gap:1px;border-radius:10px;font-size:12px;white-space:nowrap;line-height:1.4;height:52px;color:var(--body)}
+.cnk-filters button b{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cnk-filters button:hover{background:var(--hover)}
+.cnk-filters button[aria-pressed=true]{background:var(--raised);box-shadow:0 3px 9px #0001}
+.cnk-filters button[aria-pressed=true],.cnk-filters button[aria-pressed=true] b{color:var(--accent)}
+.cnk-list-label{justify-content:space-between;font-size:12px;color:var(--dim);height:33px;padding:2px 7px 0 4px;margin:0}
+.cnk-lines,.cnk-cards{border-block:1px solid var(--hair)}
+.cnk-lines button,.cnk-cards>div{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 3.3ch 16px;gap:8px;width:100%;padding-inline:5px;text-align:left;font-size:15px;line-height:1.35;min-height:var(--line)}
+.cnk-lines button+button,.cnk-cards>div+div{border-top:1px solid var(--hair)}
+.cnk-lines button:hover{background:var(--hover)}
+.cnk-lines button:hover b,.cnk-lines button strong{color:var(--accent)}
+.cnk-lines b,.cnk-cards b{display:block;color:var(--ink);font-weight:500}
+.cnk-lines b,.cnk-lines small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnk-lines strong{text-align:right;font-size:18px;font-variant-numeric:tabular-nums}
+.cnk-lines svg{width:15px;color:var(--dim)}
+.cnk-lines small,.cnk-cards small{display:block;margin-top:2px;font-size:12px;line-height:1.4;color:var(--dim);font-family:var(--mono)}
+.cnk-pager{gap:8px;justify-content:flex-end;margin-top:auto;padding-top:6px;color:var(--dim);font-size:13px}
+.cnk-pager span{margin-right:auto}
+.cnk-pager label{gap:7px;font-variant-numeric:tabular-nums}
+.cnk-pager input{appearance:textfield;min-width:0;width:52px;background:var(--chip);border:1px solid var(--stroke);border-radius:8px;height:29px;text-align:center;color:var(--ink);padding:0 3px}
+.cnk-pager input::-webkit-inner-spin-button,.cnk-pager input::-webkit-outer-spin-button{appearance:none;margin:0}
+.cnk-pager button{width:31px;height:31px;background:var(--hover);border-radius:50%;color:var(--ink)}
+.cnk-pager button:enabled:hover{color:var(--accent)}
+.cnk-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:12px;color:var(--dim);font-size:14px}
+.cnk-empty b{font-size:17px;color:var(--ink)}
+.cnk-empty button{font-size:14px;padding:7px 14px;background:var(--hover);color:var(--accent);border-radius:8px}
+
+.cnk-detail{justify-content:space-between;font-size:14px;min-height:44px}
+.cnk-detail span{font-family:var(--mono);color:var(--dim);text-align:right;font-size:12px}
+.cnk-return,.cnk-source button{gap:8px;flex:none;font-size:14px;background:var(--hover);border-radius:12px;padding:11px 14px;color:var(--ink)}
+.cnk-return svg,.cnk-source button svg{width:16px;height:16px}
+.cnk-local .cnk-metrics{gap:7px}
+.cnk-local .cnk-metrics strong{font-size:20px;letter-spacing:.01em;white-space:normal}
+.cnk-local .cnk-metrics span{letter-spacing:0}
+.cnk-board{flex:1;display:grid;grid-template-rows:repeat(5,1fr);grid-template-columns:repeat(5,1fr);margin:39px 18px 0 65px;border-bottom:1px solid #afd8ec30;border-right:1px solid #afd8ec30}
+.cnk-board>div{position:relative;display:flex;align-items:center;justify-content:center;border-left:1px solid #afd8ec30;border-top:1px solid #afd8ec30;background:#0e446433}
+.cnk-board>div:has(button[aria-pressed=true]){background:#ffc05329;box-shadow:inset 0 0 0 1px #ffcf7fec}
+.cnk-board>div i{width:3px;height:3px;border-radius:50%;background:#8fb9c857}
+.cnk-board>div small,.cnk-board>div span{position:absolute;white-space:nowrap;font:11px var(--mono);color:#c3dbe7;pointer-events:none}
+.cnk-board>div small{right:calc(100% + 7px)}
+.cnk-board>div span{bottom:calc(100% + 7px)}
+.cnk-board button{position:absolute;inset:0;width:100%;height:100%;color:#aceaff;font-size:16px;font-weight:600;background:radial-gradient(circle,#50dcfe3d,transparent 76%)}
+.cnk-board button:hover{background:#80e0d72b}
+.cnk-board button[aria-pressed=true]{background:radial-gradient(circle,#ffc05347,transparent 76%);color:#ffdd9d;font-size:21px}
+.cnk-board button:focus-visible{outline-color:#fff;outline-offset:-3px}
+.cnk-cell-key{text-align:center;color:#c3dbe7;font-size:12px;padding:13px 0}
+.cnk-title{font-size:16px;padding:0 0 12px;color:var(--ink);gap:7px}
+.cnk-title strong{font-size:26px;color:var(--accent)}
+.cnk-cards:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cnk-cards{overflow-y:auto;scrollbar-color:var(--stroke) transparent;flex:1}
+.cnk-cards>div{grid-template-columns:minmax(0,1fr) auto;padding-block:8px}
+.cnk-cards>div:first-child{background:var(--hover)}
+.cnk-cards span{font-size:13px;text-align:right;color:var(--dim)}
+.cnk-cards .cnk-type-restaurant_name span{color:var(--mint)}
+.cnk-cards .cnk-type-review span{color:var(--accent)}
+.cnk-remark{font-size:13px;line-height:1.65;color:var(--dim);margin-top:12px}
+.cnk-credits{margin-top:16px}
+.cnk-compare{gap:20px;flex-wrap:wrap;font-size:14px}
+.cnk-compare a{gap:5px;color:var(--body);white-space:nowrap}
+.cnk-compare a b{color:var(--ink);font-size:16px}
+.cnk-compare a svg{width:13px;height:13px;color:var(--dim)}
+.cnk-compare a:hover,.cnk-compare a:hover b,.cnk-source span a:hover{color:var(--accent)}
+.cnk-credits p.fine{line-height:1.6;margin:7px 0 0}
+.cnk-credits p a{margin-left:7px}
+.cnk-source{border-top:1px solid var(--hair);gap:12px;justify-content:space-between;padding-top:11px;margin-top:12px;font-size:12px;color:var(--dim);line-height:1.65}
+.cnk-source span a{display:inline;color:var(--body);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--stroke)}
+.cnk-source button{line-height:1.4}
+@media(max-width:850px){
+  .sheet.directory{width:min(690px,95vw)}
+  .cnk-main{grid-template-columns:minmax(0,1fr);gap:15px}
+  .cnk-film{height:clamp(280px,50vw,325px)}
+  .cnk-list{height:auto;min-height:0}
+  .cnk-cards{flex:auto;max-height:345px}
+  .cnk-pager{padding-top:10px}
+  .cnk-empty{padding:22px 0 10px}
+  .cnk-compare{column-gap:12px;row-gap:5px}
+  .cnk-compare span{width:100%}
+  .cnk-compare a{font-size:13px}
+  .cnk-compare a b{font-size:15px}
+  .cnk-compare a svg{width:12px}
+  .cnk-source{align-items:flex-start}
+}
+@media(max-width:560px){
+  .sheet.directory{width:100%}
+  .sheet.directory .sheet-title h2{font-size:17px}
+  .cnk-tools,.cnk-detail{gap:7px;margin-bottom:12px}
+  .cnk-detail{min-height:37px}
+  .cnk-return{font-size:13px;padding:9px 11px}
+  .cnk-region select{padding:0 26px 0 11px;font-size:14px}
+  .cnk-region svg{width:14px;right:7px}
+  .cnk-tools .searchbox{padding:4px 8px;gap:5px}
+  .cnk-tools .searchbox svg{width:15px}
+  .cnk-tools .searchbox input{padding:0}
+  .cnk-tools .searchbox input::placeholder{font-size:13px}
+  .cnk-reset{width:32px;height:32px}
+  .cnk-metrics,.cnk-key{gap:13px;padding-inline:14px;font-size:12px}
+  .cnk-metrics{padding-top:14px}
+  .cnk-key{padding-bottom:12px}
+  .cnk-metrics strong{font-size:clamp(21px,6vw,26px)}
+  .cnk-metrics span{font-size:11px}
+  .cnk-local{height:320px}
+  .cnk-local .cnk-metrics strong{font-size:18px}
+  .cnk-board{margin:33px 10px 0 51px}
+  .cnk-board>div small,.cnk-board>div span{font-size:10px}
+  .cnk-board>div small{right:calc(100% + 5px)}
+  .cnk-source{flex-wrap:wrap}
+  .cnk-source button{width:100%;justify-content:center}
+  .cnk-pager{font-size:12px}
+  .cnk-pager button{width:35px;height:35px}
+  .cnk-pager input{font-size:16px;height:34px}
+  .cnk-list-label{padding-inline:1px}
+  .cnk-lines button,.cnk-cards>div{padding-inline:2px;font-size:14px}
+  .cnk-filters{gap:2px}
+  .cnk-filters button{height:48px}
+  .cnk-filters button b{font-size:16px}
+  .cnk-compare{column-gap:14px}
+}
+@media(max-width:390px){
+  .cnk-metrics,.cnk-key{gap:9px;padding-inline:11px}
+  .cnk-metrics span{font-size:10px}
+  .cnk-tools .searchbox svg{display:none}
+  .cnk-compare a{gap:3px}
+  .cnk-compare a svg{display:none}
+}
+@media(max-width:355px){
+  .cnk-film:not(.cnk-local) .cnk-metrics span{display:none}
+  .cnk-key{font-size:11px}
+  .cnk-key span{gap:4px}
+  .cnk-board{margin:32px 8px 0 44px}
+  .cnk-board>div small,.cnk-board>div span{font-size:9px}
+  .cnk-pager{gap:4px}
+  .cnk-tools .searchbox input::placeholder{font-size:11px}
+  .cnk-compare{font-size:12px;column-gap:10px}
+  .cnk-compare a{font-size:12px}
+}

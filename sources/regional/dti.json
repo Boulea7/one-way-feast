@@ -1,0 +1,31 @@
+{
+  "source": "Drive Thru Index",
+  "url": "https://drivethruindex.com/brands/kfc-cn",
+  "checked": "2026-12-06",
+  "retrieved": "2026-12-26",
+  "scope": "KFC only, public price counts, no row-level redistribution",
+  "comparison": {
+    "menu_count": 14228,
+    "directory_ids": 15725,
+    "more_menu_regions": 15,
+    "positive_sum": 324,
+    "absolute_negative_sum": 1821
+  },
+  "sample": {
+    "province_url": "https://drivethruindex.com/brands/kfc-cn/tibet",
+    "city_url": "https://drivethruindex.com/prices/tibet/%E6%8B%89%E8%90%A8",
+    "example_url": "https://drivethruindex.com/restaurants/cn/xz/%E5%B1%B1%E5%8D%97/kfc-XJV018",
+    "example_check_dates": [
+      "2026-12-06",
+      "2026-12-25"
+    ],
+    "regional_directory_ids": 16,
+    "regional_menu_ids": 24,
+    "city_menu_ids": 15,
+    "matched_in_directory_city": 15,
+    "outside_city_menu_ids": 9,
+    "matched_in_directory_outside": 0,
+    "directory_ids_not_seen": 1
+  },
+  "csv_sha256": "a1825192ed1b1bd3c52faaea5989eee6579138b2cfa3c74847c8e1c693dc5be6"
+}

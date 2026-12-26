@@ -32,7 +32,7 @@ export function Plates({which}:{which:Route}){
     <div className="actions">
       <a className="action" href={assets+'one-way-feast-atlas.pdf'}><ArrowDownToLine/>全本图册 · 12 页 PDF</a>
       <a className="soft" href={assets+'feast-plates.zip'}><ArrowDownToLine/>三张印刷地图 · PDF + PNG</a>
-      <a className="soft" href={assets+'feast-'+plate+'.zip'}><Download/>{names[plate]} · CSV + KMZ</a>
+      <a className="soft" href={REPO+'/releases/download/v1.2.0/feast-'+plate+'.zip'}><Download/>{names[plate]} · CSV + KMZ</a>
     </div>
     <p className="fine">海报和地球仪文件使用预先求得的访问顺序。自选起点后，点播放器上的“导出”即可下载自定义行程。地图为等面积投影，球面路径仅用于比较距离。</p>
   </>

@@ -78,8 +78,8 @@ export function Changes({data}:{data:Data}) {
   const tip=over>0 ? (over<CM?'下界已超过当前路线。':'至少比当前路线多走 '+fmt(Math.floor(over/CM))+' 公里。')
     : count===actual?'这份行程实际换了 '+fmt(actual)+' 次。下界与实际长度之间仍有余量。':'这个下界还不能排除该次数，也没有证明一定能做到。';
   return <section className="changes">
-    <h3>先吃完一家，再换另一家？</h3>
-    <p>把两条已发布的单品牌路线各走一次，即使两趟之间免费转场，也比合在一起多走约 <strong>{fmt(saved)} 公里</strong>。拖动滑块，看看换品牌的次数怎样限制路线长度。</p>
+    <h3>影片版实验 · 先吃完一家，再换另一家？</h3>
+    <p>把影片中的两条单品牌路线各走一次，即使两趟之间免费转场，也比合在一起多走约 <strong>{fmt(saved)} 公里</strong>。拖动滑块，看看换品牌的次数怎样限制路线长度。</p>
     <div className="change-card">
       <div className="change-numbers">
         <div>换品牌 <strong>{fmt(count)}<small>次</small></strong></div>

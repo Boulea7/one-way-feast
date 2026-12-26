@@ -740,3 +740,29 @@ button.resume-link{font-variant-numeric:tabular-nums;color:var(--accent)}
   .flight-cuts em,.flight-stop svg:first-child{display:none}
   .flight-stop,.flight-foot .actions a{font-size:12px}
 }
+
+.film .sheet-title .movie-project{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.film .sheet-title .library-button{width:auto;gap:8px;background:none;color:var(--accent);font-size:15px;white-space:nowrap}
+.film .sheet-title .library-button svg{width:18px;height:18px}
+.film .sheet-title .library-button:hover{color:var(--ink)}
+@container(max-width:846px){
+  .film .sheet-title{padding:14px 18px}
+  .film .cut-select button{padding-inline:12px}
+  .film .cut-select button span{display:none}
+}
+@container(max-width:515px){
+  .film .sheet-title{padding:11px 12px}
+  .film .sheet-title .library-button{width:30px;height:36px}
+  .film .sheet-title .library-button span{display:none}
+  .film .cut-select{flex:1;gap:0}
+  .film .cut-select button{flex:1;padding:9px 4px;font-size:13px}
+}
+@container(max-width:360px){
+  .film .sheet-title{gap:4px;padding-inline:6px}
+  .film .cut-select button{font-size:12px;padding-inline:3px}
+}
+@media(max-width:560px){
+  .rail .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rail .chapters button{padding:9px 4px;gap:5px}
+  .rail .chapters button:last-child{grid-column:span 2}
+}

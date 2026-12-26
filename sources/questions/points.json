@@ -1,0 +1,37 @@
+[
+  {
+    "id": "k-7ef466bb2deac",
+    "city": "玉树",
+    "cc": "CN",
+    "tag": "Burgers likes KFC",
+    "osm": "6787262985",
+    "info": "地图旧点在 2020 年批量补上品牌。北京发改委报道肯德基于 2026 年首次落地玉树，新店是否在旧址仍待核实。",
+    "url": "https://fgw.beijing.gov.cn/fzggzl/zyhz/gzdt/yq/xggz/202607/t20260730_4799779.htm"
+  },
+  {
+    "id": "k-b97375014c870",
+    "city": "山罗",
+    "cc": "VN",
+    "tag": "KFC kind",
+    "osm": "4832662522",
+    "info": "唯一来源是 2017 年的地图标注，英文名可能只表示类似肯德基的快餐。原记录没有品牌标签，尚未核实分店身份。",
+    "url": "https://www.openstreetmap.org/node/4832662522/history"
+  },
+  {
+    "id": "k-f76e1b5391ac4",
+    "city": "达哈布",
+    "cc": "EG",
+    "tag": "KFC (not official)",
+    "osm": "9608289418",
+    "info": "地图英文名明确写着“非官方”。相距约 121 米的另一条记录只写了 Kfc 2，仍不足以认定这里有品牌分店。",
+    "url": "https://www.openstreetmap.org/node/9608289418/history"
+  },
+  {
+    "id": "m-54ddd7cce300b",
+    "city": "青海",
+    "cc": "CN",
+    "tag": "3/F Macau Ferry Terminal",
+    "info": "坐标在青海，地址却是澳门外港客运码头三楼。澳门政府的名单列出这家店，路线在澳门已另有同址记录，建议略过青海这一点。",
+    "url": "https://www.gov.mo/zh-hans/wp-content/uploads/sites/5/2025/03/2025%E5%B9%B4%E7%A4%BE%E5%8D%80%E6%B6%88%E8%B2%BB%E5%A4%A7%E5%A5%AC%E8%B3%9E_%E9%95%B7%E8%80%85%E5%8D%A1%E6%B6%88%E8%B2%BB%E7%AB%8B%E6%B8%9B%E5%84%AA%E6%83%A0_%E6%8B%8D%E5%8D%A1%E6%9C%8D%E5%8B%99%E9%BB%9E.pdf#page=9"
+  }
+]

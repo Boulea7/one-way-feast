@@ -1,0 +1,13 @@
+{
+  "brand": "mcd",
+  "input_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+  "extra_sha256": "91b1a1245405a81eaf94474e79b16b07291bed1870ea3d882b83e18d008aa3d9",
+  "n": 41719,
+  "base_cm": 53850320366,
+  "extra_cm": 1108868,
+  "lower_cm": 53851429234,
+  "credits_cm": {
+    "add-739dca9ee8177": 1102308,
+    "add-e07f7189cd38a": 6560
+  }
+}

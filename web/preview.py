@@ -1,4 +1,4 @@
-"""Preview only the local atlas on loopback. Support seeking in all six movies."""
+"""Preview only the local atlas on loopback. Support seeking in all seven movies."""
 from argparse import ArgumentParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import mimetypes
@@ -10,9 +10,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE if (HERE / "tour.js").exists() else HERE.parent / "docs"
 FILES = {"index.html", "atlas.css", "atlas.js", "tour.js", "NOTICE.txt", "web-licenses.txt",
          "cover.jpg", "icon.svg", "film.mp4", "film.vtt", "film.en.vtt", "vertical.mp4",
+         "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt", "screen/depart.mp4",
          "brazil.mp4", "brazil.jpg", "brazil.vtt", "brazil.en.vtt",
          "vertical.jpg", "plates/mcd.jpg", "plates/kfc.jpg", "plates/both.jpg"}
+FILES.update(f"screen/{key}.webp" for key in ("film", "rail", "brazil", "vertical", "kfc", "mcd", "both"))
 FILES.update(f"flights/{key}.{ext}" for key in ("mcd", "kfc", "both") for ext in ("jpg", "mp4"))
+FILES.update(f"terrain/{key}.js" for key in ("yushu", "sonla", "dahab"))
 
 
 def byte_range(header, length):

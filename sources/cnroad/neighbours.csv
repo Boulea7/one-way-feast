@@ -1,0 +1,9 @@
+review_id,nearest_id,field,token,osm,note
+m-c4b9c5e2d8d43,m-6c0cd5c228672,name,北方工业大学,,近点为高校店，待补记录是苹果园南路9号
+m-f99ebe3b7530f,m-6c6c1f80f0a31,address,88 Jianshe Rd,,建设路与六纬路门牌有别
+m-a853fb36103bf,m-0f6ac3b082569,road,漕溪北路,way/1068916329,原点近漕溪北路，离光启城面超过500米
+m-45e562e5b3750,m-034d327532bb1,address,金湖路63号,,金湖路与金浦路为两条不同的路
+m-b5ef4bdaf109b,m-e5bc12596f456,address,华兴道8号,,华兴道与华昌道为两条不同的路
+m-37382bc1b0d81,m-7987952f4db81,address,西安路107号,,同路三个门牌分别核对
+m-9ab8f6fedf00f,m-7987952f4db81,address,西安路107号,,同路三个门牌分别核对
+m-d256dc68a16f9,m-be2157b10a07c,mall,百联临沂购物中心,way/868938326,原点和补点各落在一个商场面内

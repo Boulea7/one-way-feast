@@ -130,7 +130,7 @@ def solve(args):
             elif refine and seed + 1 == args.seed + starts:
                 command.append(str(refine))
                 if route:
-                    command.append("resume")
+                    command.append(getattr(args, "resume_mode", "resume"))
             order = list(map(int, subprocess.check_output(command).split()))
             if sorted(order) != list(range(len(coords))) or (args.start and order[0] != 0):
                 raise RuntimeError("Search did not return the expected permutation")

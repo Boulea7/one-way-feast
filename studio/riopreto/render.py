@@ -24,7 +24,7 @@ def verify(p):
     return True
 
 
-def render(art,key,args):
+def render(art,key,args,shots=SHOTS):
     root=art/key
     blend=root/'shot.blend'
     directory=root/'frames'
@@ -36,11 +36,11 @@ def render(art,key,args):
     if not record.exists():
         if any(directory.glob('shot_*.png')):
             raise ValueError('Output directory contains frames from an unknown source')
-        record.write_text(json.dumps(dict(sha256=sha,frames=SHOTS[key]))+'\n')
+        record.write_text(json.dumps(dict(sha256=sha,frames=shots[key]))+'\n')
     def path(i):
         return directory/f'shot_{i:04d}.png'
-    for first in range(1,SHOTS[key]+1,args.batch):
-        last=min(first+args.batch-1,SHOTS[key])
+    for first in range(1,shots[key]+1,args.batch):
+        last=min(first+args.batch-1,shots[key])
         frames=list(range(first,last+1))
         if all(verify(path(i)) for i in frames):
             print(key,'checked through',last,flush=True)

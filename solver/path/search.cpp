@@ -877,6 +877,10 @@ struct Refiner : Search {
 };
 
 #include "patch.hpp"
+#ifdef FEAST_RELAY
+#include "relay.hpp"
+#include "braid.hpp"
+#endif
 
 template<class T> void read_array(ifstream &in, T *out, size_t size) {
     in.read(reinterpret_cast<char *>(out), sizeof(T)*size);
@@ -888,13 +892,23 @@ int main(int argc, char **argv) {
     if (!patch && (argc<2 || argc>4)) return 2;
     int refine=!patch && argc>2 ? stoi(argv[2]) : 0;
     bool resume=patch || argc==4;
-    if (refine<0 || refine>1000 || (argc==4 && (!refine || string(argv[3])!="resume"))) return 2;
+    bool valid_mode=argc==4 && string(argv[3])=="resume";
+#ifdef FEAST_RELAY
+    bool braid=argc==4 && string(argv[3])=="braid";
+    bool wide=argc==4 && string(argv[3])=="wide";
+    valid_mode=valid_mode||braid||wide;
+#endif
+    if (refine<0 || refine>1000 || (argc==4 && (!refine || !valid_mode))) return 2;
     ifstream input(argv[1],ios::binary);
     int32_t h[4];
     read_array(input,h,4);
     const int total=h[0], rounds=h[1];
     if (total<1 || total>2000000 || rounds<0) return 2;
+#ifdef FEAST_RELAY
+    Braid s;
+#else
     Patcher s;
+#endif
     s.fixed=h[3]!=0;
     s.rng.seed(h[2]);
     s.points.resize(total);
@@ -946,7 +960,14 @@ int main(int argc, char **argv) {
         if (s.fixed && incumbent.front()!=0) return 2;
         s.merge(incumbent);
     }
-    if (total>17 && refine) s.refine(refine);
+    if (total>17 && refine) {
+#ifdef FEAST_RELAY
+        if (braid) s.braid(refine);
+        else if (wide) s.wide(refine);
+        else
+#endif
+        s.refine(refine);
+    }
     if (total>17 && patch) {
         PatchSettings cfg{stoi(argv[3]),stoi(argv[4]),stoi(argv[5]),stoi(argv[6]),
                           stod(argv[7]),stoi(argv[8]),stoi(argv[9]),stoi(argv[10])!=0};

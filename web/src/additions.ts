@@ -1,4 +1,4 @@
-import {type Data,type Brand,type Route,type Stop, countryName, names, normalize, position, distance, radians} from './data';
+import {type Data,type Edition,type Market,type Brand,type Route,type Stop, countryName, names, normalize, position, distance, radians} from './data';
 import update from '../../data/updates/plan.json';
 
 export {update};
@@ -21,6 +21,35 @@ export function ordered(data:Data,which:Route,extended:boolean) {
   }
   return seq;
 }
+export function routeFor(data:Data, which:Route, edition:Edition){
+  if(edition==='film'||edition==='plus')return ordered(data,which,edition==='plus');
+  const extra=edition==='record'?data.editions.extra.map(r=>{
+    const p=stop(r);
+    const building=r.precision==='building';
+    p.flags='expanded|check'+(building?'|building':'');
+    p.search+=normalize(' '+[r.review_id,r.basis,r.directory,building?'楼宇 建筑':'','扩展'].join(' '));
+    return p;
+  }):[];
+  const all=data.nodes.concat(Array.from(additions.values()),extra);
+  const seq=data.editions.plans[edition][which].map(i=>all[i]);
+  if(seq.length!==all.filter(p=>which==='both'||p.brand===which).length)throw Error('Incomplete route');
+  return seq;
+}
+
+export function marketsFor(data:Data,v:Edition):Market[]{
+  const {routes}=data.editions.stats[v];
+  return data.markets.map(([cc,b,n,target,date,single])=>[cc,b,n+(routes[b].additional_points[cc]??0),target,date,single]);
+}
+
+export function firstEdition(q:URLSearchParams):Edition{
+  const requested=q.get('edition');
+  if(requested==='film'||requested==='control'||requested==='record'||requested==='plus')return requested;
+  // Preserve all historical station links, including custom starting points and chapter links.
+  if(q.has('from')||q.has('cut')||['flight','film','vertical','brazil','leg','plates','game'].includes(q.get('view')||''))return 'film';
+  if(q.has('stop'))return q.get('stop')?.startsWith('add-')?'record':'film';
+  return 'record';
+}
+
 export function manualStop(brand:Brand,latitude:string,longitude:string):Stop|null{
   const [lat,lon]=[latitude,longitude].map(s=>/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(s.trim())?Number(s):NaN);
   if(!(Math.abs(lat)<=90 && Math.abs(lon)<=180))return null;

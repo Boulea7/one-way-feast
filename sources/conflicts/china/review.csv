@@ -1,0 +1,34 @@
+id,decision,same_as,reason,url
+k-413429dad9861,retain,,远景路 172 号在 Foursquare 和 Meta 记录中相符。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+k-d18a84f3abfd2,hold,,与另一站共用远景路门牌和 Meta 编号，另有无门牌 OSM 节点，不能排除地址误关联。,https://www.openstreetmap.org/node/3287751063
+m-01d06d4823659,hold,,中山两个 OSM 节点同日更新，门牌和楼栋一致但相距 11.31 公里，可能复制地址。,https://www.openstreetmap.org/node/13433102870
+m-04838c1cb7fe5,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492406094
+m-1ea53c758cf2b,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492406047
+m-228d451edb9e6,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492406100
+m-24f52d663997e,omit,m-fdb0dcf73a801,单条 Overture 与另一站两条记录共用同一 Meta 编号和金沙一楼铺号。相距 2.29 公里，此坐标无其他输入支持。,https://github.com/Boulea7/one-way-feast/blob/main/sources/overture/upstream.csv.gz
+m-2584dbcaa1b97,hold,,与另一站共用云锦路门牌及 Meta 编号，本站 Foursquare 却写龙腾大道 2121 号，可能拼入别店地址。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+m-2e6eb3828bbd1,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492406101
+m-336955d62bca1,hold,,朝阳门两站共用 Meta 编号和铺号，仅有一条输入，可能是同商圈内的另一家。,https://github.com/Boulea7/one-way-feast/blob/main/sources/overture/upstream.csv.gz
+m-37d7199c72044,retain,,前门大街 116 号另有 Foursquare 同址记录。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+m-411299163c75b,hold,,北京同一 Meta 编号对应另一处王府井点，本站另有无门牌的 Foursquare，无法按地址判断。,https://github.com/Boulea7/one-way-feast/blob/main/sources/overture/upstream.csv.gz
+m-45523e6393ea0,hold,,上海两条不同 Foursquare 编号共用潍坊路 162 号，坐标相距约 0.64 公里，未核定哪一处。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+m-54ddd7cce300b,omit,m-d6609748ed33e,青海坐标仅有同一 Foursquare 记录的两个副本。城市和三楼码头地址指向澳门，澳门已有对应站。,https://www.gcs.gov.mo/news/f/F25CUdNbjs/zh-hant/?refAK=N25CU0wwkb#page=9
+m-66cf5469caa33,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492405960
+m-6ec4a49fa0d92,hold,,杭州同组另有新华路 5 号输入，可能与涌金广场记录混合，不据此删站。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+m-70b27eb56697f,retain,,除共享的朝阳门门牌外，另有 OSM 节点与 Foursquare 朝阳门外大街记录，门牌仍需复核。,https://www.openstreetmap.org/node/4356817192
+m-7b7f791303be5,hold,,涌金广场地址与 1.68 公里外另一站共用 Meta 编号，另一站还有不同门牌，需分别定位。,https://github.com/Boulea7/one-way-feast/blob/main/sources/overture/upstream.csv.gz
+m-838b8a9088208,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492405958
+m-8484ed084c698,hold,,长沙八一路与另一站共用 Meta 编号，仅有路名，不能判断两处是否同店。,https://github.com/Boulea7/one-way-feast/blob/main/sources/overture/upstream.csv.gz
+m-996bcd61c0d28,hold,,中山两个 OSM 节点同日更新，门牌和楼栋一致但相距 11.31 公里，可能复制地址。,https://www.openstreetmap.org/node/13433102869
+m-9f8f4e7993b69,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492406095
+m-a2d3ea1cad993,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/5107802321
+m-a4a82032a1e9f,retain,,长沙八一路另有 OSM 节点与 Foursquare 的八一路 1 号记录。,https://www.openstreetmap.org/node/2760524404
+m-a90c736ade82c,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492405959
+m-c032e98b690bf,retain,,Foursquare 与 Meta 均写云锦路 500 号，另一个坐标有不同门牌。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+m-c574140e57cb5,hold,,前门两点共用门牌和 Meta 编号，但本站另有 OSM 节点及无门牌 Foursquare，需复核实际分店。,https://www.openstreetmap.org/node/3162659704
+m-d2fdaf75234a2,retain,,Changzhou 标签远离同名城市，本站另有广东中山的 Foursquare 和 OSM 节点，优先复核城市标签。,https://www.openstreetmap.org/node/13034670527
+m-d6609748ed33e,retain,,澳门政府名单第 45 项列三楼 3006 号。OSM 节点距同址 Overture 点约 53 米。,https://www.gcs.gov.mo/news/f/F25CUdNbjs/zh-hant/?refAK=N25CU0wwkb#page=9
+m-dc18a808af913,retain,,有 OSM 节点和 Foursquare 王府井大街 138 号佐证，不能凭共享 Meta 编号否定此点。,https://www.openstreetmap.org/node/4445786591
+m-e082e0a21acd8,hold,,株洲十个仅有 OSM 的节点同日更新且门牌完全相同，可能复制了地址，尚不能逐点判断。,https://www.openstreetmap.org/node/14492406093
+m-e84abfc9f476b,hold,,上海两条不同 Foursquare 编号共用潍坊路 162 号，坐标相距约 0.64 公里，未核定哪一处。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz
+m-fdb0dcf73a801,retain,,除同源 Meta 地址外，Foursquare 的 The Sands 与本站同点。此处保留一站，未证实具体铺位。,https://github.com/Boulea7/one-way-feast/blob/main/data/inputs/world.csv.gz

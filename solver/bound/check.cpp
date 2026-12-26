@@ -19,6 +19,7 @@ struct Vertex {
 struct Witness {
     vector<Vertex> vertices;
     vector<Term> terms;
+    vector<array<I, 3>> merges;
     vector<vector<int>> incidence;
     vector<I> correction;
     explicit Witness(int n) : vertices(n), incidence(n), correction(n) {}
@@ -54,6 +55,7 @@ struct Witness {
             part[i].push_back(vertices[i]);
         }
         for (auto e : tree) {
+            merges.push_back({e.a, e.b, e.weight});
             int x = component[e.a], y = component[e.b];
             if (x == y)
                 return false;
@@ -83,7 +85,14 @@ struct Witness {
     }
 };
 
-int main() {
+#include "forest_check.h"
+#include "margins.h"
+
+int main(int argc, char **argv) {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    if (argc == 2 && string(argv[1]) == "--closure")
+        return margins::closure() ? 0 : 2;
     int n, count;
     if (!(cin >> n >> count) || n < 2 || n > 1000000 || count < 0 || count > 1000000)
         return 2;
@@ -115,7 +124,7 @@ int main() {
         total += q * (3 * m - 2);
         for (int k = 0; k < m; ++k) {
             int size;
-            if (!(cin >> size) || size < 2 || size > 96 || (budget -= size) < 0)
+            if (!(cin >> size) || size < 2 || size > 2048 || (budget -= size) < 0)
                 return 2;
             Term term{2 * q, {}};
             int inside = 0;
@@ -139,7 +148,13 @@ int main() {
             terms.push_back(std::move(term));
         }
     }
+    bool margins_mode = argc == 2 && string(argv[1]) == "--margins";
+    if (argc > 1 && (argc != 2 || (!margins_mode && string(argv[1]) != "--forests") ||
+                     !local_paths::read(witness, total, budget)))
+        return 2;
     if (!witness.check(total))
+        return 2;
+    if (margins_mode && !margins::write(witness))
         return 2;
     string extra;
     if (cin >> extra)

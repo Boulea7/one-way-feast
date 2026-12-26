@@ -1,5 +1,9 @@
 // Run from any directory after npm ci in web/. No files are generated.
+import './interlocking.test.mjs';
+import './relief.test.mjs';
+import {inflateSync} from 'node:zlib';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {resolveObjectURL} from 'node:buffer';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
@@ -10,7 +14,7 @@ import {unzipSync} from 'fflate';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const {outputFiles} = await build({
   stdin: {
-    contents: 'export * from "./data"; export * from "./viewport"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi";',
+    contents: 'export * from "./data"; export * from "./viewport"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
     resolveDir: fileURLToPath(new URL('./src/', import.meta.url))
   },
   loader: {'.txt': 'text'}, platform: 'browser', format: 'esm', bundle: true, write: false
@@ -93,25 +97,6 @@ for(const route of ['kfc','mcd','both']){
       assert.equal(api.frameAt(i/24+.001,visits.length),i);
     }
     assert.equal(api.frameAt(84,visits.length),visits.length-1);
-  });
-
-  test(route+' visits every eligible ID once, in the published order', () => {
-    const seq = data.orders[route].map(i=>data.nodes[i]);
-    const expected = data.nodes.filter(s=>route==='both'||s.brand===route);
-    const rows = read('../data/routes/'+route+'.csv').trim().split(/\r?\n/).slice(1);
-    const acc = totals(seq);
-    assert.equal(seq.length, rows.length);
-    assert.equal(seq.length, expected.length);
-    assert.equal(new Set(seq).size, seq.length);
-    seq.forEach((s,i)=>{
-      const [step,id,leg,total] = rows[i].split(',');
-      assert.ok(route==='both'||s.brand===route);
-      assert.equal(+step,i+1);
-      assert.equal(s.id,id);
-      close(acc[i],+total);
-      close(acc[i]-(i?acc[i-1]:0),+leg);
-    });
-    close(acc.at(-1), summary.routes[route].distance_km);
   });
 
   test(route+' custom start preserves all stops and the original order remains available', () => {
@@ -206,27 +191,34 @@ test('custom start chooses the shortest of the available two-cut rearrangements'
   }
 });
 
-test('ZIP download preserves custom order, attribution, UTF-8 and CSV quoting', async () => {
-  const seq = fromIndex(data.ice.order.map(id=>byId.get(id)),3);
-  seq[0] = {...seq[0], city:'城,市', name:'"店"', address:'  =1+1'};
+async function captureZip(seq,brand,edition) {
   let file;
   globalThis.window = {setTimeout: callback=>callback()};
   globalThis.document = {createElement: () => ({
     click(){file={name:this.download,blob:resolveObjectURL(this.href)};}
   })};
   try {
-    downloadRoute(seq,totals(seq),'kfc');
+    downloadRoute(seq,totals(seq),brand,edition);
   } finally {
     delete globalThis.window;
     delete globalThis.document;
   }
-  assert.equal(file.name,'one-way-feast-kfc-'+seq[0].id+'.zip');
   assert.equal(file.blob.type,'application/zip');
   const files = unzipSync(new Uint8Array(await file.blob.arrayBuffer()));
   const text = name => Buffer.from(files[name]).toString('utf8');
   assert.equal(text('NOTICE.txt'),read('../NOTICE.txt'));
-  assert.ok(text('README.txt').includes(seq[0].id));
-  const [header,...rows] = text('itinerary.csv').trimEnd().split('\r\n');
+  const guide=text('README.txt');
+  assert.ok(guide.includes(seq[0].id)&&guide.includes(seq.at(-1).id));
+  assert.ok(guide.includes('OpenStreetMap')&&guide.includes('NOTICE.txt'));
+  return {name:file.name,guide,csv:text('itinerary.csv')};
+}
+
+test('ZIP download preserves custom order, attribution, UTF-8 and CSV quoting', async () => {
+  const seq = fromIndex(data.ice.order.map(id=>byId.get(id)),3);
+  seq[0] = {...seq[0], city:'城,市', name:'"店"', address:'  =1+1'};
+  const {name,csv}=await captureZip(seq,'kfc');
+  assert.equal(name,'one-way-feast-kfc-'+seq[0].id+'.zip');
+  const [header,...rows] = csv.trimEnd().split('\r\n');
   assert.ok(header.startsWith('\uFEFFseq,id,'));
   assert.equal(rows.length,seq.length);
   assert.ok(rows[0].includes('"城,市","\'  =1+1","""店"""'));
@@ -314,8 +306,6 @@ test('plus edition is exactly the published extension and preserves the film ord
       assert.ok(b==='both'||seq[i-1].brand===b);
       assert.ok(api.sources[seq[i-1].source]);
     }
-    const csv=read('../data/updates/'+b+'.csv').trim().split('\n').slice(1);
-    assert.deepEqual(csv.map(row=>row.split(',')[1]),seq.map(s=>s.id));
     const x=totals(seq).at(-1);
     close(x,r.distance_km,1.1e-6);
     close(x-totals(base).at(-1),Number(r.lower_added_km),5e-7);
@@ -383,5 +373,213 @@ test('official notice links and city totals agree with the frozen index',()=>{
     assert.ok((!i||data.notices[i-1][1]>=n)&&n>0&&Math.ceil(n/10)===pages&&issues<=n);
     assert.ok(url.startsWith(index.source+'?'));
     assert.equal(new URL(url).searchParams.get('data[Search][city]'),city);
+  }
+});
+
+// Reporting markets group some territories, unlike the geographic area count.
+// See sources/brand/benchmark.py and tools/resolve.py (market_for).
+const marketParent={
+  mcd:{CU:'US',GU:'US',MP:'US',AS:'AU',FJ:'AU',NC:'AU',PF:'AU',WS:'AU',
+    MC:'FR',AD:'ES',GI:'ES',LI:'CH',IM:'GB',JE:'GB'},
+  kfc:{JE:'GB',IM:'GB'}
+};
+const editions={
+  film:['routes',''], plus:['updates','.extra'],
+  control:['records/control','.extra'], record:['records','.records']
+};
+const stats=JSON.parse(read('../data/records/summary.json'));
+const lines=path=>read('../data/'+path+'.csv').trimEnd().split(/\r?\n/).slice(1);
+
+test('explicit editions win over historical links and new visits open the expanded route',()=>{
+  const select=query=>api.firstEdition(new URLSearchParams(query));
+  for(const q of ['','edition=invalid','brand=kfc'])assert.equal(select(q),'record');
+  for(const q of ['stop='+data.nodes[0].id,'from=custom','view=flight','cut=mcd']){
+    assert.equal(select(q),'film');
+    assert.equal(select('edition=invalid&'+q),'film');
+    for(const edition of Object.keys(editions))assert.equal(select(q+'&edition='+edition),edition);
+  }
+});
+
+test('packaged edition statistics and reviewed additions match the published snapshot',()=>{
+  assert.deepEqual(data.editions.stats,stats);
+  const stores=lines('stores');
+  assert.equal(stores.length,byId.size);
+  for(const row of stores){
+    const [id,brand,lat,lon,cc]=row.split(',',5);
+    const p=byId.get(id);
+    assert.equal(p.brand,brand,id);
+    assert.equal(p.cc,cc,id);
+    assert.equal(p.lat,+lat,id);
+    assert.equal(p.lon,+lon,id);
+  }
+  const extra=new Map(data.editions.extra.map(r=>[r.id,r]));
+  assert.equal(extra.size,325);
+  assert.equal(extra.size,data.editions.extra.length);
+  assert.equal(data.editions.extra.filter(r=>r.precision==='building').length,26);
+  const reviews=new Map(lines('records/review').map(row=>{
+    const [id,directory,,review_id,precision,radius_m]=row.split(',');
+    return [id,{directory,review_id,precision,radius_m}];
+  }));
+  const published=lines('records/extra');
+  assert.equal(published.length,extra.size);
+  for(const row of published){
+    // Only the fixed, unquoted prefix precedes the free-text address fields.
+    const [id,brand,lat,lon,country]=row.split(',',5);
+    const point=extra.get(id);
+    assert.ok(point&&reviews.has(id),id);
+    assert.ok(!byId.has(id)&&!api.additions.has(id),id);
+    assert.ok(['poi','building'].includes(point.precision));
+    assert.deepEqual(point,{...point,id,brand,lat,lon,country,...reviews.get(id)});
+    extra.delete(id);
+  }
+});
+
+for(const [edition,[folder,certificate]] of Object.entries(editions)){
+  for(const brand of ['kfc','mcd','both']){
+    test(edition+' '+brand+' matches every published step, certificate and market count',()=>{
+      const r=data.editions.stats[edition].routes[brand];
+      const proof=JSON.parse(read('../data/bounds/regions/'+brand+certificate+'.json'));
+      const csv=read('../data/'+folder+'/'+brand+'.csv');
+      assert.equal(createHash('sha256').update(csv).digest('hex'),r.route_sha256);
+      const rows=csv.trimEnd().split(/\r?\n/);
+      assert.equal(rows.shift(),'seq,id,leg_km,total_km');
+      const seq=api.routeFor(data,brand,edition);
+      const points=new Map(byId);
+      if(edition!=='film')for(const [id,p] of api.additions)points.set(id,p);
+      if(edition==='record')for(const p of data.editions.extra)points.set(p.id,p);
+      if(brand!=='both')for(const [id,p] of points)if(p.brand!==brand)points.delete(id);
+      for(const n of [points.size,proof.n,r.stops,rows.length])assert.equal(seq.length,n);
+      assert.equal(r.first,seq[0].id);
+      assert.equal(r.last,seq.at(-1).id);
+      const acc=totals(seq),areas=new Set(),added={},markets=new Map();
+      let changes=0;
+      seq.forEach((p,i)=>{
+        const [step,id,leg,total]=rows[i].split(',');
+        assert.equal(+step,i+1);
+        assert.equal(p.id,id);
+        const expected=points.get(id);
+        assert.ok(expected,'unexpected or repeated ID '+id);
+        points.delete(id);
+        assert.equal(p.brand,expected.brand,id);
+        assert.equal(p.cc,expected.cc??expected.country,id);
+        if(expected.precision){
+          assert.equal(p.lat,+expected.lat);
+          assert.equal(p.lon,+expected.lon);
+          assert.equal(p.flags.includes('building'),expected.precision==='building',id);
+          assert.ok(p.search.includes('扩展')&&api.sources[p.source],id);
+        }
+        if(i&&p.brand!==seq[i-1].brand)changes++;
+        areas.add(p.cc);
+        if(!byId.has(id))added[p.cc]=(added[p.cc]??0)+1;
+        const key=p.brand+'/'+(marketParent[p.brand][p.cc]??p.cc);
+        markets.set(key,(markets.get(key)??0)+1);
+        close(acc[i],+total);
+        close(acc[i]-(acc[i-1]??0),+leg);
+      });
+      assert.equal(changes,r.brand_changes);
+      assert.equal(areas.size,r.areas);
+      assert.deepEqual(added,r.additional_points);
+      close(acc.at(-1),r.distance_km);
+      close(acc.at(-1),+r.route_ceiling_km);
+      assert.equal(r.lower_km,proof.lower_cm/1e5);
+      assert.ok(r.lower_km>0&&r.lower_km<=r.distance_km);
+      if(edition==='film')close(r.distance_km,summary.routes[brand].distance_km);
+      if(edition==='control')close(stats.plus.routes[brand].distance_km-r.distance_km,r.saved_km);
+      if(brand==='both'){
+        const table=api.marketsFor(data,edition);
+        assert.equal(table.length,data.markets.length);
+        for(const [i,[cc,b,n,...rest]] of table.entries()){
+          const key=b+'/'+cc;
+          assert.equal(n,markets.get(key)??0,key);
+          markets.delete(key);
+          assert.deepEqual([cc,b,...rest],data.markets[i].filter((_,j)=>j!==2));
+        }
+        assert.equal(markets.size,0);
+      }
+    });
+  }
+
+  test(edition+' ZIP identifies the route and retains source notices',async()=>{
+    const route=api.routeFor(data,'both',edition);
+    const seq=[route[0],route.at(-1)];
+    if(edition!=='film')seq.splice(1,0,route.find(p=>api.additions.has(p.id)));
+    if(edition==='record')seq.splice(2,0,route.find(p=>p.flags.includes('building')));
+    const {name,guide,csv}=await captureZip(seq,'both',edition);
+    const suffix=edition==='film'?'':'-'+edition;
+    assert.equal(name,'one-way-feast-both'+suffix+'-'+seq[0].id+'.zip');
+    assert.ok(guide.includes(api.editionNames[edition]));
+    if(edition!=='film')assert.ok(guide.includes('/data/updates'));
+    if(edition==='control'||edition==='record')assert.ok(guide.includes('/data/records'));
+    if(edition==='record')assert.ok(guide.includes('building')&&csv.includes('building'));
+  });
+}
+
+test('the separate China directory preserves hundredth-degree cells and shared locations',()=>{
+  const expected=JSON.parse(read('../sources/regional/summary.json')).cn_kfc;
+  const {all,cells}=api.readDirectory(data.directory);
+  const source=read('../sources/regional/cn-kfc.csv').trimEnd().split(/\r?\n/).slice(1);
+  const published=new Map(source.map(row=>[row.split(',',1)[0],row]));
+  const routeIds=new Set(api.routeFor(data,'both','record').map(p=>p.id));
+  assert.equal(published.size,expected.rows);
+  assert.equal(all.length,expected.rows);
+  assert.equal(cells.size,expected.coordinate_pairs);
+  let shared=0;
+  for(const {lat,lon,items} of cells.values()){
+    assert.ok(Number.isInteger(lat)&&Number.isInteger(lon));
+    assert.ok(lat>0&&lat<=9000&&lon>0&&lon<=18000);
+    if(items.length>1)shared+=items.length;
+    for(const p of items){
+      assert.equal(p.lat,lat);
+      assert.equal(p.lon,lon);
+      assert.ok(!routeIds.has(p.id),p.id);
+      const pair=(lat/100).toFixed(2)+','+(lon/100).toFixed(2);
+      assert.ok(published.get(p.id)?.includes(','+p.category+','+p.reason+','+pair+','),p.id);
+      published.delete(p.id);
+    }
+  }
+  assert.equal(shared,expected.shared_cell_rows);
+});
+
+test('map, store cards, zip files and route sensitivity use the same four disputed IDs',async()=>{
+  const pins=JSON.parse(read('../sources/questions/points.json'));
+  const charts=JSON.parse(read('src/land/grids.json'));
+  for(const f of Object.values(charts))f.mesh=inflateSync(Buffer.from(f.mesh,'base64'));
+  assert.deepEqual(data.nodes.filter(p=>p.flags.split('|').includes('question')).map(p=>p.id).sort(),pins.map(p=>p.id).sort());
+  for(const version of ['film','plus','control','record']){
+    for(const which of ['both','kfc','mcd']){
+      const seq=api.routeFor(data,which,version);
+      const group=api.study(seq);
+      assert.equal(group.length,{both:4,mcd:1,kfc:3}[which]);
+      const total=totals(seq).at(-1);
+      for(const {clue,index,saved} of group){
+        const left=api.bypass(seq,[clue.id]);
+        assert.equal(left.n,seq.length-1);
+        assert.equal(seq[index].id,clue.id);
+        close(total-left.km,saved,.00001);
+      }
+      const gone=group.map(q=>q.clue.id),sum=api.bypass(seq,gone);
+      close(totals(seq.filter(p=>!gone.includes(p.id))).at(-1),sum.km);
+      if(version==='record'){
+        close(total-sum.km,{both:109.002,kfc:337.214,mcd:148.285}[which],.00051);
+        const {guide,csv}=await captureZip(seq,which,version);
+        for(const id of gone)assert.ok(guide.includes(id));
+        assert.equal(csv.match(/\bquestion\b/g)?.length,group.length);
+      }
+      for(const entry of group){
+        const solo=api.study(seq.filter(p=>p.id===entry.clue.id||!gone.includes(p.id))).find(q=>q.clue.id===entry.clue.id);
+        const f=charts[entry.clue.key];
+        for(const point of [entry,solo]){
+          const {via,direct,spots}=api.texturePaths(f,point);
+          for(const [x,y] of [...via,...direct])assert.ok(x>0&&x<1&&y>0&&y<1);
+          for(const [w,h] of [[630,409],[281,204]])for(const a of [0,23,46]){
+            const v=api.lens(f,spots,w,h,a);
+            for(const pair of spots){
+              const [x,y]=api.projectRelief(f,v,...pair);
+              assert.ok(x>14&&x<w-14&&y>24&&y<h-24);
+            }
+          }
+        }
+      }
+    }
   }
 });

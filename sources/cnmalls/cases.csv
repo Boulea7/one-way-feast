@@ -1,0 +1,44 @@
+osm,decision,city,regional_id,gift_row,campaign_row,notice_page,notice_row,notice_name_sha256,match,extra_url,detail
+way/1189992880,mall_building,天津市,TJ1243,,,,,,branch,,
+way/1236537162,mall_building,包头市,TJ1166,,,,,,branch,,
+way/1476196768,mall_building,长春市,SY1195,,,,,,branch,,
+way/938648146,mall_building,上海市,SH1088,,,,,,branch,,
+way/1527628831,mall_building,泰州市,WXI235,,,,,,branch,,
+way/1340602996,mall_building,徐州市,NJ2071,,,,,,branch,,
+way/1269286633,mall_building,扬州市,NJ1180,,,,,,branch,,
+way/1032769181,mall_building,丽水市,HZ2204,,,,,,branch,,
+way/1463418770,mall_building,丽水市,HZ2218,,,,,,branch,,
+way/1436497528,mall_building,宁波市,HZ2305,,,,,,branch,,
+way/1551585476,mall_building,宁波市,HZ1483,,,,,,branch,,
+way/913012809,mall_building,台州市,HZ1237,,,,,,branch,,
+way/407186983,mall_building,淮南市,NJG353,,,,,,branch,https://gs.ctrip.com/html5/you/foods/fooddetail/2628/13575336.html,携程餐厅页另指该广场一层。
+way/1211303782,mall_building,六安市,NJG497,,,,,,branch,https://www.yidianlife.com/kfc.html,餐厅清单第 120 行另指商之都一楼。
+way/1382711599,hold,南昌市,JHC001,,,,,,branch,,名称也可能指商圈，缺少楼名限定。
+way/1230990012,hold,济南市,JIN016,,,,,,branch,,粗格距离超过 1 公里。
+way/1316175038,hold,枣庄市,QG1268,,,,,,branch,,人和广场名称通用，缺少分区或门牌佐证。
+way/1049517549,mall_building,枣庄市,QG1176,,,,,,branch,,
+way/421620081,mall_building,枣庄市,QG1364,,,,,,branch,,
+way/1497584395,mall_building,淄博市,QG1357,,,,,,branch,,
+way/696487040,mall_building,鹤壁市,ZG1232,,,,,,branch,,
+way/1571068285,hold,濮阳市,ZG1288,,,,,,branch,,英文大小写归一后同名，粗格距离超过 1 公里。
+way/1041606592,hold,周口市,ZG1148,,,,,,branch,,快乐小镇可能指更大区域，未核明具体建筑。
+way/739463895,mall_building,武汉市,WHN115,,,,,,branch,,
+way/491292687,hold,武汉市,WHN031,,,,,,branch,,粗格距离超过 1 公里。
+way/862956890,mall_building,广州市,GZ3099,,,,,,branch,,
+way/1526797270,mall_building,广州市,GZ4127,,,,,,branch,,
+way/1512456157,mall_building,广州市,GZ1020,,,,,,branch,,
+way/1303928487,mall_building,惠州市,GZ3154,,,,,,branch,,
+way/1367618261,hold,茂名市,GZ3025,,,,,,branch,,粗格距离超过 1 公里。
+way/599128687,mall_building,汕头市,ST1022,,,,,,branch,,
+way/1544711559,hold,汕头市,STU021,,,,,,branch,,与另一待查分店合胜广场相邻，先核两店身份。
+way/839711879,mall_building,南宁市,NNG224,,,,,,branch,,
+way/1457787719,mall_building,贵阳市,CD1149,,,,,,branch,,
+way/1094185268,mall_building,邢台市,,2255,2278,1,2,3667497e17fcdc095439d4f315fb11d1cae9adee1277f9a44346a1f292a36c34,both,,两期均有楼层线索。
+way/1264317253,mall_building,西安市,,3575,2786,1,2,3ba8ba8a748ca980cd1c4d98381395142c994ca3db08f9fb2ba4debe6f639ad4,address,,两期均指商贸中心内。
+way/1512346537,mall_building,东莞市,,825,976,2,1,f75d6632fb58066c35363188b0211159f4f1dadbf4d3741074b01e6b4f53ab8f,address,,两期均指横沥镇。
+way/160083486,hold,长春市,,2704,3631,2,4,cf1139e35b29729f115367d3d45dbe78bebb3f6ca3aa7a65de25ee847bfe84c4,title,,仅名称吻合，地址未指明该楼。
+way/406632135,mall_building,天水市,,772,5061,1,2,58af232e742a5b1faea46ce8c3db02b932f9a818c437dc66fb8d12bf21942c9e,both,,两期资料均写兰天。
+way/798370129,mall_building,唐山市,,2250,3062,1,7,231bed4c148e1e53a15a17c3d9aaa6d2c2d1dcc56d407ba5d04b6864a45633b4,address,,两期均有铺位线索。
+way/1221485075,mall_building,包头市,,3274,2886,1,1,7f04538d7e17422d3dee4e546398df04ec06152a2e4378e851c3b23e8874932c,address,,两期地址均提及该广场，铺位未明。
+way/1323203156,hold,呼和浩特市,,3293,2994,1,7,081df497223a61bd6884fda4be0d95259aaacc5a23b4d0950187bcf7cf1cb1ad,title,,仅名称吻合，路口未复核。
+way/1468494985,hold,德阳市,,4076,4607,1,4,ca653207be4dc45d65b9fbcaf61a3269561eff537c3172d91813ec29d958625e,address,,零售品牌可能有多家，未核同一门牌。

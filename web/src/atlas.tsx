@@ -7,21 +7,29 @@ import {Globe,type Orbit} from './Globe';
 import Film, {type Movie,type Topic,time} from './Film';
 import RouteFilm from './RouteFilm';
 import {fps, initialCut, newMark} from './flight';
+import {VideoLibrary} from './VideoLibrary';
+import {LayoutGrid} from 'lucide-react';
 import {Plates} from './Plates';
 import { Puzzle, Research, Coverage } from './Experiments';
 import {Rio} from './Rio';
 import {mallIndex,type MallRoute} from './iguatemi';
+import {ChinaDirectory} from './ChinaDirectory';
 import {Notices} from './Notices';
 import {Changes} from './SwitchBudget';
 import {Updates} from './Updates';
-import {ordered,update} from './additions';
+import {Questions} from './Questions';
+import {doubts} from './data';
+import {Interlocking} from './Interlocking';
+import {Editions} from './Editions';
+import {type Edition, editionNames} from './data';
+import {firstEdition,routeFor,update} from './additions';
 import burger from './burger.webp';
 import bucket from './bucket.webp';
 import './style.css';
 
-const panels={plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
+const panels={questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'四份站序，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
 type Panel=keyof typeof panels;
-const isMovie=(p:Panel|null):p is Movie=>p==='film'||p==='vertical'||p==='brazil';
+const isMovie=(p:Panel|null):p is Movie=>p==='film'||p==='vertical'||p==='brazil'||p==='rail';
 const isFilm=(p:Panel|null)=>isMovie(p)||p==='flight';
 const types:Route[]=['both','mcd','kfc'];
 const crossings={
@@ -93,25 +101,36 @@ function StoreSearch({seq,at,choose,start}:SearchProps){
   </>;
 }
 
-function StoreInfo({seq,acc,at,setStart,go,links}:{links:Data['links'];seq:Stop[];acc:Float64Array;at:number;setStart:()=>void;go:(i:number)=>void}) {
+function StoreInfo({seq,acc,at,setStart,go,links,extra,review}:{review:()=>void;extra:Data['editions']['extra'];links:Data['links'];seq:Stop[];acc:Float64Array;at:number;setStart:()=>void;go:(i:number)=>void}) {
   const s=seq[at];
   const link=links[s.brand+'/'+s.cc];
-  const fresh=update.extra.find(q=>q.id===s.id);
-  const flags:Record<string,string>={added:'本期补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'有来源记录经位置校正'};
+  const clue=doubts.get(s.id);
+  const added=extra.find(q=>q.id===s.id);
+  const fresh=added||update.extra.find(q=>q.id===s.id);
+  const cautions:Record<string,string>={
+    'k-c8efa75dbfb72':'旧地址写着 Premium Plaza，坐标落在 El Tesoro 商场内。两处相距约 3.7 公里，请以现场核对为准。',
+    'k-ac1d7fca82ca3':'与 k-5d3dc7e4f9805 同属 Santafé 商场，铺号相似，暂不能排除重复。',
+    'k-5d3dc7e4f9805':'与 k-ac1d7fca82ca3 同属 Santafé 商场，铺号相似，暂不能排除重复。'
+  };
+  const flags:Record<string,string>={question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'有来源记录经位置校正'};
   const prev=seq[at-1],next=seq[at+1];
   return <div className="store-detail">
     <div className="detail-id"><img src={s.brand==='mcd'?burger:bucket} alt=""/><div><span className="kicker">{names[s.brand]} &nbsp; / &nbsp; #{fmt(at+1)}</span>
     <h3>{locationName(s)}</h3></div></div>
     <p><strong>{item(s)}</strong>{s.name&&s.name!==item(s)&&<><br/>{s.name}</>}</p>
+    {clue&&<div className="land-warning"><strong>记录存疑 · {clue.tag}</strong><p>{clue.info}</p>
+      <button onClick={review}>跳过这站，看看里程差多少<ChevronRight/></button></div>}
     <dl><dt>到达时累计</dt><dd>{km(acc[at])}</dd>
       <dt>纬度，经度</dt><dd>{s.lat.toFixed(6)}, {s.lon.toFixed(6)}</dd>
       {s.nearby&&<><dt>参考地名</dt><dd>距 {s.nearby[0]} 的地图标记约 {fmt(s.nearby[2],1)} 公里</dd></>}
       <dt>门店 ID</dt><dd>{s.id}</dd>
       {s.ref&&<><dt>来源编号</dt><dd>{s.ref}</dd></>}
-      <dt>数据来源</dt><dd>{s.source.split('|').map(k=>sources[k]).join(' · ')}</dd>
+      <dt>数据来源</dt><dd>{s.source.split('|').map(k=>sources[k]||k).join(' · ')}</dd>
       {s.flags&&<><dt>核对提示</dt><dd>{s.flags.split('|').map(k=>flags[k]).join(' · ')}</dd></>}
     </dl>
-    {fresh&&<p className="fine">{fresh.evidence}。<a href={fresh.url} target="_blank" rel="noreferrer">{fresh.basis} ↗</a></p>}
+    {cautions[s.id]&&<p>{cautions[s.id]}</p>}
+    {added?.precision==='building'&&<p>只定位到建筑范围。标记取楼宇中心，距最远的外轮廓点约 {fmt(+added.radius_m)} 米，柜台和入口位置待核。</p>}
+    {fresh&&<p className="fine">{fresh.evidence.replace(/。$/,'')}。<a href={fresh.url} target="_blank" rel="noreferrer">{fresh.basis} ↗</a></p>}
     <div className="neighbors">{[prev,next].map((n,k)=>n?<button key={n.id} onClick={()=>go(at+(k?1:-1))}>
       <span>{k?'下一站':'上一站'} · {km(k?acc[at+1]-acc[at]:acc[at]-acc[at-1])}</span><strong>{names[n.brand]} · {friendly(n)}</strong><small>{item(n)}</small></button>:<span key={k}>{k?'已到终点':'这是起点'}</span>)}</div>
     <div className="actions">
@@ -145,8 +164,10 @@ function App({data}:{data:Data}){
     const b=entry.get('route');
     return b==='kfc'||b==='mcd'?b:'both';
   });
-  const [extended,setExtended]=useState(()=>entry.get('edition')==='plus'&&entry.get('view')!=='leg');
-  const base=useMemo(()=>ordered(data,which,extended),[which,data,extended]);
+  const [version,setVersion]=useState(()=>firstEdition(entry));
+  const extended=version!=='film';
+  const stats=data.editions.stats[version].routes[which];
+  const base=useMemo(()=>routeFor(data,which,version),[which,data,version]);
   const [offset,setOffset]=useState(()=>{
     const from=entry.get('from');
     return from?Math.max(0,base.findIndex(s=>s.id===from)):0;
@@ -154,12 +175,12 @@ function App({data}:{data:Data}){
   const seq=useMemo(()=>offset?fromIndex(base,offset):base,[base,offset]);
   const [leg,setLeg]=useState(()=>!offset&&entry.get('view')==='leg');
   const [at,setAt]=useState(()=>{
-    if(leg)return data.summary.routes[which].top_legs[0].seq-1;
+    if(leg)return stats.top_legs[0].seq-1;
     const stop=entry.get('stop');
     return stop?Math.max(0,seq.findIndex(s=>s.id===stop)):0;
   });
   const [tab,setTab]=useState<Panel|null>(firstPanel);
-  const movies=useRef({film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'}});
+  const movies=useRef({film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'},rail:{t:0,lang:'zh'}});
   const [cut,setCut]=useState<Route>(()=>initialCut(entry,which));
   const flightMarks=useRef({kfc:newMark(),mcd:newMark(),both:newMark()});
   const [resume,setResume]=useState<Movie|'flight'|null>(null);
@@ -169,7 +190,6 @@ function App({data}:{data:Data}){
   const [playing,setPlaying]=useState(false);
   const [speed,setSpeed]=useState(60);
   const orbit=useRef<Orbit|null>(null);
-  const stats=data.summary.routes[which];
   const acc=useMemo(()=>totals(seq),[seq]);
   const n=seq.length,total=acc[n-1],first=seq[0],last=seq[n-1];
   const current=seq[at];
@@ -180,22 +200,22 @@ function App({data}:{data:Data}){
   useEffect(()=>{
     if(!/^https?:$/.test(location.protocol))return;
     const url=new URL(location.href);
-    const values={route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:extended?'plus':''};
+    const values={route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version};
     for(const [key,value] of Object.entries(values)){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
     }
     if(url.href!==location.href)history.replaceState(null,'',url);
-  },[which,custom,first.id,tab,stopId,leg,cut,extended]);
-  const gap=custom||extended?Math.ceil((total/stats.lower_km-1)*1e4)/100:stats.gap_ceiling_pct;
+  },[which,custom,first.id,tab,stopId,leg,cut,version]);
+  const gap=custom?Math.ceil((total/stats.lower_km-1)*1e4)/100:stats.gap_ceiling_pct;
   useLayoutEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light';
     document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#06121c':'#f3f3ea');
     try{localStorage.setItem('feast-theme',dark?'dark':'light')}catch{}
   },[dark]);
   useEffect(()=>{
-    const len=extended?update.routes[which].distance_km:stats.distance_km;
+    const len=stats.distance_km;
     if(Math.abs(len-totals(base).at(-1)!)>.0001)throw Error('Route length mismatch');
-  },[base,stats,extended,which]);
+  },[base,stats]);
   function panel(name:Panel){
     if(isFilm(name)){
       if(!isFilm(tab)&&name!=='flight')setCut(which);
@@ -208,24 +228,28 @@ function App({data}:{data:Data}){
     // Frame and landmark indices both refer to the published order, never a custom start.
     if(which===cut&&!custom&&!extended){seek(index,true,2.4);return}
     startRef.current=true;
-    setExtended(false);
+    setVersion('film');
     setPlaying(false);setLeg(false);setWhich(cut);setOffset(0);
     setAt(index);setActive(true);setTab('stop');
   }
-  function crossing(b:Route){
-    setExtended(false);
+  function crossing(b:Route,v:Edition=version){
+    setVersion(v);
     startRef.current=false;
     setPlaying(false);setWhich(b);setOffset(0);setTab(null);
-    setAt(data.summary.routes[b].top_legs[0].seq-1);setActive(true);setLeg(true);
+    setAt(data.editions.stats[v].routes[b].top_legs[0].seq-1);setActive(true);setLeg(true);
   }
   function explore(t:Topic){
-    if(isMovie(tab)&&(tab==='brazil'||movies.current[tab].t>0))setResume(tab);
+    if(isMovie(tab)&&(tab==='rail'||tab==='brazil'||movies.current[tab].t>0))setResume(tab);
     if(t==='pacific'){
-      crossing('both');
+      crossing('both','film');
+    }else if(t==='iquitos'){
+      const i=routeFor(data,'kfc','record').findIndex(s=>s.id==='add-5be4f7b9443a0');
+      if(i>=0)chooseVersion('kfc','record',i);
+      else panel('editions');
     }else if(t==='rioKfc'||t==='rioBoth'){
       locateMall(t==='rioKfc'?'kfc':'both');
     }else if(t==='kfc'||t==='mcd'||t==='both'){
-      setExtended(false);switchTo(t);setTab(null);
+      setVersion('film');switchTo(t);setTab(null);
     }else panel(t);
   }
   function seek(i:number,detail=false,z?:number){
@@ -238,9 +262,12 @@ function App({data}:{data:Data}){
     startRef.current=false;orbit.current?.reset();
   }
   function edition(b:Route,on:boolean,i?:number){
-    const same=which===b && extended===on && !custom;
+    chooseVersion(b,on?'plus':'film',i);
+  }
+  function chooseVersion(b:Route,v:Edition,i?:number){
+    const same=which===b && version===v && !custom;
     // A detour from a film through the mall study or supplement keeps its bookmark.
-    setExtended(on);switchTo(b);
+    setVersion(v);switchTo(b);
     if(i==null){setTab(null);return}
     if(same)seek(i,true,2.4);
     else{startRef.current=true;setAt(i);setActive(true);setTab('stop')}
@@ -290,12 +317,12 @@ function App({data}:{data:Data}){
   return <main className="atlas">
     <div className="stars" aria-hidden="true"/>
     <header>
-      <button className="brand" aria-label="单程食旅，返回总览" onClick={()=>{setResume(null);edition('both',false)}}><Mark/>
+      <button className="brand" aria-label="单程食旅，返回总览" onClick={()=>{setResume(null);chooseVersion('both','record')}}><Mark/>
         <span>单程食旅<small>ONE WAY FEAST</small></span>
       </button>
       <nav>
         <button aria-label="搜索门店" className="find" onClick={()=>panel('search')}><Search/><span>搜索门店</span><kbd>/</kbd></button>
-        <button onClick={()=>panel(resume||'film')} aria-label={resumeLabel||'观看短片'}
+        <button onClick={()=>panel(resume||'watch')} aria-label={resumeLabel||'观看短片'}
           className={resume?'resume-link':'watch-link'}><CirclePlay/><span>{resumeLabel||'看短片'}</span></button>
         <button onClick={()=>panel('plates')} aria-label="路线地图集"><Chart/><span>地图集</span></button>
         <button onClick={()=>panel('game')} className="game-link">八站挑战</button>
@@ -323,15 +350,15 @@ function App({data}:{data:Data}){
             {resume&&<button className="restore resume-link" onClick={()=>panel(resume)}><CirclePlay/>{resumeLabel}</button>}
           </div>
         </>:<>
-        <div className="kicker"><i/> 全球门店地图 <span>/</span> 2026.12 <button className="new-stops" onClick={()=>panel('updates')}>{extended?'补站版':'新收录 '+update.extra.length+' 站'}<ChevronRight/></button></div>
+        <div className="kicker"><i/> 全球门店地图 <span>/</span> 2026.12 <button className="new-stops" onClick={()=>panel('editions')}>{editionNames[version]} · 切换<ChevronRight/></button></div>
         <h1>吃遍全球，<br/><span>要走多远？</span></h1>
         <p className="tagline">从一家店出发，每店只去一次，不回起点。</p>
         <Scope which={which} onChoose={switchTo}/>
         <div className="measure">
           <div className="headline-number">{fmt(total)}<span>公里</span><em>约绕地球 {fmt(total/(2*Math.PI*6371.0088),1)} 圈</em></div>
-          <div className="sub"><button onClick={()=>panel(extended?'updates':'coverage')}>{fmt(n)} 个点 · {fmt(stats.areas)} 个国家和地区 <ChevronRight/></button></div>
+          <div className="sub"><button onClick={()=>panel('editions')}>{fmt(n)} 个点 · {fmt(stats.areas)} 个国家和地区 <ChevronRight/></button></div>
           <button className="bound-link" onClick={()=>panel('research')}>
-            <span>{custom?'自选起点':extended?'补站版':'球面近似解'} · 差距上限 {fmt(gap,2)}%</span><CircleHelp/>
+            <span>{custom?'自选起点':editionNames[version]+' · 球面距离'} · 差距上限 {fmt(gap,2)}%</span><CircleHelp/>
           </button>
         </div>
         <div className="ends">
@@ -339,7 +366,6 @@ function App({data}:{data:Data}){
           <ArrowRight/>
           <button onClick={()=>seek(n-1,true,2)} title={item(last)}><i/>{custom?friendly(last):region(last)}</button>
           {custom?<button className="restore" onClick={()=>switchTo(which)}><RotateCcw/>还原</button>:
-            extended?<button className="restore longest" onClick={()=>panel('updates')}>本期补站<ChevronRight/></button>:
             <button className="restore longest" onClick={()=>crossing(which)}>最长一段<ChevronRight/></button>}
         </div>
         </>}
@@ -367,7 +393,7 @@ function App({data}:{data:Data}){
       </div>
       <div className="utility">
         <select aria-label="播放速度" value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[1,10,60,300,1000].map(x=><option key={x} value={x}>{x} 站/秒</option>)}</select>
-        <button className="download" aria-label="导出当前路线 CSV 压缩包" title="下载逐站 CSV 与来源许可（ZIP）" onClick={()=>downloadRoute(seq,acc,which)}><ArrowDownToLine/><span>导出</span></button>
+        <button className="download" aria-label="导出当前路线 CSV 压缩包" title="下载逐站 CSV 与来源许可（ZIP）" onClick={()=>downloadRoute(seq,acc,which,version)}><ArrowDownToLine/><span>导出</span></button>
       </div>
     </section>
     <footer><span>门店快照有缺漏 · 球面连线仅供研究</span><button onClick={()=>panel('game')}>冰岛八站挑战<ArrowUpRight/></button>
@@ -375,26 +401,36 @@ function App({data}:{data:Data}){
     </footer>
     <Dialog.Root open={!!tab} onOpenChange={v=>{if(!v)setTab(null)}}>
       <Dialog.Portal><Dialog.Backdrop className="veil"/><Dialog.Popup className={'sheet '+(isFilm(tab)&&tab!=='film'?'film '+tab:tab??'')} aria-describedby={undefined}>
-        <div className="sheet-title"><Dialog.Title>{tab&&panels[tab]}</Dialog.Title>
+        <div className="sheet-title"><Dialog.Title className={isFilm(tab)?'movie-project':undefined}>{tab&&panels[tab]}</Dialog.Title>
+        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　07</span>}
         {resume&&<button className="resume-link" onClick={()=>panel(resume)}><CirclePlay/>{resumeLabel}</button>}
+        {isFilm(tab)&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
         {isFilm(tab)&&<div className="cut-select" role="group" aria-label="影片版本">
           <button aria-label="正片 · 84 秒" aria-pressed={tab==='film'} onClick={()=>panel('film')}>正片<span> · 84 秒</span></button>
+          <button aria-label="换线篇 · 88 秒" aria-pressed={tab==='rail'} onClick={()=>panel('rail')}>换线<span>篇 · 88 秒</span></button>
           <button aria-label="竖屏 · 36 秒" aria-pressed={tab==='vertical'} onClick={()=>panel('vertical')}>竖屏<span> · 36 秒</span></button>
           <button aria-label="路线长镜头" aria-pressed={tab==='flight'} onClick={()=>panel('flight')}><span>路线</span>长镜头</button>
-          <button aria-label="巴西篇 · 44 秒" aria-pressed={tab==='brazil'} onClick={()=>panel('brazil')}>巴西篇<span> · 44 秒</span></button>
+          <button aria-label="巴西篇 · 44 秒" aria-pressed={tab==='brazil'} onClick={()=>panel('brazil')}>巴西<span>篇 · 44 秒</span></button>
         </div>}
         <Dialog.Close aria-label="关闭"><X/></Dialog.Close></div>
         <div className="inside" key={tab??'closed'}>
           {tab==='plates'&&<Plates which={which}/>}
-          {tab==='research'&&<Research data={data} b={which} custom={custom} extended={extended}/>}
+          {tab==='research'&&<Research data={data} b={which} custom={custom} version={version} compare={()=>panel('editions')}/>}
+          {tab==='questions'&&<Questions data={data} which={which} version={version} initial={current.id} apply={chooseVersion}/>}
           {tab==='changes'&&<Changes data={data}/>}
-          {tab==='coverage'&&<Coverage data={data} updates={()=>panel('updates')} notices={()=>panel('notices')}/>}
+          {tab==='interlocking'&&<Interlocking go={i=>edition('kfc',true,i)} watch={resume==='rail'?undefined:()=>panel('rail')}/>}
+          {tab==='editions'&&<Editions data={data} which={which} version={version} apply={chooseVersion} interlocking={()=>panel('interlocking')}
+            updates={()=>panel('updates')} research={()=>panel('research')}/>}
+          {tab==='coverage'&&<Coverage data={data} version={version} questions={()=>panel('questions')} compare={()=>panel('editions')} directory={()=>panel('directory')} updates={()=>panel('updates')} notices={()=>panel('notices')}/>}
+          {tab==='directory'&&<ChinaDirectory rows={data.directory} back={()=>panel('coverage')}/>}
           {tab==='notices'&&<Notices data={data} back={()=>panel('coverage')}/>}
           {tab==='updates'&&<Updates data={data} which={which} extended={extended} change={edition} rio={()=>panel('rio')}/>}
           {tab==='rio'&&<Rio data={data} go={locateMall} all={()=>panel('updates')} watch={resume==='brazil'?undefined:()=>panel('brazil')}/>}
           {tab==='game'&&<Puzzle data={data}/>}
           {tab==='search'&&<StoreSearch seq={seq} at={at} choose={i=>seek(i,true,2.4)} start={start}/>}
-          {tab==='stop'&&<StoreInfo links={data.links} seq={seq} at={at} acc={acc} setStart={()=>start(at)} go={i=>seek(i,true,2.4)}/>}
+          {tab==='stop'&&<StoreInfo review={()=>panel('questions')} extra={data.editions.extra} links={data.links} seq={seq} at={at} acc={acc} setStart={()=>start(at)} go={i=>seek(i,true,2.4)}/>}
+          {tab==='watch'&&<VideoLibrary marks={movies.current} tours={flightMarks.current}
+            play={panel} tour={r=>{setCut(r);panel('flight')}}/>}
           {isMovie(tab)&&<Film cut={tab} mark={movies.current[tab]} explore={explore}/>}
           {tab==='flight'&&<RouteFilm cut={cut} choose={setCut} custom={custom||extended} mark={flightMarks.current[cut]} locate={locateFlight}/>}
         </div>

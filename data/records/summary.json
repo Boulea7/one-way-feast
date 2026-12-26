@@ -1,0 +1,717 @@
+{
+  "film": {
+    "routes": {
+      "kfc": {
+        "stops": 24126,
+        "areas": 154,
+        "first": "k-418a5a6e0d056",
+        "last": "k-88a153860b047",
+        "distance_km": 486205.27430493,
+        "lower_km": 481104.7424,
+        "route_ceiling_km": "486205.27430492968440",
+        "gap_ceiling_pct": 1.07,
+        "co_located": 0,
+        "median_km": 3.82782894,
+        "over_1000_km": 22,
+        "top_legs": [
+          {
+            "seq": 16,
+            "origin": "k-ee4ab8ca5299e",
+            "destination": "k-1527186915a3a",
+            "km": 3747.07616488
+          },
+          {
+            "seq": 9865,
+            "origin": "k-c4792d6be30ce",
+            "destination": "k-6fdab17210fcc",
+            "km": 2861.67119917
+          },
+          {
+            "seq": 11338,
+            "origin": "k-34df3a43c0025",
+            "destination": "k-73fe38d3ee53d",
+            "km": 2461.81401198
+          },
+          {
+            "seq": 22350,
+            "origin": "k-2697aa592ec9f",
+            "destination": "k-8f916b6590763",
+            "km": 2272.11561421
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 24125,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "e56ecba9c95bda08cb4e3b441d73b0ba13b31416455ea336690f7f2286951618",
+        "additional_points": {},
+        "brand_changes": 0
+      },
+      "mcd": {
+        "stops": 41717,
+        "areas": 110,
+        "first": "m-6b724e518a276",
+        "last": "m-5f87092bd554b",
+        "distance_km": 547113.69586484,
+        "lower_km": 538842.2609,
+        "route_ceiling_km": "547113.69586484043597",
+        "gap_ceiling_pct": 1.54,
+        "co_located": 0,
+        "median_km": 3.6047356,
+        "over_1000_km": 18,
+        "top_legs": [
+          {
+            "seq": 41256,
+            "origin": "m-f0f1145754179",
+            "destination": "m-8f5a5a14c9101",
+            "km": 5918.15170894
+          },
+          {
+            "seq": 73,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 41684,
+            "origin": "m-a8491a7ab316d",
+            "destination": "m-90c305d28fac3",
+            "km": 2460.17539142
+          },
+          {
+            "seq": 3651,
+            "origin": "m-333e92d346d01",
+            "destination": "m-9c72ba21268d2",
+            "km": 2332.62629147
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 41716,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "51bbe2c99e7c7ce2a57ea6f0989b6ab3128025ebe3fd76f6ecd87855506735d5",
+        "additional_points": {},
+        "brand_changes": 0
+      },
+      "both": {
+        "stops": 65843,
+        "areas": 164,
+        "first": "m-6b724e518a276",
+        "last": "k-188f8c34e1b97",
+        "distance_km": 665807.24043557,
+        "lower_km": 655653.45952,
+        "route_ceiling_km": "665807.24043557443277",
+        "gap_ceiling_pct": 1.55,
+        "co_located": 1,
+        "median_km": 2.24518503,
+        "over_1000_km": 29,
+        "top_legs": [
+          {
+            "seq": 88,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 63846,
+            "origin": "m-2578e8bd9d62e",
+            "destination": "k-83b40ae44024b",
+            "km": 3001.729927
+          },
+          {
+            "seq": 92,
+            "origin": "m-fce53be55cca5",
+            "destination": "m-c0ee7739fb7c9",
+            "km": 2282.24348773
+          },
+          {
+            "seq": 39256,
+            "origin": "k-b0f1ac61a9412",
+            "destination": "k-ade26e8e92516",
+            "km": 1996.35722054
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 65841,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "35f4e3a31f15ad848057e403cdfa63fc476a7102cc2a841cd8510e54a5b1480b",
+        "additional_points": {},
+        "brand_changes": 29465
+      }
+    },
+    "optimal_saving_pct": [
+      "34.72",
+      "36.55"
+    ],
+    "saving_km": 367511.729734,
+    "saving_pct": 35.566146
+  },
+  "plus": {
+    "routes": {
+      "kfc": {
+        "stops": 24159,
+        "areas": 154,
+        "first": "k-418a5a6e0d056",
+        "last": "k-88a153860b047",
+        "distance_km": 486775.22752869,
+        "lower_km": 481312.86528,
+        "route_ceiling_km": "486775.22752868828142",
+        "gap_ceiling_pct": 1.14,
+        "co_located": 0,
+        "median_km": 3.83782804,
+        "over_1000_km": 22,
+        "top_legs": [
+          {
+            "seq": 16,
+            "origin": "k-ee4ab8ca5299e",
+            "destination": "k-1527186915a3a",
+            "km": 3747.07616488
+          },
+          {
+            "seq": 9888,
+            "origin": "k-c4792d6be30ce",
+            "destination": "k-6fdab17210fcc",
+            "km": 2861.67119917
+          },
+          {
+            "seq": 11361,
+            "origin": "k-34df3a43c0025",
+            "destination": "k-73fe38d3ee53d",
+            "km": 2461.81401198
+          },
+          {
+            "seq": 22383,
+            "origin": "k-2697aa592ec9f",
+            "destination": "k-8f916b6590763",
+            "km": 2272.11561421
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 24158,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "5791a909f901ebe7f620950960c600fc0b215e38dcdc465df461b1315fbc1020",
+        "additional_points": {
+          "BR": 23,
+          "KR": 10
+        },
+        "brand_changes": 0
+      },
+      "mcd": {
+        "stops": 41719,
+        "areas": 110,
+        "first": "m-6b724e518a276",
+        "last": "m-5f87092bd554b",
+        "distance_km": 547125.26306076,
+        "lower_km": 538853.28398,
+        "route_ceiling_km": "547125.26306076547039",
+        "gap_ceiling_pct": 1.54,
+        "co_located": 0,
+        "median_km": 3.6047356,
+        "over_1000_km": 18,
+        "top_legs": [
+          {
+            "seq": 41258,
+            "origin": "m-f0f1145754179",
+            "destination": "m-8f5a5a14c9101",
+            "km": 5918.15170894
+          },
+          {
+            "seq": 73,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 41686,
+            "origin": "m-a8491a7ab316d",
+            "destination": "m-90c305d28fac3",
+            "km": 2460.17539142
+          },
+          {
+            "seq": 3651,
+            "origin": "m-333e92d346d01",
+            "destination": "m-9c72ba21268d2",
+            "km": 2332.62629147
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 41718,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "a1a8b3c83a046c1f300451e594de8e021091b316dcffe2e6f87b758361894858",
+        "additional_points": {
+          "GB": 1,
+          "JP": 1
+        },
+        "brand_changes": 0
+      },
+      "both": {
+        "stops": 65878,
+        "areas": 164,
+        "first": "m-6b724e518a276",
+        "last": "k-188f8c34e1b97",
+        "distance_km": 665857.84554434,
+        "lower_km": 655684.63682,
+        "route_ceiling_km": "665857.84554434389080",
+        "gap_ceiling_pct": 1.56,
+        "co_located": 1,
+        "median_km": 2.24407254,
+        "over_1000_km": 29,
+        "top_legs": [
+          {
+            "seq": 88,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 63881,
+            "origin": "m-2578e8bd9d62e",
+            "destination": "k-83b40ae44024b",
+            "km": 3001.729927
+          },
+          {
+            "seq": 92,
+            "origin": "m-fce53be55cca5",
+            "destination": "m-c0ee7739fb7c9",
+            "km": 2282.24348773
+          },
+          {
+            "seq": 39268,
+            "origin": "k-b0f1ac61a9412",
+            "destination": "k-ade26e8e92516",
+            "km": 1996.35722054
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 65876,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "37ded3e4372903f501cb586a59b396bbea3fe91a08f4b47f738582e7dd77cdea",
+        "additional_points": {
+          "BR": 23,
+          "GB": 1,
+          "JP": 1,
+          "KR": 10
+        },
+        "brand_changes": 29525
+      }
+    },
+    "optimal_saving_pct": [
+      "34.73",
+      "36.59"
+    ],
+    "saving_km": 368042.645045,
+    "saving_pct": 35.597492
+  },
+  "control": {
+    "routes": {
+      "kfc": {
+        "stops": 24159,
+        "areas": 154,
+        "first": "k-418a5a6e0d056",
+        "last": "k-88a153860b047",
+        "distance_km": 485652.92941774,
+        "lower_km": 481312.86528,
+        "route_ceiling_km": "485652.92941773807202",
+        "gap_ceiling_pct": 0.91,
+        "co_located": 0,
+        "median_km": 3.83512038,
+        "over_1000_km": 22,
+        "top_legs": [
+          {
+            "seq": 16,
+            "origin": "k-ee4ab8ca5299e",
+            "destination": "k-1527186915a3a",
+            "km": 3747.07616488
+          },
+          {
+            "seq": 9888,
+            "origin": "k-c4792d6be30ce",
+            "destination": "k-6fdab17210fcc",
+            "km": 2861.67119917
+          },
+          {
+            "seq": 11361,
+            "origin": "k-34df3a43c0025",
+            "destination": "k-73fe38d3ee53d",
+            "km": 2461.81401198
+          },
+          {
+            "seq": 2970,
+            "origin": "k-7a6eb6120e41a",
+            "destination": "k-7f9578735f72d",
+            "km": 2334.81573329
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 24158,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "75db85d48aa40a7b7c232466269d165cb01ddbd420df1cb8ec6d5df7ce913042",
+        "additional_points": {
+          "BR": 23,
+          "KR": 10
+        },
+        "brand_changes": 0,
+        "changed_links": 572,
+        "removed_links": 572,
+        "saved_km": 1122.298111
+      },
+      "mcd": {
+        "stops": 41719,
+        "areas": 110,
+        "first": "m-6b724e518a276",
+        "last": "m-5f87092bd554b",
+        "distance_km": 546220.22555984,
+        "lower_km": 538853.28398,
+        "route_ceiling_km": "546220.22555984626314",
+        "gap_ceiling_pct": 1.37,
+        "co_located": 0,
+        "median_km": 3.60078792,
+        "over_1000_km": 18,
+        "top_legs": [
+          {
+            "seq": 41258,
+            "origin": "m-e70e6fe06568d",
+            "destination": "m-8f5a5a14c9101",
+            "km": 5973.31594531
+          },
+          {
+            "seq": 73,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 41686,
+            "origin": "m-a8491a7ab316d",
+            "destination": "m-90c305d28fac3",
+            "km": 2460.17539142
+          },
+          {
+            "seq": 3651,
+            "origin": "m-333e92d346d01",
+            "destination": "m-9c72ba21268d2",
+            "km": 2332.62629147
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 41718,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "c63174aa07c8d8b317254dab7ea07c5285c410dea5ab7b25ddb2a0afcada2389",
+        "additional_points": {
+          "GB": 1,
+          "JP": 1
+        },
+        "brand_changes": 0,
+        "changed_links": 869,
+        "removed_links": 869,
+        "saved_km": 905.037501
+      },
+      "both": {
+        "stops": 65878,
+        "areas": 164,
+        "first": "m-6b724e518a276",
+        "last": "k-188f8c34e1b97",
+        "distance_km": 664214.75562486,
+        "lower_km": 655684.63682,
+        "route_ceiling_km": "664214.75562486887986",
+        "gap_ceiling_pct": 1.31,
+        "co_located": 1,
+        "median_km": 2.24280503,
+        "over_1000_km": 29,
+        "top_legs": [
+          {
+            "seq": 88,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 63881,
+            "origin": "m-2578e8bd9d62e",
+            "destination": "k-83b40ae44024b",
+            "km": 3001.729927
+          },
+          {
+            "seq": 92,
+            "origin": "m-fce53be55cca5",
+            "destination": "m-c0ee7739fb7c9",
+            "km": 2282.24348773
+          },
+          {
+            "seq": 39268,
+            "origin": "k-b0f1ac61a9412",
+            "destination": "k-ade26e8e92516",
+            "km": 1996.35722054
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 65876,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "0b1514ec326ab4755e9b1e51b08d86a5a94bc2857e86a5f1c1ec62ac713361e2",
+        "additional_points": {
+          "BR": 23,
+          "GB": 1,
+          "JP": 1,
+          "KR": 10
+        },
+        "brand_changes": 29561,
+        "changed_links": 1468,
+        "removed_links": 1468,
+        "saved_km": 1643.089919
+      }
+    },
+    "optimal_saving_pct": [
+      "34.89",
+      "36.46"
+    ],
+    "saving_km": 367658.399353,
+    "saving_pct": 35.630193
+  },
+  "record": {
+    "routes": {
+      "kfc": {
+        "stops": 24375,
+        "areas": 154,
+        "first": "k-418a5a6e0d056",
+        "last": "k-88a153860b047",
+        "distance_km": 486832.77151239,
+        "lower_km": 482858.03664,
+        "route_ceiling_km": "486832.77151238974941",
+        "gap_ceiling_pct": 0.83,
+        "co_located": 0,
+        "median_km": 3.82957883,
+        "over_1000_km": 21,
+        "top_legs": [
+          {
+            "seq": 16,
+            "origin": "k-ee4ab8ca5299e",
+            "destination": "k-1527186915a3a",
+            "km": 3747.07616488
+          },
+          {
+            "seq": 9945,
+            "origin": "k-c4792d6be30ce",
+            "destination": "k-6fdab17210fcc",
+            "km": 2861.67119917
+          },
+          {
+            "seq": 11418,
+            "origin": "k-34df3a43c0025",
+            "destination": "k-73fe38d3ee53d",
+            "km": 2461.81401198
+          },
+          {
+            "seq": 3685,
+            "origin": "k-7a6eb6120e41a",
+            "destination": "k-7f9578735f72d",
+            "km": 2334.81573329
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 24374,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "acd91017fccbe32eac5c821ca6d57c61d41ac117e9852bbd81419037362fe8ed",
+        "additional_points": {
+          "AE": 22,
+          "BR": 23,
+          "CN": 65,
+          "CO": 17,
+          "EC": 25,
+          "EG": 18,
+          "JO": 2,
+          "KR": 10,
+          "LK": 13,
+          "MA": 3,
+          "PE": 12,
+          "PK": 8,
+          "VN": 31
+        },
+        "brand_changes": 0,
+        "changed_links": 2803,
+        "removed_links": 2587
+      },
+      "mcd": {
+        "stops": 41828,
+        "areas": 110,
+        "first": "m-6b724e518a276",
+        "last": "m-5f87092bd554b",
+        "distance_km": 544446.18149788,
+        "lower_km": 539318.14751,
+        "route_ceiling_km": "544446.18149788125588",
+        "gap_ceiling_pct": 0.96,
+        "co_located": 0,
+        "median_km": 3.5924176,
+        "over_1000_km": 17,
+        "top_legs": [
+          {
+            "seq": 41367,
+            "origin": "m-e70e6fe06568d",
+            "destination": "m-8f5a5a14c9101",
+            "km": 5973.31594531
+          },
+          {
+            "seq": 73,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 41795,
+            "origin": "m-a8491a7ab316d",
+            "destination": "m-90c305d28fac3",
+            "km": 2460.17539142
+          },
+          {
+            "seq": 22905,
+            "origin": "m-d7b11e015f533",
+            "destination": "m-1e2a38c2e7073",
+            "km": 2282.87748745
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 41827,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "8a0ee4bf994d65f28fc46d4ea324ea1a3dc291cfd84b86a66106a714f6de6247",
+        "additional_points": {
+          "CN": 81,
+          "GB": 1,
+          "IN": 18,
+          "JO": 7,
+          "JP": 1,
+          "MA": 3
+        },
+        "brand_changes": 0,
+        "changed_links": 5220,
+        "removed_links": 5111
+      },
+      "both": {
+        "stops": 66203,
+        "areas": 164,
+        "first": "m-6b724e518a276",
+        "last": "k-188f8c34e1b97",
+        "distance_km": 662550.64376326,
+        "lower_km": 657203.7869,
+        "route_ceiling_km": "662550.64376326515508",
+        "gap_ceiling_pct": 0.82,
+        "co_located": 1,
+        "median_km": 2.23768585,
+        "over_1000_km": 27,
+        "top_legs": [
+          {
+            "seq": 88,
+            "origin": "m-3fb1a2bfc73b2",
+            "destination": "m-f3beeb0a0d2a7",
+            "km": 4159.87557966
+          },
+          {
+            "seq": 64206,
+            "origin": "m-2578e8bd9d62e",
+            "destination": "k-83b40ae44024b",
+            "km": 3001.729927
+          },
+          {
+            "seq": 92,
+            "origin": "m-fce53be55cca5",
+            "destination": "m-c0ee7739fb7c9",
+            "km": 2282.24348773
+          },
+          {
+            "seq": 3530,
+            "origin": "m-333e92d346d01",
+            "destination": "m-62133225ed266",
+            "km": 2226.81737717
+          }
+        ],
+        "geometry": {
+          "nonzero_legs": 66201,
+          "crossing_pairs": 0,
+          "overlap_pairs": 0,
+          "crossings_first": [],
+          "overlaps_first": [],
+          "tolerance_rad": 2e-10
+        },
+        "route_sha256": "0f1b6925d682a54fea8d7ed8b3dae10b85b6fd2aacbf71276e8dc6d467689134",
+        "additional_points": {
+          "AE": 22,
+          "BR": 23,
+          "CN": 146,
+          "CO": 17,
+          "EC": 25,
+          "EG": 18,
+          "GB": 1,
+          "IN": 18,
+          "JO": 9,
+          "JP": 1,
+          "KR": 10,
+          "LK": 13,
+          "MA": 6,
+          "PE": 12,
+          "PK": 8,
+          "VN": 31
+        },
+        "brand_changes": 29755,
+        "changed_links": 8310,
+        "removed_links": 7985
+      }
+    },
+    "optimal_saving_pct": [
+      "35.18",
+      "36.28"
+    ],
+    "saving_km": 368728.309247,
+    "saving_pct": 35.754469
+  }
+}

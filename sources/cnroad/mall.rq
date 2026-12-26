@@ -1,0 +1,6 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?name ?coord WHERE {
+ ?place osmkey:shop "mall" ; osmkey:name ?name ; geo:hasGeometry/geo:asWKT ?coord .
+ FILTER (REGEX(STR(?name), "[一-龥]"))
+}

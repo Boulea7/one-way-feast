@@ -3,13 +3,16 @@ import argparse
 import base64
 import csv
 import gzip
+import hashlib
 import json
 from urllib.parse import urlsplit
 
 if __package__:
     from .places import aliases
+    from .directory_web import directory
 else:
     from places import aliases
+    from directory_web import directory
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +37,39 @@ def disclosures():
             raise ValueError("Unexpected restaurant notice URL")
     return [[r["city"],int(r["rows"]),int(r["pages"]),int(r["ambiguous"]),r["url"]]
             for r in sorted(entries,key=lambda s:-int(s["rows"]))]
+
+
+def supplements(folder, stores):
+    root = folder / "records"
+    first = csv_rows(folder/"updates/extra.csv")
+    stage = json.loads((folder/"updates/plan.json").read_text())
+    if first != stage["extra"]:
+        raise ValueError("The former supplement is out of date")
+    checks = {r["id"]:r for r in csv_rows(root/"review.csv")}
+    extra = csv_rows(root/"extra.csv")
+    for r in extra:
+        url = urlsplit(r["url"])
+        if url.scheme != "https" or not url.hostname or url.username:
+            raise ValueError("Unexpected source URL")
+        r.update({k:checks[r["id"]][k] for k in ("precision","radius_m","review_id","directory")})
+    stats = json.loads((root/"summary.json").read_text())
+    plans = {}
+    for name, base in (("control",root/"control"),("record",root)):
+        items = stores + first + (extra if name=="record" else [])
+        index = {r["id"]:i for i, r in enumerate(items)}
+        if len(index)!=len(items):
+            raise ValueError("Reused point ID")
+        plans[name] = {}
+        for key, series in stats[name]["routes"].items():
+            path = base/f"{key}.csv"
+            if hashlib.sha256(path.read_bytes()).hexdigest() != series["route_sha256"]:
+                raise ValueError("Recompute the edition summary")
+            order = [index[r["id"]] for r in csv_rows(path)]
+            expect = {i for i,r in enumerate(items) if key=="both" or r["brand"]==key}
+            if set(order)!=expect or len(order)!=len(expect):
+                raise ValueError("Broken route")
+            plans[name][key]=order
+    return dict(stats=stats, extra=extra, plans=plans)
 
 
 def package(folder, dest):
@@ -64,7 +100,8 @@ def package(folder, dest):
     totals = {r["brand"]:int(r["stores"]) for r in csv_rows(ROOT/"sources/brand/global.csv")
               if r["as_of"]=="2026-09-30"}
     totals["both"] = totals["mcd"]+totals["kfc"]
-    data = dict(nodes=nodes,cities=cities,links=links,orders=routes,markets=markets,summary=summary,notices=disclosures(),
+    data = dict(nodes=nodes,cities=cities,links=links,orders=routes,markets=markets,summary=summary,notices=disclosures(),directory=directory(),
+                editions=supplements(folder, stores),
                 selection=json.loads((folder/"selection.json").read_text()),official=totals,
                 ice=json.loads((folder/"iceland.json").read_text()),unlocated=len(csv_rows(folder/"unlocated.csv")))
     blob = json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()

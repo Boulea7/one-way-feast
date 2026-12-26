@@ -1,10 +1,42 @@
 # 从一站追到原始记录
 
-2026 年 12 月 19 日冻结。三条行程共享同一张[门店表](stores.csv)，其中肯德基 24,126 站、麦当劳 41,717 站。双品牌行程把两组门店放在一起重新排序。每站代表一组推定为同一门店的公开记录。**公开信息能定位一家店，仍可能无法确认它今天营业或允许公众入内。**
+## 先选路线，再按 `id` 查站点
 
-12 月 26 日另有[补站版](updates/)，加入巴西、韩国、英国和日本合计 35 个点，合计 65,878 站。补站编号和位置依据见 [extra.csv](updates/extra.csv)。下面的追溯例子针对 12 月 19 日的影片版。
+| 版本 | 路线目录 | 肯德基 | 麦当劳 | 联合 | 所需点表 |
+|---|---|---:|---:|---:|---|
+| v1.2.0 扩展版 | [records/](records/) | 24,375 | 41,828 | 66,203 | 底表 + 两批增补 |
+| 同站重排对照 | [records/control/](records/control/) | 24,159 | 41,719 | 65,878 | 底表 + 首批增补 |
+| 补站版 | [updates/](updates/) | 24,159 | 41,719 | 65,878 | 底表 + 首批增补 |
+| 影片版 | [routes/](routes/) | 24,126 | 41,717 | 65,843 | 底表 |
 
-## 查一站
+每个目录的 `kfc.csv`、`mcd.csv`、`both.csv` 分别给出肯德基、麦当劳和联合行程。联合行程将两组点一起排序。每个编号代表一个推定门店或参考点，仍可能有漏收、误收、重复或迁址，无法保证今天营业或允许公众入内。
+
+[底表](stores.csv)冻结于 2026 年 12 月 19 日。[首批增补](updates/extra.csv)含 35 站，[第二批增补](records/extra.csv)含 325 站。三表的列不同，请按列名读取。下例只用 Python 3 标准库，按访问顺序取出扩展版联合行程的坐标。
+
+```python
+import csv
+from pathlib import Path
+
+def read(path):
+    with (Path("data") / path).open(encoding="utf-8", newline="") as f:
+        yield from csv.DictReader(f)
+
+points = {}
+for table in ("stores.csv", "updates/extra.csv", "records/extra.csv"):
+    for row in read(table):
+        assert row["id"] not in points
+        points[row["id"]] = row
+
+coords = []
+for stop in read("records/both.csv"):
+    point = points.pop(stop["id"])
+    coords.append((float(point["lat"]), float(point["lon"])))
+assert not points and len(coords) == 66203
+```
+
+两批增补分别见[首批依据](updates/README.md)和[扩展版复核表说明](records/README.md)。下文介绍影片底表的形成与复核。
+
+## 追查影片版第一站
 
 双品牌第一站在夏威夷考艾岛。打开 [both.csv](routes/both.csv)，用首行的 `id` 去 [stores.csv](stores.csv) 查到 Eleele 的 4469 Waialo Rd。想知道坐标从哪来，可以在仓库根目录运行下面的代码。只需 Python 3 标准库。
 
@@ -90,7 +122,7 @@ CSV 为 UTF-8，首行为列名，扩展名 `.gz` 表示用 gzip 压缩。请用
 
 [markets.csv](markets.csv) 的 249 行按品牌和**报告市场**汇总，`country` 在此用作报告市场代码，可能合并多个地理单元。归并规则见脚本的 `market_for`。`market` 是市场名，`snapshot` 为入选组数，`single_source` 为其中单来源组数，`locator_rows` 为分组前通过初筛的 ATP 行数。`dense` 依 ATP 行数与报告数之比取 0、1、2，分界为 85% 和 97%，供筛选使用。`benchmark`、`as_of`、`source` 为报告数、日期和出处，`difference` 为入选数减报告数。麦当劳和肯德基的完整市场表日期不同，全球比较请用[同季披露](../sources/brand/)。[区域补充目录](../sources/regional/)单独保存，不加入主表。
 
-## 离线复核
+## 离线复核影片底表
 
 使用完整仓库，保留 `sources/` 的复核表及上游信息。在装有 NumPy、SciPy、RapidFuzz、GeoPandas 和 Shapely 的 Python 环境中，从仓库根目录运行。下例将重建结果写入新的临时目录，保留原文件。
 
@@ -107,6 +139,8 @@ python3 tools/verify.py --skip-replay
 
 前六项逐字节比较。若只有 gzip 文件不同，可解压后再比较，以区分压缩器差异。[inputs/snapshot.json](inputs/snapshot.json) 的 `archive_sha256` 对应已发布的 `world.csv.gz`，`raw_sha256` 对应[冻结前](../tools/snapshot.py)的候选表。离线重建不用重下载原始档案。
 
-最后一条命令校验随仓库发布的门店、路线及[摘要](summary.json)。里程取半径 6,371.0088 千米的球面短弧。去掉 `--skip-replay` 可用支持 C++17 和 `__int128` 的编译器重放 [bounds/](bounds/) 中的[下界证书](../solver/bound/)。[全球搜索](../solver/path/)给出可行行程及最优差距上限，未证明全局最短。[iceland.json](iceland.json) 单独记录[八站穷举](../tools/iceland.py)的点集、顺序、最短及次短等统计。
+最后一条命令校验随仓库发布的门店、路线及[摘要](summary.json)。里程取半径 6,371.0088 千米的球面大圆短弧，不代表驾车距离。去掉 `--skip-replay` 可用支持 C++17 和 `__int128` 的编译器重放 [bounds/](bounds/) 中的[下界证书](../solver/bound/)。[全球搜索](../solver/path/)给出可行行程及最优差距上限，未证明全局最短。[iceland.json](iceland.json) 单独记录[八站穷举](../tools/iceland.py)的点集、顺序、最短及次短等统计。
+
+[四组行程摘要](records/summary.json)采用更新的[区域下界](../solver/bound/REGIONS.md)，复算步骤见[扩展版说明](records/README.md)。
 
 门店数据库与路线按 ODbL 1.0 发布。再分发请保留[署名、来源与完整许可](../NOTICE.txt)。

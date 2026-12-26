@@ -61,8 +61,12 @@ def archived_files(kind, art):
         for name in ("index.html", "atlas.css", "atlas.js", "tour.js", "web-licenses.txt",
                      "cover.jpg", "icon.svg", "film.mp4", "vertical.mp4", "vertical.jpg",
                      "film.vtt", "film.en.vtt", "brazil.mp4", "brazil.jpg",
-                     "brazil.vtt", "brazil.en.vtt"):
+                     "brazil.vtt", "brazil.en.vtt", "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt",
+                     "screen/depart.mp4", *(f"screen/{key}.webp" for key in
+                     ("film", "rail", "brazil", "vertical", *MODES))):
             entries[name] = web / name
+        for place in ("yushu", "sonla", "dahab"):
+            entries[f"terrain/{place}.js"] = web / f"terrain/{place}.js"
         for b in MODES:
             entries[f"plates/{b}.jpg"] = web / f"plates/{b}.jpg"
             for suffix in ("jpg", "mp4"):

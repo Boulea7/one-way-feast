@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "stores.csv": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+    "updates/extra.csv": "91b1a1245405a81eaf94474e79b16b07291bed1870ea3d882b83e18d008aa3d9",
+    "records/extra.csv": "9641e6060bd9a72aaed150f122f18680607db1e6c9fb8c7ccbb0c842fd717dc6",
+    "updates/both.csv": "37ded3e4372903f501cb586a59b396bbea3fe91a08f4b47f738582e7dd77cdea",
+    "records/both.csv": "0f1b6925d682a54fea8d7ed8b3dae10b85b6fd2aacbf71276e8dc6d467689134",
+    "updates/kfc.csv": "5791a909f901ebe7f620950960c600fc0b215e38dcdc465df461b1315fbc1020",
+    "records/kfc.csv": "acd91017fccbe32eac5c821ca6d57c61d41ac117e9852bbd81419037362fe8ed",
+    "updates/mcd.csv": "a1a8b3c83a046c1f300451e594de8e021091b316dcffe2e6f87b758361894858",
+    "records/mcd.csv": "8a0ee4bf994d65f28fc46d4ea324ea1a3dc291cfd84b86a66106a714f6de6247"
+  },
+  "comparison": {
+    "both": {
+      "fixed_lower_km": "668760.33614856508037",
+      "fixed_upper_km": "668760.33614857330052",
+      "record_lower_km": "662550.64376325700902",
+      "record_upper_km": "662550.64376326515501",
+      "saved_lower_km": "6209.69238529992536",
+      "saved_upper_km": "6209.69238531629150"
+    },
+    "kfc": {
+      "fixed_lower_km": "490434.80180232089220",
+      "fixed_upper_km": "490434.80180232399495",
+      "record_lower_km": "486832.77151238669465",
+      "record_upper_km": "486832.77151238974941",
+      "saved_lower_km": "3602.03028993114279",
+      "saved_upper_km": "3602.03028993730030"
+    },
+    "mcd": {
+      "fixed_lower_km": "548419.06323391874095",
+      "fixed_upper_km": "548419.06323392396460",
+      "record_lower_km": "544446.18149787605785",
+      "record_upper_km": "544446.18149788125588",
+      "saved_lower_km": "3972.88173603748507",
+      "saved_upper_km": "3972.88173604790675"
+    }
+  }
+}

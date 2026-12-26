@@ -42,6 +42,16 @@ OSM Planet (14 December 2026) © OpenStreetMap contributors, ODbL 1.0.
 Brazilian restaurant coordinates were matched to the original Foursquare
 and Overture extracts. The websites linked as evidence retain their terms.
 
+The expanded selection in data/records/ also uses the original Foursquare
+and Overture extracts. 26 reference points in this supplement are calculated
+from building or shopping centre geometry. They are not measured shop doors.
+Sources in sources/cnroad/, india/, vietnam/, colombia/, districts/ and
+field/ include selected, reformatted OSM features and street, locality
+or point-in-polygon checks. © OpenStreetMap contributors, ODbL 1.0.
+The cited business directories, corporate websites, address lists and
+reports retain their own terms. URLs and matching decisions are supplied
+for verification. No rights in the original sites are granted.
+
 Contains data © OpenStreetMap contributors, available under the Open
 Database License (ODbL) 1.0 from the OpenStreetMap Foundation.
 https://www.openstreetmap.org/copyright
@@ -74,6 +84,18 @@ and via Overture. No data provider or restaurant brand endorses this work.
 Names and marks belong to their respective owners. The data may be incomplete
 or outdated. The routes are illustrations and do not provide navigation.
 
+Interactive relief | Four disputed locations
+----------------------------------------------
+Mapzen Terrain Tiles on AWS Open Data
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Global ETOPO1 elevations and bathymetry from NOAA, USA.
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological
+Survey. SRTM is a NASA/NGA mission. The three regional extracts are
+decoded from Terrarium elevations, mosaicked, resampled, shaded and
+recoloured. Height and shading are exaggerated for presentation.
+https://github.com/Boulea7/one-way-feast/tree/main/studio/questions
+
 Iceland relief | Terrain layer and motion picture
 ------------------------------------------------
 ÍslandsDEM v1.0 and IS 50V (Strandlína, Vatnafar, Samgöngur)
@@ -84,6 +106,15 @@ https://creativecommons.org/licenses/by/4.0/
 Cropped, resampled, shaded and recoloured for the interactive puzzle
 and adapted to 3D with exaggerated heights for the film.
 The separate terrain layer does not supply any restaurant locations.
+
+The separate Iceland road experiment is based on © OpenStreetMap
+contributors. Street graph, turn restrictions and derived trajectories
+are shared under ODbL 1.0. The Overpass API extracts are from
+2026-12-26 at 13:00:18 and 13:02:24 UTC. We filtered street classes,
+selected access nodes, calculated distances and tested candidate walks.
+https://www.openstreetmap.org/copyright
+https://github.com/Boulea7/one-way-feast/tree/main/solver/iceland
+https://github.com/Boulea7/one-way-feast/tree/main/data/iceland-roads
 
 Sources and scope
 -----------------
@@ -142,6 +173,16 @@ for analysis. The BizLocationDB files remain separate from the ODbL store
 database and do not supply route coordinates. No endorsement by BizLocationDB
 or the brands is implied. The data comes without warranty.
 https://bizlocationdb.com/terms
+
+The Drive Thru Index comparison is separate. Provincial counts were
+transcribed from the KFC China pricing page dated 2026-12-06, checked on
+2026-12-26. We aligned province names and compared to the corresponding
+BizLocationDB counts. No menu, restaurant list or coordinates were copied
+from the pricing site. https://drivethruindex.com/brands/kfc-cn
+
+Relief, coastline and background layers for the railway scenes include
+modified public domain Natural Earth data. Textures have been recoloured
+and relief exaggerated. https://www.naturalearthdata.com/
 
 Scope of this notice
 --------------------

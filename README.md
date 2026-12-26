@@ -4,7 +4,7 @@
 
 [![单程食旅 · 点击观看 84 秒影片](docs/cover.jpg)](https://boulea7.github.io/one-way-feast/?view=film)
 
-[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[看巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases)
+[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[看换线篇](https://boulea7.github.io/one-way-feast/?view=rail)　·　[七部短片](https://boulea7.github.io/one-way-feast/?view=watch)　·　[看巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases)
 
 沿公路走，三条路线都无解。夏威夷与美国本土没有公路相连。即使只走加拿大，三条各有一个出口的支路也容不下只有两个端点的行程。影片把这道题摆成了一座[可以看见回头路的微缩路网](report/roads.md)。
 
@@ -12,24 +12,27 @@
 
 ## 选一条路线
 
-下表是 12 月 19 日影片快照。点路线可以看长镜头，点行程包可以下载逐站 CSV 和 Google Earth 地图。每包里另附 12 月 26 日的完整补站版。
+下表是 **12 月 26 日扩展版**。点路线在地球上逐站查看，下载后从 `record/` 打开逐站表和 Google Earth 地图。每包保留四份站序。[切换四版](https://boulea7.github.io/one-way-feast/?view=editions) · [下载说明](report/exports.md)
 
 | 路线 | 起点 → 终点 | 站数 | 里程 | 至多比最短路长 | 行程包 |
 |---|---|---:|---:|---:|---|
-| [只吃肯德基](https://boulea7.github.io/one-way-feast/?view=flight&cut=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,126 | 486,205 km | 1.28% | [下载](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-kfc.zip) |
-| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?view=flight&cut=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Beau Vallon 附近 | 41,717 | 547,114 km | 1.72% | [下载](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-mcd.zip) |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?view=flight&cut=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 65,843 | 665,807 km | 1.73% | [下载](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-both.zip) |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=record&route=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,375 | 486,832.77 km | 0.83% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-kfc.zip) |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=record&route=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Beau Vallon 附近 | 41,828 | 544,446.18 km | 0.96% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-mcd.zip) |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=record&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 66,203 | 662,550.64 km | 0.82% | [下载](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-both.zip) |
 
-联合路线比两趟单品牌行程加起来短 **367,512 公里**。其中最长的一段，夏威夷到塔希提，约 4,160 公里。它一段就超过最短的 15,391 段之和。若每天只吃三家，光用餐就要 **60.1 年**。[起终点核对](report/endpoints.md) · [距离怎样算](report/journey.md)
+联合路线比两趟单品牌行程加起来短 **368,728 公里**。其中最长的一段，夏威夷到塔希提，约 4,160 公里。若每天只去三家，走完要 **60.4 年**。假如三条都能找到绝对最短路线，合并两趟的节省比例可以限定在 **35.18% 至 36.28%**。[距离与证书](data/records/)
+
+84 秒正片、三条长镜头、下方印刷地图和图册记录的是 12 月 19 日影片版，共 65,843 个点。[原起终点核对](report/endpoints.md) · [原版里程拆解](report/journey.md)
 
 [![合并路线 · 两个品牌的全球分布和路径](docs/plates/both.jpg)](https://boulea7.github.io/one-way-feast/?view=plates)
 
-### 可以自己试的四个问题
+### 可以自己试的几个问题
 
 - **从我家旁边那家出发呢？** 在[地球](https://boulea7.github.io/one-way-feast/)上按 `/` 搜城市、地址、编号或 `#站号`，点「从这家出发」。网页会重排行程并更新里程，可直接导出。自选起点的结果没有最短保证。
 - **能不能只换一次品牌？** [拖动换店次数](https://boulea7.github.io/one-way-feast/?view=changes)，看少换品牌的代价。要走得和影片的联合路线一样短，至少要换 12,742 次。[证明](solver/switch/)
 - **最短到底能不能证明？** [冰岛八站挑战](https://boulea7.github.io/one-way-feast/?view=game)可以亲手连线。八家肯德基只有 40,320 种排列，全部算完最短是 94.23 公里。[穷举记录](report/iceland.md)
 - **加 23 家店只绕 1.92 公里？** [巴西商场实验](https://boulea7.github.io/one-way-feast/?view=rio)里，把一个点向西挪 60 米，访问顺序就会改变。[检查这个例子](data/updates/)
+- **地图写着 KFC，能信吗？** 试着[跳过山罗、玉树、达哈布和青海的存疑点](https://boulea7.github.io/one-way-feast/?view=questions)。其中有条地址写着澳门，坐标却在青海。复算时不改变其他站的相对顺序。
 
 ## 还有多少店没有上图？
 
@@ -39,11 +42,25 @@
 
 **12 月 26 日补站版**在巴西、韩国、英国和日本补入 35 个有独立佐证的参考点。[只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=plus&route=kfc) 24,159 站、486,775.23 公里。[只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=plus&route=mcd) 41,719 站、547,125.26 公里。[联合路线](https://boulea7.github.io/one-way-feast/?edition=plus) 65,878 站、665,857.85 公里。保留旧站相对顺序时，三套[新增站的插入方法](solver/insert/)都已证明唯一最短。[逐店证据与试加一站](https://boulea7.github.io/one-way-feast/?view=updates)
 
+**扩展版**再补入 325 个编号，其中 26 个取建筑轮廓的中心。内地现有 6,189 个点，仍有很大缺口。[单独查询内地粗定位目录](https://boulea7.github.io/one-way-feast/?view=directory) · [查看坐标证据](data/records/review.csv) · [复核删点和漏点](report/coverage.md)
+
 ## 怎么判断还能短多少？
 
-半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[多起点搜索和局部精确重排](solver/path/)找出可行上界 `U`，另用[完整图下界和梳状割](solver/bound/)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。三条全球路线都还没有证明绝对最短。
+半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[多起点搜索和局部精确重排](solver/path/TRANSFER.md)找出可行上界 `U`，另用[完整图下界、梳状割和分区证明](solver/bound/REGIONS.md)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。三条全球路线都还没有证明绝对最短。
 
-[独立核验](tools/verify.py)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
+[独立核验](solver/path/audit_relay.py)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
+
+## 两处换线
+
+[![点开 88 秒换线篇](docs/rail.jpg)](https://boulea7.github.io/one-way-feast/?view=rail)
+
+只改俄克拉何马州四条连接，211 个点会单独围成一个圈。再改九百多公里外的五条连接，整条路线重新接通，一共少走 17.06 公里。[自己扳一下开关](https://boulea7.github.io/one-way-feast/?view=interlocking) · [核对九条连线](solver/path/RELAY.md)
+
+第 54 秒的里程表比较同一批 65,878 个点重排前后的距离。第 64 秒的秘鲁伊基托斯来自扩展版。[画面与声音](studio/railway/) · [原创配乐《灯阵》](studio/score/SIGNAL.md)
+
+## 如果真的沿街道走
+
+在[冰岛八站街道模型](solver/iceland/)里，允许重走时最短 122.012 公里。禁止重复路段就要换起点，多走 39.158 米。连路口都不许重复时又换回原起点，多走 106.035 米。把接入点换到更近的停车场道路，三处单出口就让无重复路径无解。结论只限截取路网与选定接入点。[独立验证](solver/iceland/INDEPENDENT.md)
 
 ## 一座商场，两个答案
 
@@ -62,7 +79,8 @@
 | Blender 5.3 | [九个场景](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-blender.zip) · [可重剪时间线](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-studio.zip) · [制作手记与灵感来源](studio/film/) |
 | 原创音乐与声音 | [配乐、拟音、合成普通话旁白分轨](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-soundtrack.zip) · [合成器与曲谱](studio/score/) |
 | 巴西篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) · [五个场景、剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-data.zip) · [行程说明](report/exports.md) |
+| 换线篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [五个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 
