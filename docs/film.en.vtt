@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:03.310
+Start at one restaurant. Never backtrack.
+
+2
+00:00:03.340 --> 00:00:06.490
+Could you visit every McDonald’s
+and KFC on Earth?
+
+3
+00:00:06.860 --> 00:00:10.170
+Together, they have over 80,000 locations.
+
+4
+00:00:10.300 --> 00:00:14.040
+But no road connects Hawaii
+to the US mainland.
+
+5
+00:00:14.100 --> 00:00:15.650
+Now look at Canada.
+
+6
+00:00:15.660 --> 00:00:18.380
+Each of these three places
+has only one road in.
+
+7
+00:00:18.440 --> 00:00:21.000
+We can start in one and finish in another.
+
+8
+00:00:21.180 --> 00:00:23.700
+At the third, we have to double back.
+
+9
+00:00:24.070 --> 00:00:25.070
+Let’s change the rules.
+
+10
+00:00:25.090 --> 00:00:27.000
+We combined four public datasets.
+
+11
+00:00:27.080 --> 00:00:30.320
+After filtering and removing duplicates,
+we had over 65,000 locations.
+
+12
+00:00:30.360 --> 00:00:32.010
+Many restaurants are still missing.
+
+13
+00:00:32.680 --> 00:00:36.960
+Imagine Earth as a sphere.
+Take the shortest arc between stops.
+
+14
+00:00:37.580 --> 00:00:40.680
+Visit each location once. No return trip.
+
+15
+00:00:40.750 --> 00:00:43.420
+Which order gives the shortest path?
+
+16
+00:00:44.120 --> 00:00:46.230
+Just eight KFCs in Iceland
+
+17
+00:00:46.270 --> 00:00:48.740
+give us 40,320 possible orders.
+
+18
+00:00:48.900 --> 00:00:50.430
+We tried them all.
+
+19
+00:00:50.480 --> 00:00:53.740
+The shortest path measures 94.23 km.
+
+20
+00:00:54.000 --> 00:00:57.840
+For KFC alone, our global route
+covers about 490,000 km.
+
+21
+00:00:58.170 --> 00:01:01.620
+For McDonald’s, about 550,000 km.
+
+22
+00:01:02.040 --> 00:01:05.830
+Both in one trip? About 670,000 km.
+
+23
+00:01:06.040 --> 00:01:09.560
+The longest leg crosses the Pacific,
+more than 4,000 km in one go.
+
+24
+00:01:09.950 --> 00:01:13.850
+Even a perfect route would cut
+this distance by less than 2%.
+
+25
+00:01:14.210 --> 00:01:16.230
+At three restaurants a day,
+
+26
+00:01:16.260 --> 00:01:19.370
+without a day off, it would take 60 years.

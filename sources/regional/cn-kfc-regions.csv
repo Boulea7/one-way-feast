@@ -1,0 +1,32 @@
+region_zh,region,rows,restaurant_name,review,excluded,city_labels,coordinate_pairs,source,license,changes
+北京,Beijing,776,554,33,189,1,562,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+天津,Tianjin,365,247,16,102,1,268,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+河北,Hebei,481,349,12,120,12,339,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+山西,Shanxi,263,160,9,94,11,163,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+内蒙古,Inner Mongolia,182,118,4,60,11,126,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+辽宁,Liaoning,362,277,7,78,14,272,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+吉林,Jilin,177,135,0,42,9,131,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+黑龙江,Heilongjiang,191,142,8,41,9,134,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+上海,Shanghai,918,681,25,212,1,604,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+江苏,Jiangsu,1867,1415,62,390,13,1380,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+浙江,Zhejiang,1707,1213,54,440,11,1167,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+安徽,Anhui,486,373,6,107,16,372,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+福建,Fujian,617,457,24,136,9,432,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+江西,Jiangxi,254,173,16,65,11,182,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+山东,Shandong,742,549,41,152,16,561,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+河南,Henan,395,239,18,138,18,262,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+湖北,Hubei,528,346,35,147,14,392,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+湖南,Hunan,590,383,31,176,14,377,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+广东,Guangdong Province,2886,1802,81,1003,21,1738,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+广西,Guangxi,253,174,11,68,12,167,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+海南,Hainan,171,127,3,41,4,115,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+重庆,Chongqing,147,115,6,26,1,118,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+四川,Sichuan,501,345,24,132,20,345,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+贵州,Guizhou,100,73,4,23,9,73,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+云南,Yunnan,175,112,7,56,12,120,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+西藏,Tibet,16,16,0,0,1,14,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+陕西,Shaanxi,332,219,4,109,9,221,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+甘肃,Gansu,100,59,2,39,8,64,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+青海,Qinghai,38,24,0,14,2,21,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+宁夏,Ningxia,44,34,0,10,2,32,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped
+新疆,Xinjiang,61,43,1,17,2,42,https://bizlocationdb.com/locations/kfc,https://creativecommons.org/licenses/by/4.0/,classified|region_zh|grouped

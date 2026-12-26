@@ -1,0 +1,73 @@
+# 单程食旅 · One Way Feast
+
+**从一家店出发，一路不折返，能吃遍全球的麦当劳和肯德基吗？**　[English](README.en.md)
+
+[![单程食旅 · 点击观看 84 秒影片](docs/cover.jpg)](https://boulea7.github.io/one-way-feast/?view=film)
+
+[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases/latest)
+
+沿公路走，三条路线都无解。夏威夷与美国本土没有公路相连。即使只走加拿大，三条各有一个出口的支路也容不下只有两个端点的行程。影片把这道题摆成了一座[可以看见回头路的微缩路网](report/roads.md)。
+
+如果允许沿地球表面两点间的最短弧跨海，就可以排出一条单程路线。我们分别求解三次，起点、终点自由，每个门店编号恰好访问一次。**这是一份仍有缺口的地理研究，实际交通不能照图走。**
+
+## 选一条路线
+
+下表是 12 月 19 日影片快照。点路线可以看长镜头，点行程包可以下载逐站 CSV 和 Google Earth 地图。每包里另附 12 月 26 日的完整补站版。
+
+| 路线 | 起点 → 终点 | 站数 | 里程 | 至多比最短路长 | 行程包 |
+|---|---|---:|---:|---:|---|
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?view=flight&cut=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,126 | 486,205 km | 1.28% | [下载](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-kfc.zip) |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?view=flight&cut=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Beau Vallon 附近 | 41,717 | 547,114 km | 1.72% | [下载](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-mcd.zip) |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?view=flight&cut=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 65,843 | 665,807 km | 1.73% | [下载](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-both.zip) |
+
+联合路线比两趟单品牌行程加起来短 **367,512 公里**。其中最长的一段，夏威夷到塔希提，约 4,160 公里。它一段就超过最短的 15,391 段之和。若每天只吃三家，光用餐就要 **60.1 年**。[起终点核对](report/endpoints.md) · [距离怎样算](report/journey.md)
+
+[![合并路线 · 两个品牌的全球分布和路径](docs/plates/both.jpg)](https://boulea7.github.io/one-way-feast/?view=plates)
+
+### 可以自己试的四个问题
+
+- **从我家旁边那家出发呢？** 在[地球](https://boulea7.github.io/one-way-feast/)上按 `/` 搜城市、地址、编号或 `#站号`，点「从这家出发」。网页会重排行程并更新里程，可直接导出。自选起点的结果没有最短保证。
+- **能不能只换一次品牌？** [拖动换店次数](https://boulea7.github.io/one-way-feast/?view=changes)，看少换品牌的代价。要走得和影片的联合路线一样短，至少要换 12,742 次。[证明](solver/switch/)
+- **最短到底能不能证明？** [冰岛八站挑战](https://boulea7.github.io/one-way-feast/?view=game)可以亲手连线。八家肯德基只有 40,320 种排列，全部算完最短是 94.23 公里。[穷举记录](report/iceland.md)
+- **加 23 家店只绕 1.92 公里？** [巴西商场实验](https://boulea7.github.io/one-way-feast/?view=rio)里，把一个点向西挪 60 米，访问顺序就会改变。[检查这个例子](data/updates/)
+
+## 还有多少店没有上图？
+
+截至 2026 年 9 月 30 日，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm)披露 46,554 家，[百胜集团](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm)披露肯德基 35,421 家，合计 **81,975 家**。影片快照从 Overture、Foursquare、All The Places 和 OpenStreetMap 的 265,246 条带坐标候选中归并筛出 **65,843 个门店编号**，分布于 164 个国家和地区。两数相除得到 80.32%，不能解释为逐店覆盖率。漏店、重记、迁址、非独立柜台和数据日期都会影响比较。
+
+中国内地缺口最明显。同期两家品牌共披露 22,702 家，影片里有 6,043 个点。我们复查了[麦当劳官网 314 个地区的 8,620 条公示](https://boulea7.github.io/one-way-feast/?view=notices)，并整理肯德基的[重点补查区域](sources/regional/blindspots.md)。无法可靠定位的记录单独保留。[249 组市场对照](data/markets.csv) · [覆盖与误差](report/coverage.md) · [追溯任一站](data/)
+
+**12 月 26 日补站版**在巴西、韩国、英国和日本补入 35 个有独立佐证的参考点。[只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=plus&route=kfc) 24,159 站、486,775.23 公里。[只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=plus&route=mcd) 41,719 站、547,125.26 公里。[联合路线](https://boulea7.github.io/one-way-feast/?edition=plus) 65,878 站、665,857.85 公里。保留旧站相对顺序时，三套[新增站的插入方法](solver/insert/)都已证明唯一最短。[逐店证据与试加一站](https://boulea7.github.io/one-way-feast/?view=updates)
+
+## 怎么判断还能短多少？
+
+半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[多起点搜索和局部精确重排](solver/path/)找出可行上界 `U`，另用[完整图下界和梳状割](solver/bound/)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。三条全球路线都还没有证明绝对最短。
+
+[独立核验](tools/verify.py)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
+
+## 成片与工程
+
+| 想看什么 | 入口 |
+|---|---|
+| 4K 正片 | [中文字幕版](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k.mp4) · [双音轨及可切换中英字幕版](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [36 秒竖版](https://boulea7.github.io/one-way-feast/?view=vertical) |
+| 三部 4K 长镜头 | [肯德基](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-kfc-4k.mp4) · [麦当劳](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-mcd-4k.mp4) · [两个品牌](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-both-4k.mp4) · [摄影方法](studio/journeys/) |
+| Blender 5.3 | [九个场景](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-blender.zip) · [可重剪时间线](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-studio.zip) · [制作手记与灵感来源](studio/film/) |
+| 原创音乐与声音 | [配乐、拟音、合成普通话旁白分轨](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-soundtrack.zip) · [合成器与曲谱](studio/score/) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-data.zip) · [行程说明](report/exports.md) |
+
+## 本地复核
+
+只想离线使用时，解压离线包或直接打开 `docs/index.html`。浏览器若限制本地脚本，用 `python3 web/preview.py` 启动本机预览。复核发布数字需要 Python 3.13、支持 C++17 的 GCC 或 Clang、Node.js 和 npm。以下命令在仓库根目录执行。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install --no-deps coord-convert==0.2.1
+npm --prefix web ci
+make PYTHON=.venv/bin/python check rebuild-data
+make PYTHON=.venv/bin/python web
+```
+
+`check` 验证路线、证明、插入算法、来源和网页。`rebuild-data` 在 `.local/replay` 离线重建六张底表并逐字节比较。`coord-convert` 只用于[坐标系对照实验](sources/regional/)，可选。重做影片还需另行准备 Blender、FFmpeg 和[制作依赖](studio/requirements.txt)。本次使用 Apple Silicon、Metal 和 macOS 中文字体，其他平台可能有排版或渲染差异。
+
+合并数据库和派生路线按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 发布，含 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。其他输入和素材的许可、来源及改动见 [NOTICE.txt](NOTICE.txt)。品牌名称仅用于识别研究对象。本项目独立制作，与所列品牌没有隶属或赞助关系。

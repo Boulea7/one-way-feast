@@ -1,0 +1,36 @@
+import {createHash} from 'node:crypto';
+import {build} from 'esbuild';
+import {copyFile,readFile,writeFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+await mkdir('../docs',{recursive:true});
+const result=await build({
+  entryPoints:['src/atlas.tsx'],outfile:'../docs/atlas.js',bundle:true,format:'iife',target:'es2022',
+  platform:'browser',minify:true,legalComments:'eof',jsx:'automatic',metafile:true,
+  loader:{'.vtt':'text','.txt':'text','.svg':'dataurl','.webp':'dataurl','.woff2':'dataurl'},define:{'process.env.NODE_ENV':'"production"'}
+});
+await copyFile('public/icon.svg','../docs/icon.svg');
+let html=await readFile('index.html','utf8');
+for(const file of ['atlas.js','tour.js','atlas.css','icon.svg']){
+  const hash=createHash('sha256').update(await readFile('../docs/'+file)).digest('hex').slice(0,12);
+  html=html.replaceAll('./'+file+'"','./'+file+'?v='+hash+'"');
+}
+await writeFile('../docs/index.html',html);
+await writeFile('../docs/.nojekyll','');
+await copyFile('../NOTICE.txt','../docs/NOTICE.txt');
+const deps=new Set(Object.keys(result.metafile.inputs).filter(x=>x.startsWith('node_modules/')).map(x=>{
+  const a=x.split('/');return a[1][0]==='@'?a.slice(1,3).join('/'):a[1];
+}));
+let text='';
+for(const dep of [...deps].sort()){
+  const dir='node_modules/'+dep+'/';
+  const pkg=JSON.parse(await readFile(dir+'package.json','utf8'));
+  let license='';
+  for(const name of ['LICENSE','LICENSE.md','LICENSE.txt','license','LICENSE-MIT','LICENSE-MIT.txt']){
+    try{license=await readFile(dir+name,'utf8');break}catch{}
+  }
+  if(!license)throw new Error('Review third-party license: '+dep);
+  text+='\n--- '+dep+' '+pkg.version+' ---\n'+license+'\n';
+}
+await writeFile('../docs/web-licenses.txt',text.trimEnd()+'\n');
+console.log('Wrote offline atlas and notices for '+deps.size+' bundled dependencies.');

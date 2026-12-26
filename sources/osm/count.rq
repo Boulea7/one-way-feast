@@ -1,0 +1,5 @@
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?qid ?amenity (COUNT(?place) AS ?n) WHERE {
+ VALUES ?qid { "Q38076" "Q524757" }
+ ?place osmkey:brand:wikidata ?qid ; osmkey:amenity ?amenity .
+} GROUP BY ?qid ?amenity ORDER BY DESC(?n)

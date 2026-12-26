@@ -1,0 +1,20 @@
+{
+  "stores_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+  "certificate_sha256": "0ad1b8f15dc66ddfac146221dcff1cad8bc54fb5683d71cebfa411ff6f48c9a3",
+  "route_sha256": "35f4e3a31f15ad848057e403cdfa63fc476a7102cc2a841cd8510e54a5b1480b",
+  "n": 65843,
+  "forest_edges": 131683,
+  "zero_cm": 65451968998,
+  "route_upper_cm": 66580724046,
+  "route_switches": 29465,
+  "minimum_bound": {
+    "penalty_cm": 331064,
+    "lower_cm": 69118791034,
+    "switches": 7667
+  },
+  "maximum_bound": {
+    "penalty_cm": -271796,
+    "lower_cm": 51441278971,
+    "switches": 55701
+  }
+}

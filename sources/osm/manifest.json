@@ -1,0 +1,37 @@
+{
+  "index": "OpenStreetMap, PBF from https://planet.openstreetmap.org/pbf/planet-261207.osm.pbf, converted to RDF TTL using osm2rdf, with the updates until 2026-12-18 23:00 UTC",
+  "input_sha256": {
+    "master": "cb912f2b0160edb50d79b0f39788164b11bfe5ccb7f08f7e372027baa826110b",
+    "joint": "d278bc8d53d1ded7f76ea061514160879d274903d786614b7c252f110a737340",
+    "name": "39d3378cfb11194f73139609125b15f0ed9946320b7251c0ceeb4650fe7e6315",
+    "brand": "d5c0bb293fd1bb8cfc0e500f683670e9037d1820ef4f54aaff91bdb4b5cdc9b0",
+    "name_en": "9360617860cb6f29fe62b011d44032f52a962d694463619362c2aff696a1a559",
+    "supplemental": "d0c8f90724da045e5ab7f338ff8fd0421eb1539a46d43714f6d5e2e3b8d1c351",
+    "count": "e7f86a6bf9b6b7eff1afe034c5f8931414d855e7bd958e8d4a2ea020dd637edc",
+    "status": "a3cfb944a7ea804ccc71dce9e638b07b7eca3cf41791622002a6ad4ce7912c8f",
+    "checks": "914ef81ed79ed1e98e920c5192ca045e6d5df458a5db88744ad3f50e04ced3de"
+  },
+  "master_unique": 53052,
+  "unique": 55145,
+  "excluded": {
+    "changed_or_unrelated_brand": 334,
+    "inactive_or_private": 51,
+    "conflicting_qid": 85,
+    "dessert_or_coffee": 55,
+    "ambiguous_name": 3,
+    "other_amenity": 44
+  },
+  "retained_by_first_match": {
+    "master": 52664,
+    "name": 1579,
+    "name_en": 210,
+    "supplemental": 65,
+    "brand": 40,
+    "joint": 15
+  },
+  "candidates": {
+    "mcd": 37030,
+    "kfc": 17543
+  },
+  "csv_sha256": "27c5d0a89e67a551263fa55a21cf00769753ba0fd3cd032b6da4cb515d7b3dd0"
+}

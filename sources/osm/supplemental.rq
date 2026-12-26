@@ -1,0 +1,20 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?qid ?amenity ?name ?brand ?country ?city ?region ?street ?house ?ref ?updated ?coord WHERE {
+ { SELECT DISTINCT ?place ?amenity WHERE {
+    VALUES ?amenity { "fast_food" "restaurant" "cafe" "food_court" }
+    ?place osmkey:amenity ?amenity ; osmkey:name ?n .
+    FILTER(REGEX(STR(?n), "(^|[/;,&+ -])((Kentucky Fried Chicken|KFC|Mc ?Donald['’‘`´ʼ]?s)([^A-Za-z]|$)|肯德基|麦当劳|麥當勞|مكدونالدز|ماكدونالدز|كنتاكي|ম্যাকডোনাল্ডস|কেএফসি|केएफसी|मैकडॉनल्ड्स|麦當勞|Кентукки Фрайд Чикен|მაკდონალდსი|맥도날드|케이에프씨)", "i"))
+    MINUS { ?place osmkey:brand:wikidata ?x . VALUES ?x { "Q38076" "Q524757" } }
+ } }
+ ?place geo:hasGeometry/geo:asWKT ?coord ; <https://www.openstreetmap.org/meta/timestamp> ?updated .
+ OPTIONAL { ?place osmkey:brand:wikidata ?qid }
+ OPTIONAL { ?place osmkey:name ?name }
+ OPTIONAL { ?place osmkey:brand ?brand }
+ OPTIONAL { ?place osmkey:addr:country ?country }
+ OPTIONAL { ?place osmkey:addr:city ?city }
+ OPTIONAL { ?place osmkey:addr:state ?region }
+ OPTIONAL { ?place osmkey:addr:street ?street }
+ OPTIONAL { ?place osmkey:addr:housenumber ?house }
+ OPTIONAL { ?place osmkey:ref ?ref }
+}

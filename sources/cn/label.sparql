@@ -1,0 +1,9 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?item ?name ?location WHERE {
+ ?item wdt:P17 wd:Q148 ; wdt:P625 ?location ; rdfs:label ?name .
+ FILTER (LANG(?name) IN ("zh","zh-cn","zh-hans","en"))
+ FILTER REGEX(STR(?name), "麦当劳|肯德基|麥當勞|McDonald|KFC|Kentucky Fried Chicken","i")
+ FILTER NOT EXISTS { ?item wdt:P576 ?closed }
+}

@@ -1,0 +1,53 @@
+import {type Data,type Brand,type Route,type Stop, countryName, names, normalize, position, distance, radians} from './data';
+import update from '../../data/updates/plan.json';
+
+export {update};
+
+function stop(q:typeof update.extra[number]):Stop{
+  const {id,city,address,name,country:cc,source,source_id:ref}=q;
+  const country=countryName(cc), brand=q.brand as Brand,lat=Number(q.lat),lon=Number(q.lon);
+  const search=normalize([cc,country,name,address,city,ref,id,names[brand],'补站'].join(' '));
+  return {id,lat,lon,cc,city,address,name,source,ref,brand,country,search,
+    nearby:null,region:'',flags:'added|check',xyz:position(lat,lon)};
+}
+export const additions=new Map(update.extra.map(q=>[q.id,stop(q)]));
+
+export function ordered(data:Data,which:Route,extended:boolean) {
+  const seq=data.orders[which].map(i=>data.nodes[i]);
+  if(extended){
+    const version=update.routes[which];
+    for(const {seq:index,id} of version.insertions)seq.splice(index-1,0,additions.get(id)!);
+    if(seq.length!==version.count)throw Error('Mismatched update data');
+  }
+  return seq;
+}
+export function manualStop(brand:Brand,latitude:string,longitude:string):Stop|null{
+  const [lat,lon]=[latitude,longitude].map(s=>/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(s.trim())?Number(s):NaN);
+  if(!(Math.abs(lat)<=90 && Math.abs(lon)<=180))return null;
+  return {id:'trial-'+brand,city:'',address:'',cc:'',name:'试算坐标',brand,lat,lon,source:'local',
+    search:'',nearby:null,country:'自填坐标',xyz:position(lat,lon),flags:'hypothetical',region:'',ref:''};
+}
+
+export function single(seq:Stop[],q:Stop){
+  if(!seq.length)throw Error('Route is empty');
+  let prev=distance(q,seq[0]), extra=prev, index=0;
+  let near=seq[0].brand===q.brand?prev:Infinity, nearest=0;
+  for(let i=1;i<seq.length;i++){
+    const d=distance(q,seq[i]);
+    if(seq[i].brand===q.brand&&d<near){near=d;nearest=i}
+    const cost=prev+d-distance(seq[i-1],seq[i]);
+    if(cost<extra){extra=cost;index=i}
+    prev=d;
+  }
+  if(prev<extra){extra=prev;index=seq.length}
+  return {index,extra:Math.max(0,extra),near,nearest};
+}
+
+// Local azimuthal equidistant projection. Bearing is clockwise from true north.
+export function offsets(center:Stop,p:Stop){
+  const phi=center.lat*radians,theta=p.lat*radians,delta=(p.lon-center.lon)*radians;
+  const angle=Math.atan2(Math.cos(theta)*Math.sin(delta),
+    Math.cos(phi)*Math.sin(theta)-Math.sin(phi)*Math.cos(theta)*Math.cos(delta));
+  const d=distance(center,p);
+  return {x:d*Math.sin(angle),y:-d*Math.cos(angle)};
+}

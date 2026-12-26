@@ -1,0 +1,24 @@
+{
+  "raw_sha256": {
+    "atp": "6b4cd2fb8cb15ccf5b3e97d3ff1e026fc0b0ce98d1b643764e78f43954f20554",
+    "osm": "27c5d0a89e67a551263fa55a21cf00769753ba0fd3cd032b6da4cb515d7b3dd0",
+    "overture": "bafa0e751dbcece1c275f820148c99a14df7cdde39a16325d23a8888a70ad1c5",
+    "fsq": "d733ac9a46538721dd8a2b4bb49ffe63c601314730b0e88d885bec96afd0c73b",
+    "atp_unlocated": "28d54455394c3d74371e472d173648ff6ee70f456ec336d6126f6eb61a855cdf"
+  },
+  "territories": {
+    "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_map_units.zip",
+    "sha256": "45bebe2aaf8bf42b9daf4428594925bcb11eabd32fe9dc6e0acf681438053eb5"
+  },
+  "rows": {
+    "atp/kfc": 14828,
+    "atp/mcd": 34114,
+    "fsq/kfc": 30037,
+    "fsq/mcd": 49826,
+    "osm/kfc": 17543,
+    "osm/mcd": 37030,
+    "overture/kfc": 28775,
+    "overture/mcd": 53093
+  },
+  "archive_sha256": "f0070035bf5b025d2b86520a201cc0739fad221fb7da2133150bfc39960d8355"
+}

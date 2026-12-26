@@ -1,0 +1,14 @@
+{
+  "source": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo",
+  "dates_utc": [
+    "2026-12-26"
+  ],
+  "cities": 314,
+  "pages": 1039,
+  "rows": 8620,
+  "names": 8619,
+  "unique_unambiguous_codes": 7802,
+  "no_code": 0,
+  "ambiguous": 818,
+  "repeats": 0
+}

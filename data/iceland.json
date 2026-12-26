@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    "k-002ca1ec70093",
+    "k-12ed8a600307c",
+    "k-682512081133f",
+    "k-7f62266c550a0",
+    "k-8cc7c0ed644b5",
+    "k-b0f1ac61a9412",
+    "k-cf93441cc0238",
+    "k-dd5a36feb5bed"
+  ],
+  "order": [
+    "k-002ca1ec70093",
+    "k-7f62266c550a0",
+    "k-12ed8a600307c",
+    "k-dd5a36feb5bed",
+    "k-cf93441cc0238",
+    "k-8cc7c0ed644b5",
+    "k-682512081133f",
+    "k-b0f1ac61a9412"
+  ],
+  "distance_km": 94.22992189719686,
+  "runner_up_km": 95.72179355565521,
+  "optimal_orders": 2,
+  "permutations": 40320,
+  "max_km": 215.17130446939572,
+  "median_km": 177.48830808534052
+}

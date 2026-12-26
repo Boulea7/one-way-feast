@@ -1,0 +1,85 @@
+"""Preview only the local atlas on loopback. Support seeking in all five movies."""
+from argparse import ArgumentParser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import mimetypes
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE if (HERE / "tour.js").exists() else HERE.parent / "docs"
+FILES = {"index.html", "atlas.css", "atlas.js", "tour.js", "NOTICE.txt", "web-licenses.txt",
+         "cover.jpg", "icon.svg", "film.mp4", "film.vtt", "film.en.vtt", "vertical.mp4",
+         "vertical.jpg", "plates/mcd.jpg", "plates/kfc.jpg", "plates/both.jpg"}
+FILES.update(f"flights/{key}.{ext}" for key in ("mcd", "kfc", "both") for ext in ("jpg", "mp4"))
+
+
+def byte_range(header, length):
+    if not header:
+        return 0, length - 1
+    parts = re.fullmatch(r"bytes=(\d{0,18})-(\d{0,18})", header)
+    if parts and (parts[1] or parts[2]):
+        if not parts[1]:
+            lo, hi = max(0, length - int(parts[2])), length - 1
+        else:
+            lo = int(parts[1])
+            hi = min(length - 1, int(parts[2])) if parts[2] else length - 1
+        if 0 <= lo <= hi:
+            return lo, hi
+    raise ValueError("Not a satisfiable byte range")
+
+
+class Atlas(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.deliver(True)
+
+    def do_HEAD(self):
+        self.deliver(False)
+
+    def deliver(self, body):
+        key = urlsplit(self.path).path.removeprefix("/") or "index.html"
+        file = (ROOT / key).resolve()
+        if key not in FILES or not file.is_relative_to(ROOT) or not file.is_file():
+            return self.send_error(404)
+        size = file.stat().st_size
+        requested = self.headers.get("Range")
+        try:
+            start, end = byte_range(requested, size)
+        except ValueError:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
+        self.send_response(206 if requested else 200)
+        if requested:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        count = end - start + 1
+        self.send_header("Content-Length", str(count))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Type", mimetypes.guess_type(key)[0] or "application/octet-stream")
+        self.end_headers()
+        if body:
+            try:
+                with file.open("rb") as source:
+                    source.seek(start)
+                    while count:
+                        buf = source.read(min(count, 256 * 1024))
+                        if not buf:
+                            break
+                        self.wfile.write(buf)
+                        count -= len(buf)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # A seek cancels an in-flight range.
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--port", type=int, default=8764)
+    args = cli.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", args.port), Atlas) as httpd:
+        print(f"Open http://127.0.0.1:{args.port}/  (Ctrl+C to close)", flush=True)
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass

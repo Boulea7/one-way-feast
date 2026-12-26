@@ -1,0 +1,98 @@
+country,market,url,type,checked,note
+AE,United Arab Emirates,https://www.mcdonalds.com/ae/en-ae/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+AR,Argentina,https://www.mcdonalds.com.ar/,brand,2026-12-19,集团列出的当地官网。门店页未能读取。
+AT,Austria,https://www.mcdonalds.at/restaurants,locator,2026-12-19,奥地利餐厅列表，可查各地分店。
+AU,Australia,https://www.mcdonalds.com/au/en-au/locations.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+AW,Aruba,https://www.mcdonalds.aw/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+AZ,Azerbaijan,https://www.mcdonalds.az/en/restaurant-locations,locator,2026-12-19,品牌分店列表，含营业时间。
+BE,Belgium,https://www.mcdonalds.be/en/restaurants,locator,2026-12-19,比利时官网餐厅页，需启用脚本才能加载地图。
+BG,Bulgaria,https://mcdonalds.bg/restaurants,locator,2026-12-19,保加利亚语餐厅目录。
+BH,Bahrain,https://www.mcdonalds.com/bh/en-bh/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+BN,Brunei,https://www.facebook.com/mcdonaldsbrunei,brand,2026-12-19,集团指向本地 Facebook 主页，可能需登录。未核实逐店目录。
+BR,Brazil,https://www.mcdonalds.com.br/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+BS,Bahamas,https://www.mcdonaldsbahamas.com/locations/,locator,2026-12-19,当地品牌的分店地址页。
+CA,Canada,https://www.mcdonalds.com/ca/en-ca/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CH,Switzerland,https://www.mcdonalds.com/ch/de-ch/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CL,Chile,https://www.mcdonalds.cl/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CN,Mainland China,https://www.mcdonalds.com.cn/index/Services/publicinfo/deliveryinfo,locator,2026-12-19,品牌餐厅信息公示，按城市分页查询。不是完整坐标表。
+CO,Colombia,https://www.mcdonalds.com.co/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CR,Costa Rica,https://www.mcdonalds.co.cr/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CW,Curacao,https://www.mcdonalds.com.cw/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CY,Cyprus,https://www.mcdonalds.com.cy/locate,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+CZ,Czech Republic,https://restaurace.mcdonalds.cz/,locator,2026-12-19,餐厅搜索子站，结果需启用脚本。
+DE,Germany,https://www.mcdonalds.com/de/de-de/restaurant-suche.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+DK,Denmark,https://www.mcdonalds.com/dk/da-dk/find-restaurant.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+DO,Dominican Republic,https://www.mcdonaldsrd.com/,locator,2026-12-19,当地官网导航到本页，按区域列部分分店地图。
+EC,Ecuador,https://www.mcdonalds.com.ec/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+EE,Estonia,https://mcdonalds.ee/positsioneeri/,locator,2026-12-19,官网导航的门店定位页，可按服务筛选。
+EG,Egypt,https://www.mcdonalds.eg/learn/about-mcdonalds-egypt/find-restaurant,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+ES,Spain,https://mcdonalds.es/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+FI,Finland,https://www.mcdonalds.com/fi/fi-fi/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+FR,France,https://www.mcdonalds.fr/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+GB,United Kingdom,https://www.mcdonalds.com/gb/en-gb/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+GE,Georgia,https://mcdonalds.ge/en/locations,locator,2026-12-19,英文门店页，索引可见地址框，结果依赖脚本。
+GF,French Guiana,https://www.mcdonalds.com.gy/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+GP,Guadeloupe,https://www.mcdonalds.com.gp/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+GR,Greece,https://mcdonalds.gr/%CE%B5%CF%83%CF%84%CE%B9%CE%B1%CF%84%CF%8C%CF%81%CE%B9%CE%B1/,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+GT,Guatemala,https://mcdonaldsguatemalahelp.zendesk.com/hc/es-gt/articles/36756365926043-Descubre-nuestros-horarios-y-ubicaciones-en-McDonald-s-Guatemala,locator,2026-12-19,品牌帮助中心的分店地址和逐日营业时间表。
+HK,Hong Kong,https://www.mcdonalds.com.hk/en/find-a-restaurant/,locator,2026-12-19,可按香港岛、九龙、新界等筛选。
+HN,Honduras,https://mcd.hn.mcdonaldsdigital.com/restaurantes,locator,2026-12-19,品牌数字站，索引可见搜索框，结果依赖脚本。
+HR,Croatia,https://www.mcdonalds.com/hr/hr-hr/lokacije.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+HU,Hungary,https://www.mcdonalds.com/hu/hu-hu/etteremkereso.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+ID,Indonesia,https://www.mcdonalds.co.id/locations,locator,2026-12-19,品牌门店页的索引可见查找提示，直接访问可能出现人机验证。
+IE,Ireland,https://www.mcdonalds.com/ie/en-ie/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+IL,Israel,https://order.mcdonalds.co.il/restaurants,locator,2026-12-19,点餐站的餐厅页。结果依赖脚本，可点餐范围不代表全部门店。
+IN,India,https://mcdelivery.co.in/restaurant-links,locator,2026-12-19,McDelivery 印度西部及南部的分店链接。仅核对到公开索引，北部和东部另有运营方。
+IT,Italy,https://www.mcdonalds.it/elenco-ristoranti,locator,2026-12-19,意大利语门店名录。
+JO,Jordan,https://www.mcdonalds.com.jo/EN/CustomPages/Locations,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+JP,Japan,https://map.mcdonalds.co.jp/mcdonalds/,locator,2026-12-19,可按地名、车站或店名查询。
+KR,South Korea,https://www.mcdonalds.co.kr/kor/store/main,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+KW,Kuwait,https://www.mcdonalds.com/kw/en-kw/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+LB,Lebanon,https://www.mcdonalds.com.lb/,brand,2026-12-19,官网定位菜单指向联系页，未发现完整餐厅名录。
+LT,Lithuania,https://mcd.lt/locate/,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+LU,Luxembourg,https://mcdonalds.lu/fr/restaurants/,locator,2026-12-19,按餐厅查看各日营业时间。
+LV,Latvia,https://mcdonalds.lv/atrodi/,locator,2026-12-19,官网导航的定位页，可输入城市或邮编。
+MA,Morocco,https://www.mcdonalds.ma/nos-restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+MD,Moldova,https://mcdonalds.md/restaurante,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+MO,Macau,https://www.dst.gov.mo/zh-hant/public-services/licensing/licensed-entities.html,locator,2026-12-19,政府持牌实体查询，可筛选餐厅等类别。非品牌目录，需启用脚本，未核实逐店对应关系。
+MQ,Martinique,https://www.mcdonalds.mq/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+MT,Malta,https://mcdonalds.com.mt/locate/,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+MU,Mauritius,https://www.mcdonalds.mu/our-location/,locator,2026-12-19,品牌按分店列出名称与营业时间。
+MX,Mexico,https://www.mcdonalds.com.mx/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+MY,Malaysia,https://www.mcdonalds.com.my/locate-us,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+NI,Nicaragua,https://www.mcdonalds.com.ni/restaurantes,locator,2026-12-19,当地官网，索引可见门店搜索框，结果依赖脚本。
+NL,Netherlands,https://www.mcdonalds.com/nl/nl-nl/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+NO,Norway,https://www.mcdonalds.com/no/nb-no/finn-oss.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+NZ,New Zealand,https://www.mcdonalds.com/nz/en-nz/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+OM,Oman,https://www.mcdonalds.com/om/en-om/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+PA,Panama,https://www.mcdonalds.com.pa/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+PE,Peru,https://www.mcdonalds.com.pe/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+PH,Philippines,https://www.mcdonalds.com.ph/store-locator,locator,2026-12-19,从官网门店导航跳转至此。需启用脚本加载结果。
+PK,Pakistan,https://www.mcdonalds.com.pk/locate-us/,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+PL,Poland,https://mcdonalds.pl/restauracje/,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+PR,Puerto Rico,https://www.mcdonalds.com.pr/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+PT,Portugal,https://www.mcdonalds.pt/restaurantes,locator,2026-12-19,葡萄牙餐厅列表与筛选。
+PY,Paraguay,https://www.mcdonalds.com.py/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+QA,Qatar,https://www.mcdonalds.com/qa/en-qa/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+RE,Reunion Island,https://www.mcdonaldsreunion.com/nos-restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+RO,Romania,https://mcdonalds.ro/restaurante,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+RS,Serbia,https://www.mcdonalds.rs/restorani/,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+SA,Saudi Arabia,https://www.mcdonalds.com/sa/en-sa/riyadh/restaurant-locator.html,locator,2026-12-19,利雅得分区的查询页，吉达另有入口，见说明。
+SE,Sweden,https://www.mcdonalds.com/se/sv-se/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+SG,Singapore,https://www.mcdonalds.com.sg/locate-us,locator,2026-12-19,官网支持中心链接至此页，结果依赖脚本。
+SI,Slovenia,https://www.mcdonalds.si/restavracije,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+SK,Slovakia,https://restauracie.mcdonalds.sk/,locator,2026-12-19,餐厅搜索子站，结果需启用脚本。
+SR,Suriname,https://mcdonalds.sr/en/services/,locator,2026-12-19,服务页下方列有帕拉马里博分店。
+SV,El Salvador,https://sv.institucional.mcdonaldsdigital.com/restaurantes,locator,2026-12-19,品牌数字站，索引可见搜索框，直接访问可能出现人机验证。
+SX,St. Marten,https://www.facebook.com/McDonaldsSxm,brand,2026-12-19,集团指向当地 Facebook 主页。未验证帖子或门店明细，可能需登录。
+TH,Thailand,https://www.mcdonalds.co.th/storeLocations,locator,2026-12-19,官网门店定位页，可按店名查询。
+TR,Turkey,https://www.mcdonalds.com.tr/restoranlar,locator,2026-12-19,特色门店介绍下方有餐厅查找入口。
+TT,Trinidad/Tobago,https://www.mcdonalds.com.tt/restaurants,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+TW,Taiwan,https://www.mcdonalds.com/tw/zh-tw/restaurant-locator.html,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+UA,Ukraine,https://restaurants.mcdonalds.ua/,locator,2026-12-19,可按门店服务查询，留意临时关闭标记。
+US,United States,https://www.mcdonalds.com/us/en-us/restaurant-locator.html,locator,2026-12-19,可按邮编或城市与州查询。
+UY,Uruguay,https://www.mcdonalds.com.uy/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+VE,Venezuela,https://www.mcdonalds.com.ve/restaurantes,locator,2026-12-19,品牌餐厅查询页。地图或筛选结果可能依赖脚本。
+VI,Virgin Islands,https://www.mcdonalds.vi/restaurants,locator,2026-12-19,品牌定位页，可能需先选择位置才能返回餐厅。
+VN,Vietnam,https://mcdonalds.vn/cua-hang.html,locator,2026-12-19,越南语分店列表。
+ZA,South Africa,https://www.mcdonalds.co.za/,brand,2026-12-19,集团列出的当地官网，访问可能受限。未核实公开的正式查询页。

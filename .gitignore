@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+*.blend[0-9]*
+.env*
+.local/
+*.rendering.mp4
+/成品/
+
+.ruff_cache/

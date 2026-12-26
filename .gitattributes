@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.csv -text
+*.blend binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.gz binary
+docs/atlas.js -diff linguist-generated
+docs/atlas.css -diff linguist-generated
+docs/tour.js -diff linguist-generated
+docs/NOTICE.txt linguist-generated
+docs/web-licenses.txt linguist-generated
+data/routes/*.csv linguist-generated
+data/bounds/*.json linguist-generated

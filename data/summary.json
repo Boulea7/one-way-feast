@@ -1,0 +1,452 @@
+{
+  "snapshot": "2026-12-19",
+  "radius_km": 6371.0088,
+  "areas": 164,
+  "routes": {
+    "mcd": {
+      "stops": 41717,
+      "distinct_stops": 41717,
+      "distinct_pairs": 41716,
+      "areas": 110,
+      "first": "m-6b724e518a276",
+      "last": "m-5f87092bd554b",
+      "distance_km": 547113.6958648374,
+      "lower_km": 537913.82548,
+      "gap_ceiling_pct": 1.72,
+      "max_saving_km": 9199.88,
+      "co_located": 0,
+      "median_km": 3.60473560458723,
+      "max_leg_error_km": 5.018008231161275e-10,
+      "over_1000_km": 18,
+      "further_than_1000_km": 36312.29871688596,
+      "top_legs": [
+        {
+          "seq": 41256,
+          "origin": "m-f0f1145754179",
+          "destination": "m-8f5a5a14c9101",
+          "km": 5918.151708942637
+        },
+        {
+          "seq": 73,
+          "origin": "m-3fb1a2bfc73b2",
+          "destination": "m-f3beeb0a0d2a7",
+          "km": 4159.8755796597325
+        },
+        {
+          "seq": 41684,
+          "origin": "m-a8491a7ab316d",
+          "destination": "m-90c305d28fac3",
+          "km": 2460.17539142384
+        },
+        {
+          "seq": 3651,
+          "origin": "m-333e92d346d01",
+          "destination": "m-9c72ba21268d2",
+          "km": 2332.62629146719
+        },
+        {
+          "seq": 22794,
+          "origin": "m-d7b11e015f533",
+          "destination": "m-1e2a38c2e7073",
+          "km": 2282.8774874541514
+        },
+        {
+          "seq": 77,
+          "origin": "m-fce53be55cca5",
+          "destination": "m-c0ee7739fb7c9",
+          "km": 2282.2434877253286
+        },
+        {
+          "seq": 3641,
+          "origin": "m-4b86bd252e559",
+          "destination": "m-cb0094b72dcf5",
+          "km": 2274.3397003917034
+        },
+        {
+          "seq": 278,
+          "origin": "m-f454acdcba636",
+          "destination": "m-2b76788b57f3f",
+          "km": 1688.840959246028
+        },
+        {
+          "seq": 7889,
+          "origin": "m-5be2c70b993c4",
+          "destination": "m-7a40f4a965fd9",
+          "km": 1664.1891182356214
+        },
+        {
+          "seq": 89,
+          "origin": "m-0874a403f608e",
+          "destination": "m-ed3c9f411ff76",
+          "km": 1572.089158834592
+        },
+        {
+          "seq": 1249,
+          "origin": "m-04b1d87fb8177",
+          "destination": "m-c79fcf797c0cc",
+          "km": 1453.8109002614642
+        },
+        {
+          "seq": 7892,
+          "origin": "m-2e40a57c73fd4",
+          "destination": "m-7270c226ff0fc",
+          "km": 1433.4045502883355
+        },
+        {
+          "seq": 85,
+          "origin": "m-a2f43cc1954b6",
+          "destination": "m-e8fea23823298",
+          "km": 1241.3447713850674
+        },
+        {
+          "seq": 80,
+          "origin": "m-8956b58993512",
+          "destination": "m-06aa14c49718b",
+          "km": 1140.7539475818417
+        },
+        {
+          "seq": 1354,
+          "origin": "m-4f9b0c4a1a6a3",
+          "destination": "m-492bd88591fc1",
+          "km": 1138.2158379076
+        },
+        {
+          "seq": 40769,
+          "origin": "m-6cbdfc058221b",
+          "destination": "m-1c9779e65acd5",
+          "km": 1117.5990244777909
+        },
+        {
+          "seq": 35650,
+          "origin": "m-ad8609e430c4d",
+          "destination": "m-8056d8c5bf370",
+          "km": 1104.5387801891698
+        },
+        {
+          "seq": 35677,
+          "origin": "m-e55bf2e98e1fc",
+          "destination": "m-2e94491a54afb",
+          "km": 1047.2220214138647
+        },
+        {
+          "seq": 39121,
+          "origin": "m-fd2db96575009",
+          "destination": "m-6eb0b7d1d8f0b",
+          "km": 980.7606122536265
+        },
+        {
+          "seq": 40762,
+          "origin": "m-d5554ef8676df",
+          "destination": "m-5b4180e182de2",
+          "km": 978.0749450206208
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 41716,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10
+      },
+      "route_sha256": "51bbe2c99e7c7ce2a57ea6f0989b6ab3128025ebe3fd76f6ecd87855506735d5"
+    },
+    "kfc": {
+      "stops": 24126,
+      "distinct_stops": 24126,
+      "distinct_pairs": 24125,
+      "areas": 154,
+      "first": "k-418a5a6e0d056",
+      "last": "k-88a153860b047",
+      "distance_km": 486205.2743049279,
+      "lower_km": 480098.97699,
+      "gap_ceiling_pct": 1.28,
+      "max_saving_km": 6106.3,
+      "co_located": 0,
+      "median_km": 3.8278289434696458,
+      "max_leg_error_km": 5.011813186683867e-10,
+      "over_1000_km": 22,
+      "further_than_1000_km": 37270.857556294555,
+      "top_legs": [
+        {
+          "seq": 16,
+          "origin": "k-ee4ab8ca5299e",
+          "destination": "k-1527186915a3a",
+          "km": 3747.0761648766725
+        },
+        {
+          "seq": 9865,
+          "origin": "k-c4792d6be30ce",
+          "destination": "k-6fdab17210fcc",
+          "km": 2861.6711991677093
+        },
+        {
+          "seq": 11338,
+          "origin": "k-34df3a43c0025",
+          "destination": "k-73fe38d3ee53d",
+          "km": 2461.8140119795894
+        },
+        {
+          "seq": 22350,
+          "origin": "k-2697aa592ec9f",
+          "destination": "k-8f916b6590763",
+          "km": 2272.1156142145505
+        },
+        {
+          "seq": 11401,
+          "origin": "k-a50881db7ea06",
+          "destination": "k-e2a74ea6183db",
+          "km": 2097.156989811932
+        },
+        {
+          "seq": 6144,
+          "origin": "k-ade26e8e92516",
+          "destination": "k-b0f1ac61a9412",
+          "km": 1996.3572205364433
+        },
+        {
+          "seq": 22359,
+          "origin": "k-b90634fde6271",
+          "destination": "k-a94c3d8ba81cd",
+          "km": 1831.9811720017294
+        },
+        {
+          "seq": 9869,
+          "origin": "k-e4ead0464ad51",
+          "destination": "k-ceb4e2bb79774",
+          "km": 1790.9416988462006
+        },
+        {
+          "seq": 23133,
+          "origin": "k-e1fe56519c101",
+          "destination": "k-a9b864ba65cd1",
+          "km": 1765.1821471093137
+        },
+        {
+          "seq": 23997,
+          "origin": "k-142241a7a35ea",
+          "destination": "k-6fb65aef81758",
+          "km": 1688.6351082888157
+        },
+        {
+          "seq": 3577,
+          "origin": "k-7a6eb6120e41a",
+          "destination": "k-4f03c8332ccfc",
+          "km": 1604.3463240196022
+        },
+        {
+          "seq": 23207,
+          "origin": "k-93eaa9fa90b2d",
+          "destination": "k-cccc80ba56699",
+          "km": 1453.773628316647
+        },
+        {
+          "seq": 11308,
+          "origin": "k-9619898a3f358",
+          "destination": "k-e7e5e44bf6da3",
+          "km": 1331.2685875661496
+        },
+        {
+          "seq": 3576,
+          "origin": "k-b79f5268067c1",
+          "destination": "k-7a6eb6120e41a",
+          "km": 1305.3617324311033
+        },
+        {
+          "seq": 3902,
+          "origin": "k-8e8b455a09f55",
+          "destination": "k-e6f4f2bfdcbcf",
+          "km": 1211.5720824157927
+        },
+        {
+          "seq": 6152,
+          "origin": "k-002ca1ec70093",
+          "destination": "k-7927b6f2e83c1",
+          "km": 1155.7221242829012
+        },
+        {
+          "seq": 5006,
+          "origin": "k-cca0f593fa39c",
+          "destination": "k-09f416ac33afd",
+          "km": 1151.631930002628
+        },
+        {
+          "seq": 12418,
+          "origin": "k-304bbd8f7f7a5",
+          "destination": "k-bed693fb31351",
+          "km": 1149.4995581543565
+        },
+        {
+          "seq": 172,
+          "origin": "k-9dd6d7add14a8",
+          "destination": "k-1201f851f86fa",
+          "km": 1147.6915481294816
+        },
+        {
+          "seq": 9932,
+          "origin": "k-f51e6d6329132",
+          "destination": "k-217e36b780056",
+          "km": 1100.323450473687
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 24125,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10
+      },
+      "route_sha256": "e56ecba9c95bda08cb4e3b441d73b0ba13b31416455ea336690f7f2286951618"
+    },
+    "both": {
+      "stops": 65843,
+      "distinct_stops": 65843,
+      "distinct_pairs": 65842,
+      "areas": 164,
+      "first": "m-6b724e518a276",
+      "last": "k-188f8c34e1b97",
+      "distance_km": 665807.2404355698,
+      "lower_km": 654519.68998,
+      "gap_ceiling_pct": 1.73,
+      "max_saving_km": 11287.56,
+      "co_located": 1,
+      "median_km": 2.245185025414404,
+      "max_leg_error_km": 5.022187110625964e-10,
+      "over_1000_km": 29,
+      "further_than_1000_km": 44482.511063914084,
+      "top_legs": [
+        {
+          "seq": 88,
+          "origin": "m-3fb1a2bfc73b2",
+          "destination": "m-f3beeb0a0d2a7",
+          "km": 4159.8755796597325
+        },
+        {
+          "seq": 63846,
+          "origin": "m-2578e8bd9d62e",
+          "destination": "k-83b40ae44024b",
+          "km": 3001.7299269990017
+        },
+        {
+          "seq": 92,
+          "origin": "m-fce53be55cca5",
+          "destination": "m-c0ee7739fb7c9",
+          "km": 2282.2434877253286
+        },
+        {
+          "seq": 39256,
+          "origin": "k-b0f1ac61a9412",
+          "destination": "k-ade26e8e92516",
+          "km": 1996.3572205364433
+        },
+        {
+          "seq": 2404,
+          "origin": "k-6521037f4dd6c",
+          "destination": "k-74a73532e7791",
+          "km": 1888.8781506774756
+        },
+        {
+          "seq": 2385,
+          "origin": "k-a94c3d8ba81cd",
+          "destination": "k-b90634fde6271",
+          "km": 1831.9811720017294
+        },
+        {
+          "seq": 63850,
+          "origin": "k-e4ead0464ad51",
+          "destination": "k-ceb4e2bb79774",
+          "km": 1790.9416988462006
+        },
+        {
+          "seq": 423,
+          "origin": "k-6fb65aef81758",
+          "destination": "k-142241a7a35ea",
+          "km": 1688.6351082888157
+        },
+        {
+          "seq": 65780,
+          "origin": "k-73fe38d3ee53d",
+          "destination": "k-e7e5e44bf6da3",
+          "km": 1609.7520889988166
+        },
+        {
+          "seq": 104,
+          "origin": "m-0874a403f608e",
+          "destination": "m-ed3c9f411ff76",
+          "km": 1572.089158834592
+        },
+        {
+          "seq": 34829,
+          "origin": "m-d7b11e015f533",
+          "destination": "m-7b2aab56f8ea0",
+          "km": 1552.7807349579532
+        },
+        {
+          "seq": 2184,
+          "origin": "k-cccc80ba56699",
+          "destination": "m-c79fcf797c0cc",
+          "km": 1453.6966609208882
+        },
+        {
+          "seq": 65717,
+          "origin": "k-5e8be66f2c34a",
+          "destination": "k-93fd4241aa717",
+          "km": 1394.4238774190876
+        },
+        {
+          "seq": 62039,
+          "origin": "k-7a6eb6120e41a",
+          "destination": "m-e2acd5721e1e4",
+          "km": 1334.4335426730777
+        },
+        {
+          "seq": 62038,
+          "origin": "k-b79f5268067c1",
+          "destination": "k-7a6eb6120e41a",
+          "km": 1305.3617324311033
+        },
+        {
+          "seq": 100,
+          "origin": "m-a2f43cc1954b6",
+          "destination": "m-e8fea23823298",
+          "km": 1241.3447713850674
+        },
+        {
+          "seq": 20211,
+          "origin": "k-b1f30c542a198",
+          "destination": "k-bed693fb31351",
+          "km": 1176.2529814523596
+        },
+        {
+          "seq": 39248,
+          "origin": "m-ef1f0a151aec1",
+          "destination": "k-002ca1ec70093",
+          "km": 1172.1894878418605
+        },
+        {
+          "seq": 49791,
+          "origin": "k-1201f851f86fa",
+          "destination": "k-9dd6d7add14a8",
+          "km": 1147.6915481294816
+        },
+        {
+          "seq": 95,
+          "origin": "m-8956b58993512",
+          "destination": "m-06aa14c49718b",
+          "km": 1140.7539475818417
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 65841,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10
+      },
+      "route_sha256": "35f4e3a31f15ad848057e403cdfa63fc476a7102cc2a841cd8510e54a5b1480b"
+    }
+  },
+  "stores_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967"
+}

@@ -1,0 +1,15 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?qid ?amenity ?name ?brand ?country ?city ?region ?street ?house ?ref ?updated ?coord WHERE {
+
+ ?place osmkey:brand:wikidata ?qid ; osmkey:amenity ?amenity ; geo:hasGeometry/geo:asWKT ?coord ; <https://www.openstreetmap.org/meta/timestamp> ?updated .
+ FILTER(REGEX(STR(?qid), "(^|; *)Q(38076|524757)( *;|$)") && ?qid != "Q38076" && ?qid != "Q524757")
+ OPTIONAL { ?place osmkey:name ?name }
+ OPTIONAL { ?place osmkey:brand ?brand }
+ OPTIONAL { ?place osmkey:addr:country ?country }
+ OPTIONAL { ?place osmkey:addr:city ?city }
+ OPTIONAL { ?place osmkey:addr:state ?region }
+ OPTIONAL { ?place osmkey:addr:street ?street }
+ OPTIONAL { ?place osmkey:addr:housenumber ?house }
+ OPTIONAL { ?place osmkey:ref ?ref }
+}

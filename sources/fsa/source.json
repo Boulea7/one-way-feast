@@ -1,0 +1,14 @@
+{
+  "bytes": 145674473,
+  "downloaded": "Sat, 26 Dec 2026 06:06:50 GMT",
+  "excluded": {
+    "mcd": 33
+  },
+  "extract_sha256": "62807624479fd9e7c5acdb7d489672ba3074c6f8777a09bcd430a0a7b09717cc",
+  "last_modified": "Sat, 26 Dec 2026 02:17:43 GMT",
+  "national_rows": 616973,
+  "sha256": "a2e50704ed2f1b6f9365e4c42c03b33f4ea43d9c27b40d6c7e5475aa20eb5ded",
+  "source": "https://ratings.food.gov.uk/open-data",
+  "updated": "26/12/2026 at 02:17",
+  "url": "https://safhrsprodstorage.blob.core.windows.net/opendatafileblobstorage/FHRS_All_en-GB.csv"
+}

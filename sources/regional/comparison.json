@@ -1,0 +1,817 @@
+{
+  "cn_kfc": {
+    "reference_rows": 3162,
+    "restaurant_name_rows": 10954,
+    "scenarios": {
+      "bd09": {
+        "grid_hits": {
+          "rounded": 1092,
+          "truncated": 2198
+        },
+        "nearest_ref": {
+          "median_m": 2303,
+          "over_10_km": 2189,
+          "over_1200_m": 7369,
+          "over_50_km": 510
+        },
+        "unique_name_pairs": {
+          "max_m": 186222,
+          "median_m": 1107,
+          "over_1200_m": 5,
+          "pairs": 18,
+          "rounded": 1,
+          "truncated": 12
+        }
+      },
+      "gcj02": {
+        "grid_hits": {
+          "rounded": 2505,
+          "truncated": 1322
+        },
+        "nearest_ref": {
+          "median_m": 2262,
+          "over_10_km": 2176,
+          "over_1200_m": 6991,
+          "over_50_km": 506
+        },
+        "unique_name_pairs": {
+          "max_m": 186923,
+          "median_m": 435,
+          "over_1200_m": 1,
+          "pairs": 18,
+          "rounded": 15,
+          "truncated": 6
+        }
+      },
+      "unchanged": {
+        "grid_hits": {
+          "rounded": 1607,
+          "truncated": 968
+        },
+        "nearest_ref": {
+          "median_m": 2254,
+          "over_10_km": 2179,
+          "over_1200_m": 7005,
+          "over_50_km": 504
+        },
+        "unique_name_pairs": {
+          "max_m": 187405,
+          "median_m": 460,
+          "over_1200_m": 1,
+          "pairs": 18,
+          "rounded": 14,
+          "truncated": 0
+        }
+      }
+    }
+  },
+  "directory_sha256": "004e507902c34ce7b546ef73988cebaa16c96281a6050ed4c15b71bc86d5aa8b",
+  "reference_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+  "same_country_nearest": [
+    {
+      "brand": "kfc",
+      "country": "AE",
+      "free_rows": 241,
+      "median_m": 518,
+      "over_10_km": 11,
+      "over_1200_m": 74,
+      "over_50_km": 1,
+      "reference_rows": 173,
+      "without_name_warnings": {
+        "median_m": 518,
+        "over_10_km": 11,
+        "over_1200_m": 72,
+        "over_50_km": 1,
+        "rows": 237
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "AR",
+      "free_rows": 62,
+      "median_m": 487,
+      "over_10_km": 3,
+      "over_1200_m": 24,
+      "over_50_km": 2,
+      "reference_rows": 37
+    },
+    {
+      "brand": "kfc",
+      "country": "AU",
+      "free_rows": 859,
+      "median_m": 399,
+      "over_10_km": 6,
+      "over_1200_m": 6,
+      "over_50_km": 6,
+      "reference_rows": 870,
+      "without_name_warnings": {
+        "median_m": 398,
+        "over_10_km": 0,
+        "over_1200_m": 0,
+        "over_50_km": 0,
+        "rows": 853
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "BH",
+      "free_rows": 24,
+      "median_m": 436,
+      "over_10_km": 0,
+      "over_1200_m": 5,
+      "over_50_km": 0,
+      "reference_rows": 26
+    },
+    {
+      "brand": "kfc",
+      "country": "BR",
+      "free_rows": 59,
+      "median_m": 523,
+      "over_10_km": 6,
+      "over_1200_m": 15,
+      "over_50_km": 2,
+      "reference_rows": 174
+    },
+    {
+      "brand": "kfc",
+      "country": "CA",
+      "free_rows": 701,
+      "median_m": 350,
+      "over_10_km": 1,
+      "over_1200_m": 3,
+      "over_50_km": 0,
+      "reference_rows": 707
+    },
+    {
+      "brand": "kfc",
+      "country": "CL",
+      "free_rows": 172,
+      "median_m": 398,
+      "over_10_km": 5,
+      "over_1200_m": 22,
+      "over_50_km": 1,
+      "reference_rows": 168
+    },
+    {
+      "brand": "kfc",
+      "country": "CN",
+      "free_rows": 15725,
+      "median_m": 2120,
+      "over_10_km": 2995,
+      "over_1200_m": 9799,
+      "over_50_km": 693,
+      "reference_rows": 3162
+    },
+    {
+      "brand": "kfc",
+      "country": "CO",
+      "free_rows": 174,
+      "median_m": 561,
+      "over_10_km": 18,
+      "over_1200_m": 55,
+      "over_50_km": 10,
+      "reference_rows": 112
+    },
+    {
+      "brand": "kfc",
+      "country": "CZ",
+      "free_rows": 139,
+      "median_m": 326,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 143
+    },
+    {
+      "brand": "kfc",
+      "country": "EC",
+      "free_rows": 179,
+      "median_m": 503,
+      "over_10_km": 4,
+      "over_1200_m": 22,
+      "over_50_km": 1,
+      "reference_rows": 152
+    },
+    {
+      "brand": "kfc",
+      "country": "EG",
+      "free_rows": 155,
+      "median_m": 504,
+      "over_10_km": 12,
+      "over_1200_m": 46,
+      "over_50_km": 1,
+      "reference_rows": 129,
+      "without_name_warnings": {
+        "median_m": 504,
+        "over_10_km": 12,
+        "over_1200_m": 45,
+        "over_50_km": 1,
+        "rows": 154
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "FR",
+      "free_rows": 401,
+      "median_m": 359,
+      "over_10_km": 1,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 406
+    },
+    {
+      "brand": "kfc",
+      "country": "HU",
+      "free_rows": 106,
+      "median_m": 360,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 109
+    },
+    {
+      "brand": "kfc",
+      "country": "ID",
+      "free_rows": 676,
+      "median_m": 453,
+      "over_10_km": 7,
+      "over_1200_m": 52,
+      "over_50_km": 1,
+      "reference_rows": 699
+    },
+    {
+      "brand": "kfc",
+      "country": "IN",
+      "free_rows": 1514,
+      "median_m": 449,
+      "over_10_km": 21,
+      "over_1200_m": 95,
+      "over_50_km": 5,
+      "reference_rows": 1507,
+      "without_name_warnings": {
+        "median_m": 444,
+        "over_10_km": 16,
+        "over_1200_m": 70,
+        "over_50_km": 3,
+        "rows": 1420
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "IT",
+      "free_rows": 160,
+      "median_m": 423,
+      "over_10_km": 0,
+      "over_1200_m": 2,
+      "over_50_km": 0,
+      "reference_rows": 176
+    },
+    {
+      "brand": "kfc",
+      "country": "JO",
+      "free_rows": 27,
+      "median_m": 468,
+      "over_10_km": 0,
+      "over_1200_m": 4,
+      "over_50_km": 0,
+      "reference_rows": 25
+    },
+    {
+      "brand": "kfc",
+      "country": "JP",
+      "free_rows": 1356,
+      "median_m": 395,
+      "over_10_km": 0,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 1396
+    },
+    {
+      "brand": "kfc",
+      "country": "KW",
+      "free_rows": 82,
+      "median_m": 448,
+      "over_10_km": 1,
+      "over_1200_m": 7,
+      "over_50_km": 0,
+      "reference_rows": 83,
+      "without_name_warnings": {
+        "median_m": 448,
+        "over_10_km": 1,
+        "over_1200_m": 7,
+        "over_50_km": 0,
+        "rows": 80
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "MA",
+      "free_rows": 49,
+      "median_m": 620,
+      "over_10_km": 4,
+      "over_1200_m": 17,
+      "over_50_km": 1,
+      "reference_rows": 30
+    },
+    {
+      "brand": "kfc",
+      "country": "NL",
+      "free_rows": 96,
+      "median_m": 340,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 97
+    },
+    {
+      "brand": "kfc",
+      "country": "NZ",
+      "free_rows": 52,
+      "median_m": 381,
+      "over_10_km": 2,
+      "over_1200_m": 2,
+      "over_50_km": 0,
+      "reference_rows": 130
+    },
+    {
+      "brand": "kfc",
+      "country": "OM",
+      "free_rows": 42,
+      "median_m": 481,
+      "over_10_km": 3,
+      "over_1200_m": 4,
+      "over_50_km": 1,
+      "reference_rows": 57
+    },
+    {
+      "brand": "kfc",
+      "country": "PH",
+      "free_rows": 358,
+      "median_m": 368,
+      "over_10_km": 1,
+      "over_1200_m": 1,
+      "over_50_km": 1,
+      "reference_rows": 667
+    },
+    {
+      "brand": "kfc",
+      "country": "PK",
+      "free_rows": 145,
+      "median_m": 530,
+      "over_10_km": 11,
+      "over_1200_m": 44,
+      "over_50_km": 3,
+      "reference_rows": 111
+    },
+    {
+      "brand": "kfc",
+      "country": "PL",
+      "free_rows": 408,
+      "median_m": 354,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 416
+    },
+    {
+      "brand": "kfc",
+      "country": "QA",
+      "free_rows": 60,
+      "median_m": 496,
+      "over_10_km": 0,
+      "over_1200_m": 5,
+      "over_50_km": 0,
+      "reference_rows": 65
+    },
+    {
+      "brand": "kfc",
+      "country": "RS",
+      "free_rows": 22,
+      "median_m": 451,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 25
+    },
+    {
+      "brand": "kfc",
+      "country": "SA",
+      "free_rows": 328,
+      "median_m": 490,
+      "over_10_km": 23,
+      "over_1200_m": 81,
+      "over_50_km": 11,
+      "reference_rows": 287,
+      "without_name_warnings": {
+        "median_m": 490,
+        "over_10_km": 23,
+        "over_1200_m": 80,
+        "over_50_km": 11,
+        "rows": 326
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "SG",
+      "free_rows": 73,
+      "median_m": 458,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 73
+    },
+    {
+      "brand": "kfc",
+      "country": "TH",
+      "free_rows": 1282,
+      "median_m": 405,
+      "over_10_km": 5,
+      "over_1200_m": 9,
+      "over_50_km": 0,
+      "reference_rows": 1269,
+      "without_name_warnings": {
+        "median_m": 403,
+        "over_10_km": 2,
+        "over_1200_m": 5,
+        "over_50_km": 0,
+        "rows": 1271
+      }
+    },
+    {
+      "brand": "kfc",
+      "country": "US",
+      "free_rows": 3396,
+      "median_m": 411,
+      "over_10_km": 112,
+      "over_1200_m": 300,
+      "over_50_km": 16,
+      "reference_rows": 3465
+    },
+    {
+      "brand": "kfc",
+      "country": "ZA",
+      "free_rows": 1231,
+      "median_m": 390,
+      "over_10_km": 1,
+      "over_1200_m": 2,
+      "over_50_km": 1,
+      "reference_rows": 1262,
+      "without_name_warnings": {
+        "median_m": 390,
+        "over_10_km": 0,
+        "over_1200_m": 1,
+        "over_50_km": 0,
+        "rows": 1229
+      }
+    },
+    {
+      "brand": "mcd",
+      "country": "AE",
+      "free_rows": 111,
+      "median_m": 352,
+      "over_10_km": 0,
+      "over_1200_m": 2,
+      "over_50_km": 0,
+      "reference_rows": 296
+    },
+    {
+      "brand": "mcd",
+      "country": "AU",
+      "free_rows": 1071,
+      "median_m": 384,
+      "over_10_km": 2,
+      "over_1200_m": 3,
+      "over_50_km": 1,
+      "reference_rows": 1085
+    },
+    {
+      "brand": "mcd",
+      "country": "CA",
+      "free_rows": 1513,
+      "median_m": 374,
+      "over_10_km": 1,
+      "over_1200_m": 2,
+      "over_50_km": 1,
+      "reference_rows": 1547
+    },
+    {
+      "brand": "mcd",
+      "country": "CH",
+      "free_rows": 187,
+      "median_m": 351,
+      "over_10_km": 1,
+      "over_1200_m": 4,
+      "over_50_km": 0,
+      "reference_rows": 191
+    },
+    {
+      "brand": "mcd",
+      "country": "DE",
+      "free_rows": 1373,
+      "median_m": 346,
+      "over_10_km": 5,
+      "over_1200_m": 9,
+      "over_50_km": 0,
+      "reference_rows": 1399
+    },
+    {
+      "brand": "mcd",
+      "country": "DK",
+      "free_rows": 121,
+      "median_m": 332,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 129
+    },
+    {
+      "brand": "mcd",
+      "country": "FI",
+      "free_rows": 90,
+      "median_m": 265,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 90
+    },
+    {
+      "brand": "mcd",
+      "country": "GB",
+      "free_rows": 1511,
+      "median_m": 345,
+      "over_10_km": 1,
+      "over_1200_m": 6,
+      "over_50_km": 0,
+      "reference_rows": 1503,
+      "without_name_warnings": {
+        "median_m": 344,
+        "over_10_km": 1,
+        "over_1200_m": 1,
+        "over_50_km": 0,
+        "rows": 1488
+      }
+    },
+    {
+      "brand": "mcd",
+      "country": "HR",
+      "free_rows": 46,
+      "median_m": 336,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 50
+    },
+    {
+      "brand": "mcd",
+      "country": "HU",
+      "free_rows": 123,
+      "median_m": 347,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 130
+    },
+    {
+      "brand": "mcd",
+      "country": "IE",
+      "free_rows": 96,
+      "median_m": 327,
+      "over_10_km": 2,
+      "over_1200_m": 2,
+      "over_50_km": 1,
+      "reference_rows": 98
+    },
+    {
+      "brand": "mcd",
+      "country": "KW",
+      "free_rows": 51,
+      "median_m": 418,
+      "over_10_km": 1,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 128
+    },
+    {
+      "brand": "mcd",
+      "country": "NL",
+      "free_rows": 265,
+      "median_m": 345,
+      "over_10_km": 0,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 271
+    },
+    {
+      "brand": "mcd",
+      "country": "NO",
+      "free_rows": 89,
+      "median_m": 306,
+      "over_10_km": 1,
+      "over_1200_m": 3,
+      "over_50_km": 0,
+      "reference_rows": 114
+    },
+    {
+      "brand": "mcd",
+      "country": "OM",
+      "free_rows": 20,
+      "median_m": 460,
+      "over_10_km": 2,
+      "over_1200_m": 2,
+      "over_50_km": 0,
+      "reference_rows": 39
+    },
+    {
+      "brand": "mcd",
+      "country": "QA",
+      "free_rows": 67,
+      "median_m": 379,
+      "over_10_km": 0,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 87
+    },
+    {
+      "brand": "mcd",
+      "country": "SA",
+      "free_rows": 114,
+      "median_m": 423,
+      "over_10_km": 1,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 457
+    },
+    {
+      "brand": "mcd",
+      "country": "SE",
+      "free_rows": 205,
+      "median_m": 317,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 233
+    },
+    {
+      "brand": "mcd",
+      "country": "TW",
+      "free_rows": 404,
+      "median_m": 401,
+      "over_10_km": 1,
+      "over_1200_m": 1,
+      "over_50_km": 0,
+      "reference_rows": 444
+    },
+    {
+      "brand": "mcd",
+      "country": "UA",
+      "free_rows": 74,
+      "median_m": 372,
+      "over_10_km": 0,
+      "over_1200_m": 0,
+      "over_50_km": 0,
+      "reference_rows": 138
+    },
+    {
+      "brand": "mcd",
+      "country": "US",
+      "free_rows": 13748,
+      "median_m": 392,
+      "over_10_km": 3,
+      "over_1200_m": 31,
+      "over_50_km": 1,
+      "reference_rows": 14064
+    }
+  ],
+  "same_ref": [
+    {
+      "brand": "kfc",
+      "country": "AU",
+      "max_m": 730,
+      "median_m": 408,
+      "over_1200_m": 0,
+      "pairs": 852,
+      "rounded": 852,
+      "truncated": 224
+    },
+    {
+      "brand": "kfc",
+      "country": "CA",
+      "max_m": 654,
+      "median_m": 368,
+      "over_1200_m": 0,
+      "pairs": 395,
+      "rounded": 395,
+      "truncated": 92
+    },
+    {
+      "brand": "kfc",
+      "country": "CZ",
+      "max_m": 615,
+      "median_m": 333,
+      "over_1200_m": 0,
+      "pairs": 139,
+      "rounded": 139,
+      "truncated": 41
+    },
+    {
+      "brand": "kfc",
+      "country": "FR",
+      "max_m": 713,
+      "median_m": 361,
+      "over_1200_m": 0,
+      "pairs": 400,
+      "rounded": 399,
+      "truncated": 86
+    },
+    {
+      "brand": "kfc",
+      "country": "HU",
+      "max_m": 653,
+      "median_m": 364,
+      "over_1200_m": 0,
+      "pairs": 106,
+      "rounded": 106,
+      "truncated": 27
+    },
+    {
+      "brand": "kfc",
+      "country": "IT",
+      "max_m": 5284,
+      "median_m": 424,
+      "over_1200_m": 2,
+      "pairs": 155,
+      "rounded": 153,
+      "truncated": 42
+    },
+    {
+      "brand": "kfc",
+      "country": "JP",
+      "max_m": 2237877,
+      "median_m": 385775,
+      "over_1200_m": 538,
+      "pairs": 538,
+      "rounded": 0,
+      "truncated": 0
+    },
+    {
+      "brand": "kfc",
+      "country": "NZ",
+      "max_m": 628,
+      "median_m": 375,
+      "over_1200_m": 0,
+      "pairs": 50,
+      "rounded": 50,
+      "truncated": 10
+    },
+    {
+      "brand": "kfc",
+      "country": "PL",
+      "max_m": 918,
+      "median_m": 360,
+      "over_1200_m": 0,
+      "pairs": 408,
+      "rounded": 392,
+      "truncated": 109
+    },
+    {
+      "brand": "kfc",
+      "country": "RS",
+      "max_m": 597,
+      "median_m": 451,
+      "over_1200_m": 0,
+      "pairs": 22,
+      "rounded": 22,
+      "truncated": 5
+    },
+    {
+      "brand": "kfc",
+      "country": "ZA",
+      "max_m": 9125,
+      "median_m": 414,
+      "over_1200_m": 2,
+      "pairs": 1228,
+      "rounded": 1226,
+      "truncated": 293
+    },
+    {
+      "brand": "mcd",
+      "country": "HR",
+      "max_m": 624,
+      "median_m": 336,
+      "over_1200_m": 0,
+      "pairs": 46,
+      "rounded": 46,
+      "truncated": 11
+    },
+    {
+      "brand": "mcd",
+      "country": "HU",
+      "max_m": 668,
+      "median_m": 348,
+      "over_1200_m": 0,
+      "pairs": 123,
+      "rounded": 123,
+      "truncated": 20
+    }
+  ]
+}

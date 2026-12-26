@@ -1,0 +1,98 @@
+[
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00000-38f6937b-ac4b-59f2-ac5e-47ee3b5a3374-c000.zstd.parquet",
+    "size": 816457739,
+    "etag": "21f43f20accdd8d1795308c94aa13346-13",
+    "sha256": "dc39c3baa088e8bf7314860def5e4a77b8ce59f6b9a03c60bcae50fef6bc2013"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00001-1891bcaa-df8b-55ee-8e3c-68ac8e279ed4-c000.zstd.parquet",
+    "size": 883966638,
+    "etag": "b73cadd737209ce3d9b8a775f16be44e-14",
+    "sha256": "900ea80fadbe1e1d146086511bf50872039bb14f61e248e69d66e4ebc08d190f"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00002-41b42bc2-3303-5ce2-bb63-101ca4128dfb-c000.zstd.parquet",
+    "size": 886815306,
+    "etag": "ac3f5bb1012a0c57370bf041d036b195-14",
+    "sha256": "b306924435fb563bf3b0bd93e470a802c02fad8fcf9db12d402aad1a3002ea8c"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00003-b12678f2-83be-53d9-abff-8fcb97ebb400-c000.zstd.parquet",
+    "size": 889989564,
+    "etag": "878b70abfeeb13d496c204da7c3654cb-14",
+    "sha256": "0136f46c31f8229daeb0c13abefb9020af1505dc90714d0a13d90ee73f9e2b98"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00004-3e8cb3a2-d543-574c-9e99-6d1fd1952796-c000.zstd.parquet",
+    "size": 812088746,
+    "etag": "d46361b528bf7208e0d13d6dbb7b3481-13",
+    "sha256": "c2475c129063975641c4b2918cada77b83f484cf0b9ffde04cfc615336c7076c"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00005-e973ebe2-316f-57d7-92d6-f2a3a03d5af4-c000.zstd.parquet",
+    "size": 801746762,
+    "etag": "7ebf5ca1792efaa27108bfcf94eb7d37-12",
+    "sha256": "67da95ec5847310bfc766cdc95c4ee6f360a6d11e474d2b48de023693ae2ee78"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00006-8e461ba2-4cc0-53da-b0b0-58b747e10e1c-c000.zstd.parquet",
+    "size": 827696890,
+    "etag": "c79b3cc7114bd82698504ad95d144cad-13",
+    "sha256": "dcb76dcda3b8d7f11d8133654cffe865846a41466d4dd7e07a4803823c6e9f47"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00007-407a46bb-4d0a-57c5-970e-619c3fcea706-c000.zstd.parquet",
+    "size": 783839469,
+    "etag": "89fbc5ca3ea9ff3860abe6fcfdfe98d9-12",
+    "sha256": "2a6d7b2b4d13da484d67a2ceea936a57a00b791be302b88478fa2b9682e69cff"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00008-1989284b-53df-59af-bc74-a6eb9acd4043-c000.zstd.parquet",
+    "size": 795532135,
+    "etag": "07c192d848e603d8f9105e8098178589-12",
+    "sha256": "eaf7642a33a4767c8ab830ac9711ea8c023561b872b1df0b193c6dbd28dcc97c"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00009-4649b283-a531-5c97-b62a-64b9267b39ce-c000.zstd.parquet",
+    "size": 778989306,
+    "etag": "a0e59795c3c02726763a01e541df41f8-12",
+    "sha256": "13c0a8a556b678c425288f71e536754630bd12c231307fdf16f9087bc297ee71"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00010-2259a880-cea5-5571-a523-4e2b0b183fad-c000.zstd.parquet",
+    "size": 787205262,
+    "etag": "6aa84302b34257b60ef64e4507102c4a-12",
+    "sha256": "14c33a2cce87d372c441b087a126253d2d098586db75e35ce8276a3923338350"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00011-dec8bc1f-3359-516a-a862-e4a1efc5c206-c000.zstd.parquet",
+    "size": 782954274,
+    "etag": "a417d51fc014fa249f786a5c3fde2d56-12",
+    "sha256": "3642e775d9b4e15f5d07a3b72b0bd13eb7c9e1398ec76180ae37e676aea51938"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00012-f053aff0-1e3d-5802-b17e-c77ff8b7145b-c000.zstd.parquet",
+    "size": 799520870,
+    "etag": "300a91fd22a7e794e130f4f41be152e8-12",
+    "sha256": "7db18982453681b37f502b53bc3ffb0ea748fb7dcb5c704651349047f795e835"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00013-5d1e52a5-840c-5f3e-80e6-80006c580ba9-c000.zstd.parquet",
+    "size": 787385650,
+    "etag": "920718611094221cf79b4760833d9e6c-12",
+    "sha256": "058cf00e1fbc637ee31c07be8ae83893b6e975880b8f7c1632bbc48b4636e7b2"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00014-eaca0026-27cc-5d1d-8b78-6c053ff70ca1-c000.zstd.parquet",
+    "size": 809963904,
+    "etag": "9ec360595b8038c77b77d494d4cd3eff-13",
+    "sha256": "2d704c2fad9a0aeac5f8615abe6baa6346396cd795169a99a37f8c1dbdaf3f42"
+  },
+  {
+    "key": "release/2026-12-16.0/theme=places/type=place/part-00015-5869a337-1c30-5f8b-b560-94c22616ff97-c000.zstd.parquet",
+    "size": 793874911,
+    "etag": "4ab41dfc5ae05eafe61e3e469ac16f78-12",
+    "sha256": "6a7db497dc9985d66279c0e9138db6aa883e3fa13e57187b3dc111e9bf872d85"
+  }
+]

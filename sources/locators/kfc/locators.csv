@@ -1,0 +1,153 @@
+country,market,url,type,checked,note
+AE,United Arab Emirates,https://www.kfc.me/,brand,2026-12-19,区域官网选择 United Arab Emirates，部分网络会拒绝访问
+AG,Antigua,,unverified,2026-12-19,未找到能核实归属且可复查的公开品牌入口
+AL,Albania,https://linktr.ee/kfcal,brand,2026-12-19,当地品牌社交入口，未核到完整分店目录，本机连接未完成
+AM,Armenia,https://www.kfcarmenia.com/en/stores,locator,2026-12-19,英文门店列表，可见分店地址
+AO,Angola,https://www.ibersol.pt/marcas/kfc/kfc-angola/,brand,2026-12-19,当地运营商 Ibersol 的品牌介绍，记载门店分布
+AR,Argentina,https://www.kfc.com.ar/,brand,2026-12-19,区域品牌站所列阿根廷网址，部分网络拒绝访问
+AT,Austria,https://kfc.co.at/restaurants,locator,2026-12-19,德文餐厅查询页
+AU,Australia,https://www.kfc.com.au/sitemap,locator,2026-12-19,官网网站地图的 My Stores 门店索引，直接访问受限
+AW,Aruba,https://kfc-aruba.com/locations,locator,2026-12-19,岛内分店列表
+AZ,Azerbaijan,https://play.google.com/store/apps/details?id=com.optima.kfc,brand,2026-12-19,KFC Azerbaijan 点餐应用产品页，未实测应用，本机连接未完成
+BA,Bosnia,https://kfc.co.ba/lokacije/,locator,2026-12-19,Lokacije 门店页
+BB,Barbados,https://www.ordermykfc.com/stores,locator,2026-12-19,巴巴多斯分店列表，可见地址
+BD,Bangladesh,https://kfcbd.com/store-locator,locator,2026-12-19,Store Locator 查询，直接访问受限
+BE,Belgium,https://kfcrestaurants.be/restaurants/,locator,2026-12-19,品牌首页导航的餐厅入口
+BG,Bulgaria,https://kfc.bg/restaurants,locator,2026-12-19,运营方门店页，可能仅含部分加盟商，直接访问受限
+BH,Bahrain,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Bahrain，部分网络会拒绝访问
+BM,Bermuda,https://kfc.bm/contact-us/,locator,2026-12-19,当地披露为一家店，Contact Us 页列出汉密尔顿分店地址和时间
+BN,Brunei,https://linktr.ee/KFCBrunei,brand,2026-12-19,当地品牌社交入口，分店查询需另行确认，本机连接未完成
+BO,Bolivia,https://www.kfcbo.com/,locator,2026-12-19,品牌首页列出 La Salle、Cine Center、Ventura 三个店名，未列完整街道地址
+BQ,Bonaire,https://kfcbonaire.com/contact/,locator,2026-12-19,当地披露为一家店，Our Address 列出分店地址和时间
+BR,Brazil,https://www.infokfc.com/regulamento,locator,2026-12-19,巴西优惠券参加门店清单，非全部分店
+BS,Bahamas,https://www.kfcsuncoral.com/,brand,2026-12-19,大巴哈马岛 Sun Coral 门店站，仅代表当地部分分店
+BW,Botswana,https://www.kfcbotswana.com/,brand,2026-12-19,品牌站，旧查询页已失效
+BY,Belarus,https://play.google.com/store/apps/details?id=com.by.kfc,brand,2026-12-19,当地品牌 App 介绍页，未实测应用
+CA,Canada,https://www.kfc.ca/sitemap,locator,2026-12-19,品牌网站地图，列有门店名称和地址，直接访问受限
+CH,Switzerland,https://www.kfc-suisse.ch/restaurants,locator,2026-12-19,按城市查门店
+CI,Ivory Coast,https://play.google.com/store/apps/details?id=com.kfc.cdi,brand,2026-12-19,当地品牌点餐应用产品页，选址后可查附近分店，未实测应用
+CL,Chile,https://www.kentucky.cl/,brand,2026-12-19,区域品牌站所列智利网址，部分网络拒绝访问
+CN,China,https://www.kfc.com.cn/,brand,2026-12-19,官网提供 App 下载，附近门店依赖应用和选址
+CO,Colombia,https://www.kfc.co/,brand,2026-12-19,区域品牌站所列哥伦比亚网址，直接访问受限
+CR,Costa Rica,https://www.kfccostarica.cr/Restaurantes,locator,2026-12-19,Restaurantes 门店页
+CW,Curacao,https://www.kfc.cw/locations,locator,2026-12-19,岛内 Locations 分店页
+CY,Cyprus,https://www.kfc.com.cy/en/contact-us,locator,2026-12-19,Contact Us 页列出多家门店及地址
+CZ,Czech Republic,https://kfc.cz/en/restaurants,locator,2026-12-19,英文餐厅查询
+DE,Germany,https://www.kfc.de/,brand,2026-12-19,AmRest 官网列出的德国站，可用 Find a KFC，部分网络拒绝访问
+DK,Denmark,https://kfc.dk/,brand,2026-12-19,当地品牌首页
+DM,Dominica,https://www.kfcdominica.com/store-locations,locator,2026-12-19,分店位置页
+DO,Dominican Republic,https://www.kfc.com.do/stores,locator,2026-12-19,西班牙语分店和营业时间
+DZ,Algeria,https://www.azadeagroupholding.com/NewsDetails.aspx?pageid=4383,brand,2026-12-19,加盟商 Azadea 的市场公告，仅作品牌核对
+EC,Ecuador,https://www.kfc.com.ec/,brand,2026-12-19,区域品牌站所列厄瓜多尔网址，部分网络拒绝访问
+EE,Estonia,https://kfc.ee/en/restaurants/,locator,2026-12-19,英文餐厅列表
+EG,Egypt,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Egypt，部分网络会拒绝访问
+ES,Spain,https://www.kfc.es/encuentra-tu-kfc,locator,2026-12-19,附近餐厅查询，本机连接未完成
+FI,Finland,https://www.kfc.fi/ravintolat/,locator,2026-12-19,芬兰语餐厅页
+FR,France,https://www.kfc.fr/,locator,2026-12-19,官网有 Sélectionner un KFC 选店入口，部分网络拒绝访问
+GA,Gabon,https://play.google.com/store/apps/details?id=com.restogroupsarl.kfc_gabon,brand,2026-12-19,运营商 Resto-Group 的点餐应用产品页，未实测应用
+GB,UK,https://www.kfc.co.uk/kfc-near-me/,locator,2026-12-19,KFC Near Me 分区查询，直接访问受限
+GD,Grenada,https://kfcgrenada.com/locations/,locator,2026-12-19,岛内门店列表
+GE,Georgia,https://www.kfc.com.ge/en/stores,locator,2026-12-19,英文餐厅列表
+GF,French Guiana,https://www.kfc.fr/conditions-offre,brand,2026-12-19,法国品牌站 2026 年秋季活动条款列出法属圭亚那，部分网络拒绝访问
+GH,Ghana,https://www.kfc.com.gh/,brand,2026-12-19,品牌站现提供当地 App 入口，旧门店页已不可用
+GP,Guadeloupe,https://kfc-antilles.com/restaurants,locator,2026-12-19,安的列斯区域目录，含 Abymes 和 Gosier
+GR,Greece,https://www.kfc.gr/stores,locator,2026-12-19,门店列表
+GT,Guatemala,https://www.kfc.com.gt/,brand,2026-12-19,当地品牌首页，直接访问受限
+GU,Guam,https://www.kfcguam.com/find-a-restaurant/,locator,2026-12-19,Find a Restaurant 门店目录
+GY,Guyana,https://www.kfcgy.com/stores,locator,2026-12-19,当地分店列表
+HK,Hong Kong,https://www.kfchk.com/,brand,2026-12-19,品牌点餐首页，查询依赖脚本和位置
+HN,Honduras,https://www.kfc.hn/,brand,2026-12-19,网上点餐首页，本机连接未完成
+HR,Croatia,https://kfc.hr/mapa-stranice,locator,2026-12-19,网站地图含门店索引
+HU,Hungary,https://kfc.hu/ettermeink,locator,2026-12-19,匈牙利语餐厅目录
+ID,Indonesia,https://kfcku.co.id/,brand,2026-12-19,当地运营商品牌站，直接访问受限
+IE,Ireland,https://www.kfc.ie/kfc-near-me,locator,2026-12-19,KFC Near Me 分区查询，直接访问受限
+IL,Israel,https://www.kfc.co.il/,locator,2026-12-19,希伯来语首页含餐厅分区
+IN,India,https://restaurants.kfc.co.in/near-me,locator,2026-12-19,印度餐厅查询，支持搜索地点，直接访问受限
+IQ,Iraq,https://linktr.ee/kfc.iq,brand,2026-12-19,当地品牌名称下的链接集合，含跨境条目，仅作线索，本机连接未完成
+IS,Iceland,https://www.kfc.is/locator,locator,2026-12-19,冰岛八站核查使用的门店页面，部分网络要求验证
+IT,Italy,https://www.kfc.it/ristoranti,locator,2026-12-19,意大利语餐厅查询
+JM,Jamaica,https://www.kfcjamaica.com/stores,locator,2026-12-19,当地分店目录
+JO,Jordan,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Jordan，部分网络会拒绝访问
+JP,Japan,https://www.kfc.co.jp/,locator,2026-12-19,点首页「店舗検索」按地址查店，需执行脚本，搜索子站在本机曾返回 404
+KE,Kenya,https://kfc.ke/,brand,2026-12-19,品牌首页和 App 入口
+KG,Kyrgyzstan,https://www.kfc.kg/en/stores,locator,2026-12-19,英文餐厅列表
+KH,Cambodia,https://kfc.com.kh/all-store/,locator,2026-12-19,All Store 目录
+KN,StKitts,,unverified,2026-12-19,未找到能核实归属且可复查的公开品牌入口
+KR,Korea,https://www.kfckorea.com/store/findStore,locator,2026-12-19,韩文门店查询
+KW,Kuwait,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Kuwait，部分网络会拒绝访问
+KY,Grand Cayman,https://www.visitcaymanislands.com/en-us/things-to-do/local-business/kfc-%28kentucky-fried-chicken%29-9069,brand,2026-12-19,官方旅游局列 George Town 一家分店，仅供比对，直接访问受限
+KZ,Kazakhstan,https://www.kfc.kz/ru/stores,locator,2026-12-19,俄文餐厅列表
+LB,Lebanon,https://www.americanarestaurants.com/wp-content/uploads/2026/10/9M-2026-Earnings-Presentation-V2-.pdf#page=27,brand,2026-12-19,运营商 Americana 区域披露，按市场统计旗下各品牌合计，非门店目录
+LC,StLucia,https://www.kfcslu.com/,brand,2026-12-19,圣卢西亚品牌站
+LK,Sri Lanka,https://www.kfc.lk/,brand,2026-12-19,当地点餐首页，直接访问受限
+LS,Lesotho,https://www.kfclesotho.com/,brand,2026-12-19,品牌站现提供当地 App 入口，旧门店页已不可用
+LT,Lithuania,https://kfc.lt/en/restaurants/,locator,2026-12-19,英文餐厅列表
+LU,Luxembourg,https://www.kfc.fr/conditions-offre,brand,2026-12-19,法国品牌站 2026 年秋季活动条款列出卢森堡，部分网络拒绝访问
+LV,Latvia,https://kfc.lv/en/restaurants/,locator,2026-12-19,英文餐厅列表
+MA,Morocco,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Morocco，部分网络会拒绝访问
+MD,Moldova,https://kfc-md.md/restaurante,locator,2026-12-19,罗马尼亚语餐厅列表
+MG,Madagascar,https://www.eclosia.com/fr/presence-regionale/madagascar,brand,2026-12-19,营运集团 Eclosia 地区页，列举部分门店
+MK,Macedonia,https://kfc-mk.com/our-locations/,locator,2026-12-19,Our Locations 分店列表
+MM,Myanmar,https://kfc.com.mm/locate-us/,locator,2026-12-19,可按城市筛选
+MN,Mongolia,https://kfcmongolia.com/,brand,2026-12-19,蒙古品牌站
+MO,Macau,https://linktr.ee/kfc_macau,brand,2026-12-19,当地品牌社交入口内有「分店地址」链接，本机连接未完成
+MP,Saipan,https://www.kfcmarianas.com/location-map,locator,2026-12-19,塞班岛所在的北马里亚纳地区分店地图
+MQ,Martinique,https://kfc-antilles.com/restaurants,locator,2026-12-19,安的列斯区域目录，含 Fort-de-France
+MT,Malta,https://www.kfc.com.mt/,brand,2026-12-19,当地品牌首页，直接访问受限
+MU,Mauritius,https://order.kfc.mu/en/store-locator,locator,2026-12-19,英文门店查询
+MV,Maldives,https://www.linkedin.com/posts/kfc_kfc-has-arrived-in-the-maldives-congratulations-activity-6428269971385704448-cqSx,brand,2026-12-19,KFC 账号开业公告，仅供历史核对，直接访问受地区限制
+MW,Malawi,,unverified,2026-12-19,未找到能核实归属且可复查的公开品牌入口
+MX,Mexico,https://kfc.com.mx/stores,locator,2026-12-19,门店目录
+MY,Malaysia,https://kfc.com.my/outlets/index.html,brand,2026-12-19,Outlets 入口，门店展示依赖脚本
+MZ,Mozambique,,unverified,2026-12-19,未找到能核实归属且可复查的公开品牌入口
+NA,Namibia,https://www.kfcnamibia.com/,brand,2026-12-19,品牌站现提供当地 App 入口，旧门店页已不可用
+NG,Nigeria,https://linktr.ee/KFC_Nigeria,brand,2026-12-19,当地品牌社交入口，分店查询需另行确认，本机连接未完成
+NI,Nicaragua,https://www.gruponayi.com/segments/kfc,brand,2026-12-19,运营商集团的品牌页
+NL,Netherlands,https://order.kfc.nl/?screen=order-types,locator,2026-12-19,选择自提可见门店列表
+NP,Nepal,https://kfc.com.np/page/outlets,locator,2026-12-19,门店地址与时间
+NZ,New Zealand,https://www.kfc.co.nz/,brand,2026-12-19,品牌帮助中心指定的自取选店入口，部分网络拒绝访问
+OM,Oman,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Oman，部分网络会拒绝访问
+PA,Panama,https://www.kfc-panama.com/stores,locator,2026-12-19,门店目录
+PE,Peru,https://play.google.com/store/apps/details?hl=es&id=com.delosi.kfc.app,brand,2026-12-19,当地运营商 Delosi 的品牌 App 页面，未实测应用
+PH,Philippines,https://www.kfc.com.ph/stores,locator,2026-12-19,官网门店列表，可能不含所有网点
+PK,Pakistan,https://www.kfcpakistan.com/store-locator,locator,2026-12-19,英文门店查询
+PL,Poland,https://kfc.pl/en/restaurants,locator,2026-12-19,英文门店查询
+PR,Puerto Rico,https://www.kfcpuertorico.com/es/store-locator,locator,2026-12-19,西班牙语分店查询
+PS,West Bank,https://www.kfc.ps/,brand,2026-12-19,阿拉伯语品牌站，暂未确认西岸各店营业状态
+PT,Portugal,https://www.kfc.pt/a-tua-kfc/,locator,2026-12-19,葡萄牙语分区门店列表
+PY,Paraguay,https://kfc.com.py/,locator,2026-12-19,首页 Sucursales 栏按区域列店
+QA,Qatar,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Qatar，部分网络会拒绝访问
+RE,Reunion Island,https://www.kfc.re/restaurants/,locator,2026-12-19,当地餐厅列表
+RO,Romania,https://kfc.ro/restaurante,locator,2026-12-19,当地餐厅列表，直接访问受限
+RS,Serbia,https://kfc.rs/mapa-sajta,locator,2026-12-19,官方网站地图含多家门店
+RW,Rwanda,https://kfc.rw/,brand,2026-12-19,品牌首页
+SA,Saudi Arabia,https://www.kfc.me/,brand,2026-12-19,区域官网选择 Saudi Arabia，部分网络会拒绝访问
+SE,Sweden,https://kfc.nu/hitta-oss/,locator,2026-12-19,Hitta oss 门店列表
+SG,Singapore,https://www.kfc.com.sg/,brand,2026-12-19,当地品牌首页，Find KFC 依赖脚本
+SI,Slovenia,https://www.kfc.si/stores,locator,2026-12-19,斯洛文尼亚官网的 Stores 导航
+SK,Slovakia,https://kfcslovakia.sk/restauracie,locator,2026-12-19,斯洛伐克语餐厅目录
+SN,Senegal,https://www.linkedin.com/company/kfc-senegalsn,brand,2026-12-19,当地品牌企业社交主页，可能要求登录，未核到分店目录，直接访问受限
+SR,Suriname,https://www.kfc.sr/onze-filialen/,locator,2026-12-19,荷兰语分店地址
+SV,El Salvador,https://play.google.com/store/apps/details?id=com.kfcapp.sv,brand,2026-12-19,萨尔瓦多品牌应用产品页，未实测应用
+SX,StMaarten,https://kfc-sxm.com/stores,locator,2026-12-19,荷属区域的门店目录
+SZ,Swaziland,https://alliancefoodskfc.co.sz/store-locator/,locator,2026-12-19,当地运营方 Alliance Foods 门店查询
+TH,Thailand,https://foa.co.th/brand/kfc/pages/branch_en.php,locator,2026-12-19,QSA 运营门店查询，未覆盖其他运营商
+TJ,Tajikistan,https://www.kfc.tj/en/contact-us,locator,2026-12-19,Contact Us 下可按餐厅查看地址
+TN,Tunisia,https://kfc.com.tn/Magasins,locator,2026-12-19,法语门店列表
+TR,Turkey,https://www.kfcturkiye.com/restoranlar,locator,2026-12-19,土耳其餐厅目录，部分网络要求验证
+TT,Trinidad,https://www.kfc.tt/store-selection,locator,2026-12-19,下单选店，需提供位置
+TW,Taiwan,https://www.kfcclub.com.tw/searchShop,locator,2026-12-19,官网页脚「查詢餐廳」入口
+TZ,Tanzania,https://www.kfc.co.tz/en/store-locator,locator,2026-12-19,英文门店及地址
+UA,Ukraine,https://order.kfc.ua/kfcukraine/store-locator,locator,2026-12-19,当地门店定位，部分门店可能停业
+UG,Uganda,https://kfc.ug/,brand,2026-12-19,当地品牌首页
+US,United States,https://locations.kfc.com/,locator,2026-12-19,州和城市分层目录
+UY,Uruguay,https://www.kfc.com.uy/store-locations,locator,2026-12-19,门店查询页，依赖脚本
+UZ,Uzbekistan,https://order.kfc.com.uz/kfcuzbekistan/store-locator,locator,2026-12-19,乌兹别克语门店查询
+VC,StVincent,https://kfcsvg.com/,locator,2026-12-19,首页列门店及营业时间
+VE,Venezuela,https://www.kfc.com.ve/,brand,2026-12-19,区域品牌站所列委内瑞拉网址，部分网络拒绝访问
+VI,USVI,,unverified,2026-12-19,未找到能核实归属且可复查的公开品牌入口
+VN,Vietnam,https://kfcvietnam.com.vn/store-selection,locator,2026-12-19,选择自提或配送地点后查找
+XK,Kosovo,https://delivery.kfckosova.com/,brand,2026-12-19,当地品牌配送页
+ZA,South Africa,https://order.kfc.co.za/,brand,2026-12-19,品牌点餐入口，部分网络拒绝访问
+ZM,Zambia,https://www.cbh.africa/zimbabwe/,brand,2026-12-19,营运商 Country Bird 同页介绍赞比亚和津巴布韦，本机连接未完成
+ZW,Zimbabwe,https://www.kfc.co.zw/en/store-locator,locator,2026-12-19,英文门店及地址

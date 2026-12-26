@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://www.mcdonalds.com.cn/page/giftcard-available-stores/",
+    "page_date": "2022-09-30",
+    "rows": 4736,
+    "distinct_names": 4733,
+    "distinct_addresses": 4736,
+    "table_sha256": "b8b4b48d1e78c82d7232382fe90d38cc908f8d293c996f76e63d35de5f5e5baa"
+  },
+  {
+    "url": "https://www.mcdonalds.com.cn/news/20261008-McCrispy/",
+    "page_date": "2026-10-08",
+    "rows": 16,
+    "distinct_names": 16,
+    "distinct_addresses": 16,
+    "table_sha256": "6c62a56036d918548b41fe8db74cc6df0cc0f92839787ec7ceeb532002a26edb",
+    "distinct_cities": 12
+  }
+]

@@ -1,0 +1,879 @@
+{
+  "stores_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+  "extra_sha256": "91b1a1245405a81eaf94474e79b16b07291bed1870ea3d882b83e18d008aa3d9",
+  "extra": [
+    {
+      "brand": "mcd",
+      "lat": "57.6907200",
+      "lon": "-2.0326890",
+      "country": "GB",
+      "city": "Fraserburgh",
+      "address": "Watermill RD",
+      "name": "McDonald's",
+      "source": "fsq",
+      "source_id": "5f33404ab7a7675fb434872f",
+      "basis": "FSA 1843627",
+      "evidence": "同址品牌目录与卫生登记，取 Foursquare 商铺坐标",
+      "url": "https://www.mcdonalds.com/gb/en-gb/location/8261585.html",
+      "id": "add-739dca9ee8177"
+    },
+    {
+      "brand": "mcd",
+      "lat": "34.705032",
+      "lon": "135.512697",
+      "country": "JP",
+      "city": "大阪市北区",
+      "address": "錦町3-6",
+      "name": "マクドナルド · 天満駅前店",
+      "url": "https://map.mcdonalds.co.jp/map/27852",
+      "source": "mlit",
+      "source_id": "27127-錦町-3",
+      "basis": "MLIT · 27852",
+      "evidence": "品牌页面列出新址，坐标为街区代表点，非入口",
+      "id": "add-e07f7189cd38a"
+    },
+    {
+      "brand": "kfc",
+      "lat": "36.13817642326",
+      "lon": "128.420836129137",
+      "name": "KFC 구미옥계",
+      "address": "경상북도 구미시 산호대로29길 20-7",
+      "country": "KR",
+      "city": "구미시",
+      "source": "semas",
+      "source_id": "MA0106202201A0521566",
+      "basis": "SEMAS · 招聘 2026-12",
+      "evidence": "同址门店销售岗，旧 FSQ 分店名吻合",
+      "url": "https://www.albamon.com/jobs/detail/120672555?logpath=7&sc=524",
+      "id": "add-5cb5f1783f584"
+    },
+    {
+      "brand": "kfc",
+      "lat": "37.0075219261526",
+      "lon": "127.270777404694",
+      "name": "KFC 안성중앙로",
+      "address": "경기도 안성시 중앙로 395",
+      "country": "KR",
+      "city": "안성시",
+      "source": "semas",
+      "source_id": "MA0106202201A0521559",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "一楼收银岗，Overture 门牌一致，另店公道招聘不计",
+      "url": "https://www.alba.co.kr/job/Detail?adid=148425295",
+      "id": "add-4e42d69b364c8"
+    },
+    {
+      "brand": "kfc",
+      "lat": "37.858356502468",
+      "lon": "126.785230152823",
+      "name": "KFC 파주문산",
+      "address": "경기도 파주시 문산읍 문향로 71",
+      "country": "KR",
+      "city": "파주시",
+      "source": "semas",
+      "source_id": "MA0106202201A0521723",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "同址门店销售及晚班",
+      "url": "https://www.albamon.com/jobs/detail/120083010?logpath=17&sc=545",
+      "id": "add-e8f8c21f04080"
+    },
+    {
+      "brand": "kfc",
+      "lat": "35.1010471502408",
+      "lon": "128.810925713357",
+      "name": "KFC 진해용원",
+      "address": "경상남도 창원시 진해구 용원서로31번길 20",
+      "country": "KR",
+      "city": "창원시",
+      "source": "semas",
+      "source_id": "MA0106202505A0497760",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "同址一楼门店招工",
+      "url": "https://www.albamon.com/jobs/detail/120343584?logpath=7&sc=524",
+      "id": "add-d96ea3adb553e"
+    },
+    {
+      "brand": "kfc",
+      "lat": "37.3813345871639",
+      "lon": "127.231129024225",
+      "name": "KFC 경기광주태전",
+      "address": "경기도 광주시 태봉로 145-7",
+      "country": "KR",
+      "city": "광주시",
+      "source": "semas",
+      "source_id": "MA0101202411A0108987",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "同址 101–103 号门店销售岗，日期为招聘截止日",
+      "url": "https://www.albamon.com/jobs/detail/120132734?logpath=7&sc=524",
+      "id": "add-f76bcef296e34"
+    },
+    {
+      "brand": "kfc",
+      "lat": "35.2345740113719",
+      "lon": "129.01148613446",
+      "name": "KFC 화명역",
+      "address": "부산광역시 북구 화명대로 32",
+      "country": "KR",
+      "city": "부산광역시",
+      "source": "semas",
+      "source_id": "MA0106202402A0506254",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "同址一楼，明确接待顾客",
+      "url": "https://www.albamon.com/jobs/detail/120083345?logpath=17&sc=545",
+      "id": "add-035ede92e5805"
+    },
+    {
+      "brand": "kfc",
+      "lat": "37.0443621295514",
+      "lon": "127.041906505188",
+      "name": "KFC 평택고덕",
+      "address": "경기도 평택시 고덕국제대로 77",
+      "country": "KR",
+      "city": "평택시",
+      "source": "semas",
+      "source_id": "MA0106202606A0486194",
+      "basis": "SEMAS · 招聘 2026-10",
+      "evidence": "同址门店销售及开闭店班次",
+      "url": "https://www.albamon.com/jobs/detail/119807935",
+      "id": "add-c535b37e9bded"
+    },
+    {
+      "brand": "kfc",
+      "lat": "35.5433928197173",
+      "lon": "129.260281531807",
+      "name": "KFC 울산대",
+      "address": "울산광역시 남구 대학로 96",
+      "country": "KR",
+      "city": "울산광역시",
+      "source": "semas",
+      "source_id": "MA0106202606A0486238",
+      "basis": "SEMAS · 招聘 2026-12",
+      "evidence": "同址一楼门店全职招聘",
+      "url": "https://052.alba.co.kr/job/Detail?adid=148863164&listmenucd=SEASONWINTER",
+      "id": "add-062e393530fe9"
+    },
+    {
+      "brand": "kfc",
+      "lat": "35.200838095636",
+      "lon": "128.812117665693",
+      "name": "KFC 김해장유",
+      "address": "경상남도 김해시 장유로 270",
+      "country": "KR",
+      "city": "김해시",
+      "source": "semas",
+      "source_id": "MA0106202511A0492210",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "同址一楼门店销售岗",
+      "url": "https://www.albamon.com/jobs/detail/120536412?logpath=7&sc=524",
+      "id": "add-9bc82feca4ace"
+    },
+    {
+      "brand": "kfc",
+      "lat": "35.1723413191741",
+      "lon": "129.176561570595",
+      "name": "KFC 부산장산역",
+      "address": "부산광역시 해운대구 세실로 86",
+      "country": "KR",
+      "city": "부산광역시",
+      "source": "semas",
+      "source_id": "MA0106202201A0521644",
+      "basis": "SEMAS · 招聘 2026-11",
+      "evidence": "同址一楼销售岗，Overture 和 FSQ 同门牌只计一家",
+      "url": "https://www.albamon.com/jobs/detail/120167254?logpath=7&sc=524",
+      "id": "add-73e3150feba57"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-25.5695230",
+      "lon": "-54.5582930",
+      "country": "BR",
+      "city": "Foz do Iguaçu",
+      "address": "Shopping Catuaí Palladium",
+      "name": "KFC · Shopping Catuaí Palladium",
+      "source": "fsq",
+      "source_id": "643dc9876c6f710f59379ce5",
+      "url": "https://catuaipalladium.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-c589188b3f1d1"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-20.8663780",
+      "lon": "-49.4144080",
+      "country": "BR",
+      "city": "São José do Rio Preto",
+      "address": "Shopping Iguatemi",
+      "name": "KFC · Shopping Iguatemi",
+      "source": "fsq",
+      "source_id": "6a638d12aa89a52afae86bd4",
+      "url": "https://iguatemi.com.br/saojosedoriopreto/lojas-e-alimentacao/kfc",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-4c420435bb36e"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-16.6295080",
+      "lon": "-49.2789520",
+      "country": "BR",
+      "city": "Goiânia",
+      "address": "Passeio das Águas Shopping",
+      "name": "KFC · Passeio das Águas Shopping",
+      "source": "fsq",
+      "source_id": "6876dd6bad583278d84ed812",
+      "url": "https://passeiodasaguasshopping.com.br/alimentacao/kfc.htm",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-7b2264f255749"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-16.6603000",
+      "lon": "-49.2591680",
+      "country": "BR",
+      "city": "Goiânia",
+      "address": "Araguaia Shopping",
+      "name": "KFC · Araguaia Shopping",
+      "source": "fsq",
+      "source_id": "65b4f16b5297510d31eeb679",
+      "url": "https://www.araguaiashopping.com.br/gastronomia",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-43dc2348ba94a"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-25.0948881",
+      "lon": "-50.1520410",
+      "country": "BR",
+      "city": "Ponta Grossa",
+      "address": "KFC PALLADIUM - R. Ermelino de Leão, 703",
+      "name": "KFC · Shopping Palladium",
+      "source": "overture",
+      "source_id": "42df169b-93f7-41c4-ba46-363e5ca4aba7",
+      "url": "https://palladiumpontagrossa.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-8059e41e4db03"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-29.1768160",
+      "lon": "-51.2203190",
+      "country": "BR",
+      "city": "Caxias do Sul",
+      "address": "Villagio Caxias",
+      "name": "KFC · Villagio Caxias",
+      "source": "fsq",
+      "source_id": "64680cdae9e7466f196af8e1",
+      "url": "https://villagiocaxias.com.br/alimentacao/kfc.htm",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-bfec5375a01e5"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-21.7822860",
+      "lon": "-48.2015900",
+      "country": "BR",
+      "city": "Araraquara",
+      "address": "Shopping Jaraguá Araraquara",
+      "name": "KFC · Shopping Jaraguá Araraquara",
+      "source": "fsq",
+      "source_id": "63b45102667dff5b21e2fc8b",
+      "url": "https://www.shoppingjaragua.com.br/araraquara/alimentacao.php",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-ea3d08e996af1"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-23.6538500",
+      "lon": "-45.4366380",
+      "country": "BR",
+      "city": "Caraguatatuba",
+      "address": "Serramar Parque Shopping",
+      "name": "KFC · Serramar Parque Shopping",
+      "source": "fsq",
+      "source_id": "6704171094c164163ef30fd6",
+      "url": "https://www.serramarshopping.com.br/lojas",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-2969208d563ff"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-23.2636470",
+      "lon": "-47.2799700",
+      "country": "BR",
+      "city": "Itu",
+      "address": "Plaza Shopping Itu",
+      "name": "KFC · Plaza Shopping Itu",
+      "source": "fsq",
+      "source_id": "643424cbd2f21f5a023ba108",
+      "url": "https://plazashoppingitu.com.br/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-61fc22f9f7724"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-23.7156800",
+      "lon": "-46.8498420",
+      "country": "BR",
+      "city": "Itapecerica da Serra",
+      "address": "Av XV de Novembro, 89",
+      "name": "KFC · Itapecerica Shopping",
+      "source": "fsq",
+      "source_id": "673d05e30db55969b9924f47",
+      "url": "https://www.itapecericashopping.com.br/alimentacao/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-4e1796379bd4d"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-3.7753800",
+      "lon": "-38.5615680",
+      "country": "BR",
+      "city": "Fortaleza",
+      "address": "Shopping Parangaba",
+      "name": "KFC · Shopping Parangaba",
+      "source": "fsq",
+      "source_id": "61982d366686bd1f103a467c",
+      "url": "https://shoppingparangaba.com.br/alimentacao/kfc.htm",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-5dd9f28204b87"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-22.8854490",
+      "lon": "-43.4024520",
+      "country": "BR",
+      "city": "Rio de Janeiro",
+      "address": "Parque Shopping Sulacap",
+      "name": "KFC · Parque Shopping Sulacap",
+      "source": "fsq",
+      "source_id": "64c05b55d775f215f6e4c901",
+      "url": "https://parqueshoppingsulacap.com.br/lojas/2104/kfc",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-239264f79bb5f"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-23.5929410",
+      "lon": "-46.8337940",
+      "country": "BR",
+      "city": "Cotia",
+      "address": "Shopping Granja Viana",
+      "name": "KFC · Shopping Granja Viana",
+      "source": "fsq",
+      "source_id": "64246998a9dd9f0a30a10060",
+      "url": "https://www.shoppinggranjavianna.com.br/gastronomia/kfc",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-8cec551b9f7ba"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-8.0382805",
+      "lon": "-34.8716800",
+      "country": "BR",
+      "city": "Recife",
+      "address": "Shopping Tacaruna",
+      "name": "KFC · Shopping Tacaruna",
+      "source": "fsq",
+      "source_id": "67ccdc3eb415316b23bf7ceb",
+      "url": "https://www.shoppingtacaruna.com.br/lojas/kfc",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-1624de977996d"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-15.8343910",
+      "lon": "-47.9551930",
+      "country": "BR",
+      "city": "Brasília",
+      "address": "ParkShopping",
+      "name": "KFC · ParkShopping",
+      "source": "fsq",
+      "source_id": "6a2a08c2b27c1146771d5b00",
+      "url": "https://www.parkshopping.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-0e00ab8ce997f"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-25.4281745",
+      "lon": "-49.2158199",
+      "country": "BR",
+      "city": "Curitiba",
+      "address": "Rua Konrad Adenauer 370",
+      "name": "KFC · Jockey Plaza Shopping Center",
+      "source": "fsq",
+      "source_id": "61a93edc0d026663e4d1e7dc",
+      "url": "https://jockeyplaza.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原门牌 370 吻合，商场列 L2，同场只取一条，原餐厅点在商场内，未核到店门",
+      "id": "add-8c84721322738"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-23.3121360",
+      "lon": "-51.1475260",
+      "country": "BR",
+      "city": "Londrina",
+      "address": "Boulevard Londrina Shopping",
+      "name": "KFC · Boulevard Londrina Shopping",
+      "source": "fsq",
+      "source_id": "69c8453e1ebb7e0e4ffddefa",
+      "url": "https://www.boulevardlondrinashopping.com.br/lojas/KFC",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-e3119a5ad7341"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-25.4345680",
+      "lon": "-49.3165720",
+      "country": "BR",
+      "city": "Curitiba",
+      "address": "Park Shopping Barigüi",
+      "name": "KFC · Park Shopping Barigüi",
+      "source": "fsq",
+      "source_id": "658f38dea4c6d74ced54f3c9",
+      "url": "https://www.parkshoppingbarigui.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-9d0a5e8f1c009"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-23.0038380",
+      "lon": "-43.3176710",
+      "country": "BR",
+      "city": "Rio de Janeiro",
+      "address": "Downtown",
+      "name": "KFC · Downtown",
+      "source": "fsq",
+      "source_id": "66a2c2c229a5137b24a69e6a",
+      "url": "https://downtown.com.br/alimentacao",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-2d394376c6685"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-22.9564050",
+      "lon": "-43.3393390",
+      "country": "BR",
+      "city": "Rio de Janeiro",
+      "address": "ParkJacarepaguá",
+      "name": "KFC · ParkJacarepaguá",
+      "source": "fsq",
+      "source_id": "65077f27c3c1a83668ec7e54",
+      "url": "https://www.parkjacarepagua.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-effa037db9f08"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-20.3413000",
+      "lon": "-40.2891160",
+      "country": "BR",
+      "city": "Vila Velha",
+      "address": "Shopping Praia da Costa",
+      "name": "KFC · Shopping Praia da Costa",
+      "source": "fsq",
+      "source_id": "69bc86fe8ad3b50603c01f02",
+      "url": "https://shoppingpraiadacosta.com.br/loja/?loja=kfc",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-77cbe09583045"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-27.5897680",
+      "lon": "-48.5153770",
+      "country": "BR",
+      "city": "Florianópolis",
+      "address": "Villa Romana Shopping",
+      "name": "KFC · Villa Romana Shopping",
+      "source": "fsq",
+      "source_id": "68e99527dc841935e18f413c",
+      "url": "https://villaromanashopping.com.br/gastronomia/kfc/",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-371f7af833057"
+    },
+    {
+      "brand": "kfc",
+      "lat": "-22.8205300",
+      "lon": "-43.0466420",
+      "country": "BR",
+      "city": "São Gonçalo",
+      "address": "Partage Shopping São Gonçalo",
+      "name": "KFC · Partage Shopping São Gonçalo",
+      "source": "fsq",
+      "source_id": "67ed907d6a938c0f8d0e810a",
+      "url": "https://www.partagesaogoncalo.com.br/alimentacao",
+      "basis": "巴西商场目录",
+      "evidence": "肯德基活动名单与商场目录相符，原餐厅点在商场内，未核到店门",
+      "id": "add-cfafb8ac86939"
+    }
+  ],
+  "routes": {
+    "kfc": {
+      "base_sha256": "e56ecba9c95bda08cb4e3b441d73b0ba13b31416455ea336690f7f2286951618",
+      "sha256": "5791a909f901ebe7f620950960c600fc0b215e38dcdc465df461b1315fbc1020",
+      "count": 24159,
+      "distance_km": 486775.227529,
+      "insertions": [
+        {
+          "seq": 3731,
+          "id": "add-bfec5375a01e5"
+        },
+        {
+          "seq": 3734,
+          "id": "add-371f7af833057"
+        },
+        {
+          "seq": 3740,
+          "id": "add-8c84721322738"
+        },
+        {
+          "seq": 3742,
+          "id": "add-9d0a5e8f1c009"
+        },
+        {
+          "seq": 3743,
+          "id": "add-8059e41e4db03"
+        },
+        {
+          "seq": 3745,
+          "id": "add-e3119a5ad7341"
+        },
+        {
+          "seq": 3751,
+          "id": "add-c589188b3f1d1"
+        },
+        {
+          "seq": 3760,
+          "id": "add-7b2264f255749"
+        },
+        {
+          "seq": 3761,
+          "id": "add-43dc2348ba94a"
+        },
+        {
+          "seq": 3762,
+          "id": "add-0e00ab8ce997f"
+        },
+        {
+          "seq": 3767,
+          "id": "add-4c420435bb36e"
+        },
+        {
+          "seq": 3771,
+          "id": "add-ea3d08e996af1"
+        },
+        {
+          "seq": 3787,
+          "id": "add-61fc22f9f7724"
+        },
+        {
+          "seq": 3792,
+          "id": "add-4e1796379bd4d"
+        },
+        {
+          "seq": 3793,
+          "id": "add-8cec551b9f7ba"
+        },
+        {
+          "seq": 3863,
+          "id": "add-2969208d563ff"
+        },
+        {
+          "seq": 3867,
+          "id": "add-2d394376c6685"
+        },
+        {
+          "seq": 3870,
+          "id": "add-effa037db9f08"
+        },
+        {
+          "seq": 3871,
+          "id": "add-239264f79bb5f"
+        },
+        {
+          "seq": 3892,
+          "id": "add-cfafb8ac86939"
+        },
+        {
+          "seq": 3904,
+          "id": "add-77cbe09583045"
+        },
+        {
+          "seq": 3919,
+          "id": "add-1624de977996d"
+        },
+        {
+          "seq": 3923,
+          "id": "add-5dd9f28204b87"
+        },
+        {
+          "seq": 21069,
+          "id": "add-062e393530fe9"
+        },
+        {
+          "seq": 21072,
+          "id": "add-035ede92e5805"
+        },
+        {
+          "seq": 21076,
+          "id": "add-73e3150feba57"
+        },
+        {
+          "seq": 21085,
+          "id": "add-9bc82feca4ace"
+        },
+        {
+          "seq": 21086,
+          "id": "add-d96ea3adb553e"
+        },
+        {
+          "seq": 21092,
+          "id": "add-5cb5f1783f584"
+        },
+        {
+          "seq": 21107,
+          "id": "add-f76bcef296e34"
+        },
+        {
+          "seq": 21193,
+          "id": "add-e8f8c21f04080"
+        },
+        {
+          "seq": 21274,
+          "id": "add-4e42d69b364c8"
+        },
+        {
+          "seq": 21276,
+          "id": "add-c535b37e9bded"
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 24158,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10
+      },
+      "lower_added_km": "569.95322375858898",
+      "upper_added_km": "569.95322375860074",
+      "second_lower_added_km": "570.30297011546086",
+      "unique_optimum_certified": true,
+      "retained_gaps": 75,
+      "used_gaps": 27
+    },
+    "mcd": {
+      "base_sha256": "51bbe2c99e7c7ce2a57ea6f0989b6ab3128025ebe3fd76f6ecd87855506735d5",
+      "sha256": "a1a8b3c83a046c1f300451e594de8e021091b316dcffe2e6f87b758361894858",
+      "count": 41719,
+      "distance_km": 547125.263061,
+      "insertions": [
+        {
+          "seq": 6449,
+          "id": "add-e07f7189cd38a"
+        },
+        {
+          "seq": 20477,
+          "id": "add-739dca9ee8177"
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 41718,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10
+      },
+      "lower_added_km": "11.56719592503391",
+      "upper_added_km": "11.56719592503468",
+      "second_lower_added_km": "11.96758406280863",
+      "unique_optimum_certified": true,
+      "retained_gaps": 12,
+      "used_gaps": 2
+    },
+    "both": {
+      "base_sha256": "35f4e3a31f15ad848057e403cdfa63fc476a7102cc2a841cd8510e54a5b1480b",
+      "sha256": "37ded3e4372903f501cb586a59b396bbea3fe91a08f4b47f738582e7dd77cdea",
+      "count": 65878,
+      "distance_km": 665857.845544,
+      "insertions": [
+        {
+          "seq": 11378,
+          "id": "add-f76bcef296e34"
+        },
+        {
+          "seq": 11423,
+          "id": "add-c535b37e9bded"
+        },
+        {
+          "seq": 11429,
+          "id": "add-4e42d69b364c8"
+        },
+        {
+          "seq": 11550,
+          "id": "add-e8f8c21f04080"
+        },
+        {
+          "seq": 11792,
+          "id": "add-5cb5f1783f584"
+        },
+        {
+          "seq": 11850,
+          "id": "add-062e393530fe9"
+        },
+        {
+          "seq": 11859,
+          "id": "add-73e3150feba57"
+        },
+        {
+          "seq": 11900,
+          "id": "add-035ede92e5805"
+        },
+        {
+          "seq": 11916,
+          "id": "add-9bc82feca4ace"
+        },
+        {
+          "seq": 11918,
+          "id": "add-d96ea3adb553e"
+        },
+        {
+          "seq": 12979,
+          "id": "add-e07f7189cd38a"
+        },
+        {
+          "seq": 39252,
+          "id": "add-739dca9ee8177"
+        },
+        {
+          "seq": 62410,
+          "id": "add-bfec5375a01e5"
+        },
+        {
+          "seq": 62433,
+          "id": "add-371f7af833057"
+        },
+        {
+          "seq": 62474,
+          "id": "add-8c84721322738"
+        },
+        {
+          "seq": 62504,
+          "id": "add-9d0a5e8f1c009"
+        },
+        {
+          "seq": 62509,
+          "id": "add-8059e41e4db03"
+        },
+        {
+          "seq": 62520,
+          "id": "add-e3119a5ad7341"
+        },
+        {
+          "seq": 62545,
+          "id": "add-c589188b3f1d1"
+        },
+        {
+          "seq": 62635,
+          "id": "add-4c420435bb36e"
+        },
+        {
+          "seq": 62662,
+          "id": "add-ea3d08e996af1"
+        },
+        {
+          "seq": 62762,
+          "id": "add-61fc22f9f7724"
+        },
+        {
+          "seq": 62829,
+          "id": "add-2969208d563ff"
+        },
+        {
+          "seq": 62883,
+          "id": "add-239264f79bb5f"
+        },
+        {
+          "seq": 62890,
+          "id": "add-effa037db9f08"
+        },
+        {
+          "seq": 62916,
+          "id": "add-2d394376c6685"
+        },
+        {
+          "seq": 62948,
+          "id": "add-cfafb8ac86939"
+        },
+        {
+          "seq": 63049,
+          "id": "add-77cbe09583045"
+        },
+        {
+          "seq": 63436,
+          "id": "add-4e1796379bd4d"
+        },
+        {
+          "seq": 63498,
+          "id": "add-8cec551b9f7ba"
+        },
+        {
+          "seq": 63622,
+          "id": "add-7b2264f255749"
+        },
+        {
+          "seq": 63625,
+          "id": "add-43dc2348ba94a"
+        },
+        {
+          "seq": 63649,
+          "id": "add-0e00ab8ce997f"
+        },
+        {
+          "seq": 63747,
+          "id": "add-5dd9f28204b87"
+        },
+        {
+          "seq": 63853,
+          "id": "add-1624de977996d"
+        }
+      ],
+      "geometry": {
+        "nonzero_legs": 65876,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10
+      },
+      "lower_added_km": "50.60510876944945",
+      "upper_added_km": "50.60510876946240",
+      "second_lower_added_km": "50.61212507695313",
+      "unique_optimum_certified": true,
+      "retained_gaps": 52,
+      "used_gaps": 35
+    }
+  }
+}

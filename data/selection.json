@@ -1,0 +1,69 @@
+{
+  "areas": 164,
+  "combinations": {
+    "atp": 946,
+    "atp|fsq": 374,
+    "atp|osm": 232,
+    "atp|osm|fsq": 522,
+    "atp|osm|overture": 2211,
+    "atp|osm|overture|fsq": 35448,
+    "atp|overture": 3274,
+    "atp|overture|fsq": 5774,
+    "fsq": 439,
+    "osm": 4805,
+    "osm|fsq": 1568,
+    "osm|overture": 783,
+    "osm|overture|fsq": 5537,
+    "overture": 1276,
+    "overture|fsq": 2654
+  },
+  "corrected": 16,
+  "decisions": {
+    "anchor": 65843,
+    "closure_nearby": 10,
+    "country_conflict": 200,
+    "exited": 1842,
+    "linked": 153133,
+    "low_confidence": 1441,
+    "market_restructuring": 586,
+    "misplaced_copy": 4,
+    "not_restaurant": 12,
+    "off_land": 84,
+    "outside_locator": 26769,
+    "possible_duplicate": 703,
+    "stale_or_undated": 10840,
+    "uncertain_brand": 15,
+    "uncertain_format": 1,
+    "unconfirmed": 807,
+    "unconfirmed_location": 3,
+    "unconfirmed_locator": 154,
+    "unconfirmed_operation": 18,
+    "unlicensed_rebrand": 1,
+    "unmatched_market": 119,
+    "upstream_excluded": 1406,
+    "weak_address": 1255
+  },
+  "dense_markets": 77,
+  "flags": {
+    "check": 4369,
+    "coast": 930,
+    "corrected": 16,
+    "displaced": 599,
+    "inferred": 12168,
+    "near": 2936,
+    "restricted": 1,
+    "single": 7466
+  },
+  "geocoded": {
+    "kfc": 24126,
+    "mcd": 41717
+  },
+  "input": {
+    "atp": 48942,
+    "fsq": 79863,
+    "osm": 54573,
+    "overture": 81868
+  },
+  "radius_scale": 1.0,
+  "review_clusters": 32904
+}

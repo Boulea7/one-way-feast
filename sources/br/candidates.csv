@@ -1,0 +1,95 @@
+state,city,mall,floor_or_unit,evidence,mall_url,brand_list,item,osm_url,mall_lat,mall_lon,nearest_br_kfc_km
+PI,Teresina,Shopping Rio Poty,L4,directory,https://shoppingriopoty.com.br/lojas/kfc,digital2,135,https://www.openstreetmap.org/way/767382893,-5.077294,-42.801976,329.32
+PR,Foz do Iguaçu,Shopping Catuaí Palladium,L2 2019/20,directory,https://catuaipalladium.com.br/gastronomia/kfc/,tuesday29,11,https://www.openstreetmap.org/way/485971273,-25.568897,-54.558412,280.07
+PR,Foz do Iguaçu,Cataratas JL Shopping,L3 L307/L308,directory,https://www.cataratasjlshopping.com.br/lojas/filter?pagina=5,tuesday29,8,https://www.openstreetmap.org/way/362429835,-25.533054,-54.575185,279.02
+RJ,Campos dos Goytacazes,Partage Shopping Campos,,directory,https://www.partagecampos.com.br/alimentacao,tuesday19,207,https://www.openstreetmap.org/way/424629429,-21.754502,-41.348718,194.47
+SP,São José do Rio Preto,Shopping Iguatemi,,directory,https://iguatemi.com.br/saojosedoriopreto/lojas-e-alimentacao/kfc,coupons,40,https://www.openstreetmap.org/way/529263041,-20.866607,-49.414732,170.34
+GO,Goiânia,Flamboyant Shopping Center,,directory,https://flamboyant.com.br/gastronomia/,tuesday19,53,https://www.openstreetmap.org/way/231387132,-16.710569,-49.236753,168.71
+GO,Goiânia,Passeio das Águas Shopping,Piso 1,directory,https://passeiodasaguasshopping.com.br/alimentacao/kfc.htm,tuesday19,72,https://www.openstreetmap.org/way/301935532,-16.630051,-49.278443,167.76
+GO,Goiânia,Araguaia Shopping,,directory,https://www.araguaiashopping.com.br/gastronomia,tuesday19,62,https://www.openstreetmap.org/way/47615582,-16.659454,-49.259671,167.72
+PR,Cascavel,Catuaí Shopping Cascavel,Piso Brasil,directory,https://www.catuaishoppingcascavel.com.br/gastronomia/kfc,tuesday29,10,https://www.openstreetmap.org/way/1346996342,-24.947953,-53.434866,149.06
+SC,Criciúma,Nações Shopping,,directory,https://www.nacoesshopping.com.br/detalhes-loja/kfc/,tuesday19,192,https://www.openstreetmap.org/way/438472908,-28.685329,-49.333592,144.69
+PB,Campina Grande,Partage Shopping Campina Grande,,directory,https://www.partagecampinagrande.com.br/alimentacao,digital1,51,https://www.openstreetmap.org/way/194872983,-7.235202,-35.870037,130.38
+PB,João Pessoa,Manaira Shopping,,directory,https://manairashopping.com/restaurante/kfc/,tuesday19,60,https://www.openstreetmap.org/way/354208618,-7.098900,-34.844939,109.82
+PB,João Pessoa,Mangabeira Shopping,,directory,https://mangabeirashopping.com.br/restaurante/kfc/,tuesday19,215,https://www.openstreetmap.org/way/311141392,-7.162027,-34.830529,102.90
+MG,Uberaba,Shopping Uberaba,Piso Térreo,directory,https://www.shoppinguberaba.com.br/lojas/kfc,tuesday19,187,https://www.openstreetmap.org/way/225694094,-19.766313,-47.950817,100.71
+PE,Caruaru,Caruaru Shopping,,directory,https://www.caruarushopping.com/kfc/,tuesday19,205,https://www.openstreetmap.org/way/1004187081,-8.295289,-35.951910,99.83
+PR,Ponta Grossa,Shopping Palladium,,directory,https://palladiumpontagrossa.com.br/gastronomia/kfc/,tuesday19,69,https://www.openstreetmap.org/way/70948764,-25.094754,-50.152249,95.85
+MG,Pouso Alegre,Serra Sul Shopping,,directory,https://www.serrasulshopping.com.br/alimentacao,tuesday19,190,https://www.openstreetmap.org/way/437878147,-22.236944,-45.885937,92.78
+SP,Franca,Franca Shopping,,directory,https://francashopping.com.br/alimentacao/kfc.htm,coupons,208,https://www.openstreetmap.org/relation/2143346,-20.547823,-47.416750,81.75
+RS,Caxias do Sul,Villagio Caxias,,directory,https://villagiocaxias.com.br/alimentacao/kfc.htm,tuesday19,156,https://www.openstreetmap.org/way/184289906,-29.176921,-51.219601,81.61
+SP,Araraquara,Shopping Jaraguá Araraquara,,directory,https://www.shoppingjaragua.com.br/araraquara/alimentacao.php,tuesday19,153,https://www.openstreetmap.org/way/225449250,-21.782603,-48.201613,75.06
+SC,Joinville,Garten Shopping,,directory,https://www.gartenshopping.com.br/detalhes-loja/kfc/,tuesday19,59,https://www.openstreetmap.org/way/263566533,-26.253921,-48.853232,71.86
+SP,Caraguatatuba,Serramar Parque Shopping,,directory,https://www.serramarshopping.com.br/lojas,coupons,99,https://www.openstreetmap.org/relation/7699659,-23.654115,-45.436826,67.33
+SP,Itu,Plaza Shopping Itu,,directory,https://plazashoppingitu.com.br/,tuesday19,147,https://www.openstreetmap.org/relation/2424015,-23.264217,-47.280305,17.58
+SP,Hortolândia,Shopping Hortolândia,,directory,https://shoppinghortolandia.com.br/alimentacao.asp,tuesday19,164,https://www.openstreetmap.org/way/239537128,-22.863238,-47.213479,15.41
+MG,Betim,Partage Shopping Betim,,directory,https://www.partagebetim.com.br/alimentacao,tuesday19,124,https://www.openstreetmap.org/way/682953665,-19.962487,-44.160082,14.65
+ES,Cariacica,Shopping Moxuara,,directory,https://www.shoppingmoxuara.com.br/lojas,tuesday19,168,https://www.openstreetmap.org/way/1444737051,-20.343713,-40.400352,12.20
+SP,Itapecerica da Serra,Itapecerica Shopping,,directory,https://www.itapecericashopping.com.br/alimentacao/,tuesday19,178,https://www.openstreetmap.org/way/1251702134,-23.715449,-46.850336,11.97
+SC,São José,Continente Shopping,,directory,https://www.continenteshopping.com.br/detalhes-loja/kfc/,tuesday19,170,https://www.openstreetmap.org/way/230696281,-27.614421,-48.646267,10.47
+ES,Vila Velha,Boulevard Shopping Vila Velha,,directory,https://www.boulevardvilavelha.com.br/lojas/KFC,tuesday19,191,https://www.openstreetmap.org/way/88315447,-20.392120,-40.318206,9.38
+CE,Fortaleza,Shopping Parangaba,,directory,https://shoppingparangaba.com.br/alimentacao/kfc.htm,tuesday19,131,https://www.openstreetmap.org/relation/8840250,-3.775583,-38.561841,8.40
+SP,Guarulhos,Shopping Bonsucesso,,directory,https://shoppingbonsucesso.com.br/lojas/2083/kfc,tuesday19,142,https://www.openstreetmap.org/way/193111452,-23.434203,-46.403676,7.76
+RJ,Rio de Janeiro,Parque Shopping Sulacap,,directory,https://parqueshoppingsulacap.com.br/lojas/2104/kfc,tuesday19,159,https://www.openstreetmap.org/way/300804903,-22.886249,-43.402635,6.58
+SP,Cotia,Shopping Granja Viana,,directory,https://www.shoppinggranjavianna.com.br/gastronomia/kfc,tuesday19,152,https://www.openstreetmap.org/way/199417313,-23.592358,-46.833252,6.37
+MG,Uberlândia,Uberlândia Shopping,,directory,https://www.uberlandiashopping.com.br/gastronomia/k-f-c,tuesday19,176,https://www.openstreetmap.org/way/329583526,-18.957419,-48.277868,5.70
+PE,Recife,Shopping Tacaruna,2º piso,directory,https://www.shoppingtacaruna.com.br/lojas/kfc,tuesday19,181,https://www.openstreetmap.org/way/54181593,-8.038043,-34.871758,5.64
+BA,Salvador,Shopping Paralela,,directory,https://www.shoppingparalela.com.br/gastronomia/kfc,tuesday19,194,https://www.openstreetmap.org/way/405348109,-12.936846,-38.394936,5.64
+DF,Brasília,ParkShopping,,directory,https://www.parkshopping.com.br/gastronomia/kfc/,tuesday19,218,https://www.openstreetmap.org/way/216491572,-15.833472,-47.955387,5.39
+PR,Curitiba,Jockey Plaza Shopping Center,L2 2072/2073,directory,https://jockeyplaza.com.br/gastronomia/kfc/,tuesday19,45,https://www.openstreetmap.org/way/556726963,-25.427811,-49.215379,5.27
+PR,Londrina,Boulevard Londrina Shopping,Piso 2,directory,https://www.boulevardlondrinashopping.com.br/lojas/KFC,tuesday19,73,https://www.openstreetmap.org/way/159410224,-23.312364,-51.146917,5.18
+PR,Curitiba,Park Shopping Barigüi,,directory,https://www.parkshoppingbarigui.com.br/gastronomia/kfc/,tuesday19,58,https://www.openstreetmap.org/way/31215987,-25.434906,-49.316576,4.80
+RJ,Rio de Janeiro,Ilha Plaza Shopping,L2,directory,https://ilhaplaza.com.br/loja/?loja=kfc,digital2,29,https://www.openstreetmap.org/way/38508368,-22.801897,-43.201752,4.80
+ES,Vila Velha,Shopping Vila Velha,,directory,https://shoppingvilavelha.com.br/alimentacao/kfc.htm,tuesday19,94,https://www.openstreetmap.org/way/336103638,-20.352061,-40.297844,4.50
+RJ,Rio de Janeiro,Downtown,,directory,https://downtown.com.br/alimentacao,tuesday19,165,https://www.openstreetmap.org/way/33193708,-23.003687,-43.317358,4.16
+RJ,Rio de Janeiro,ParkJacarepaguá,,directory,https://www.parkjacarepagua.com.br/gastronomia/kfc/,tuesday19,157,https://www.openstreetmap.org/way/939971312,-22.957087,-43.339546,3.78
+MA,São Luís,Shopping da Ilha,,directory,https://www.shoppingdailha.com.br/lojas/kfc,tuesday19,200,https://www.openstreetmap.org/way/302413649,-2.527540,-44.255040,3.76
+ES,Vila Velha,Shopping Praia da Costa,,directory,https://shoppingpraiadacosta.com.br/loja/?loja=kfc,tuesday19,162,https://www.openstreetmap.org/way/88315403,-20.341974,-40.288835,3.26
+SC,Florianópolis,Villa Romana Shopping,,directory,https://villaromanashopping.com.br/gastronomia/kfc/,tuesday19,198,https://www.openstreetmap.org/way/72944851,-27.590087,-48.514947,3.03
+RJ,São Gonçalo,Partage Shopping São Gonçalo,,directory,https://www.partagesaogoncalo.com.br/alimentacao,tuesday19,49,https://www.openstreetmap.org/way/158978469,-22.820474,-43.046533,2.61
+SP,São Paulo,Shopping Plaza Sul,,directory,https://plazasulshopping.com.br/lojas/kfc.htm,tuesday19,61,https://www.openstreetmap.org/way/531314140,-23.619858,-46.626862,2.51
+PA,Belém,Shopping Pátio Belém,,event,https://promocao.patiobelem.com.br/promotion/desktop/zsqolha8/participating-stores,tuesday29,1,https://www.openstreetmap.org/way/331449259,-1.458073,-48.495037,482.30
+SP,São José do Rio Preto,Plaza Avenida Shopping,,event,https://promocao.plazaavenida.com.br/promotion/desktop/k4xpa00k/participating-stores,tuesday19,57,https://www.openstreetmap.org/way/227729498,-20.827625,-49.386298,168.53
+SP,Bauru,Bauru Shopping,,event,https://promocao.baurushopping.com.br/promotion/desktop/1f6zdfke/participating-stores,tuesday19,44,https://www.openstreetmap.org/way/251920824,-22.342383,-49.049444,149.20
+SP,Marília,Marília Shopping,,event,https://promocao.mariliashopping.com.br/promotion/desktop/c74dyyou/participating-stores,tuesday19,56,https://www.openstreetmap.org/way/130405828,-22.186286,-49.967075,146.63
+RJ,Volta Redonda,Sider Shopping,,event,https://promocao.sidershopping.com.br/promotion/desktop/pu3gbtii/participating-stores,tuesday19,208,https://www.openstreetmap.org/way/841073336,-22.517402,-44.107203,71.14
+RJ,Volta Redonda,Shopping Park Sul,,description,https://shoppingparksul.com.br/shopping.php,tuesday19,183,https://www.openstreetmap.org/way/687992924,-22.522433,-44.078399,68.23
+SP,Santa Bárbara d'Oeste,Tivoli Shopping,,event,https://promocao.tivolishopping.com.br/promotion/desktop/rl7tk6wc/participating-stores,tuesday19,151,https://www.openstreetmap.org/way/422085714,-22.748958,-47.367877,20.22
+CE,Fortaleza,RioMar Kennedy,L3,opening,https://www.riomarkennedy.com.br/novidades/3-novas-lojas-abriram-no-kennedy-clique-e-confira,digital1,63,https://www.openstreetmap.org/relation/15771487,-3.726429,-38.567103,9.30
+SC,Florianópolis,Floripa Shopping,,event,https://promocao.floripashopping.com.br/promotion/desktop/f36a9ruk/participating-stores,tuesday19,172,https://www.openstreetmap.org/way/78063512,-27.554141,-48.498383,5.77
+RJ,Rio de Janeiro,West Shopping,,description,https://www.westshopping.com.br/shopping.php,tuesday19,135,https://www.openstreetmap.org/way/47952470,-22.884453,-43.557663,5.07
+PI,Teresina,Teresina Shopping,,brand_only,,digital2,136,https://www.openstreetmap.org/way/328912505,-5.084777,-42.789735,330.72
+MG,Ipatinga,Shopping do Vale do Aço,,brand_only,,tuesday19,213,https://www.openstreetmap.org/way/544847069,-19.496747,-42.566217,148.48
+SP,Catanduva,Garden Shopping Catanduva,,brand_only,,coupons,220,https://www.openstreetmap.org/way/428056900,-21.136131,-48.968981,119.89
+RJ,Cabo Frio,Shopping Park Lagos,,brand_only,,tuesday19,195,https://www.openstreetmap.org/relation/5584049,-22.873123,-42.035825,106.25
+MS,Dourados,Shopping Avenida Center,,brand_only,,tuesday19,63,https://www.openstreetmap.org/way/186374881,-22.226493,-54.793458,101.29
+MG,Juiz de Fora,Shopping Jardim Norte,,brand_only,,tuesday19,199,https://www.openstreetmap.org/way/309263001,-21.740436,-43.370941,88.15
+SP,Botucatu,Shopping Botucatu,,brand_only,,tuesday19,139,https://www.openstreetmap.org/way/547052667,-22.914668,-48.464054,86.57
+SP,Mogi Guaçu,Shopping Buriti Mogi Guaçu,,brand_only,,tuesday19,175,https://www.openstreetmap.org/way/342859563,-22.368696,-46.953019,51.92
+SP,Guaratinguetá,Buriti Shopping Guará,,brand_only,,digital2,100,https://www.openstreetmap.org/way/277129320,-22.812051,-45.197789,45.79
+SP,São Roque,Catarina Fashion Outlet,,brand_only,,tuesday19,216,https://www.openstreetmap.org/way/366861281,-23.420119,-47.163905,31.33
+RS,Novo Hamburgo,Bourbon Shopping Novo Hamburgo,,brand_only,,tuesday19,154,https://www.openstreetmap.org/way/39027467,-29.685943,-51.133945,25.35
+DF,Brasília,JK Shopping,,brand_only,,digital2,141,https://www.openstreetmap.org/way/652134551,-15.809600,-48.093908,19.61
+RJ,Itaboraí,Itaboraí Plaza Shooping,,brand_only,,digital2,73,https://www.openstreetmap.org/way/330206728,-22.768191,-42.905644,17.62
+RS,Gravataí,Shopping Gravataí,,brand_only,,tuesday19,196,https://www.openstreetmap.org/way/503057050,-29.950933,-50.995941,16.70
+PE,Paulista,Paulista North Way Shopping,,brand_only,,tuesday19,210,https://www.openstreetmap.org/way/591658477,-7.938418,-34.877411,16.42
+RS,São Leopoldo,Bourbon Shopping São Leopoldo,,brand_only,,tuesday19,163,https://www.openstreetmap.org/way/82002872,-29.769357,-51.146445,16.02
+DF,Brasília,Taguatinga Shopping,,brand_only,,tuesday19,138,https://www.openstreetmap.org/way/221919892,-15.841382,-48.044039,13.48
+PE,Olinda,Patteo Olinda Shopping,,brand_only,,tuesday19,180,https://www.openstreetmap.org/way/672360209,-7.993829,-34.840728,11.54
+AL,Maceió,Shopping Pátio Maceió,,brand_only,,tuesday19,209,https://www.openstreetmap.org/way/834704074,-9.558747,-35.745969,10.53
+CE,Fortaleza,North Shopping Jóquei,,brand_only,,digital2,83,https://www.openstreetmap.org/way/289964398,-3.764640,-38.574751,9.60
+CE,Fortaleza,North Shopping Fortaleza,,brand_only,,tuesday19,177,https://www.openstreetmap.org/relation/8887597,-3.734898,-38.566280,8.92
+PR,Londrina,Londrina Norte Shopping,,brand_only,,tuesday19,77,https://www.openstreetmap.org/way/314861509,-23.285966,-51.152139,7.18
+MA,São Luís,Rio Anil Shopping,,brand_only,,tuesday19,212,https://www.openstreetmap.org/way/606844291,-2.533723,-44.224734,7.13
+RJ,São Gonçalo,Shopping Pátio Alcântara,,brand_only,,tuesday29,13,https://www.openstreetmap.org/way/189155268,-22.820142,-43.003377,6.94
+SP,São Paulo,Cantareira Norte Shopping,,brand_only,,tuesday19,141,https://www.openstreetmap.org/way/682189857,-23.444734,-46.722985,6.88
+SP,Campinas,Parque das Bandeiras Shopping,,brand_only,,tuesday19,146,https://www.openstreetmap.org/way/317805743,-22.925161,-47.127108,5.16
+SP,Sorocaba,Shopping Cidade Sorocaba,,brand_only,,tuesday19,214,https://www.openstreetmap.org/way/714620678,-23.456648,-47.483289,4.75
+SP,Carapicuíba,Plaza Shopping Carapicuíba,,brand_only,,tuesday19,143,https://www.openstreetmap.org/way/520704758,-23.553060,-46.837702,4.50
+SP,São Paulo,Shopping Metrô Itaquera,,brand_only,,tuesday19,15,https://www.openstreetmap.org/way/155185740,-23.540630,-46.470516,4.33
+BA,Lauro de Freitas,Parque Shopping Bahia,,brand_only,,digital2,123,https://www.openstreetmap.org/way/49905370,-12.888377,-38.317849,4.30
+RJ,Rio de Janeiro,Madureira Shopping,,brand_only,,tuesday19,6,https://www.openstreetmap.org/way/248377472,-22.870473,-43.341104,3.79
+MG,Belo Horizonte,ViaShopping Barreiro,,brand_only,,tuesday19,144,https://www.openstreetmap.org/relation/5706955,-19.973828,-44.020003,3.01
+PE,Recife,Shopping Boa Vista,,brand_only,,tuesday19,174,https://www.openstreetmap.org/way/380652439,-8.059153,-34.886527,2.96
+BA,Salvador,Shopping Center Lapa,,brand_only,,tuesday19,193,https://www.openstreetmap.org/way/257113955,-12.983051,-38.513709,2.94
+SP,Presidente Prudente,Prudenshopping,,brand_only,,coupons,90,https://www.openstreetmap.org/relation/4441205,-22.116229,-51.407336,2.49

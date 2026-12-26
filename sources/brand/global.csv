@@ -1,0 +1,5 @@
+country,market,brand,stores,as_of,source
+,Global,kfc,33897,2025-12-31,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000084/yum-20251231.htm
+,Global,mcd,45356,2025-12-31,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+,Global,kfc,35421,2026-09-30,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
+,Global,mcd,46554,2026-09-30,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm

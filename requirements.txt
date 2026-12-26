@@ -1,0 +1,12 @@
+# Python 3.13. Search, source checks, offline replay and web payload.
+numpy==2.5.5
+scipy==1.18.1
+geopandas==1.2.1
+pyogrio==0.13.0
+pyproj==3.8.0
+shapely==2.2.0
+rapidfuzz==4.0.1
+duckdb==2.0.1
+requests==2.34.2
+pillow==13.0.0
+pytest==9.2.0

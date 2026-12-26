@@ -1,0 +1,93 @@
+{
+  "cn_kfc": {
+    "city_labels": 294,
+    "coordinate_pairs": 10794,
+    "decisions": {
+      "excluded": 4227,
+      "restaurant_name": 10954,
+      "review": 544
+    },
+    "max_rows_per_pair": 11,
+    "reasons": {
+      "access_check": 71,
+      "brand": 560,
+      "coffee": 3366,
+      "delivery_or_pickup": 163,
+      "dessert_or_drink": 27,
+      "drive_through": 87,
+      "inactive_or_test": 4,
+      "limited_format": 34,
+      "mobile_or_event": 169,
+      "other_concept": 498,
+      "restaurant": 10307,
+      "secondary_id": 12,
+      "weak_name": 427
+    },
+    "regions": 31,
+    "rows": 15725,
+    "shared_cell_rows": 8568
+  },
+  "derived_sha256": {
+    "cn-kfc-regions.csv": "56a6cbaaa257690264dca988bc89a1a7e672b15752b219671f8b10c4c683473f",
+    "cn-kfc.csv": "004e507902c34ce7b546ef73988cebaa16c96281a6050ed4c15b71bc86d5aa8b"
+  },
+  "files": {
+    "bizlocationdb-kfc-free-2026-08.csv": {
+      "as_of": "2026-08-13",
+      "coordinate_pairs": 24719,
+      "country_codes": 48,
+      "dataset": "https://bizlocationdb.com/data/kfc",
+      "gzip_sha256": "230e694cef0e4cbc5ae818499adbe4383cc4512387e2bb6103e20cc8af3d75f4",
+      "name_warnings": {
+        "closed": {
+          "AE": 4,
+          "EG": 1,
+          "IN": 90,
+          "KW": 2,
+          "SA": 2,
+          "TH": 8
+        },
+        "delivery_kitchen": {},
+        "test_or_lab": {
+          "AU": 6,
+          "IN": 4,
+          "KZ": 1,
+          "TH": 3,
+          "VE": 1,
+          "ZA": 2
+        }
+      },
+      "original_sha256": "30ce36551bb9019eed637fef90e883a37e3324d80884bbf89a2a34c9b250efb8",
+      "page": "https://bizlocationdb.com/locations/kfc",
+      "published_csv_sha256": "13651edcdba94f5873653455f438077612dd70a5ac0d967afcdcdbe0a917eabc",
+      "redacted_names": [
+        "KMN270_T1",
+        "QG1377_T2",
+        "SZ1103_T1"
+      ],
+      "rows": 30413
+    },
+    "bizlocationdb-mcdonalds-free-2026-06.csv": {
+      "as_of": "2026-06-11",
+      "coordinate_pairs": 20920,
+      "country_codes": 27,
+      "dataset": "https://bizlocationdb.com/data/mcdonalds",
+      "gzip_sha256": "41cccbe75d99666076e417bbce537409f2dc31c2d289ea82ce2c6e0145a4d55d",
+      "name_warnings": {
+        "closed": {},
+        "delivery_kitchen": {
+          "GB": 23
+        },
+        "test_or_lab": {}
+      },
+      "original_sha256": "9d8e79a80cca827b54807b41605c4988bd7d037dd83c4e9818a0a456e763ccf1",
+      "page": "https://bizlocationdb.com/locations/mcdonalds",
+      "published_csv_sha256": "9d8e79a80cca827b54807b41605c4988bd7d037dd83c4e9818a0a456e763ccf1",
+      "redacted_names": [],
+      "rows": 21307
+    }
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved_utc": "2026-12-19",
+  "source": "BizLocationDB"
+}

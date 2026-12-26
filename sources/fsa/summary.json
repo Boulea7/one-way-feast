@@ -1,0 +1,70 @@
+{
+  "kfc": {
+    "fsa_rows": 1016,
+    "fsa_to_stores": {
+      "distinct_nearest_ids": 868,
+      "max_m": 17236.64,
+      "median_m": 36.73,
+      "over_m": {
+        "100": 252,
+        "1000": 10,
+        "250": 71,
+        "500": 28,
+        "5000": 1
+      },
+      "p95_m": 366.38,
+      "rows": 891
+    },
+    "missing_coords": 125,
+    "shared_coordinate_rows": 18,
+    "stores_to_fsa": {
+      "distinct_nearest_ids": 868,
+      "max_m": 50223.2,
+      "median_m": 59.16,
+      "over_m": {
+        "100": 385,
+        "1000": 137,
+        "250": 202,
+        "500": 157,
+        "5000": 64
+      },
+      "p95_m": 7563.4,
+      "rows": 1017
+    }
+  },
+  "mcd": {
+    "fsa_rows": 1526,
+    "fsa_to_stores": {
+      "distinct_nearest_ids": 1201,
+      "max_m": 26494.23,
+      "median_m": 58.98,
+      "over_m": {
+        "100": 406,
+        "1000": 28,
+        "250": 131,
+        "500": 56,
+        "5000": 5
+      },
+      "p95_m": 460.6,
+      "rows": 1243
+    },
+    "missing_coords": 283,
+    "shared_coordinate_rows": 22,
+    "stores_to_fsa": {
+      "distinct_nearest_ids": 1206,
+      "max_m": 90228.57,
+      "median_m": 83.66,
+      "over_m": {
+        "100": 679,
+        "1000": 281,
+        "250": 402,
+        "500": 314,
+        "5000": 113
+      },
+      "p95_m": 7885.05,
+      "rows": 1503
+    }
+  },
+  "stores_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+  "uk_sha256": "62807624479fd9e7c5acdb7d489672ba3074c6f8777a09bcd430a0a7b09717cc"
+}

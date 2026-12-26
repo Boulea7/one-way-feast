@@ -1,0 +1,250 @@
+brand,country,market,snapshot,single_source,locator_rows,dense,benchmark,as_of,difference,source
+mcd,AE,United Arab Emirates,296,38,108,0,222,2025-12-31,74,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,AR,Argentina,239,6,238,2,231,2025-12-31,8,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,AT,Austria,230,11,217,2,212,2025-12-31,18,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,AU,Australia,1101,6,1074,2,1092,2025-12-31,9,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,AW,Aruba,4,0,0,0,3,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,AZ,Azerbaijan,32,6,0,0,34,2025-12-31,-2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,BE,Belgium,132,0,132,2,128,2025-12-31,4,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,BG,Bulgaria,46,2,48,2,47,2025-12-31,-1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,BH,Bahrain,31,7,14,0,32,2025-12-31,-1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,BN,Brunei,7,1,0,0,7,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,BR,Brazil,1287,38,1186,1,1230,2025-12-31,57,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,BS,Bahamas,3,0,0,0,3,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,CA,Canada,1547,5,1535,2,1520,2025-12-31,27,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,CH,Switzerland,193,1,189,2,189,2025-12-31,4,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,CL,Chile,138,5,136,2,125,2025-12-31,13,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,CN,Mainland China,2881,1759,0,0,7740,2025-12-31,-4859,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,CO,Colombia,68,2,63,1,73,2025-12-31,-5,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,CR,Costa Rica,79,0,78,2,79,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,CW,Curacao,6,1,0,0,5,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,CY,Cyprus,22,0,22,1,23,2025-12-31,-1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,CZ,Czech Republic,152,0,152,2,140,2025-12-31,12,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,DE,Germany,1399,9,1393,2,1382,2025-12-31,17,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,DK,Denmark,129,6,33,0,121,2025-12-31,8,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,DO,Dominican Republic,22,6,0,0,25,2025-12-31,-3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,EC,Ecuador,36,1,32,1,36,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,EE,Estonia,13,0,12,2,11,2025-12-31,2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,EG,Egypt,199,63,159,0,194,2025-12-31,5,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,ES,Spain,694,15,682,2,665,2025-12-31,29,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,FI,Finland,90,1,89,2,90,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,FR,France,1681,17,1661,2,1630,2025-12-31,51,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,GB,United Kingdom,1505,3,1496,2,1507,2025-12-31,-2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,GE,Georgia,30,3,0,0,27,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,GF,French Guiana,3,1,3,2,3,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,GP,Guadeloupe,9,1,9,2,9,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,GR,Greece,35,0,34,2,34,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,GT,Guatemala,130,11,116,1,124,2025-12-31,6,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,HK,Hong Kong,269,19,269,2,266,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,HN,Honduras,17,5,0,0,16,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,HR,Croatia,50,0,49,2,49,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,HU,Hungary,130,0,130,2,123,2025-12-31,7,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,ID,Indonesia,336,54,0,0,314,2025-12-31,22,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,IE,Ireland,98,7,95,2,95,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,IL,Israel,233,8,233,2,235,2025-12-31,-2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,IN,India,648,160,0,0,757,2025-12-31,-109,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,IT,Italy,849,6,848,2,805,2025-12-31,44,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,JO,Jordan,30,7,0,0,45,2025-12-31,-15,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,JP,Japan,3078,14,3061,2,3025,2025-12-31,53,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,KR,South Korea,414,0,410,2,401,2025-12-31,13,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,KW,Kuwait,128,31,49,0,89,2025-12-31,39,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,LB,Lebanon,23,1,0,0,23,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,LT,Lithuania,21,1,19,2,19,2025-12-31,2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,LU,Luxembourg,14,3,9,0,11,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,LV,Latvia,15,0,15,2,14,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,MA,Morocco,68,18,0,0,80,2025-12-31,-12,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,MD,Moldova,11,0,0,0,11,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,MO,Macau,46,11,0,0,41,2025-12-31,5,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,MQ,Martinique,12,0,5,0,10,2025-12-31,2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,MT,Malta,10,0,10,2,10,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,MU,Mauritius,15,3,0,0,18,2025-12-31,-3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,MX,Mexico,394,19,395,2,380,2025-12-31,14,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,MY,Malaysia,393,8,386,2,372,2025-12-31,21,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,NI,Nicaragua,12,2,0,0,10,2025-12-31,2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,NL,Netherlands,271,4,264,2,266,2025-12-31,5,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,NO,Norway,114,16,41,0,95,2025-12-31,19,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,NZ,New Zealand,189,7,184,2,176,2025-12-31,13,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,OM,Oman,39,6,20,0,35,2025-12-31,4,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,PA,Panama,87,2,79,1,84,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,PE,Peru,40,7,19,0,30,2025-12-31,10,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,PH,Philippines,854,5,803,1,851,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,PK,Pakistan,79,19,0,0,70,2025-12-31,9,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,PL,Poland,654,8,650,2,618,2025-12-31,36,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,PR,Puerto Rico,110,7,58,0,94,2025-12-31,16,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,PT,Portugal,303,55,179,0,220,2025-12-31,83,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,PY,Paraguay,28,9,0,0,30,2025-12-31,-2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,QA,Qatar,87,13,65,0,78,2025-12-31,9,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,RE,Reunion Island,19,4,0,0,18,2025-12-31,1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,RO,Romania,126,28,0,0,114,2025-12-31,12,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,RS,Serbia,47,8,0,0,39,2025-12-31,8,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,SA,Saudi Arabia,457,81,111,0,458,2025-12-31,-1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,SE,Sweden,233,15,119,0,205,2025-12-31,28,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,SG,Singapore,176,14,0,0,153,2025-12-31,23,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,SI,Slovenia,29,1,0,0,29,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,SK,Slovakia,59,0,59,2,54,2025-12-31,5,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,SR,Suriname,4,2,0,0,2,2025-12-31,2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,SV,El Salvador,26,4,0,0,28,2025-12-31,-2,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,SX,St. Marten,2,0,0,0,3,2025-12-31,-1,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,TH,Thailand,253,26,271,2,242,2025-12-31,11,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,TR,Turkey,338,36,337,2,306,2025-12-31,32,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+mcd,TT,Trinidad/Tobago,4,0,0,0,4,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,TW,Taiwan,444,24,435,2,430,2025-12-31,14,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,UA,Ukraine,138,22,100,0,135,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,US,United States,14075,47,13177,1,13706,2025-12-31,369,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=1
+mcd,UY,Uruguay,38,5,25,0,35,2025-12-31,3,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,VE,Venezuela,119,5,118,2,79,2025-12-31,40,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,VI,Virgin Islands,5,0,0,0,5,2025-12-31,0,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=3
+mcd,VN,Vietnam,59,7,54,2,45,2025-12-31,14,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=2
+mcd,ZA,South Africa,428,138,0,0,407,2025-12-31,21,https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/Restaurants%20by%20Market%202025.pdf#page=4
+kfc,AE,United Arab Emirates,173,49,0,0,238,2026-09-30,-65,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AG,Antigua,5,0,0,0,3,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AL,Albania,12,6,0,0,12,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AM,Armenia,15,4,0,0,18,2026-09-30,-3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AO,Angola,10,4,0,0,12,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AR,Argentina,37,14,0,0,62,2026-09-30,-25,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AT,Austria,23,0,23,2,23,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AU,Australia,870,30,862,2,848,2026-09-30,22,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AW,Aruba,6,1,0,0,4,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,AZ,Azerbaijan,17,6,0,0,41,2026-09-30,-24,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BA,Bosnia,5,0,0,0,6,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BB,Barbados,13,2,0,0,12,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BD,Bangladesh,47,26,0,0,47,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BE,Belgium,29,7,0,0,22,2026-09-30,7,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BG,Bulgaria,41,5,0,0,41,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BH,Bahrain,26,7,0,0,24,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BM,Bermuda,1,0,0,0,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BN,Brunei,18,0,0,0,18,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BO,Bolivia,3,0,0,0,3,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BQ,Bonaire,1,0,0,0,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BR,Brazil,174,47,0,0,262,2026-09-30,-88,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BS,Bahamas,14,2,0,0,13,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BW,Botswana,22,10,0,0,21,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,BY,Belarus,95,22,0,0,92,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CA,Canada,707,20,697,2,681,2026-09-30,26,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CH,Switzerland,20,3,0,0,17,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CI,Ivory Coast,6,3,0,0,7,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CL,Chile,168,63,0,0,173,2026-09-30,-5,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CN,China,3162,2305,0,0,14307,2026-09-30,-11145,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CO,Colombia,112,33,0,0,174,2026-09-30,-62,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CR,Costa Rica,86,28,0,0,70,2026-09-30,16,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CW,Curacao,6,0,0,0,6,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CY,Cyprus,19,1,0,0,28,2026-09-30,-9,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,CZ,Czech Republic,143,9,141,2,141,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,DE,Germany,231,2,227,2,220,2026-09-30,11,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,DK,Denmark,2,1,0,0,2,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,DM,Dominica,1,0,0,0,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,DO,Dominican Republic,35,10,0,0,49,2026-09-30,-14,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,DZ,Algeria,3,3,0,0,5,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,EC,Ecuador,152,42,0,0,180,2026-09-30,-28,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,EE,Estonia,10,1,0,0,10,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,EG,Egypt,129,35,0,0,173,2026-09-30,-44,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,ES,Spain,320,32,312,2,302,2026-09-30,18,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,FI,Finland,13,7,0,0,8,2026-09-30,5,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,FR,France,406,1,404,2,400,2026-09-30,6,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GA,Gabon,5,4,0,0,5,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GB,UK,1019,16,1014,2,990,2026-09-30,29,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GD,Grenada,4,0,0,0,4,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GE,Georgia,20,5,0,0,20,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GF,French Guiana,1,0,1,2,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GH,Ghana,33,14,0,0,45,2026-09-30,-12,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GP,Guadeloupe,3,0,3,2,3,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GR,Greece,23,1,23,2,22,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GT,Guatemala,14,4,0,0,17,2026-09-30,-3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GU,Guam,8,1,0,0,7,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,GY,Guyana,4,2,0,0,12,2026-09-30,-8,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,HK,Hong Kong,106,94,96,2,80,2026-09-30,26,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,HN,Honduras,15,5,0,0,29,2026-09-30,-14,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,HR,Croatia,16,1,16,2,15,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,HU,Hungary,109,10,106,2,106,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,ID,Indonesia,699,131,0,0,675,2026-09-30,24,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,IE,Ireland,37,0,37,2,35,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,IL,Israel,9,4,0,0,12,2026-09-30,-3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,IN,India,1507,67,1496,2,1487,2026-09-30,20,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,IQ,Iraq,19,10,0,0,21,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,IS,Iceland,8,0,0,0,8,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,IT,Italy,176,5,169,2,160,2026-09-30,16,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,JM,Jamaica,42,5,0,0,44,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,JO,Jordan,25,3,0,0,23,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,JP,Japan,1396,12,1389,2,1360,2026-09-30,36,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KE,Kenya,34,10,0,0,48,2026-09-30,-14,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KG,Kyrgyzstan,18,7,0,0,27,2026-09-30,-9,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KH,Cambodia,15,3,0,0,15,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KN,StKitts,1,0,0,0,2,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KR,Korea,230,30,0,0,265,2026-09-30,-35,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KW,Kuwait,83,25,0,0,81,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KY,Grand Cayman,3,0,0,0,3,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,KZ,Kazakhstan,79,23,0,0,98,2026-09-30,-19,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LB,Lebanon,25,7,0,0,17,2026-09-30,8,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LC,StLucia,5,0,0,0,5,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LK,Sri Lanka,59,16,0,0,97,2026-09-30,-38,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LS,Lesotho,11,4,0,0,12,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LT,Lithuania,11,2,0,0,12,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LU,Luxembourg,1,0,0,0,2,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,LV,Latvia,10,1,0,0,8,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MA,Morocco,30,10,0,0,50,2026-09-30,-20,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MD,Moldova,2,0,0,0,4,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MG,Madagascar,3,1,0,0,3,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MK,Macedonia,8,3,0,0,8,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MM,Myanmar,37,14,0,0,41,2026-09-30,-4,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MN,Mongolia,14,3,0,0,30,2026-09-30,-16,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MO,Macau,3,1,0,0,2,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MP,Saipan,1,0,0,0,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MQ,Martinique,1,0,1,2,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MT,Malta,4,0,0,0,4,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MU,Mauritius,23,6,0,0,28,2026-09-30,-5,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MV,Maldives,4,3,0,0,2,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MW,Malawi,3,1,0,0,3,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MX,Mexico,694,224,0,0,617,2026-09-30,77,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MY,Malaysia,759,9,757,2,758,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,MZ,Mozambique,13,3,0,0,11,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,NA,Namibia,25,6,0,0,22,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,NG,Nigeria,19,8,0,0,38,2026-09-30,-19,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,NI,Nicaragua,1,1,0,0,3,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,NL,Netherlands,97,0,95,2,94,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,NP,Nepal,17,8,0,0,30,2026-09-30,-13,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,NZ,New Zealand,130,2,127,2,124,2026-09-30,6,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,OM,Oman,57,21,0,0,48,2026-09-30,9,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PA,Panama,40,1,0,0,50,2026-09-30,-10,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PE,Peru,126,22,0,0,169,2026-09-30,-43,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PH,Philippines,667,191,363,0,475,2026-09-30,192,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PK,Pakistan,111,20,0,0,146,2026-09-30,-35,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PL,Poland,416,21,412,2,409,2026-09-30,7,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PR,Puerto Rico,84,9,0,0,83,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PS,West Bank,12,1,0,0,16,2026-09-30,-4,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PT,Portugal,85,23,0,0,84,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,PY,Paraguay,4,1,0,0,12,2026-09-30,-8,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,QA,Qatar,65,23,0,0,63,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,RE,Reunion Island,4,3,0,0,6,2026-09-30,-2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,RO,Romania,137,29,0,0,114,2026-09-30,23,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,RS,Serbia,25,1,24,2,23,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,RW,Rwanda,1,0,0,0,1,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SA,Saudi Arabia,287,94,0,0,318,2026-09-30,-31,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SE,Sweden,26,3,0,0,26,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SG,Singapore,73,2,71,2,72,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SI,Slovenia,5,1,0,0,5,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SK,Slovakia,17,3,0,0,17,2026-09-30,0,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SN,Senegal,4,1,0,0,8,2026-09-30,-4,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SR,Suriname,7,1,0,0,8,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SV,El Salvador,17,8,0,0,22,2026-09-30,-5,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SX,StMaarten,3,0,0,0,2,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,SZ,Swaziland,12,5,0,0,15,2026-09-30,-3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TH,Thailand,1269,32,1275,2,1242,2026-09-30,27,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TJ,Tajikistan,5,3,0,0,15,2026-09-30,-10,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TN,Tunisia,13,6,0,0,10,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TR,Turkey,11,1,0,0,43,2026-09-30,-32,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TT,Trinidad,61,5,0,0,59,2026-09-30,2,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TW,Taiwan,218,30,0,0,200,2026-09-30,18,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,TZ,Tanzania,8,1,0,0,13,2026-09-30,-5,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,UA,Ukraine,64,5,0,0,74,2026-09-30,-10,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,UG,Uganda,20,8,0,0,28,2026-09-30,-8,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,US,United States,3465,3,3413,2,3380,2026-09-30,85,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,UY,Uruguay,1,0,0,0,4,2026-09-30,-3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,UZ,Uzbekistan,29,10,0,0,40,2026-09-30,-11,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,VC,StVincent,3,1,0,0,2,2026-09-30,1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,VE,Venezuela,19,5,0,0,34,2026-09-30,-15,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,VI,USVI,4,0,0,0,5,2026-09-30,-1,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,VN,Vietnam,193,71,0,0,260,2026-09-30,-67,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,XK,Kosovo,19,6,0,0,16,2026-09-30,3,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,ZA,South Africa,1262,96,1261,2,1242,2026-09-30,20,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,ZM,Zambia,9,3,0,0,17,2026-09-30,-8,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,ZW,Zimbabwe,9,3,0,0,20,2026-09-30,-11,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx

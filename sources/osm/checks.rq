@@ -1,0 +1,7 @@
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?key ?val WHERE {
+ VALUES ?amenity { "fast_food" "restaurant" "food_court" "cafe" }
+ ?place osmkey:amenity ?amenity ; ?key ?val .
+ VALUES ?key { osmkey:closed osmkey:vacant osmkey:disused osmkey:abandoned osmkey:demolished osmkey:construction osmkey:opening_hours osmkey:end_date osmkey:proposed }
+ FILTER(?key != osmkey:opening_hours || REGEX(STR(?val), "^(closed|off)$", "i"))
+}

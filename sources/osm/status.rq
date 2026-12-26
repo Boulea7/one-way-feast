@@ -1,0 +1,7 @@
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?key ?val WHERE {
+ VALUES ?qid { "Q38076" "Q524757" }
+ ?place osmkey:brand:wikidata ?qid ; osmkey:amenity ?amenity ; ?key ?val .
+ VALUES ?key { osmkey:closed osmkey:vacant osmkey:disused osmkey:abandoned osmkey:demolished osmkey:construction osmkey:opening_hours osmkey:end_date osmkey:opening_date osmkey:proposed osmkey:access }
+ FILTER(?key != osmkey:opening_hours || REGEX(STR(?val), "^(closed|off)$", "i"))
+}

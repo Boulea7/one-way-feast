@@ -1,0 +1,148 @@
+{
+  "n": 65843,
+  "stores_sha256": "1a037c2f20643e0dc2a788e5b6fb926fceecace851dd81615b758563419ae967",
+  "route_upper_cm": 66580724046,
+  "route_switches": 29465,
+  "count_upper": 48252,
+  "minimum_switches": 12742,
+  "maximum_switches": 36428,
+  "one_switch_lower_cm": 101801280247,
+  "lines": [
+    {
+      "penalty_cm": -7000000,
+      "lower_cm": -215560636136
+    },
+    {
+      "penalty_cm": -4200000,
+      "lower_cm": -90427612069
+    },
+    {
+      "penalty_cm": -3000000,
+      "lower_cm": -59934703914
+    },
+    {
+      "penalty_cm": -2400000,
+      "lower_cm": -21068929479
+    },
+    {
+      "penalty_cm": -1700000,
+      "lower_cm": 4652171304
+    },
+    {
+      "penalty_cm": -1300000,
+      "lower_cm": 19142535526
+    },
+    {
+      "penalty_cm": -1000000,
+      "lower_cm": 29975751795
+    },
+    {
+      "penalty_cm": -750000,
+      "lower_cm": 38988441136
+    },
+    {
+      "penalty_cm": -620000,
+      "lower_cm": 43686435811
+    },
+    {
+      "penalty_cm": -300000,
+      "lower_cm": 55066629483
+    },
+    {
+      "penalty_cm": -271796,
+      "lower_cm": 51441278971
+    },
+    {
+      "penalty_cm": -150000,
+      "lower_cm": 60344659560
+    },
+    {
+      "penalty_cm": -60000,
+      "lower_cm": 63458704828
+    },
+    {
+      "penalty_cm": 0,
+      "lower_cm": 65451968998
+    },
+    {
+      "penalty_cm": 60000,
+      "lower_cm": 66835805930
+    },
+    {
+      "penalty_cm": 100000,
+      "lower_cm": 67594493648
+    },
+    {
+      "penalty_cm": 140000,
+      "lower_cm": 68253641592
+    },
+    {
+      "penalty_cm": 220000,
+      "lower_cm": 69383923631
+    },
+    {
+      "penalty_cm": 280000,
+      "lower_cm": 70084932531
+    },
+    {
+      "penalty_cm": 331064,
+      "lower_cm": 69118791034
+    },
+    {
+      "penalty_cm": 430000,
+      "lower_cm": 71551991906
+    },
+    {
+      "penalty_cm": 700000,
+      "lower_cm": 73544931229
+    },
+    {
+      "penalty_cm": 1500000,
+      "lower_cm": 77696759402
+    },
+    {
+      "penalty_cm": 2400000,
+      "lower_cm": 80864136270
+    },
+    {
+      "penalty_cm": 4000000,
+      "lower_cm": 84195789914
+    },
+    {
+      "penalty_cm": 8000000,
+      "lower_cm": 87417114398
+    },
+    {
+      "penalty_cm": 15000000,
+      "lower_cm": 89002944025
+    },
+    {
+      "penalty_cm": 34000000,
+      "lower_cm": 92075777921
+    },
+    {
+      "penalty_cm": 494764085,
+      "lower_cm": 102097843830
+    },
+    {
+      "penalty_cm": 494997876,
+      "lower_cm": 102101199469
+    },
+    {
+      "penalty_cm": 495739425,
+      "lower_cm": 102108665302
+    },
+    {
+      "penalty_cm": 495889580,
+      "lower_cm": 102109720163
+    },
+    {
+      "penalty_cm": 496939871,
+      "lower_cm": 102113927397
+    },
+    {
+      "penalty_cm": 587071159,
+      "lower_cm": 102378594231
+    }
+  ]
+}
