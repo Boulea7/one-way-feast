@@ -4,7 +4,7 @@
 
 [![单程食旅 · 点击观看 84 秒影片](docs/cover.jpg)](https://boulea7.github.io/one-way-feast/?view=film)
 
-[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases/latest)
+[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[看巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases)
 
 沿公路走，三条路线都无解。夏威夷与美国本土没有公路相连。即使只走加拿大，三条各有一个出口的支路也容不下只有两个端点的行程。影片把这道题摆成了一座[可以看见回头路的微缩路网](report/roads.md)。
 
@@ -45,6 +45,14 @@
 
 [独立核验](tools/verify.py)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
 
+## 一座商场，两个答案
+
+[![点开 44 秒巴西篇](docs/brazil.jpg)](https://boulea7.github.io/one-way-feast/?view=brazil)
+
+在巴西圣若泽杜里奥普雷图，一家肯德基让单品牌路线绕出 **161.68 公里**。两家一起吃，绕路只剩 **8.62 米**。联合路线本来就要去这座商场的麦当劳。这两个数衡量的是保留旧站序时新增的球面里程，店铺之间实际要走多远仍然未知。
+
+在[巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)第 11 秒和第 18 秒分别点画面下的地点按钮，可以找到同一家店在两条路线里的位置。到第 38 秒，试试[把坐标往西挪动 60 米](https://boulea7.github.io/one-way-feast/?view=rio)。[镜头与数据](studio/riopreto/) · [剪辑台](studio/riovse/)
+
 ## 成片与工程
 
 | 想看什么 | 入口 |
@@ -53,7 +61,8 @@
 | 三部 4K 长镜头 | [肯德基](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-kfc-4k.mp4) · [麦当劳](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-mcd-4k.mp4) · [两个品牌](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-both-4k.mp4) · [摄影方法](studio/journeys/) |
 | Blender 5.3 | [九个场景](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-blender.zip) · [可重剪时间线](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-studio.zip) · [制作手记与灵感来源](studio/film/) |
 | 原创音乐与声音 | [配乐、拟音、合成普通话旁白分轨](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-soundtrack.zip) · [合成器与曲谱](studio/score/) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-data.zip) · [行程说明](report/exports.md) |
+| 巴西篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) · [五个场景、剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 

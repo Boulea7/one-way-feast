@@ -1,8 +1,11 @@
 import {useEffect, useRef, useState} from 'react';
 import {ArrowDownToLine, ArrowUpRight, ChevronRight, MapPin, Subtitles} from 'lucide-react';
 import {REPO, type Route} from './data';
+import {Buffering, useBuffering} from './Buffering';
 import mandarin from '../../docs/film.vtt';
 import english from '../../docs/film.en.vtt';
+import brazilMandarin from '../../docs/brazil.vtt';
+import brazilEnglish from '../../docs/brazil.en.vtt';
 
 const feature:[number,string][]=[
   [0,'开场'], [14,'三条支路'], [24,'数据筛选'], [44,'冰岛八站'],
@@ -14,12 +17,26 @@ const trailer:[number,string][]=[
 ];
 const topics={
   plates:'看三张路线地图', research:'试试三条支路', coverage:'查各市场收录数', game:'挑战冰岛八站',
-  kfc:'看肯德基路线', mcd:'看麦当劳路线', both:'看合并路线', pacific:'定位最长跨洋段'
+  kfc:'看肯德基路线', mcd:'看麦当劳路线', both:'看合并路线', pacific:'定位最长跨洋段',
+  updates:'查看全部补站', rio:'试试坐标西移 60 米',
+  rioKfc:'看肯德基线的商场站', rioBoth:'看合并线的商场站'
 };
 export type Topic=keyof typeof topics;
+export type Movie='film'|'vertical'|'brazil';
+const brazil:[number,string,Topic][]=[
+  [0,'小票','rio'], [6,'巴西补站','updates'], [11,'肯德基的绕行','rioKfc'],
+  [18,'一座商场','rioBoth'], [30,'两条路线','rio'], [38,'位置偏差','rio']
+];
+const cuts={
+  film:{marks:feature,title:'单程食旅，84 秒短片',poster:'./cover.jpg',subtitles:[mandarin,english]},
+  vertical:{marks:trailer,title:'单程食旅，36 秒竖屏预告',poster:'./vertical.jpg',subtitles:[]},
+  brazil:{marks:brazil,title:'一座商场，两个答案，44 秒巴西篇',poster:'./brazil.jpg',subtitles:[brazilMandarin,brazilEnglish]}
+};
 const routeTopics: Route[]=['kfc','mcd','both'];
 
-function topic(vertical:boolean,t:number):Topic{
+function topic(cut:Movie,t:number):Topic{
+  if(cut==='brazil')return brazil.filter(([s])=>s<=t).at(-1)![2];
+  const vertical=cut==='vertical';
   const start=vertical?10:54;
   if(t>=start&&t<start+12)return routeTopics[Math.floor((t-start)/4)];
   if(vertical){
@@ -39,31 +56,35 @@ function topic(vertical:boolean,t:number):Topic{
 
 export const time=(n:number)=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 const release=REPO+'/releases/latest/download/';
+const brazilRelease=REPO+'/releases/download/v1.1.0/';
 
 export type MovieMark={t:number;lang:string};
-export default function Film({vertical,explore,mark}:{vertical:boolean;explore:(to:Topic)=>void;mark:MovieMark}){
-  const marks=vertical?trailer:feature;
-  const src=vertical?'./vertical.mp4':'./film.mp4';
+export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic)=>void;mark:MovieMark}){
+  const {marks,title,poster,subtitles}=cuts[cut];
+  const vertical=cut==='vertical';
+  const src='./'+cut+'.mp4';
   const movie=useRef<HTMLVideoElement>(null);
+  const pending=useBuffering(movie);
   const [initial]=useState(mark.t);
   const [initialLang]=useState(mark.lang);
   const [section,select]=useState(()=>marks.filter(([s])=>s<=initial).length-1);
-  const [target,showTopic]=useState<Topic>(()=>topic(vertical,initial));
+  const [target,showTopic]=useState<Topic>(()=>topic(cut,initial));
   const [locked,lock]=useState<Topic|null>(null);
   const destination=locked??target;
   const [error,problem]=useState(false);
   const [tracks,setTracks]=useState<string[]>([]);
   const [language,setLanguage]=useState(mark.lang);
   useEffect(()=>{
-    if(vertical)return;
+    if(!subtitles.length)return;
     // Local blob URLs let the atlas load the captions from a file:// ZIP extract.
-    const urls=[mandarin,english].map((text,i)=>{
-      const cues=text.replace(/(--> [\d:.]+)/g,'$1 line:'+(i===0?85:79)+'%');
+    const urls=subtitles.map((text,i)=>{
+      const level=cut==='brazil'?(i===0?86:84):(i===0?85:79);
+      const cues=text.replace(/(--> [\d:.]+)/g,'$1 line:'+level+'%');
       return URL.createObjectURL(new Blob([cues],{type:'text/vtt;charset=utf-8'}));
     });
     setTracks(urls);
     return ()=>urls.forEach(url=>URL.revokeObjectURL(url));
-  },[vertical]);
+  },[subtitles]);
   useEffect(()=>{
     if(!tracks.length)return;
     const list=movie.current!.textTracks;
@@ -87,29 +108,36 @@ export default function Film({vertical,explore,mark}:{vertical:boolean;explore:(
     }
     mark.lang=value;setLanguage(value);
   }
+  function syncPosition(el:HTMLVideoElement){
+    const t=el.currentTime;
+    mark.t=el.ended?0:t;
+    select(marks.filter(([s])=>s<=t).length-1);
+    showTopic(topic(cut,t));
+  }
   function go(t:number){
     const el=movie.current;
     if(!el||error)return;
     el.currentTime=t;
+    // Make the chapter action available even while its media range is buffering.
+    syncPosition(el);
     void el.play().catch(()=>{ /* Browser playback controls remain available. */ });
   }
   return <>
-    <video ref={movie} src={src} aria-label={vertical?'单程食旅，36 秒竖屏预告':'单程食旅，84 秒短片'} controls autoPlay playsInline
-      preload="metadata" poster={vertical?'./vertical.jpg':'./cover.jpg'} onError={()=>problem(true)}
+    <div className="movie-screen">
+    <video ref={movie} src={src} aria-label={title} controls autoPlay playsInline
+      preload="metadata" poster={poster} onError={()=>problem(true)}
       onLoadedMetadata={e=>{
         if(initial>0)e.currentTarget.currentTime=initial;
         if(!vertical)choose(initialLang);
       }}
       onEnded={()=>{mark.t=0}}
-      onTimeUpdate={e=>{
-        const t=e.currentTarget.currentTime;
-        mark.t=e.currentTarget.ended?0:t;
-        select(marks.filter(([s])=>s<=t).length-1);
-        showTopic(topic(vertical,t));
-      }}>
+      onSeeking={e=>syncPosition(e.currentTarget)}
+      onTimeUpdate={e=>syncPosition(e.currentTarget)}>
       {tracks[0]&&<track kind="subtitles" src={tracks[0]} srcLang="zh" label="简体中文" default={initialLang==='zh'}/>}
       {tracks[1]&&<track kind="subtitles" src={tracks[1]} srcLang="en" label="English" default={initialLang==='en'}/>}
     </video>
+    <Buffering pending={pending}/>
+    </div>
     <div className="film-info">
       {vertical&&<div className="vertical-title"><div className="kicker"><i/> ONE WAY FEAST</div><h3>一条路，吃遍全球？</h3></div>}
       {error?<p>当前浏览器无法加载影片，可下载后观看。</p>:<>
@@ -137,7 +165,14 @@ export default function Film({vertical,explore,mark}:{vertical:boolean;explore:(
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>
         <a className="soft" href={release+'feast-soundtrack.zip'}>原声与分轨<ArrowDownToLine/></a>
       </div>
-      <p className="fine">三个餐点转台共用一把里程尺，一圈是 70 万公里。竖版由原创配乐《子午线》和拟音串联，无旁白。</p></>:<>
+      <p className="fine">三个餐点转台共用一把里程尺，一圈是 70 万公里。竖版由原创配乐《子午线》和拟音串联，无旁白。</p></>:cut==='brazil'?<>
+      <div className="actions">
+        <a className="action" href={src} download="One-Way-Feast-Brazil.mp4"><ArrowDownToLine/>下载巴西篇</a>
+        <a className="soft" href={brazilRelease+'one-way-feast-brazil-4k.mp4'}>4K 巴西篇<ArrowDownToLine/></a>
+        <a className="soft" href={brazilRelease+'feast-brazil.zip'}>Blender 场景与原声<ArrowDownToLine/></a>
+      </div>
+      <p className="fine">《一座商场，两个答案》44 秒 · 合成普通话旁白。保留原站序，按坐标计算球面增程。商场内部为示意，实际步行距离未知。字幕下载　<a href="./brazil.vtt" download>简体中文</a>　<a href="./brazil.en.vtt" download>English</a></p>
+      </>:<>
       <div className="actions">
         <a className="action" href={src} download="One-Way-Feast.mp4"><ArrowDownToLine/>下载短片</a>
         <a className="soft" href={release+'one-way-feast-4k.mp4'}>4K 中文字幕<ArrowDownToLine/></a>

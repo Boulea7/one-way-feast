@@ -2,6 +2,7 @@ import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {ArrowDownToLine, ChevronDown, ChevronLeft, ChevronRight, MapPin} from 'lucide-react';
 import {fmt, REPO, type Route} from './data';
 import {time} from './Film';
+import {Buffering, useBuffering} from './Buffering';
 import {atFrame, cuts, flights, followFrames, fps, type FlightMark} from './flight';
 
 const release=REPO+'/releases/latest/download/';
@@ -11,6 +12,7 @@ type PlayerProps={cut:Route;mark:FlightMark;locate:(index:number)=>void};
 function Player({cut,mark,locate}:PlayerProps){
   const {name,visits,markers}=flights[cut];
   const movie=useRef<HTMLVideoElement>(null);
+  const pending=useBuffering(movie);
   const [initial]=useState(()=>({...mark}));
   const [frame,setFrame]=useState(initial.frame);
   const [error,setError]=useState(false);
@@ -37,18 +39,21 @@ function Player({cut,mark,locate}:PlayerProps){
     void el.play().catch(()=>{ /* Playback can still be started with native controls. */ });
   }
   return <>
+    <div className="movie-screen">
     <video ref={movie} src={'./flights/'+cut+'.mp4'} poster={'./flights/'+cut+'.jpg'}
       controls autoPlay={initial.playing} playsInline preload="metadata"
       aria-label={name+'，84 秒路线长镜头'} onError={()=>setError(true)}
       onLoadedMetadata={e=>{
         if(initial.frame>0)e.currentTarget.currentTime=initial.frame/fps+.001;
       }}/>
+    <Buffering pending={pending}/>
+    </div>
     {error?<p>当前浏览器无法加载影片，可下载后观看。</p>:
       <div className="flight-track">
-        <button className="flight-stop" onClick={()=>locate(index)} title="在地球上查看刚经过的门店">
+        <button className="flight-stop" disabled={pending!==null} onClick={()=>locate(index)} title="在地球上查看刚经过的门店">
           <MapPin/>当前站 <strong>#{number.format(index+1)}</strong><ChevronRight/>
         </button>
-        <button className="flight-stop" onClick={()=>locate(marker.index)} title={'在地球上查看'+marker.name+'的地标门店'}>
+        <button className="flight-stop" disabled={pending!==null} onClick={()=>locate(marker.index)} title={'在地球上查看'+marker.name+'的地标门店'}>
           <MapPin/>地标站 <strong>#{number.format(marker.index+1)}</strong><ChevronRight/>
         </button>
         <div className="landmarks">

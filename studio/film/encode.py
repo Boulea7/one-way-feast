@@ -6,29 +6,30 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from captions import caption, chapter_file, track, CHAPTERS
+from captions import caption, chapter_file, track, CHAPTERS, CUES
 from edit import DEFAULT_ART, LENGTH, FPS, Frame, W, H
 
 VARIANTS=("theatrical","clean","web")
 
 
-def encode(art,version,dest,threads,preset,crf,frames):
+def encode(art,version,dest,threads,preset,crf,frames,*,chapters=CHAPTERS,cues=CUES,
+           seconds=84,title="单程食旅 · One Way Feast",compose=None):
     picture=art/"edit/picture"
     web=version=="web"
     hard=version=="theatrical"
     interactive=version=="clean"
     dest.parent.mkdir(exist_ok=True,parents=True)
     temp=dest.with_suffix(".rendering.mp4")
-    if any(not (picture/f"shot_{i:04d}.png").is_file() for i in range(frames)):
+    if not compose and any(not (picture/f"shot_{i:04d}.png").is_file() for i in range(frames)):
         raise FileNotFoundError("Complete the 4K composite before encoding.")
     with tempfile.TemporaryDirectory(prefix="feast-chapters-") as td:
         tmp=Path(td)
-        chapter_file(tmp/"chapters.txt")
-        track(tmp/"zh.srt")
-        track(tmp/"en.srt",True)
+        chapter_file(tmp/"chapters.txt",chapters=chapters,seconds=seconds,name=title)
+        track(tmp/"zh.srt",cues=cues,seconds=seconds)
+        track(tmp/"en.srt",True,cues=cues,seconds=seconds)
         cmd=["ffmpeg","-hide_banner","-nostdin","-nostats","-loglevel","error","-y",
              "-threads","2","-filter_threads","2"]
-        if hard:
+        if hard or compose:
             cmd+=["-f","rawvideo","-pixel_format","rgba","-video_size",f"{W}x{H}",
                   "-framerate",str(FPS),"-i","pipe:0"]
         else:
@@ -49,20 +50,24 @@ def encode(art,version,dest,threads,preset,crf,frames):
         opts="in_range=full:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int"
         tags="setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709"
         quality=crf or ("19" if web else "16.5")
-        points=",".join(str(start) for start,_ in CHAPTERS if start*FPS<frames)
+        points=",".join(str(start) for start,_ in chapters if start*FPS<frames)
         cmd+=["-t",str(frames/FPS),"-c:v","libx264","-threads:v",str(threads),"-preset",preset,
               "-profile:v","high","-crf",str(quality),"-g","72","-force_key_frames",points,
               "-pix_fmt","yuv420p","-vf",f"scale={dim}:{opts},setsar=1,{tags}",
               "-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",
               "-c:a","aac","-ar","48000","-b:a","192k" if web else "256k",
               "-movflags","+faststart",str(temp)]
-        if hard:
+        if hard or compose:
             process=subprocess.Popen(cmd,stdin=subprocess.PIPE)
             try:
                 for i in range(frames):
-                    f=Frame(art)
-                    f.image(picture/f"shot_{i:04d}.png")
-                    caption(f,i/FPS)
+                    if compose:
+                        f=compose(i)
+                    else:
+                        f=Frame(art)
+                        f.image(picture/f"shot_{i:04d}.png")
+                    if hard:
+                        caption(f,i/FPS,cues=cues)
                     process.stdin.write(memoryview(f.pixels()).cast("B"))
                     if (i+1)%120==0: print("Fed",i+1,flush=True)
             finally:
@@ -82,7 +87,7 @@ def encode(art,version,dest,threads,preset,crf,frames):
     audio=[s for s in probe["streams"] if s["codec_type"]=="audio"]
     if len(audio)!=(2 if interactive else 1) or any(abs(float(a["duration"])-frames/FPS)>.04 for a in audio):
         raise RuntimeError("Review audio length and channels")
-    if frames==LENGTH and len(probe["chapters"])!=len(CHAPTERS):
+    if frames==seconds*FPS and len(probe["chapters"])!=len(chapters):
         raise RuntimeError("Missing MP4 chapters")
     if web and temp.stat().st_size>92*1024**2:
         raise RuntimeError("Raise --crf for web publication.")

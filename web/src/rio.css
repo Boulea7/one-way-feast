@@ -30,6 +30,8 @@
 .rio-entry:hover{border-color:var(--accent)}
 .rio-entry b{color:var(--accent);font-weight:600}
 .rio-entry svg{width:16px;flex:none}
+.rio-case .rio-entry span{margin-right:auto}
+.rio-case .rio-entry svg:first-child{width:20px;height:20px;color:var(--accent)}
 @media(max-width:540px){
  .rio-board{grid-template-columns:55% 45%;border-radius:15px}
  .rio-board text[fill]{font-size:21px}

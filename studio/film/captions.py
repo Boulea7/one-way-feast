@@ -16,13 +16,13 @@ def tc(t,sep):
     return f"00:{minutes:02d}:{seconds:02d}{sep}{ms:03d}"
 
 
-def track(path,english=False):
+def track(path,english=False,*,cues=CUES,seconds=84):
     vtt=path.suffix==".vtt"
     sep="." if vtt else ","
     records=["WEBVTT"] if vtt else []
     stop=0
-    for i,(start,end,cn,en) in enumerate(CUES,1):
-        if not stop<=start<end<=84:
+    for i,(start,end,cn,en) in enumerate(cues,1):
+        if not stop<=start<end<=seconds:
             raise ValueError(f"Subtitle collision at cue {i}")
         stop=end
         text=en if english else cn
@@ -33,16 +33,16 @@ def track(path,english=False):
     path.write_text("\n\n".join(records)+"\n",encoding="utf-8")
 
 
-def chapter_file(path):
-    lines=[";FFMETADATA1","title=单程食旅 · One Way Feast","artist=Boulea7",
+def chapter_file(path,*,chapters=CHAPTERS,seconds=84,name="单程食旅 · One Way Feast"):
+    lines=[";FFMETADATA1","title="+name,"artist=Boulea7",
            "comment=© OpenStreetMap contributors · ODbL 1.0 · github.com/Boulea7/one-way-feast"]
-    for (s,title),e in zip(CHAPTERS,[i for i,_ in CHAPTERS[1:]]+[84]):
+    for (s,title),e in zip(chapters,[i for i,_ in chapters[1:]]+[seconds]):
         lines.extend(["[CHAPTER]","TIMEBASE=1/1000",f"START={s*1000}",f"END={e*1000}","title="+title])
     path.write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
-def caption(f,t):
-    for start,end,cn,_ in CUES:
+def caption(f,t,*,cues=CUES):
+    for start,end,cn,_ in cues:
         if not start<=t<end: continue
         a=smooth((t-start+.042)/.105)*smooth((end-t+.028)/.094)
         size=80

@@ -60,7 +60,8 @@ def archived_files(kind, art):
             raise ValueError("Build the atlas again after editing NOTICE.txt.")
         for name in ("index.html", "atlas.css", "atlas.js", "tour.js", "web-licenses.txt",
                      "cover.jpg", "icon.svg", "film.mp4", "vertical.mp4", "vertical.jpg",
-                     "film.vtt", "film.en.vtt"):
+                     "film.vtt", "film.en.vtt", "brazil.mp4", "brazil.jpg",
+                     "brazil.vtt", "brazil.en.vtt"):
             entries[name] = web / name
         for b in MODES:
             entries[f"plates/{b}.jpg"] = web / f"plates/{b}.jpg"

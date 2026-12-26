@@ -21,7 +21,7 @@ def expect(cond, reason):
         raise ValueError(reason)
 
 
-def parse(path):
+def parse(path,*,seconds=SECONDS,chapters=CHAPTERS):
     probe = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-show_chapters", "-of", "json", path]))
     def streams(kind):
@@ -35,7 +35,7 @@ def parse(path):
            and video["color_range"] == "tv" and video["color_space"] == "bt709"
            and video["color_transfer"] == "bt709" and video["color_primaries"] == "bt709",
            "Incorrect video metadata")
-    expect(int(video["nb_frames"]) == FPS*SECONDS and float(video["duration"]) == SECONDS,
+    expect(int(video["nb_frames"]) == FPS*seconds and float(video["duration"]) == seconds,
            "Wrong video length")
     clean = len(audio) == 2
     expect([a["tags"]["language"] for a in audio] == (["zho","zxx"] if clean else ["zho"]),
@@ -43,30 +43,30 @@ def parse(path):
     expect([s["tags"]["language"] for s in subs] == (["zho", "eng"] if clean else []),
            "Missing or mislabelled captions")
     expect(all(a["codec_name"] == "aac" and a["sample_rate"] == "48000" and
-               a["channels"] == 2 and abs(float(a["duration"])-SECONDS) < .03 and
+               a["channels"] == 2 and abs(float(a["duration"])-seconds) < .03 and
                a["disposition"]["default"] == (i == 0) for i,a in enumerate(audio)),
            "Audio format or track order differs")
-    expect([(float(c["start_time"]), c["tags"]["title"]) for c in probe["chapters"]] == CHAPTERS,
+    expect([(float(c["start_time"]), c["tags"]["title"]) for c in probe["chapters"]] == chapters,
            "Chapter list differs")
-    print(path.name, *size, len(CHAPTERS), "chapters", flush=True)
+    print(path.name, *size, len(chapters), "chapters", flush=True)
     return len(audio), len(subs)
 
 
-def decode_picture(ff, sheet):
+def decode_picture(ff, sheet,*,seconds=SECONDS,times=TIMES):
     width, height = 400, 225
     album = Image.new("RGB", (4*width, 5*height)) if sheet else None
-    picks = [round(t*FPS) for t in TIMES]
+    picks = [round(t*FPS) for t in times]
     cmd = ff + ["-v", "error", "-map", "0:v:0", "-vf", f"scale={width}:{height}:flags=lanczos",
                 "-pix_fmt", "rgb24", "-threads:v", "1", "-fps_mode", "passthrough",
                 "-f", "rawvideo", "-"]
     prev, repeated, longest, dark = None, 0, 0, []
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as pipe:
-        for n in range(FPS * SECONDS):
+        for n in range(FPS * seconds):
             frame = pipe.stdout.read(width * height * 3)
             expect(len(frame) == width * height * 3, f"Truncated frame at {n}")
             a = np.frombuffer(frame, dtype=np.uint8).reshape(height, width, 3)
             # Intentional dips at the head, the cut to credits, and the final fade.
-            if a.max() < 48 and min(abs(n - t*FPS) for t in (0, 80, SECONDS)) > 6:
+            if a.max() < 48 and min(abs(n - t*FPS) for t in (0, 80, seconds)) > 6:
                 dark.append(n)
             if album is not None and n in picks:
                 i = picks.index(n)
@@ -79,7 +79,7 @@ def decode_picture(ff, sheet):
         raise subprocess.CalledProcessError(pipe.returncode, cmd)
     expect(not dark, f"Check dark frames at {dark[:10]}")
     expect(longest < FPS, f"Unexpected freeze for {longest} frames")
-    print(FPS*SECONDS, "decoded, longest exact repeat", longest, flush=True)
+    print(FPS*seconds, "decoded, longest exact repeat", longest, flush=True)
     if album is not None:
         album.save(sheet, quality=94)
 
@@ -94,11 +94,11 @@ def decode_audio(ff, i):
     expect(-16.3 < lu < -14.9 and peak < -.5, "Review loudness or peak level")
 
 
-def decode_captions(ff, i):
+def decode_captions(ff, i,*,cues=CUES):
     src = subprocess.check_output(ff+["-v", "error", "-map", f"0:s:{i}", "-f", "srt", "-"])
     blocks = src.decode("utf-8").replace("\r", "").strip().split("\n\n")
-    expect(len(blocks) == len(CUES), f"Incomplete subtitle stream {i}")
-    for n,(cue,block) in enumerate(zip(CUES,blocks),1):
+    expect(len(blocks) == len(cues), f"Incomplete subtitle stream {i}")
+    for n,(cue,block) in enumerate(zip(cues,blocks),1):
         _,stamp,words = block.split("\n",2)
         expect(stamp == f"{tc(cue[0],',')} --> {tc(cue[1],',')}" and words == cue[2+i],
                f"Subtitle {i} cue {n} differs")

@@ -579,6 +579,14 @@ td:not(:first-child),th:not(:first-child){white-space:nowrap}
 .sheet-title .cut-select button{border-radius:8px;width:auto;height:auto;background:transparent;font-size:14px;padding:8px 15px;white-space:nowrap}
 .sheet-title .cut-select button[aria-pressed=true]{color:#231604;background:var(--pick);font-weight:600}
 .film .inside video{width:min(100%,96dvh);margin:auto}
+.movie-screen{position:relative;min-width:0}
+.movie-screen video{display:block}
+.movie-wait{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;padding:9px 15px;color:#fff4e1;background:#061322e8;border:1px solid #f6dbab45;pointer-events:none;border-radius:20px;font-size:13px;font-variant-numeric:tabular-nums;animation:movie-show .2s .4s both}
+.movie-wait i{width:14px;height:14px;border:2px solid #ffd39238;border-top-color:#ffd392;border-radius:50%;animation:movie-roll .8s linear infinite}
+.flight-stop:disabled{opacity:.54;cursor:progress}
+@keyframes movie-show{from{opacity:0}to{opacity:1}}
+@keyframes movie-roll{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.movie-wait i{animation:none}}
 .film.vertical .inside video{width:min(100%,38dvh);aspect-ratio:9/16;max-height:68dvh}
 .film .film-info{min-width:0}
 .vertical-title h3{margin:.42em 0 .8em;font-size:clamp(25px,3vw,37px)}
@@ -648,6 +656,8 @@ button.resume-link{font-variant-numeric:tabular-nums;color:var(--accent)}
 @media (max-width:420px){
  .sheet-title .resume-link{font-size:11px;gap:3px;padding:0 6px}
  .sheet-title .resume-link svg{display:none}
+ .sheet:is(.rio,.updates) .sheet-title:has(.resume-link){gap:7px;padding-inline:13px}
+ .sheet:is(.rio,.updates) .sheet-title:has(.resume-link) h2{font-size:clamp(14px,4.3vw,17px)}
 }
 @media (prefers-reduced-motion:reduce){
  .leg-arc.ready path:nth-child(3){animation:none}
@@ -656,15 +666,19 @@ button.resume-link{font-variant-numeric:tabular-nums;color:var(--accent)}
 /* The film dialog can be narrower than its viewport on landscape phones. */
 .sheet.film{container-type:inline-size}
 .cut-select button span{white-space:pre}
-@container (max-width:570px){
+@container (max-width:700px){
   .film .sheet-title{gap:6px;padding-inline:14px}
   .film .sheet-title h2{font-size:16px;white-space:nowrap}
   .sheet-title .cut-select button{font-size:13px;padding:8px 10px}
-  .cut-select button:not(:last-child) span{display:none}
+  .cut-select button span{display:none}
 }
 @container (max-width:400px){
   .sheet-title .cut-select button{font-size:12px;padding:8px}
-  .cut-select button span{display:none}
+}
+@container (max-width:356px){
+  .film .sheet-title h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .film .cut-select{flex:1}
+  .sheet-title .cut-select button{flex:auto;padding:9px 5px}
 }
 
 @media(min-width:561px){

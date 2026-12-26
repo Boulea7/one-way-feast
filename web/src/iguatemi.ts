@@ -1,10 +1,15 @@
 import {distance, type Data,type Stop} from './data';
-import {additions,ordered} from './additions';
+import {additions,ordered,update} from './additions';
 import geometry from '../../data/updates/iguatemi.json';
 
 export const iguatemi=geometry;
 const q=additions.get(geometry.added_id)!;
 export const included=(s:Stop)=>s.cc==='BR'||!additions.has(s.id);
+
+export type MallRoute='kfc'|'both';
+export function mallIndex(route:MallRoute){
+  return update.routes[route].insertions.find(r=>r.id===geometry.added_id)!.seq-1;
+}
 
 export function moveWest(metres:number){
   if(!Number.isFinite(metres)||metres<0||metres>60)throw Error('Outside tested footprint');

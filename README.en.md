@@ -4,7 +4,7 @@
 
 [![Watch the 84-second film with English captions](docs/cover.jpg)](https://boulea7.github.io/one-way-feast/?view=film)
 
-[Explore the globe](https://boulea7.github.io/one-way-feast/) · [Watch with English captions](https://boulea7.github.io/one-way-feast/?view=film) · [Download the 4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [All releases](https://github.com/Boulea7/one-way-feast/releases/latest)
+[Explore the globe](https://boulea7.github.io/one-way-feast/) · [Watch with English captions](https://boulea7.github.io/one-way-feast/?view=film) · [Download the 4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
 
 **Can one traveler visit every McDonald’s or KFC in a single journey without turning back?** A continuous drive is impossible for all three versions of the question. Hawaiʻi has no road connection to the continental United States. Even within Canada, three separate road branches would each need an endpoint if the traveler could never reuse a physical road segment. One open path only has two. [Road evidence](report/roads.md)
 
@@ -29,6 +29,14 @@ The [optimizer](solver/path/) supplies feasible routes. [Separate lower bounds](
 We combined 265,246 geolocated candidate records from Overture, Foursquare, All The Places and OpenStreetMap. The December film snapshot contains 65,843 stop IDs across 164 countries and territories. At 30 September 2026 [McDonald’s reported 46,554 restaurants](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm) and [Yum! reported 35,421 KFC units](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm). The sources have different dates and definitions. The ratio of those totals cannot establish store-level coverage. Closures, duplicate records and missing locations remain possible. Mainland China has the largest visible shortfall. The [official city notice index](https://boulea7.github.io/one-way-feast/?view=notices) was checked separately.
 
 The [26 December supplement](data/updates/) adds 35 independently reviewed points from Brazil, South Korea, the UK and Japan. Each map package contains a complete `supplement/` edition. The [joint update](https://boulea7.github.io/one-way-feast/?edition=plus) has 65,878 stops and covers 665,857.85 km. We certify the unique shortest insertions under the condition that all original stops keep their relative order. [Move a point in a Brazilian mall](https://boulea7.github.io/one-way-feast/?view=rio) to see how a 60 metre change can alter the result.
+
+## One mall, two answers
+
+[![Watch the 44-second companion film](docs/brazil.jpg)](https://boulea7.github.io/one-way-feast/?view=brazil)
+
+In São José do Rio Preto, adding one KFC takes the KFC tour 161.68 km out of its way. The combined tour already stops at a McDonald’s in the same mall. The same KFC adds just 8.62 metres. These are increases in spherical distance with the original stops in order. Walking distances inside the mall are unknown.
+
+Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with both films](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-offline.zip).
 
 ## Reproduce the work
 

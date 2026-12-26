@@ -39,3 +39,9 @@ do
   .venv/bin/python studio/score/variations.py "$b" "$HOME/.cache/one-way-feast/art/music/$b.wav"
 done
 ```
+
+## 《小票背面》
+
+[巴西篇](../riopreto/)用一首独立的 44 秒短曲。120 BPM，22 小节。尼龙弦和电钢琴一问一答，木质打击乐接住收银机的脉动。转到柜台前时把空间让给旁白。最后八秒听见的是计数盘与罗盘，两种器械在同一段画面交接。
+
+执行 `.venv/bin/python studio/score/riopreto.py "$art/riopreto/audio"`。配乐和拟音分开输出，均为 48 kHz、24 位立体声。`studio/riopreto/audio.py` 再生成普通话与无旁白两个混音。

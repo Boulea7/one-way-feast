@@ -1,8 +1,8 @@
 import {useState,useMemo} from 'react';
-import {ArrowUpRight,ChevronRight,RotateCcw} from 'lucide-react';
+import {ArrowUpRight,ChevronRight,CirclePlay,RotateCcw} from 'lucide-react';
 import {type Data,fmt,REPO} from './data';
 import {update,additions} from './additions';
-import {iguatemi,mallStudy} from './iguatemi';
+import {iguatemi,mallStudy,type MallRoute} from './iguatemi';
 import './rio.css';
 
 const mcLink='https://www.mcdonalds.com.br/restaurantes/sao-jose-do-rio-preto/shopping-iguatemi-rio-preto-isj-isj';
@@ -43,16 +43,15 @@ export function Plan({metres}:{metres:number}){
   </svg>;
 }
 
-type Mode='kfc'|'both';
-type Props={data:Data;go:(mode:Mode,seq:number)=>void;all:()=>void};
-export function Rio({data,go,all}:Props){
+type Props={data:Data;go:(mode:MallRoute)=>void;all:()=>void;watch?:()=>void};
+export function Rio({data,go,all,watch}:Props){
   const [west,setWest]=useState(0);
   const trial=useMemo(()=>mallStudy(data),[data]);
   const result=trial(west);
   const where=result.left.id===iguatemi.mcd_id?'之后':result.right.id===iguatemi.mcd_id?'之前':'附近';
-  const click=(mode:Mode)=>go(mode,update.routes[mode].insertions.find(r=>r.id===iguatemi.added_id)!.seq-1);
   return <div className="rio-case">
     <div className="kicker">BRASIL　/　SÃO JOSÉ DO RIO PRETO</div>
+    {watch&&<button className="rio-entry" onClick={watch}><CirclePlay/><span>看巴西篇 · <b>44 秒</b></span><ChevronRight/></button>}
     <p className="lead">保留原来站序，补上巴西的 23 家肯德基。只吃肯德基要多走 <b>405.64 公里</b>，两家一起吃只多 <b>1.92 公里</b>。其中 22 家都能插在两家麦当劳之间。</p>
     <p>这座商场里就有一家<a {...link} href={mcLink}>麦当劳</a>和一家<a {...link} href={chicken.url}>肯德基</a>。两条记录相距 7.91 米。假设肯德基的坐标往西偏一点，结果会差多少？</p>
     <section className="rio-board" aria-label="坐标误差试验">
@@ -75,7 +74,7 @@ export function Rio({data,go,all}:Props){
     <p className="fine">北向上 · <a {...link} href={iguatemi.osm}>© OpenStreetMap contributors</a> · ODbL 1.0。外框来自商场多边形。图中移动仅为假设，实际入口与步行距离未知。</p>
     <h3>同一家店，两种插法</h3>
     <div className="rio-visit">
-      {(['kfc','both'] as const).map((b,i)=><button key={b} onClick={()=>click(b)}>
+      {(['kfc','both'] as const).map((b,i)=><button key={b} onClick={()=>go(b)}>
         <span>{i?'两家一起吃':'只吃肯德基'}<small>{i?'商场麦当劳 → 新站 → Catanduva':'Uberlândia → 新站 → Ribeirão Preto'}</small></span>
         <b>+{i?'8.62 米':'161.68 公里'}</b><ChevronRight/>
       </button>)}
