@@ -1,0 +1,21 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT DISTINCT ?place ?name ?wkt WHERE {
+  VALUES ?place {
+    <https://www.openstreetmap.org/relation/10577553>
+    <https://www.openstreetmap.org/relation/17651327>
+    <https://www.openstreetmap.org/relation/6119706>
+    <https://www.openstreetmap.org/way/153413633>
+    <https://www.openstreetmap.org/way/260857787>
+    <https://www.openstreetmap.org/way/28551320>
+    <https://www.openstreetmap.org/way/32575655>
+    <https://www.openstreetmap.org/way/35584086>
+    <https://www.openstreetmap.org/way/35770790>
+    <https://www.openstreetmap.org/way/54168221>
+    <https://www.openstreetmap.org/way/660621662>
+    <https://www.openstreetmap.org/way/83886246>
+    <https://www.openstreetmap.org/way/92975733>
+  }
+  ?place osmkey:shop "mall" ; osmkey:name ?name ; geo:hasGeometry/geo:asWKT ?wkt .
+}
+ORDER BY ?place

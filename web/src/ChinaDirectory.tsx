@@ -1,10 +1,13 @@
 import {useLayoutEffect, useMemo, useRef, useState, type MouseEvent} from 'react';
 import {ArrowLeft, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Search, X} from 'lucide-react';
-import {fmt, REPO} from './data';
+import {ToggleGroup} from '@base-ui/react/toggle-group';
+import {Toggle} from '@base-ui/react/toggle';
+import {fmt, locationName, REPO, type Data} from './data';
+import {routeFor} from './additions';
 import {
   categories, coordinates, degree, drawDirectory, findPlaces, locality, nearby, nearestDot,
   readDirectory, reasons, type Directory, type DirectoryRows, type Dot, type Filter,
-  type Group, type Place, type Result,
+  type Gap, type Group, type Match, type Place, type Result,
 } from './china-directory';
 import './china-directory.css';
 
@@ -14,6 +17,31 @@ const source='https://bizlocationdb.com/locations/kfc';
 const licensing='https://creativecommons.org/licenses/by/4.0/';
 const prices='https://drivethruindex.com/brands/kfc-cn';
 const filters=Object.keys(categories) as Filter[];
+
+const ranges=[0,5,20] as const;
+function gapLabel(km:number,spoken=false){
+  if(km<.1)return spoken?'不到 0.1':'<0.1';
+  // Never show a rounded 5.0 or 20.0 in the strictly greater filter.
+  for(const edge of [5,20])if(km>edge&&km<edge+.05)return (spoken?'超过 ':'>')+edge;
+  return (spoken?'约 ':'')+fmt(km,1);
+}
+
+// Same required single-choice pattern as RoutePicker (coss/ui, MIT).
+function DistanceFilter({gap,choose}:{gap:Gap;choose:(value:Gap)=>void}){
+  return <div className="cnk-gap">
+    <div><b>格点到最近肯德基</b>
+      <small>编号不等于门店数，格点只供粗略比较。</small>
+    </div>
+    <ToggleGroup className="cnk-range" aria-label="筛选与最近肯德基的距离"
+      orientation="horizontal" value={[String(gap)]}
+      onValueChange={values=>{
+        const next=ranges.find(g=>String(g)===values[0]);
+        if(next!==undefined&&next!==gap)choose(next);
+      }}>
+      {ranges.map(g=><Toggle key={g} value={String(g)}>{g?'超过 '+g+' 公里':'不限距离'}</Toggle>)}
+    </ToggleGroup>
+  </div>;
+}
 
 function Chart({result,open}:{result:Result;open:Open}){
   const ref=useRef<HTMLCanvasElement>(null);
@@ -39,12 +67,12 @@ function Chart({result,open}:{result:Result;open:Open}){
   return <div className="cnk-film">
     <div className="cnk-metrics" role="status">
       <div><strong>{fmt(result.records)}</strong> 个编号</div>
-      <div><strong>{fmt(result.groups.length)}</strong> 个坐标</div>
+      <div><strong>{fmt(result.groups.length)}</strong> 个格点</div>
       <span>0.01°</span>
     </div>
     <div className="cnk-plate">
       <canvas ref={ref} role="img"
-        aria-label={'编号分布图，坐标按目录原值绘制。可用结果列表查看所有坐标。'}
+        aria-label={'编号分布图，坐标按目录原值绘制。可用结果列表查看所有匹配格点。'}
         onMouseMove={e=>highlight(closest(e))} onMouseLeave={()=>highlight(undefined)}
         onClick={e=>{const d=closest(e);if(d)open(d.group)}}/>
       {!group&&<div className="cnk-blank">没有匹配的坐标</div>}
@@ -94,14 +122,15 @@ function Matches({filter,result,page,turn,choose,open,reset}:{
         {categories[f]}<b>{fmt(result.counts[f])}</b>
       </button>)}
     </div>
-    {groups.length?<><div className="cnk-list-label"><span>每个坐标展示一条</span><span>匹配编号数</span></div>
+    {groups.length?<><div className="cnk-list-label"><span>{result.gap?'按距离从远到近':'按格合并 · 点开查编号'}</span><span>距离 / 公里</span><span>编号数</span></div>
       <div className="cnk-lines">
         {groups.map(group=>{
           const p=group.items[0];
+          const km=result.matches.get(group.cell)!.km;
           return <button key={group.cell} data-cnk-cell={group.cell} onClick={()=>open(group)}
-            aria-label={locality(p)+' '+p.name+' '+p.id+'，查看同格编号'}>
+            aria-label={locality(p)+' '+p.name+' '+p.id+'，距补漏版最近肯德基'+gapLabel(km,true)+' 公里，'+group.items.length+' 个匹配编号，查看同格编号'}>
             <span><b>{p.name}</b><small>{locality(p)}　{p.id}</small></span>
-            <strong>{group.items.length}</strong><ChevronRight/>
+            <span className="cnk-km">{gapLabel(km)}</span><strong>{group.items.length}</strong><ChevronRight/>
           </button>;
         })}
       </div>
@@ -121,17 +150,26 @@ function Matches({filter,result,page,turn,choose,open,reset}:{
         <button onClick={()=>turn(page+1)} aria-label="下一页" disabled={page>=total}><ChevronRight/></button>
       </div>
     </>:<div className="cnk-empty">
-      <b>{result.counts.all?'当前类别没有匹配项':'未找到这个名称或编号'}</b>
-      <span>试试城市名、编号或店名片段</span>
+      <b>{result.counts.all?'当前类别没有匹配项':result.matchedRows?'没有超过 '+result.gap+' 公里的格点':'未找到这个名称或编号'}</b>
+      <span>{result.gap&&result.matchedRows?'选择「不限距离」或扩大搜索范围':'试试城市名、编号或店名片段'}</span>
       <button onClick={reset}>重置筛选</button>
     </div>}
   </div>;
 }
 
-function Cards({group,focus}:{group:Group;focus:Place}){
+function Cards({group,focus,match}:{group:Group;focus:Place;match:Match}){
+  const {stop,seq,km}=match;
+  const site=[locationName(stop),stop.address||stop.name].join(' · ');
   const sorted=[focus,...group.items.filter(p=>p.id!==focus.id)];
   return <div className="cnk-list">
-    <div className="cnk-title" role="status">此格全部 <strong>{group.items.length}</strong> 个编号</div>
+    <div className="cnk-nearest" role="status">
+      <b>格点距最近肯德基{gapLabel(km,true)} 公里</b>
+      <span>补漏版 · 肯德基第 {fmt(seq)} 站 · {stop.id}</span>
+      <span dir="auto">{site}</span>
+      <a href={'./index.html?edition=fieldcheck&route=kfc&view=stop&stop='+stop.id}
+        target="_blank" rel="noreferrer">在路线中查看第 {fmt(seq)} 站<ArrowUpRight/></a>
+    </div>
+    <div className="cnk-title">此格全部 <strong>{group.items.length}</strong> 个编号</div>
     <div className="cnk-cards" tabIndex={0} aria-label="同一坐标下的全部编号" key={group.cell}>
       {sorted.map(p=><div key={p.id} className={'cnk-type-'+p.category}>
         <div><b>{p.name}</b><small>{locality(p)}　{p.id}</small></div>
@@ -148,7 +186,7 @@ function Credits({scope,index,back}:{scope:string;index:Directory;back:()=>void}
   const total=local?.total??index.all.length;
   return <div className="cnk-credits">
     <div className="cnk-compare">
-      <span>{scope||'内地'} · 两份独立统计</span>
+      <span>{scope||'内地'} · 独立统计，不随筛选变化</span>
       <a href={source} target="_blank" rel="noreferrer">
         8 月目录 <b>{fmt(total)}</b> 个编号<ArrowUpRight/>
       </a>
@@ -156,27 +194,28 @@ function Credits({scope,index,back}:{scope:string;index:Directory;back:()=>void}
         12 月价格页 <b>{fmt(menu)}</b> 家<ArrowUpRight/>
       </a>
     </div>
-    <p className="fine">目录按名称分类，含咖啡、取餐点等。坐标仅保留两位小数，坐标系未知，未用于路线。
+    <p className="fine">目录含咖啡、取餐点等。坐标仅两位小数，坐标系未知，未用于路线。距离按格点到补漏版全球肯德基的最短球面弧估算。
       <a href={REPO+'/tree/main/sources/regional'} target="_blank" rel="noreferrer">逐条表和分类规则</a>
     </p>
     <div className="cnk-source">
       <span><a href={source} target="_blank" rel="noreferrer">© 2026 BizLocationDB</a> · <a href={licensing} target="_blank" rel="noreferrer">CC BY 4.0</a> · 08.13，已分类、译名及脱敏
         <br/><a href={local?.url??prices} target="_blank" rel="noreferrer">Drive Thru Index</a> · 2026.12.06，口径不同，差额不能当作新增店数</span>
-      <button onClick={back}><ArrowLeft/>全球对照</button>
+      <button onClick={back}><ArrowLeft/>内地对照</button>
     </div>
   </div>;
 }
 
 
-export function ChinaDirectory({rows,back}:{rows:DirectoryRows;back:()=>void}){
-  const index=useMemo(()=>readDirectory(rows),[rows]);
+export function ChinaDirectory({rows,data,back}:{rows:DirectoryRows;data:Data;back:()=>void}){
+  const index=useMemo(()=>readDirectory(rows,routeFor(data,'kfc','fieldcheck')),[rows,data]);
+  const [gap,setGap]=useState<Gap>(0);
   const [query,setQuery]=useState('');
   const [region,setRegion]=useState('');
   const [filter,setFilter]=useState<Filter>('all');
   const [page,turn]=useState(1);
   const [focus,select]=useState<Place>();
   const root=useRef<HTMLDivElement>(null);
-  const result=useMemo(()=>findPlaces(index,region,query,filter),[index,region,query,filter]);
+  const result=useMemo(()=>findPlaces(index,region,query,filter,gap),[index,region,query,filter,gap]);
   const group=focus?index.cells.get(focus.cell):undefined;
   const previous=useRef(!!group);
   const bookmark=useRef({top:0,cell:0});
@@ -194,7 +233,7 @@ export function ChinaDirectory({rows,back}:{rows:DirectoryRows;back:()=>void}){
     if(!group)bookmark.current={top:root.current?.closest('.inside')?.scrollTop??0,cell:g.cell};
     select(g.items[0]);
   }
-  function reset(){setQuery('');setRegion('');choose('all')}
+  function reset(){setQuery('');setRegion('');setGap(0);choose('all')}
   return <div className="cnk" ref={root} tabIndex={-1}>
     {focus&&group?<div className="cnk-detail">
       <button className="cnk-return" onClick={()=>select(undefined)}><ArrowLeft/>返回查询</button>
@@ -210,12 +249,13 @@ export function ChinaDirectory({rows,back}:{rows:DirectoryRows;back:()=>void}){
         <input type="search" aria-label="搜索目录店名、城市或编号" placeholder="店名、城市或编号" value={query}
           onChange={e=>{setQuery(e.currentTarget.value);turn(1)}}/>
       </label>
-      {(query||region||filter!=='all')&&<button className="cnk-reset" title="重置筛选" aria-label="重置筛选" onClick={reset}><X/></button>}
+      {(query||region||gap>0||filter!=='all')&&<button className="cnk-reset" title="重置筛选" aria-label="重置筛选" onClick={reset}><X/></button>}
     </div>}
+    {!group&&<DistanceFilter gap={gap} choose={value=>{setGap(value);turn(1)}}/>}
     <div className="cnk-main">
       {focus&&group?<>
         <Cluster group={group} index={index} open={open}/>
-        <Cards group={group} focus={focus}/>
+        <Cards group={group} focus={focus} match={index.matches.get(group.cell)!}/>
       </>:<>
         <Chart result={result} open={open}/>
         <Matches filter={filter} result={result} page={page} turn={turn} choose={choose} open={open} reset={reset}/>

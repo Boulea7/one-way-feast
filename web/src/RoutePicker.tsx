@@ -39,7 +39,7 @@ export function RoutePicker({which,onChoose,label='选择品牌',className='',fo
         {brand!=='mcd'&&<img src={bucket} alt=""/>}
       </span>:<RouteSymbol brand={brand}/>}
       {kilometres?<span className="route-total">{names[brand]}
-        <small>{fmt(kilometres(brand))} km</small>
+        <small>{fmt(kilometres(brand))}<span> km</span></small>
       </span>:names[brand]}
     </Toggle>)}
   </ToggleGroup>;

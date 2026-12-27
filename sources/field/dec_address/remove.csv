@@ -1,0 +1,2 @@
+id,reason,url,same_as,action,review_file,second_url
+k-6e24547387b91,米兰 Merlata Bloom 两条定位记录相距约 217 米，商场名、门牌一致。品牌条款和商场各列一家，暂按重复归并，保留更接近同址餐厅参考点的记录。尚无停业证据。,https://www.kfc.it/termini-condizioni,k-4f8212db439d8,omit,sources/field/dec_address/README.md,https://www.merlatabloommilano.com/la-nostra-offerta/food/kfc/|https://www.kfc.it/ristoranti|https://strapi-kfc-bucket.s3.eu-west-3.amazonaws.com/CS_KFC_Milano_Merlata_Bloom_def_357fc12d17.pdf#page=1

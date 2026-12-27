@@ -2,6 +2,7 @@ import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {ArrowDownToLine, ChevronDown, ChevronLeft, ChevronRight, MapPin} from 'lucide-react';
 import {fmt, REPO, type Route} from './data';
 import {time} from './Film';
+import {useMovieSound} from './useMovieSound';
 import {Buffering, useBuffering} from './Buffering';
 import {atFrame, cuts, flights, followFrames, fps, type FlightMark} from './flight';
 
@@ -12,6 +13,7 @@ type PlayerProps={cut:Route;mark:FlightMark;locate:(index:number)=>void};
 function Player({cut,mark,locate}:PlayerProps){
   const {name,visits,markers}=flights[cut];
   const movie=useRef<HTMLVideoElement>(null);
+  useMovieSound(movie);
   const pending=useBuffering(movie);
   const [initial]=useState(()=>({...mark}));
   const [frame,setFrame]=useState(initial.frame);

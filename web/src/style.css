@@ -1,27 +1,36 @@
 @font-face{font-family:Space;src:url(../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Feast Sans";src:url(../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Feast Condensed";src:url(../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   color-scheme:light;
-  --mcd:#ffbc0d;--kfc:#e4002b;--scarlet:#db0007;
-  --base:#faf9f6;--paper:#faf9f6;--ink:#202120;--body:#3d403f;--dim:#626564;
-  --hair:#22292220;--stroke:#20251e39;--chip:#f4f4f1;--raised:#fff;
-  --hover:#1c241c0b;--sheet:#fdfdfa;--glass:#ffffffeb;--accent:#b90927;--pick:var(--mcd);
-  --sea:#ebece9;--map:#242828f2;--on-map:#fff;--red:#c90427;--gold:var(--mcd);
+  --mcd:#ffbc0d;--scarlet:#db0007;--kfc:#e4002b;--kfc-cn:#ed1c18;
+  --base:#ffffff;--paper:var(--base);--ink:#101111;--body:#2d2d2d;--dim:#606060;
+  --hair:#10111124;--stroke:#10111142;--chip:#f4f4f4;--raised:#fff;
+  --hover:#1011110a;--sheet:#fff;--glass:#fffffff5;--accent:var(--scarlet);--pick:var(--mcd);
+  --sea:#eae5dd;--map:#101111f2;--on-map:#fff;--red:#cc1028;--gold:var(--mcd);
   --display:var(--ink);--hot:var(--kfc);
-  --depth:0 8px 22px -9px #252a3514,0 2px 4px #252a3506;
-  --font:Space,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --depth:0 6px 18px -8px #2116041a,0 2px 4px #21160406;
+  --western:"Speedee","AkzidenzGroteskBQ","Feast Sans",Arial;
+  --narrow:"Kentucky Stripes","Kentucky Fried Stripes","Kentucky Fried Bold","Kentucky","Feast Condensed",sans-serif;
+  --font:var(--western),"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",system-ui,sans-serif;
   --mono:Plex,"PingFang SC","Microsoft YaHei",monospace;
   --gutter:clamp(28px,5.55vw,112px);
   font-family:var(--font);font-size:16px;color:var(--ink);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
+:root[data-route=mcd]{--ink:#2d2d2d;--chip:#f7f7f7}
+:root[data-route=kfc]{
+  --base:#f7f4ef;--accent:#c41613;--western:"Kentucky","Feast Sans",Arial;
+}
 :root[data-theme=dark]{
   color-scheme:dark;
-  --base:#141618;--paper:#141618;--ink:#faf9f6;--body:#e0e1de;--dim:#b9bcb9;
-  --hair:#fafffc25;--stroke:#f9fffb48;--chip:#26292b;--raised:#303436;
-  --hover:#f8fffc14;--sheet:#1d2022;--glass:#202224f0;--accent:#ffcc54;
-  --sea:#1c262a;--red:#ff6372;--depth:0 10px 34px -14px #0006;
+  --base:#101111;--ink:#fff;--body:#f3f1ec;--dim:#c5c3bf;
+  --hair:#ffffff2d;--stroke:#ffffff4d;--chip:#252525;--raised:#303030;
+  --hover:#ffffff14;--sheet:#1a1a1a;--glass:#202020f5;--accent:var(--mcd);
+  --sea:#202224;--red:#ff6e72;--depth:0 10px 34px -14px #0006;
 }
+:root[data-theme=dark][data-route=kfc]{--accent:#ff7774}
 *{box-sizing:border-box}
 html,body,#root{margin:0;min-height:100%;background:var(--base)}
 body{min-width:310px}

@@ -16,6 +16,12 @@ else:
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if __package__:
+    from sources.cn.lookup import index_data
+else:
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from sources.cn.lookup import index_data
 
 
 def csv_rows(path):
@@ -39,6 +45,36 @@ def disclosures():
             for r in sorted(entries,key=lambda s:-int(s["rows"]))]
 
 
+def apply_changes(folder, before):
+    changes = csv_rows(folder / "extra.csv")
+    removed = csv_rows(folder / "remove.csv")
+    ids = {r["id"] for r in removed}
+    if len(ids) != len(removed) or not ids <= {r["id"] for r in before}:
+        raise ValueError(f"Unknown or repeated removal in {folder}")
+    for row in changes + removed:
+        links = row["url"].split("|")
+        if row.get("second_url"):
+            links.extend(row["second_url"].split("|"))
+        for link in links:
+            url = urlsplit(link)
+            if (url.scheme != "https" or not url.hostname or url.username is not None
+                    or any(c.isspace() for c in link)):
+                raise ValueError("Unexpected evidence URL")
+    # Same address space as routeFor(): retained rows followed by replacements.
+    return [p for p in before if p["id"] not in ids] + changes, dict(changes=changes, removed=removed)
+
+
+def rank_deltas(order, reference, retained):
+    """Encode indices in a previous order's rank space. New indices follow its last rank."""
+    ranks = {retained[v]: i for i, v in enumerate(reference) if v in retained}
+    prev, result = 0, []
+    for index in order:
+        rank = ranks.get(index, len(reference) + index)
+        result.append(rank - prev)
+        prev = rank
+    return result
+
+
 def supplements(folder, stores):
     root = folder / "records"
     first = csv_rows(folder/"updates/extra.csv")
@@ -54,42 +90,59 @@ def supplements(folder, stores):
         r.update({k:checks[r["id"]][k] for k in ("precision","radius_m","review_id","directory")})
     stats = json.loads((root/"summary.json").read_text())
     reviewed = folder / "revised"
-    revision = csv_rows(reviewed / "extra.csv")
-    removals = csv_rows(reviewed / "remove.csv")
+    field = folder / "fieldcheck"
     old = stores + first + extra
-    remove_ids = {r["id"] for r in removals}
-    if len(remove_ids) != len(removals) or not remove_ids <= {p["id"] for p in old}:
-        raise ValueError("Unknown or repeated removal")
-    for r in revision + removals:
-        links = r["url"].split("|")
-        if r.get("second_url"):
-            links.extend(r["second_url"].split("|"))
-        for link in links:
-            url = urlsplit(link)
-            if (url.scheme != "https" or not url.hostname or url.username is not None
-                    or any(c.isspace() for c in link)):
-                raise ValueError("Unexpected evidence URL")
-    # Keep the JS wire order in sync with additions.ts. Indices address
-    # contiguous retained rows first, then the normalized replacement ledger.
-    updated = [p for p in old if p["id"] not in remove_ids] + revision
+    updated, revision = apply_changes(reviewed, old)
+    latest, fieldcheck = apply_changes(field, updated)
+    groups = csv_rows(ROOT / "sources/field/dec_address/groups.csv")
+    fieldcheck["addresses"] = [[float(r["min_m"]), float(r["max_m"]), r["ids"].split("|")]
+                                for r in groups]
+    affected = [key for _, _, group in fieldcheck["addresses"] for key in group]
+    active = {p["id"] for p in latest}
+    prior = {p["id"] for p in updated}
+    paired = {r["id"] for r in fieldcheck["removed"] if r["same_as"] in active}
+    if len(set(affected)) != len(affected) or len(set(affected) - active) != 4 \
+            or not set(affected) - active <= prior & paired:
+        raise ValueError("Address screen does not match the field-check register")
+    nearby = csv_rows(ROOT / "sources/field/dec_locator/nearby.csv")
+    rows = [r for r in nearby if r["decision"] == "add"]
+    if any(r["id"] not in active - prior or r["nearest_id"] not in prior for r in rows):
+        raise ValueError("An outlet comparison belongs to a different register")
+    fieldcheck["comparisons"] = [[r["id"], r["nearest_id"], float(r["nearest_km"])] for r in rows]
+    mainland = [p for p in latest if p["country"] == "CN"]
+    fieldcheck["mainlandSites"] = len({(float(p["lat"]), float(p["lon"])) for p in mainland})
+    # Keep the old rank of every retained point, even across a removal.
+    # A moved point gets a new slot, like every other replacement.
+    removed_ids = {r["id"] for r in fieldcheck["removed"]}
+    retained = {}
+    fieldcheck["retiredSlots"] = []
+    for i, row in enumerate(updated):
+        if row["id"] in removed_ids:
+            fieldcheck["retiredSlots"].append(i)
+        else:
+            retained[i] = len(retained)
     stats["revised"] = json.loads((reviewed / "summary.json").read_text())
+    stats["fieldcheck"] = json.loads((field / "summary.json").read_text())
     plans = {}
     for name, base, items in (("control", root/"control", stores + first),
-                              ("record", root, old), ("revised", reviewed, updated)):
+                              ("record", root, old), ("revised", reviewed, updated),
+                              ("fieldcheck", field, latest)):
         index = {r["id"]:i for i, r in enumerate(items)}
         if len(index)!=len(items):
             raise ValueError("Reused point ID")
         plans[name] = {}
+        if set(stats[name]["routes"]) != {"both", "kfc", "mcd"}:
+            raise ValueError(f"Missing routes in {name}")
         for key, series in stats[name]["routes"].items():
             path = base/f"{key}.csv"
             if hashlib.sha256(path.read_bytes()).hexdigest() != series["route_sha256"]:
                 raise ValueError("Recompute the edition summary")
             order = [index[r["id"]] for r in csv_rows(path)]
             expect = {i for i,r in enumerate(items) if key=="both" or r["brand"]==key}
-            if set(order)!=expect or len(order)!=len(expect):
+            if set(order)!=expect or len(order)!=len(expect) or series["stops"] != len(order):
                 raise ValueError("Broken route")
-            plans[name][key]=order
-    return dict(stats=stats, extra=extra, plans=plans, changes=revision, removed=removals)
+            plans[name][key] = rank_deltas(order, plans["revised"][key], retained) if name == "fieldcheck" else order
+    return dict(stats=stats, extra=extra, plans=plans, fieldcheck=fieldcheck, **revision)
 
 
 def package(folder, dest):
@@ -124,7 +177,7 @@ def package(folder, dest):
     if (sorted(r["brand"] for r in mainland)!=["kfc","mcd"] or
             any(r["country"]!="CN" or r["as_of"]!="2026-09-30" for r in mainland)):
         raise ValueError("Expected one mainland China Q3 count for each chain")
-    data = dict(nodes=nodes,cities=cities,links=links,orders=routes,markets=markets,summary=summary,notices=disclosures(),directory=directory(),
+    data = dict(nodes=nodes,cities=cities,links=links,orders=routes,markets=markets,summary=summary,notices=disclosures(),noticeLookup=index_data(),directory=directory(),
                 editions=supplements(folder, stores),
                 selection=json.loads((folder/"selection.json").read_text()),official=totals,
                 mainlandOfficial=sum(int(r['stores']) for r in mainland),

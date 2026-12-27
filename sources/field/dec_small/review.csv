@@ -1,0 +1,15 @@
+country,city,branch,address,source,source_id,review_id,context,url,second_url,reason
+GY,Turkeyen,Giftland Mall,Mall Road · Giftland Mall,osm,way/410645537,way/410645537,379801054,https://www.kfcgy.com/stores/kfc-giftland,https://ncnguyana.com/2023/kfc-expands-presence-with-11th-outlet-at-giftland-mall/,店页与开业报道均指向 Giftland。主楼代表点在同名商业区内，与东北侧 MovieTowne 区分。
+NI,Managua,Galerías Santo Domingo,Carretera a Masaya · Galerías Santo Domingo,osm,relation/18314240,relation/18314240,,https://www.gruponayi.com/segments/kfc,,运营方列出该商场美食广场，与北面的 Carretera a Masaya 独立店分列。
+NI,Managua,Metrocentro,Metrocentro,osm,way/38578726,way/38578726,,https://www.gruponayi.com/segments/kfc,,运营方列出 Metrocentro 门店，对应同名商场楼。
+NI,Managua,Multicentro Las Américas,Multicentro Las Américas,osm,way/620202336,way/620202336,38578367,https://www.gruponayi.com/segments/kfc,,运营方列出该商场美食广场。取同名地块范围内标为商场的主楼。
+PY,Mariano Roque Alonso,Shopping Mariano,Shopping Mariano,osm,way/164823876,way/164823876,,https://kfc.com.py/,,品牌列明店名和城市，与当地同名商场对应。
+PY,Asunción,Paseo La Galería,Paseo La Galería,osm,way/688979785,way/688979785,,https://kfc.com.py/,,官网将 Paseo La Galería 和邻近的 Shopping del Sol 分列。两座商场轮廓分离。
+PY,Ciudad del Este,Shopping China CDE,Shopping China,osm,way/1092722118,way/1092722118,,https://kfc.com.py/,,官网分列 Shopping China CDE 和 CDE Alejo García。既有点临近后者街道，位于商场外。
+PY,Encarnación,Costanera Shopping,Shopping Costanera,osm,way/714797010,way/714797010,,https://kfc.com.py/,https://www.latribuna.com.py/negocios/economia/2026/04/01/llega-el-sabor-de-kfc-a-la-perla-del-sur/,官网列出 Encarnación 店，开业报道确认商场名。
+PY,Asunción,España,Avenida España y Teniente Federico Delgado,fsq,63b9930cadae9c60cf29dbf1,k-f49646a5bd648,834887052|236767387,https://kfc.com.py/,https://linco.com.py/beta/kfc2023/,官网列 España，分店目录标明路口。原始 KFC España 点距两条街各不足 50 米。
+TJ,Dushanbe,Siyoma Mall,Фирдавси 8 · Siyoma Mall,osm,way/1035101711,way/1035101711,,https://www.kfc.tj/en/contact-us,,品牌取餐列表指向 Siyoma Mall，与 ТСРЦ Сиёма Мол 商场楼对应。
+TJ,Khujand,Khujand,кӯчаи академикҳо Зариф ва Солеҳ Раҷабовҳо,fsq,683986ab900bda0c7c6dff7c,k-da6e643f3a888,224364290,https://www.kfc.tj/en/contact-us,https://khujand.tj/index.php?Itemid=182&catid=36%3Anavgoni&id=9264%3Amuloqot&lang=ru&option=com_content&view=article,品牌取餐列表列出 Khujand。市政府建设报道补全道路原文，原始点距该路不足 50 米。
+HN,San Pedro Sula,Foresta,Centro Comercial Foresta · Boulevard Mackey,overture,7ca15266-e271-44c0-a49a-5250b6ee9e66,k-84a5139fdb368,784182184,https://www.sanpedrosula.hn/storage/app/media/Archivos/restaurantes.pdf#page=9,,市政餐饮指南与店名和地址相符，点在 Plaza La Foresta 范围内。
+HN,Tegucigalpa,City Mall TGU,City Mall · Toncontín,overture,0e5c07db-002f-4575-9cb7-9ff37901fc59,k-19a3ea2fcdf46,108144846,https://restaurantguru.com/Kentucky-Fried-Chicken-Tegucigalpa,,餐饮目录列出 City Mall TGU 店，Toncontin 原始点落在该楼内。未采用商场外的近名记录。
+PY,Asunción,Shopping Mariscal,Quesada 5050 · Bloque B · Piso 3,osm,way/506765564,way/506765564,,https://kfc.com.py/,https://www.mariscal.com.py/comercio/306/kentucky-fried-chicken-kfc,品牌列 Mariscal，商场餐饮目录明确为 B 座三楼。仅采用 B 座轮廓。

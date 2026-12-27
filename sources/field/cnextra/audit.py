@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parents[1]
 ROOT = SRC.parent
 sys.path.insert(0, str(ROOT))
+from sources.field.peers import review_files
 from sources.cn import disclosures as public
 from sources.cnmalls.audit import unique
 from sources.cnroad.audit import accepted_name_hashes, check, local, norm, point, read
@@ -87,7 +88,7 @@ def peer_records():
     paths = [SRC / f / "review.csv" for f in ("cnmalls", "cnroad")]
     rail = SRC / "field/cnrail"
     for filename in ("review.csv", "corrections.csv", "add.csv"):
-        paths.extend(p for p in sorted(SRC.glob("field/*/" + filename))
+        paths.extend(p for p in review_files(filename)
                      if p.parent != HERE and p != rail / "review.csv")
     for path in paths:
         yield from read(path)

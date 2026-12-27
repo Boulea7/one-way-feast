@@ -1,5 +1,53 @@
 # 随身行程与地图
 
+## v1.6.0 补漏版
+
+只想看地图和影片，下载离线网页即可。需要逐站表和轨迹，下载三线行程包。要独立复核门店来源和距离下界，下载研究数据包。**每个 ZIP 解压到单独的目录**，避免说明和许可文件互相覆盖。
+
+| 下载 | 解压后从这里开始 |
+| --- | --- |
+| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和九部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
+| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
+| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
+| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/SHA256SUMS) | 核对上述三个 ZIP 的 SHA-256 校验值。 |
+
+把发布页的 `SHA256SUMS` 与三个 ZIP 放在同一目录，在该目录运行 `shasum -a 256 -c SHA256SUMS`。如只下载了行程包，可用 `shasum -a 256 feast-routes.zip` 比对对应行。行程包内部另有一份同名清单，解压后在包内根目录执行同一校验命令可逐个核对文件。
+
+### 三线行程包怎么用
+
+| 路线 | 目录 | 站数 | KML 分册 |
+| --- | --- | ---: | ---: |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 24,568 | 50 |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 41,935 | 84 |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 66,503 | 133 |
+
+1. 在所选目录打开 `itinerary.csv`，按 `seq` 排序。用 `leg_km` 看上一站到本站的距离，用 `total_km` 看累计里程。跨路线按 `id` 查找。导入电子表格时将 `id`、`ref` 和 `review_id` 设为文本。个人打卡请另存副本，填写 `visited_on` 和 `notes`。
+2. 按 `chapter` 打开每册最多 500 站的 KML。例如联合路线第 501 站在 `both/chapters/00501-01000.kml`。分册保留从上一册末站接来的线。请保留两个层级的 `dot.png`。底图、`atlas_url` 和外部资料链接可能需要联网。
+3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 66,495 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
+
+**与三分钟正片对照**时，查 `revised_seq` 和 `revised_action`。它们对应影片采用的 v1.4.0 复核版。本次新增站的旧站次留空。包内根目录的 `extra.csv` 和 `remove.csv` 可追查新增、变更和移出。`precision` 和 `radius_m` 说明定位依据，无法据此确定入口或柜台。
+
+三线里程、下界和差距上限见包内 `summary.json`，与仓库 [data/fieldcheck/summary.json](../data/fieldcheck/summary.json) 对应。摘要中的路线指纹针对原始路线 CSV。导出的 `itinerary.csv` 多了地址、证据和其他列，校验时请使用包内清单。
+
+### 本地复算与导出
+
+研究数据包的[复算说明](DATA.md)可独立使用。只需重建并核对行程包时，在装好 Python 依赖的研究数据包或仓库根目录运行以下命令。
+
+```sh
+.venv/bin/python tools/export_fieldcheck.py --output .local/trips
+.venv/bin/python tools/export_fieldcheck.py --output .local/trips --check
+```
+
+完整构建需要 v1.6.0 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会生成三个 ZIP 和外部校验清单，再按源文件逐项核对。
+
+```sh
+make fieldcheck PYTHON=.venv/bin/python
+make web PYTHON=.venv/bin/python
+make field-export PYTHON=.venv/bin/python OUT=.local/v1.6.0
+```
+
+## v1.4.0 历史行程包与 KMZ 地图
+
 **v1.4.0 每份行程包都含五版，默认查看复核版。** 解压后先打开 `revised/overview.kmz` 看全程，再用 `revised/itinerary.csv` 对照新旧站次。每条路线都单独求解，同一家店的站次可能不同。跨版本或跨路线查找时请用 `id`。
 
 | 路线 | 打开复核版 | 下载五个版本 |
@@ -8,7 +56,7 @@
 | 只吃麦当劳 | [互动地球](https://boulea7.github.io/one-way-feast/?edition=revised&route=mcd) | [feast-mcd.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-mcd.zip) |
 | 两家一起吃 | [互动地球](https://boulea7.github.io/one-way-feast/?edition=revised&route=both) | [feast-both.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-both.zip) |
 
-## 选对目录
+### 选对目录
 
 | 包内位置 | 适合用来做什么 |
 | --- | --- |
@@ -24,15 +72,15 @@
 2. 打开同一目录里的 `itinerary.csv`，按城市、国家或地区代码筛选。保留站次 `seq`，按 `chapter` 找到对应的 KMZ。例如第 501 站在 `chapters/00501-01000.kmz`。
 3. 打开分卷，展开每百站一个的文件夹。红点为肯德基，黄点为麦当劳。每卷最多 500 站，包含从上卷末站接来的线。图标、路线和站点均已内嵌，底图影像需另行加载。
 
-## 前四版中的四个疑点
+### 前四版中的四个疑点
 
 玉树的旧点是否对应后来开业的门店仍待确认。山罗和达哈布的英文原名让人无法确认品牌身份。另有一条麦当劳记录的地址写着 `3/F Macau Ferry Terminal`，坐标却落在青海。**旧版保留原站序供复算，复核版暂时移出了这四个点。这些记录无法证明门店已停业。** 出发前请再核实品牌、地址和营业状态。
 
 扩展版混合行程的[玉树第 23,135 站](https://boulea7.github.io/one-way-feast/?edition=record&route=both&view=stop&stop=k-7ef466bb2deac)与[青海第 23,136 站](https://boulea7.github.io/one-way-feast/?edition=record&route=both&view=stop&stop=m-54ddd7cce300b)相邻。试算同时略过两站的影响时，需要重新连接前后保留的站点，不能把两次单站节省的里程直接相加。
 
-三条行程的四个版本都可筛选 `itinerary.csv` 的 `flags` 列中含 `question` 的行，或打开同目录的 `questions.csv`。表中按本版站次列出品牌、分卷、原始英文名或地址、复核意见与资料链接。`history` 列仅用于 OSM 节点历史，麦当劳地址冲突的证据见 `url`。总览和分卷中的橙点也能查看这些信息。详见[复核依据与跳站试算](../sources/questions/)。
+三条行程的前四个版本都可筛选 `itinerary.csv` 的 `flags` 列中含 `question` 的行，或打开同目录的 `questions.csv`。表中按本版站次列出品牌、分卷、原始英文名或地址、复核意见与资料链接。`history` 列仅用于 OSM 节点历史，麦当劳地址冲突的证据见 `url`。总览和分卷中的橙点也能查看这些信息。详见[复核依据与跳站试算](../sources/questions/)。
 
-## 打卡与复查
+### 打卡与复查
 
 - **查某一站。** 在 `revised/itinerary.csv` 找到门店。点 `atlas_url` 联网打开这一站，或在分卷地图中点门店查看链接。`film_seq`、`supplement_seq`、`control_seq`、`record_seq` 分别对应影片版、补站版、同点重排和扩展版的站次，留空表示该版未收录。另存副本后可填写 `visited_on` 和 `notes` 记录到访日期和备注。
 - **查某一卷。** `revised/chapters.csv` 按卷列出首尾站、各品牌站数、涉及的国家和地区代码、卷内里程与累计里程。每卷里程包含从上卷接入的路段，首站链接可在地球上定位本卷。
@@ -43,7 +91,7 @@ CSV 使用带 BOM 的 UTF-8。建议把 `ref` 列作为文本导入以保留前�
 
 门店可能遗漏、重记、迁址或停业。全球最短性尚未证明，跨海和跨境线段仅作示意，请勿用于导航。数据含 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，合并数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 发布。来源与许可详见随包的 [NOTICE.txt](../NOTICE.txt)。
 
-## 本地构建
+### 本地构建 v1.4.0 的五版 KMZ
 
 请先按[项目说明](../README.md)创建虚拟环境，安装 [requirements.txt](../requirements.txt) 中的依赖。从仓库根目录执行。轮廓核验需要 Shapely 2，测试使用 pytest。
 

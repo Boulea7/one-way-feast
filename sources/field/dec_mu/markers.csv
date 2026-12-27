@@ -1,0 +1,50 @@
+brand,key,locator,name,lat,lon
+kfc,bagatelle,9ccc09ec-3479-f763-6524-ad297c2a3e8f,BAGATELLE,-20.2254142,57.4967967
+kfc,beau-plan,cc75a211-2b69-516a-bdc4-d3ffc5b9541f,BEAU PLAN,-20.0996930,57.5767875
+kfc,beau-vallon,9e9c6f49-70dc-9f74-f63e-21308fbe1940,Beau Vallon,-20.4249222,57.7027134
+kfc,bel-air,702030b4-befc-d308-76b2-86e5f0c9cde2,BEL AIR,-20.2564471,57.7518702
+kfc,cascavelle,a8e7d7ec-bd2d-e2b6-c5c1-bf50a915d3a1,CASCAVELLE,-20.2788967,57.4028496
+kfc,curepipe,e0fb8afb-fbd7-9b0a-6b7d-5ee6a5a7c309,CUREPIPE,-20.3218466,57.5265052
+kfc,ebene,df641341-a9a9-535c-046a-80c23bb9d88c,EBENE,-20.2432900,57.4880718
+kfc,flacq-centre,2eb57357-9db4-3037-9216-66f9ac239372,FLACQ CENTRE,-20.1928761,57.7282309
+kfc,flacq-super-u,d8c04c62-98c5-d30d-f443-a4cf00936b46,FLACQ SUPER U,-20.1848280,57.7236239
+kfc,floreal,6ae3858d-f302-a23e-73b3-c0ac12d0ec31,FLOREAL,-20.3096302,57.5132790
+kfc,goodlands,7eb8984f-7598-3561-5a1e-dded924a88b7,GOODLANDS,-20.0382671,57.6523690
+kfc,grand-bay-la-croisette,896c8c45-b049-1a05-04fc-94542aaa458c,GRAND BAY LA CROISETTE,-20.0219739,57.5787883
+kfc,grand-bay-super-u,668215cb-4cba-dfc0-6a74-a17bf6f17a6c,GRAND BAY SUPER U,-20.0138712,57.5872787
+kfc,mahebourg,bc8e39aa-54ce-a3ab-c834-37b60307629f,MAHEBOURG,-20.4050275,57.7097567
+kfc,montebello,1afdfdca-0fac-6441-ef15-ca041f3d6d3e,Montebello,-20.1958125,57.4801875
+kfc,phoenix,9803435d-01b4-c5fe-163f-1a746557a05d,PHOENIX,-20.2794070,57.4954403
+kfc,port-louis-cathedral,eee9ffd2-6149-2324-bd91-25c57fefc288,PORT LOUIS CATHEDRAL,-20.1653186,57.5056450
+kfc,quatre-bornes,53f37129-dfb4-953e-4712-f52f1b95e389,QUATRE BORNES,-20.2636420,57.4809523
+kfc,riche-terre,a2fa7853-6e76-b14f-75a7-3f2fa4e2d7d8,RICHE TERRE,-20.1295650,57.5211002
+kfc,riviere-du-rempart,cbf8b0c7-f2d3-63f2-6431-51f870889f87,RIVIERE DU REMPART,-20.1098301,57.6891513
+kfc,roche-bois,5cf21e4a-41c3-eb3c-cac1-e2cd55f30ada,ROCHE BOIS,-20.1482714,57.5082643
+kfc,rose-belle,fe3218c6-eb94-a4d0-2467-ffcdce03686d,ROSE BELLE,-20.4017370,57.5987827
+kfc,rose-hill,98aa1177-9479-ed2c-8c20-660b82f6e6fd,ROSE HILL,-20.2420329,57.4712116
+kfc,st-pierre,b08cda9b-1fb3-096b-f3b1-39edf770c5da,ST PIERRE,-20.2258833,57.5381501
+kfc,tamarin,6554a84f-02e0-11c9-64da-f63afaa7b474,TAMARIN,-20.3290585,57.3859479
+kfc,trianon,da210b95-62c3-7b7f-cf67-f68767cfb658,TRIANON,-20.2579292,57.4912709
+kfc,tribeca,accfd9b5-c53a-3691-186a-b46d0d3588e6,TRIBECA,-20.2449967,57.4979499
+kfc,vacoas,c4653e3f-4387-86b3-50ce-d5008da08e3d,VACOAS,-20.3019937,57.4868792
+kfc,victoria-urban-terminal,a695b87e-5457-741f-4d0f-58862648fa3f,VICTORIA URBAN TERMINAL,-20.1633125,57.4979531
+mcd,bagatelle,mu-mcd-bagatelle,Bagatelle,-20.2250664,57.4965464
+mcd,beau-bassin,mu-mcd-beau-bassin,Beau Bassin,-20.2242029,57.4678824
+mcd,beau-vallon,mu-mcd-beau-vallon,Beau Vallon,-20.4241177,57.6987075
+mcd,cascavelle,mu-mcd-cascavelle,Cascavelle,-20.2798281,57.4027092
+mcd,ebene,mu-mcd-ebene,Ebene,-20.2441270,57.4875960
+mcd,flacq,mu-mcd-flacq,Flacq,-20.1832744,57.7233959
+mcd,floreal,mu-mcd-floreal,Floreal,-20.3071705,57.5083538
+mcd,goodlands,mu-mcd-goodlands,Goodlands,-20.0426766,57.6556911
+mcd,grand-baie,mu-mcd-grand-baie,Grand Baie,-20.0138995,57.5876641
+mcd,la-vigie,mu-mcd-la-vigie,La Vigie,-20.3214284,57.5427998
+mcd,moka,mu-mcd-moka,Moka,-20.2270987,57.5069037
+mcd,phoenix,mu-mcd-phoenix,Phoenix,-20.2775464,57.4956656
+mcd,port-louis,mu-mcd-port-louis,Port Louis,-20.1614972,57.5008924
+mcd,riche-terre,mu-mcd-riche-terre,Riche Terre,-20.1301107,57.5204644
+mcd,rose-belle,mu-mcd-rose-belle,Rose belle,-20.4029290,57.5983237
+mcd,tamarin,mu-mcd-tamarin,Tamarin,-20.3291298,57.3845221
+mcd,trianon,mu-mcd-trianon,Trianon,-20.2573306,57.4901394
+mcd,tribeca,mu-mcd-tribeca,Tribeca,-20.2463780,57.4959848
+mcd,tribeca-food-court,mu-mcd-tribeca-food-court,Tribeca Food Court,-20.2461824,57.4980989
+mcd,valentina,mu-mcd-valentina,Valentina,-20.2795851,57.5064558

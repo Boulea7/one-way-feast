@@ -1,0 +1,10 @@
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?qid ?url ?contact ?unit ?branch ?ref ?updated WHERE {
+ VALUES ?qid { "Q38076" "Q524757" }
+ ?place osmkey:brand:wikidata ?qid ; osmkey:amenity ?amenity ; <https://www.openstreetmap.org/meta/timestamp> ?updated .
+ OPTIONAL { ?place osmkey:website ?url }
+ OPTIONAL { ?place osmkey:contact:website ?contact }
+ OPTIONAL { ?place osmkey:addr:unit ?unit }
+ OPTIONAL { ?place osmkey:branch ?branch }
+ OPTIONAL { ?place osmkey:ref ?ref }
+}

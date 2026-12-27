@@ -1,6 +1,7 @@
 import {useState,useMemo,useRef,useLayoutEffect,useEffect} from 'react';
 import {ArrowUpRight,ChevronRight,MapPinned,RotateCcw,Mountain,Layers2,LoaderCircle,Route as RouteIcon} from 'lucide-react';
 import {type Data,type Route,type Stop,type Edition,names,editionNames,doubts,fmt,REPO,countryName} from './data';
+import type {QuestionLink} from './bookmarks';
 import {routeFor} from './additions';
 import {relief,projectRelief} from './relief';
 import {cases,study,bypass,lens,loadMap,texturePaths,type Study} from './geography';
@@ -133,13 +134,17 @@ function MapStudy({area,skip,open}:{area:Study;skip:boolean;open:()=>void}){
   return <Landscape area={area} skip={skip} pack={photo} open={open}/>;
 }
 
-type Props={data:Data;which:Route;version:Edition;initial:string;apply:(r:Route,v:Edition,i:number)=>void};
-export function Questions({data,which,version,initial,apply}:Props){
-  const [brand,choose]=useState<Route>(which),[v,select]=useState<Edition>(version==='revised'?'record':version);
-  const [focus,show]=useState(initial),[gone,omit]=useState<string[]>([]);
+type Props={data:Data;which:Route;version:Edition;link?:QuestionLink;onChange:(value:QuestionLink)=>void;initial:string;apply:(r:Route,v:Edition,i:number)=>void};
+export function Questions({data,which,version,initial,link,onChange,apply}:Props){
+  const [brand,choose]=useState<Route>(link?.brand||which);
+  const [v,select]=useState<Edition>(link?.edition||(editions.includes(version)?version:'record'));
+  const [focus,show]=useState(link?.id||initial);
+  const [gone,omit]=useState<string[]>(()=>cases.filter(c=>link?.omitted.includes(c.id)
+    &&(brand==='both'||c.id.startsWith(brand[0]))).map(c=>c.id));
   const seq=useMemo(()=>routeFor(data,brand,v),[data,brand,v]);
   const batch=useMemo(()=>study(seq),[seq]);
   const {index,clue}=batch.find(r=>r.clue.id===focus)||batch[0];
+  useEffect(()=>onChange({id:clue.id,brand,edition:v,omitted:gone}),[clue.id,brand,v,gone,onChange]);
   const result=useMemo(()=>bypass(seq,gone),[seq,gone]);
   // In the combined route the two Chinese markers may be consecutive. Use the surviving neighbours.
   const area=useMemo(()=>{

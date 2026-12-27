@@ -1,0 +1,49 @@
+# 补漏版 · v1.6.0
+
+2026 年 12 月 27 日核查。三条路线各自优化，默认从夏威夷出发。每个门店编号恰好访问一次，到达末站就结束。坐标可能代表餐厅、楼宇或街区，营业状态和公众准入仍有不确定性。
+
+| 路线 | 门店编号 | 坐标数 | 里程（公里） | 下界（公里） | 差距上限 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [只吃肯德基](kfc.csv) | 24,568 | 24,568 | 491,428.505 | 487,922.18484 | 0.72% |
+| [只吃麦当劳](mcd.csv) | 41,935 | 41,935 | 551,585.246 | 546,661.97950 | 0.91% |
+| [两家一起吃](both.csv) | 66,503 | 66,495 | 666,600.860 | 661,342.01681 | 0.80% |
+
+按半径 6,371.0088 公里的球面短弧计算，允许跨海，起终点自由。差距上限采用[路线长度上界和独立下界](bounds.json)计算，向上保留两位小数。表中的里程四舍五入显示。联合行程总计 66,502 段，八段在同一坐标换品牌。七处位于中国内地，另一处是波兰的商场。两个铺位共用坐标时，步行换店仍需时间。
+
+[几何检查](audit.jsonl)验证了每条预设路线的编号、段长、累计里程及连续性。在数值容差内，没有发现非零短弧正长度重叠、内部交叉或穿过第三个站点。三条预设路线都未证明精确最短。自选起点另行重排。真实公路的连通性与重复行驶问题见[道路研究](../../report/roads.md)。
+
+## 怎样读一条记录
+
+- [stops.csv](stops.csv) 使用带 BOM 的 UTF-8。按 `both_seq` 排序得到联合路线，按 `brand` 筛选后以 `single_seq` 排序得到单品牌路线。`*_leg_km` 表示上一站到本站的距离，`*_total_km` 表示沿途累计距离。
+- 总表的 `action` 保留先前版本留下的动作。统计本轮请按 [extra.csv](extra.csv) 和 [remove.csv](remove.csv) 分开读，也可查[行程包](../../report/exports.md)里的 `action` 和 `revised_action`。CSV 的 `review_file` 从仓库或研究包根目录解析。多条来源用竖线隔开。
+- 本轮新增 248 条，修订 30 条，移出 160 条，净增 88 个编号。30 条修订先撤回原行再用相同编号更正资料，坐标不变。故 `extra.csv` 有 278 行，`remove.csv` 有 190 行。132 个被归并编号用 `same_as` 指向保留记录，另外 28 条暂不纳入。
+- 新增的麦当劳 138 个、肯德基 110 个。131 个使用餐厅参考点，93 个使用建筑参考点，24 个使用街区或设施参考点。其中 112 行提供 `radius_m`。半径用于[固定站序的误差试算](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=research&topic=distance)，不能保证入口落在给定范围内。
+
+- 同一国家或地区内仅修订文字时保留原地区。使用同一来源的修订也沿用来源组合、已有分店号和地区推断标记。原始目录键可查 `extra.csv` 的 `source_id`。
+
+## 为何两条路线在毛里求斯结束
+
+以联合路线为例，最后 51 站都在毛里求斯。保持此前 66,452 站的顺序，允许重新选择终点，比较岛上所有站点之间的连线。最短的岛内顺序在 Rose Belle 麦当劳结束。排除这条顺序后再求解，次短顺序在同地肯德基结束，多走约 17.6 米。单品牌麦当劳线则止于 Port Louis。[局部复算方法和三条路线对照](../../solver/followup/README.md#毛里求斯的站序)限定岛上各站连续访问，全球路线仍有优化空间。
+
+[当地品牌目录](../../sources/field/dec_mu/)补入 13 个编号。[Tribeca 独栋餐厅与美食广场](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-6832341395909)相距约 232 米，有各自的官网记录和建筑轮廓。另有两处肯德基的品牌标记在商场建筑外，改用楼内参考点。商场轮廓不能确定柜台位置。
+
+## 哪些门店仍在核对
+
+[门牌筛查](../../sources/field/dec_address/)找到 134 组线索。其中米兰、奥布河畔巴尔和马图拉三组有四个编号被归并。另把[分店页、铺号与门牌写法](../../sources/field/dec_identity/)交叉比对，保留了法国 Serris 电话不同的相邻两家店。[同址对照页](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=addresses)可逐一检查。印尼闭店、菲律宾重复点及其他品牌误认的依据见[闭店报告](../../sources/field/dec_id/)、[重复记录](../../sources/field/dec_duplicates/)和[跨国核查](../../sources/field/dec_global/)。
+
+中国内地麦当劳公示共 314 个地区，1,039 页，8,620 行。182 行公示关联到地图编号，含 85 个新增编号。仍有 [52 个地区](../../sources/field/dec_city/)找不到已定位麦当劳。[肯德基区域目录](../../sources/regional/)只作复查线索。全球与内地的[同季度对照](../../sources/brand/quarter/)按 2026 年 9 月末统计，不能把点表与披露总量之比当作逐店覆盖率。
+
+## 复算
+
+如果使用 Git 工作树，按[安装说明](../../README.md)准备 Python 3.13 和支持 `__int128` 的 C++17 编译器，再在根目录执行 `make fieldcheck PYTHON=.venv/bin/python`。下载 `feast-data.zip` 时，请直接用压缩包根目录的 `README.md` 所列 Python 命令。单独复验三条路线和证书可以运行以下命令。
+
+```sh
+.venv/bin/python -B solver/followup/run.py --changes data/fieldcheck --output data/fieldcheck --verify
+.venv/bin/python -B tools/fieldcheck.py --check
+.venv/bin/python -B solver/followup/island.py --runner-up
+.venv/bin/python -B sources/brand/quarter/compare.py --edition fieldcheck
+```
+
+可选的 `make field-areas PYTHON=.venv/bin/python` 另需 Node.js 与 Overture 边界缓存，首次运行会下载固定版本的边界。研究数据包的使用方法见包内 `README.md`。
+
+含 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。合并数据库和派生路线按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 共享。[来源与授权](../../NOTICE.txt)。

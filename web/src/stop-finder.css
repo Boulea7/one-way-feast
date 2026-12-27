@@ -70,9 +70,9 @@
 .sf-warning{border-left:3px solid var(--mcd);background:color-mix(in srgb,var(--mcd) 10%,transparent)}
 .sf-warning strong{display:flex;align-items:center;gap:7px}
 .sf-stop :is(.sf-warning,.sf-note) p{margin:6px 0 0}
-.sf-warning button,.sf-note button,.sf-note a{display:inline-flex;align-items:center;gap:4px;text-align:left;color:var(--accent);min-height:44px}
+.sf-warning :is(button,a),.sf-note button,.sf-note a{display:inline-flex;align-items:center;gap:4px;text-align:left;color:var(--accent);min-height:44px}
 .sf-note button{margin-right:16px}
-.sf-warning button:hover,.sf-note button:hover,.sf-note a:hover{text-decoration:underline;text-underline-offset:3px}
+.sf-warning :is(button,a):hover,.sf-note button:hover,.sf-note a:hover{text-decoration:underline;text-underline-offset:3px}
 .sf-record{margin-top:18px;border-top:1px solid var(--hair)}
 .sf-record button{width:100%;gap:8px;min-height:48px;justify-content:flex-start;font-weight:500;font-size:14px}
 .sf-record button:hover{color:var(--accent)}

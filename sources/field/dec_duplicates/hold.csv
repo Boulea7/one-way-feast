@@ -1,0 +1,6 @@
+id,compare_id,reason,url
+m-8947d039abbb1,m-2e2680a4bf371,机场节点的网址尾号为 31398。同机场另有 31413 店，尚未确认航站楼内不同柜台的分布。,https://www.openstreetmap.org/node/2792872999
+m-c9fb278d6d46d,m-68b264bfc9921,节点网址尾号为 35628，标注门牌却是 12300，和网址中的 10320 不一致。,https://www.openstreetmap.org/node/9365009562
+m-cc2f1b31b9cae,m-1f99e1ee70dce,边境两点约 380 米，地址和国别均不能确认是同一家。,
+m-2e2680a4bf371,m-3537476595a3f,机场共用 7050 Friendship Rd 地址，分店编号 31398 与 31413 各不相同。,
+k-8f6fc37019e05,k-3f46995ca6800,同为 Alabang-Zapote Road，只有道路名不足以辨认同店。,

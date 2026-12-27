@@ -25,8 +25,8 @@
 }
 .wordmark{gap:10px;text-align:start;color:var(--ink);white-space:nowrap}
 .wordmark img{width:47px;height:47px;margin-inline-start:-4px}
-.wordmark span{font:850 21px/1.2 "Feast Wordmark",var(--font);letter-spacing:.06em}
-.wordmark small{display:block;font:600 10px/1.3 Space,sans-serif;letter-spacing:.122em;margin-top:4px;color:var(--dim)}
+.wordmark span{font:850 21px/1.2 "Feast Wordmark",var(--font);letter-spacing:.025em}
+.wordmark small{display:block;font:850 10px/1.3 var(--font);letter-spacing:.103em;margin-top:4px;color:var(--dim)}
 .atlas-nav{gap:clamp(9px,1.3vw,26px);font-size:14px;font-weight:500;color:var(--body)}
 .atlas-nav>*{height:42px;justify-content:center;gap:7px;white-space:nowrap;padding:0 4px}
 .atlas-nav svg{height:18px;width:18px}
@@ -110,7 +110,7 @@
 }
 .folio .version-link svg{width:15px;height:15px;margin-left:-.34em}
 .itinerary h1{
-  font:800 clamp(65px,min(5.65vw,8.8svh),100px)/1.16 "Feast Headline","Songti SC",STSong,serif;
+  font:850 clamp(65px,min(5.65vw,8.8svh),100px)/1.13 "Feast Wordmark",var(--font);
   font-feature-settings:"halt";letter-spacing:-.012em;
   color:var(--ink);margin:clamp(8px,1.6svh,28px) 0 0 -.034em;white-space:nowrap;
 }
@@ -121,7 +121,7 @@
 .answer{margin-top:clamp(24px,3.2svh,48px)}
 .mileage{flex-wrap:wrap;column-gap:11px;row-gap:6px;align-items:baseline}
 .mileage strong{
-  font:580 clamp(56px,min(4.8vw,7.2svh),92px)/1.02 Space,sans-serif;
+  font:820 clamp(56px,min(4.9vw,7.36svh),92px)/1.02 var(--font);
   letter-spacing:-.025em;margin-left:-.035em;font-variant-numeric:tabular-nums;
 }
 .mileage>span{font-size:clamp(16px,1.29vw,21px);font-weight:500;white-space:nowrap}
@@ -193,6 +193,8 @@
   background:currentColor;box-shadow:0 0 0 1px #1819190a;
 }
 .map-key .key-kfc i::after{border-radius:1px}
+:root:not([data-theme=dark]) .map-key>span:not(.key-kfc) i{box-shadow:0 1px 0 #8a6000}
+:root:not([data-theme=dark]) .map-key>span:not(.key-kfc) i::after{box-shadow:0 0 0 1px #8a6000}
 
 /* Player. The same playhead works for all speeds and starting stops. */
 .deck{
@@ -241,6 +243,13 @@
 .deck-actions .rate{min-width:110px}
 .deck-actions .rate svg{width:15px}
 .deck-actions .save-zip{border:1px solid var(--hair)}
+.deck-actions .save-zip .dropdown-indicator{width:15px;height:15px}
+.coverage-line .method-link b{font-weight:inherit}
+.coverage-line .short-gap{display:none}
+@media(max-width:1130px){
+  .deck-actions .save-zip .dropdown-indicator,.coverage-line .wide-gap{display:none}
+  .coverage-line .short-gap{display:inline}
+}
 .deck-actions button:is(:hover,[data-popup-open]){background:var(--hover);color:var(--ink)}
 .colophon{
   justify-content:space-between;gap:12px;padding:17px 0 max(22px,env(safe-area-inset-bottom));
@@ -444,6 +453,7 @@
   .deck-actions button{padding-inline:7px;gap:4px}
   .deck-actions .rate{min-width:85px}
   .deck-actions .save-zip{position:relative;width:40px;height:40px}
+  .deck-actions .save-zip .dropdown-indicator{display:block;position:absolute;width:11px;height:11px;right:2px;bottom:2px;stroke-width:2.5}
   .deck-actions .save-zip::before{content:"";position:absolute;inset:-3px}
   .deck-actions .save-zip span{display:none}
   .transport{margin-left:-9px}
@@ -499,33 +509,48 @@
   }
 }
 .snack img{display:block;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #251a1019)}
+.route-picker [aria-pressed=true] .snack img{filter:drop-shadow(0 0 1px #fffe) drop-shadow(0 2px 2px #251a1024)}
 .snack{display:flex;align-items:center;justify-content:center;flex:none;margin-left:-4px}
 .snack img{width:2.15em;height:2.15em}
 .snack img+img{margin-left:-.78em;width:1.83em;height:1.83em}
 .itinerary .route-picker{--slot:clamp(53px,6.25svh,68px)}
 .itinerary .route-picker button{gap:.55em;padding-inline:clamp(14px,1.4vw,27px)}
-.itinerary h1 span{color:#cd0d2b}
+.itinerary h1 span{color:var(--kfc)}
 [data-route=mcd] .itinerary h1 span{color:var(--scarlet)}
 [data-theme=dark] .itinerary h1 span{color:var(--mcd)}
 .itinerary .route-picker{background:var(--glass);box-shadow:var(--depth)}
 .itinerary .route-picker button[aria-pressed=true]{background:var(--ink);color:var(--base);box-shadow:none}
 .itinerary .route-picker [data-brand=mcd][aria-pressed=true]{background:var(--mcd);color:#211b0c}
-.itinerary .route-picker [data-brand=kfc][aria-pressed=true]{background:#d7082a;color:#fff}
+.itinerary .route-picker [data-brand=kfc][aria-pressed=true]{background:var(--kfc);color:#fff}
 [data-theme=dark][data-route=kfc] .itinerary h1 span{color:#ff5765}
 .itinerary .route-picker button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .route-total{display:flex;flex-direction:column;align-items:flex-start;gap:.31em;line-height:1.12}
-.route-total small{font:500 clamp(11px,.81vw,14px)/1.13 var(--mono);letter-spacing:-.02em;opacity:.83}
-.route-picker [aria-pressed=false] .route-total small{color:var(--dim);opacity:1;font-weight:400}
+.route-total small{font:550 clamp(11px,.86vw,14px)/1.12 var(--font);letter-spacing:.005em;font-variant-numeric:tabular-nums}
+.route-picker [aria-pressed=false] .route-total small{color:var(--dim);font-weight:500}
 .route-picker [aria-pressed=true][data-brand=kfc] .route-total small{opacity:1}
 @media(min-width:821px) and (max-width:1000px){
   .route-total small{font-size:10px}
 }
 @media(max-width:600px){
   .route-total{gap:3px}
+  .route-total small{font-size:11.5px}
+}
+@media(max-width:374px){
   .route-total small{font-size:10.5px}
 }
+@media(min-width:375px) and (max-width:820px) and (min-height:501px){
+  .coverage-line .full-region{display:none}
+  .coverage-line .method-link{gap:3px;padding:0 3px;margin-left:0;min-height:32px;font-variant-numeric:tabular-nums}
+  .coverage-line .method-link span{display:inline}
+  .coverage-line .method-link svg{width:15px;height:15px}
+}
+@media(min-width:375px) and (max-width:430px) and (min-height:501px){
+  .coverage-line{font-size:12px;gap:6px;white-space:nowrap}
+  .coverage-line .edition-on-map::before{margin-right:4px}
+}
 @media(max-width:360px){
-  .route-total small{font-size:10px;letter-spacing:-.045em}
+  .route-total small{font-size:11.5px;letter-spacing:normal}
+  .route-total small span{display:none}
 }
 .ticket{container-type:inline-size;width:100%}
 @container (max-width:156px){
@@ -622,7 +647,7 @@
   .colophon{padding-block:8px max(9px,env(safe-area-inset-bottom))}
   .map-caption,.map-key{bottom:7px}
 }
-@media(max-width:600px) and (max-height:693px){
+@media(max-width:600px) and (max-height:703px){
   .map-tools button{height:40px}
   .map-tools button:after{inset:-1px -4px}
   .colophon{font-size:10px}
@@ -771,8 +796,8 @@
 .opening img{width:39px;height:39px;margin-left:-4px}
 .opening header strong{font:850 19px/1.4 "Feast Wordmark",var(--font);letter-spacing:.04em}
 .opening small{font-weight:600;color:var(--dim);font-size:11px;letter-spacing:.12em;margin-inline-start:auto}
-.opening h1{font:800 clamp(26px,8.35vw,54px)/1.3 "Feast Headline",serif;font-feature-settings:"halt";margin:30px 0 22px -.03em;letter-spacing:-.01em;color:var(--ink)}
-.opening h1 span{color:#cd0d2b}
+.opening h1{font:850 clamp(26px,8.35vw,54px)/1.25 "Feast Wordmark",var(--font);font-feature-settings:"halt";margin:30px 0 22px -.03em;letter-spacing:-.01em;color:var(--ink)}
+.opening h1 span{color:var(--kfc)}
 [data-theme=dark] .opening h1 span{color:var(--mcd)}
 .opening table{width:100%;border-collapse:collapse;color:var(--ink);font-size:clamp(14px,3.8vw,18px);font-variant-numeric:tabular-nums}
 .opening tr{border-bottom:1px solid var(--hair)}
@@ -797,3 +822,38 @@
 .opening-error,[data-atlas=failed] .opening-status{display:none}
 [data-atlas=failed] .opening-error{display:inline;color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.opening-status svg{animation:none}}
+
+/* A short brand signature follows the selected trip. */
+.folio>.version-link::before{
+  content:"";width:31px;height:11px;flex:none;margin-right:2px;
+  background:linear-gradient(to right,var(--mcd) 47%,transparent 47% 57%,var(--kfc) 57%);
+  transform:skew(-12deg);
+}
+[data-route=kfc] .folio>.version-link::before{
+  width:30px;height:14px;transform:none;
+  background:repeating-linear-gradient(to right,var(--kfc-cn) 0 6px,transparent 6px 12px);
+}
+[data-route=mcd] .folio>.version-link::before{
+  background:var(--mcd);transform:none;border-radius:2px;
+}
+[data-route=kfc] .mileage strong{
+  font-family:var(--narrow);font-weight:700;line-height:.94;
+  letter-spacing:0;transform:scale(1.1);transform-origin:left center;margin-right:.31em;
+}
+.atlas-nav .cinema-link{font-weight:600}
+.atlas-nav .cinema-link small{color:var(--dim);font:500 12px/1 var(--font)}
+.atlas-nav .cinema-link:hover{color:var(--accent)}
+@media(max-width:1130px){.atlas-nav .cinema-link small{display:none}}
+@media(min-width:821px) and (max-width:1030px){
+  .coverage-line{font-size:13px;gap:7px}
+}
+[data-route=kfc] .map-tools .lit{background:color-mix(in srgb,var(--kfc) 10%,var(--base));color:var(--accent)}
+[data-route=kfc] .map-tools .lit:hover{background:color-mix(in srgb,var(--kfc) 16%,var(--base))}
+
+/* coss/ui alert structure, using the atlas tokens. */
+.missing-link{display:grid;gap:14px;justify-items:start}
+.missing-link [data-slot=alert]{display:grid;grid-template-columns:1.25em 1fr;align-items:center;gap:8px 10px}
+.missing-link [data-slot=alert] svg{color:var(--accent)}
+.missing-link p[data-slot=alert-description]{grid-column:2;margin:0 0 8px}
+.missing-link bdi{font-family:var(--mono);font-size:.91em}
+.missing-link .soft{white-space:normal;height:auto;text-align:start;padding-block:10px}

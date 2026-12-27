@@ -1,0 +1,28 @@
+{
+  "areas": 312,
+  "by_evidence": {
+    "address": 57,
+    "partial": 40,
+    "title": 94
+  },
+  "features": 52962,
+  "historical_links": 4284,
+  "hit_rows": 1096,
+  "notice_rows": 8620,
+  "outside_both": 285,
+  "outside_revised": 358,
+  "retained": {
+    "address": 5,
+    "partial": 5,
+    "title": 13
+  },
+  "screened": 191,
+  "sha256": {
+    "mall.csv": "8cf89b6f19ab872be56faaaf25e62b0b54ba01793de89cbd55a9432da11354d5",
+    "merged.csv": "b03437a62a5a8ab911f6485119a47999194e14b57454be8ef5015a0d73e5ce07",
+    "mosaic.csv": "eb225bda501ff69f3228f7922a532deb95495b55dd927caf3ec5e87eca1f4c18",
+    "retail.csv": "bbf8544f94b0f7edfa0a4898a30607e52ed8089db00a079abd7c67ac9cddadf5"
+  },
+  "unambiguous": 763,
+  "with_history": 144
+}

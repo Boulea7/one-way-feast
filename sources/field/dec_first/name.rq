@@ -1,0 +1,7 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?name ?building ?coord WHERE {
+ VALUES ?name { "茶马广场" "昌都茶马广场" "昌都茶马文化广场" "茶马文化广场" "茶马古道广场" "茶马城" "茶马大厦" "茶马广场商业中心" "昌都茶马大厦" "茶马广场购物中心" "茶马商业广场" "茶马古道大厦" "梅列万达广场" "永嘉天地" "新城广场" "茶马广场购物广场" "茶马古道城" "茶马广场商业街" "恒基大厦" "三明恒基大厦" "三明万达广场" "三明城东万达广场" "三明万达" "悦禾汇" "建国佳苑" "中青悦府" "永安八角楼" "八角楼" "万星广场" "宁化万星广场" "镛城影剧院" "将乐县镛城影剧院" "三明悦禾汇" "宁化万星影城" "客家影视院线综合体" }
+ ?place osmkey:name ?name ; geo:hasGeometry/geo:asWKT ?coord .
+ OPTIONAL { ?place osmkey:building ?building }
+}

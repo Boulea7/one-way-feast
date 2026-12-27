@@ -84,7 +84,13 @@ def sweep(path, vectors, count, args, rng):
 
 
 def refine(args, tmp, engine, edition, brand):
-    points, seed = initial(args.data, brand, *edition)
+    if getattr(args, "fieldcheck", False):
+        from solver.followup import run as follow
+        rows, old, gone = follow.edition(edition, brand)
+        seed = follow.initial(args.data, brand, rows, old, gone)
+        points = {p["id"]: p for p in rows}
+    else:
+        points, seed = initial(args.data, brand, *edition)
     source = args.source / f'{brand}.csv'
     vectors, groups = compress(source, points)
     path = np.arange(len(vectors))
@@ -118,7 +124,11 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     if any((args.output / f'{b}.csv').exists() for b in brands):
         raise ValueError('Choose a fresh output directory')
-    edition = load_changes(args.data, args.changes)
+    if getattr(args, "fieldcheck", False):
+        from solver.followup.run import inputs
+        edition = inputs(args.data, args.changes)
+    else:
+        edition = load_changes(args.data, args.changes)
     with tempfile.TemporaryDirectory(prefix='region-', dir=args.output) as name:
         tmp = Path(name)
         engine = args.engine or tmp / 'search'
@@ -128,7 +138,7 @@ def run(args):
             refine(args, tmp, engine, edition, brand)
 
 
-if __name__ == '__main__':
+def parse(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=ROOT / 'data')
     parser.add_argument('--changes', required=True, type=Path)
@@ -136,6 +146,8 @@ if __name__ == '__main__':
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--brand', choices=BRANDS)
     parser.add_argument('--engine', type=Path)
+    parser.add_argument('--fieldcheck', action='store_true',
+                        help='Apply the changes on top of the revised edition')
     parser.add_argument('--seed', type=int, default=231)
     parser.add_argument('--width', type=int, default=92)
     parser.add_argument('--neighbors', type=int, default=9)
@@ -144,9 +156,13 @@ if __name__ == '__main__':
     parser.add_argument('--jitter', type=float, default=0.)
     parser.add_argument('--cover', type=float, default=.8)
     parser.add_argument('--scales', type=int, nargs='+', default=[92, 360, 1400, 5600, 0])
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if (args.width < 3 or min(args.scales) < 0 or args.neighbors < 0 or args.rounds < 1
             or args.nodes < 1 or not 0 < args.cover <= 1 or not 0 <= args.jitter < 1
             or not 0 <= args.seed < 2**31):
         parser.error('Invalid search settings')
-    run(args)
+    return args
+
+
+if __name__ == '__main__':
+    run(parse())

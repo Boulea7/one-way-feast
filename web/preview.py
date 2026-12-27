@@ -11,7 +11,7 @@ ROOT = HERE if (HERE / "tour.js").exists() else HERE.parent / "docs"
 FILES = {"index.html", "atlas.css", "atlas.js", "tour.js", "NOTICE.txt", "web-licenses.txt",
          "cover.jpg", "terrain/iceland.webp", "icon.svg", "film.mp4", "film.vtt", "film.en.vtt", "vertical.mp4",
          "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt", "screen/depart.mp4",
-         "moon.mp4", "moon.jpg", "moon.vtt", "moon.en.vtt", "screen/moon-loop.mp4",
+         "moon.mp4", "moon.jpg", "moon-en.jpg", "moon.vtt", "moon.en.vtt", "screen/moon-loop.mp4",
          "ice.mp4", "ice.jpg", "ice.vtt", "ice.en.vtt", "screen/aurora.mp4",
          "brazil.mp4", "brazil.jpg", "brazil.vtt", "brazil.en.vtt",
          "vertical.jpg", "plates/mcd.jpg", "plates/kfc.jpg", "plates/both.jpg"}

@@ -1,0 +1,14 @@
+brand,key,city,address,reason,support
+mcd,goodlands,Goodlands,Cœur de Ville Goodlands,Cœur de Ville 商场与麦当劳分店页的联系电话相同。最近的旧站在 Grand Baie，约 7.8 公里外。,https://coeurdeville.mu/coeur-de-ville-goodlands/stores/mcdonalds
+mcd,tribeca-food-court,Trianon,Tribeca Mall · Food Court,品牌目录分列得来速餐厅和美食广场，营业时间不同。两个标记分别落在互不相交的独栋餐厅和商场主体内，保留两站。,https://tribecamall.mu/food-and-beverage/mcdonalds/|https://www.openstreetmap.org/way/1000761079/history/11|https://www.openstreetmap.org/way/1186517385/history/1
+mcd,floreal,Floréal,"Royal Road, Floréal",品牌标记与外卖目录均指向 Floréal。相距约 2.68 公里的 Highlands 加油站旁记录仍待确认，不能直接合并。,https://www.ordermanzer.mu/en/restaurant/265/mcdonalds-floreal/
+mcd,rose-belle,Rose Belle,"Plaisance Mall, Rose Belle",品牌列出 Rose Belle 分店，订餐目录标明 Plaisance Mall。附近有一家肯德基，两家分开计。,https://www.ordermanzer.mu/en/restaurant/485/mcdonalds-rose-belle/
+mcd,bagatelle,Moka,Bagatelle Mall · Food Court,商场公布新美食广场，品牌分列 Bagatelle 和 Moka 两家。两处标记相距约 1.1 公里。,https://www.ergroup.mu/newsroom/bagatelle-malls-new-entertainment-node-now-open
+kfc,montebello,Port Louis,"RF3J+M3, Montebello",肯德基单列 Montebello 分店，店页地点码和联系电话与目录一致。最近旧点为 Bagatelle。,https://montebello.mu/mall/
+kfc,roche-bois,Port Louis,"M2, Roche Bois",品牌分店页和交通目录都把同一号码列在 Roche Bois。最近旧站为 Port Louis Cathedral，约 1.9 公里外。,https://www.momove.app/kfc-roche-bois
+kfc,floreal,Vacoas-Phoenix,"MGR7+48R, Floréal",品牌标记距 Overture 的餐厅点不到一米。餐饮目录也列出同一分店电话。,https://restaurants.mu/restaurant/kfc-floreal-vacoas-ph-nix--ChIJsWLxV5hdfCERww4QJI__mHE
+kfc,bel-air,Bel Air,"Royal Road, Bel Air",品牌店页写明 Bel Air 的 Royal Road，最近旧站在 Flacq，相距约 7.6 公里。,https://www.momove.app/kfc-bel-air
+kfc,beau-vallon,Mahébourg,Morcellement Beau Vallon,品牌标明 Morcellement Beau Vallon，商场另列肯德基。与 Mahébourg 旧站相距约 2.14 公里。,https://www.ascenciamalls.com/bo-valon-mall
+kfc,victoria-urban-terminal,Port Louis,"Victoria Urban Terminal, RFPX+M5G",交通枢纽餐饮目录和肯德基分店页均列出此店。附近的 Cathedral 分店有另一组门牌与电话。,https://www.victoriaurbanterminal.com/food/
+kfc,beau-plan,Pamplemousses,"Beau Plan, Pamplemousses 21001",Mahogany 餐饮目录和品牌店页均列出此店，距 Riche Terre 约 6.74 公里。,https://mahogany.mu/restaurants/
+kfc,trianon,Quatre Bornes,"La City Trianon, St Jean roundabout",品牌分列 La City Trianon 和 Quatre Bornes。前者在 St Jean 环岛附近，餐饮目录与品牌店页的电话号码相同。,https://restaurantguru.com/KFC-Quatre-Bornes-4

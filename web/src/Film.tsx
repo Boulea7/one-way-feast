@@ -1,6 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
 import {ArrowDownToLine, ArrowUpRight, ChevronRight, MapPin, Route as RouteIcon, Subtitles} from 'lucide-react';
 import {REPO, type Route} from './data';
+import {useMovieSound} from './useMovieSound';
 import {Buffering, useBuffering} from './Buffering';
 import {MoonStop} from './MoonStop';
 import {moonCaptionParams,moonMarks,moonTopic} from './moon';
@@ -120,6 +121,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
   const local=location.protocol==='file:'||['127.0.0.1','localhost','[::1]'].includes(location.hostname);
   const remote=local?{target:'_blank',rel:'noopener'}:{};
   const movie=useRef<HTMLVideoElement>(null);
+  useMovieSound(movie);
   const pending=useBuffering(movie);
   const [initial]=useState(mark.t);
   const requested=useRef(initial);
@@ -173,6 +175,26 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
     }
     mark.lang=value;setLanguage(value);
   }
+  const info=useRef<HTMLDivElement>(null);
+  // Only scroll an independently scrolling chapter rail, and only upon
+  // opening or changing layout. Let people browse while the film plays.
+  useLayoutEffect(()=>{
+    if(!moon)return;
+    const rail=info.current!;
+    let width=-1;
+    const observer=new ResizeObserver(([entry])=>{
+      if(width===entry.contentRect.width)return;
+      width=entry.contentRect.width;
+      if(!width||rail.scrollHeight<=rail.clientHeight)return;
+      const current=rail.querySelector('button[aria-pressed="true"]');
+      if(!current)return;
+      const box=rail.getBoundingClientRect(),item=current.getBoundingClientRect();
+      if(item.top<box.top||item.bottom>box.bottom)
+        rail.scrollTop+=(item.top+item.bottom-box.top-box.bottom)/2;
+    });
+    observer.observe(rail);
+    return ()=>observer.disconnect();
+  },[moon]);
   function syncPosition(el:HTMLVideoElement){
     const t=el.currentTime;
     mark.t=el.ended?0:t;
@@ -186,6 +208,13 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
       const u=new URL(location.href);
       if(t)u.searchParams.set('t',String(t));else u.searchParams.delete('t');
       history.replaceState(null,'',u);
+    }
+    // A portrait viewer may have scrolled past the entire player. The
+    // separate landscape chapter rail has its own scroll position.
+    const inside=el.closest<HTMLElement>('.inside');
+    if(inside&&inside.scrollTop>0){
+      inside.scrollTop=0;
+      el.focus({preventScroll:true});
     }
     requested.current=t;
     el.currentTime=t;
@@ -211,7 +240,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
     {moon&&!!tracks.length&&!!language&&!error&&<MoonCaption movie={movie} language={language}/>}
     <Buffering pending={pending}/>
     </div>
-    <div className="film-info">
+    <div className="film-info" ref={info}>
       <div className="film-tools">
         <h3>{title}</h3>
         {!error&&<>
@@ -239,7 +268,8 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
         <div className="chapters" role="group" aria-label="影片章节">
           {moon&&<div className="chapter-order"><strong>影片章节</strong>
             <em>{String(section+1).padStart(2,'0')} / {marks.length}</em></div>}
-          {marks.map(([s,name],i)=><button key={name} aria-pressed={i===section} onClick={()=>go(s)}>
+          {marks.map(([s,name],i)=><button key={name}
+            aria-label={Math.floor(s/60)+' 分 '+s%60+' 秒，'+name} aria-pressed={i===section} onClick={()=>go(s)}>
             <em>{time(s)}</em>{name}{moon&&i>=5&&i<=7&&<i className={'ticket-mark mark-'+routeTopics[i-5]} aria-hidden/>}</button>)}
         </div>}
       {moon?<div className="moon-files">
@@ -249,7 +279,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
           <a className="soft" href={src} download="one-way-feast-moon-web.mp4">1080p<ArrowDownToLine/></a>
           <a className="soft" {...remote} href={moonRelease+'feast-moon.zip'}>Blender 工程与原声<ArrowDownToLine/></a>
         </div>
-        <p className="fine">原创配乐《月亮邮差》 · 合成普通话旁白　<a href="./moon.vtt" download="one-way-feast-moon-web.zh.vtt">中文字幕</a>　<a href="./moon.en.vtt" download="one-way-feast-moon-web.en.vtt">English subtitles</a>　{local?<span>下载 4K 和工程需联网</span>:<a href={moonRelease+'feast-offline.zip'}>离线地图与九部影片</a>}</p>
+        <p className="fine">原创配乐《月亮邮差》 · 合成普通话旁白　<a href="./moon.vtt" download="one-way-feast-moon-web.zh.vtt">中文字幕</a>　<a href="./moon.en.vtt" download="one-way-feast-moon-web.en.vtt">English subtitles</a>　{local?<span>下载 4K 和工程需联网</span>:<a href={REPO+'/releases/download/v1.6.0/feast-offline.zip'}>离线地图与九部影片</a>}</p>
         <p className="fine">三条路线按复核版的公开坐标计算，门店清单仍有缺口。球面短弧用于估算距离，不能用作行车导航。</p>
       </div>:vertical?<><div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>

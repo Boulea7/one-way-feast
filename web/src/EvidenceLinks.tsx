@@ -1,0 +1,28 @@
+import {ArrowUpRight,ChevronDown} from 'lucide-react';
+import {type Correction,type Removal} from './data';
+import {sourceLinks} from './review';
+
+type Source=ReturnType<typeof sourceLinks>[number];
+
+function Link({href,title,site}:Source){
+  return <a href={href} title={site} target="_blank" rel="noreferrer">
+    {title}<ArrowUpRight aria-hidden="true"/>
+  </a>;
+}
+
+export function EvidenceLinks({entry,withSheet=false}:{entry:Correction|Removal;withSheet?:boolean}){
+  const [first,...more]=sourceLinks(entry,withSheet);
+  const rest=more.filter(l=>!l.sheet),sheets=more.filter(l=>l.sheet);
+  const compact=rest.length>2;
+  return <section className="rv-evidence" aria-label="核查来源">
+    <div className="rv-links">
+      <Link {...first}/>
+      {!compact&&rest.map(l=><Link key={l.href} {...l}/>)}
+      {sheets.map(l=><Link key={l.href} {...l}/>)}
+    </div>
+    {compact&&<details key={entry.id}>
+      <summary>另有 {rest.length} 份资料<ChevronDown aria-hidden="true"/></summary>
+      <div className="rv-links">{rest.map(l=><Link key={l.href} {...l}/>)}</div>
+    </details>}
+  </section>
+}

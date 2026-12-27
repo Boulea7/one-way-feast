@@ -1,0 +1,445 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+// Evidence, addresses and exported itineraries contain commas and escaped quotes.
+function records(text){
+  text=text.replace(/^\uFEFF/,'').replace(/\r?\n?$/,'\n');
+  const cell=/(?:"((?:[^"]|"")*)"|([^",\r\n]*))(,|\r?\n)/gy;
+  let header,row=[];
+  const rows=[];
+  while(cell.lastIndex<text.length){
+    const at=cell.lastIndex, match=cell.exec(text);
+    assert.ok(match,'Malformed CSV at '+at);
+    row.push(match[1]===undefined?match[2]:match[1].replaceAll('""','"'));
+    if(match[3]===',')continue;
+    if(!header)header=row;
+    else{
+      assert.equal(row.length,header.length,'CSV width at '+at);
+      rows.push(Object.fromEntries(header.map((key,i)=>[key,row[i]])));
+    }
+    row=[];
+  }
+  return rows;
+}
+const sum=(rows,key)=>rows.reduce((total,r)=>total+r[key],0);
+function keyed(rows,key){
+  const result=new Map(rows.map(row=>[key(row),row]));
+  assert.equal(result.size,rows.length,'duplicate '+key);
+  return result;
+}
+
+export function registerEditionAudits({api,data,read,captureZip,close}){
+  const csv=path=>records(read('../'+path+'.csv'));
+  test('Mauritius locator matches, open cases and building footprints agree with the pinned reviews',()=>{
+    const checks=csv('sources/field/dec_mu/review');
+    const current=new Map(api.routeFor(data,'both','fieldcheck').filter(s=>s.cc==='MU').map(s=>[s.id,s]));
+    assert.equal(current.size,51);
+    assert.equal(api.branchRefs.size,35);
+    assert.equal(api.branchWarnings.size,3);
+    assert.equal(api.siteMaps.size,10);
+    const shapes=new Set();
+    for(const r of checks){
+      if(r.decision==='unresolved'){
+        assert.equal(r.key,'goodlands');
+        for(const id of [r.nearest,r.next_id])assert.match(api.branchWarnings.get(id),/Goodlands/);
+        continue;
+      }
+      const point=current.get(r.id);
+      assert.equal(point.brand,r.brand);
+      if(r.decision==='match'){
+        const ref=api.branchRefs.get(r.id);
+        assert.equal(ref.metres,+r.gap_m);
+        assert.equal(ref.label.toLowerCase(),r.name.toLowerCase());
+        continue;
+      }
+      assert.equal(r.decision,'add');
+      const site=api.siteMaps.get(r.id);
+      if(!site)continue;
+      assert.deepEqual(site.marker,[+r.lon,+r.lat]);
+      assert.equal(site.shapes.length,site.mode==='pair'?2:1);
+      assert.equal(site.labels.length,site.shapes.length);
+      const offset=api.distance(point,{lon:+r.lon,lat:+r.lat})*1000;
+      // Marker to selected interior reference, distinct from the shortest distance to the façade.
+      if(site.mode==='shift')assert.equal(offset.toFixed(3),({'beau-vallon':'522.236',montebello:'346.865'})[r.key]);
+      else assert.ok(offset<.01);
+      for(const id of site.shapes){
+        const ring=api.siteShapes.get(id);
+        assert.deepEqual(ring.at(-1),ring[0]);
+        assert.ok(ring.length>=4&&ring.every(([lon,lat])=>lon>57&&lon<58&&lat>-21&&lat<-19));
+        shapes.add(id);
+      }
+    }
+    assert.equal(shapes.size,api.siteShapes.size);
+    assert.equal(shapes.size,11);
+  });
+  for(const [edition,file] of [['revised','comparison'],['fieldcheck','fieldcheck']]){
+    test(edition+' reconciles every quarterly market, residual and regional total',()=>{
+      const source=csv('sources/brand/quarter/'+file);
+      const rows=api.marketReport(data,edition);
+      const pending=keyed(rows,r=>r.brand+'/'+r.cc);
+      const scopes=['global','mainland','outside_mainland'];
+      const totals=keyed(source.filter(r=>scopes.includes(r.scope)),r=>r.brand+'/'+r.scope);
+      for(const r of source){
+        if(scopes.includes(r.scope))continue;
+        const cc=r.scope==='other'?'*':r.country, brand=r.brand, key=brand+'/'+cc;
+        const row=pending.get(key),missing=r.scope==='unmatched';
+        assert.ok(pending.delete(key),key);
+        assert.equal(r.benchmark==='',missing,key);
+        assert.equal(r.difference==='',missing,key);
+        assert.deepEqual(row,{brand,cc,n:+r.snapshot,ref:missing?null:+r.benchmark,
+          date:missing?null:r.as_of,mapping:r.mapping},key);
+        assert.equal(api.difference(row),missing?null:+r.difference,key);
+        assert.equal(api.reports[brand],r.source,key);
+      }
+      assert.equal(pending.size,0);
+      assert.ok(rows.some(r=>r.mapping==='unmatched'&&r.ref===null));
+      assert.deepEqual(rows.filter(r=>r.mapping==='aggregate').map(r=>[r.brand,r.cc]),[['mcd','*']]);
+      const gaps=[...rows].sort(api.byGap).map(r=>r.ref===null?-1:Math.abs(r.n-r.ref));
+      assert.deepEqual(gaps,[...gaps].sort((a,b)=>b-a));
+      for(const brand of ['kfc','mcd','both']){
+        const group=rows.filter(r=>brand==='both'||r.brand===brand);
+        const cn=brand==='both'?data.mainlandOfficial:data.mainlandByBrand[brand];
+        for(const scope of scopes){
+          const key=brand+'/'+scope, total=totals.get(key);
+          assert.ok(totals.delete(key),key);
+          const part=group.filter(r=>scope==='global'||(r.cc==='CN')===(scope==='mainland'));
+          // Count unmatched stops in the snapshot. They have no individual benchmark.
+          const n=sum(part,'n'),ref=sum(part.filter(r=>r.ref!==null),'ref');
+          assert.deepEqual([n,ref,n-ref],[+total.snapshot,+total.benchmark,+total.difference],key);
+          assert.equal(ref,scope==='global'?data.official[brand]:scope==='mainland'?cn:data.official[brand]-cn,key);
+          if(scope==='global')assert.equal(n,data.editions.stats[edition].routes[brand].stops);
+        }
+      }
+      assert.equal(totals.size,0);
+      assert.deepEqual(api.marketReport(data,edition,'full'),api.marketsFor(data,edition).map(
+        ([cc,brand,n,ref,date])=>({cc,brand,n,ref,date,mapping:ref===null?'unmatched':'historical'})));
+    });
+  }
+
+  test('each disclosure resolves to the correct page, row, links and reviewed map pin',async()=>{
+    const index=api.nameIndex(data);
+    const market=keyed(csv('sources/cn/disclosures'),r=>r.city);
+    const details=csv('sources/cn/notice-lookup');
+    const map=keyed(api.routeFor(data,'mcd','fieldcheck'),r=>r.id);
+    const notes=new Set(data.editions.fieldcheck.changes.filter(p=>
+      p.country==='CN'&&p.brand==='mcd'&&p.action==='add').map(p=>p.id));
+    assert.equal(index.size,8619);
+    assert.equal(details.length,8620);
+    const used=new Set();
+    for(const r of details){
+      const key=Buffer.from(r.name_sha256,'hex').toString('latin1');
+      const hit=index.get(key)?.find(h=>h.city===r.city&&h.page===+r.page&&h.row===+r.row);
+      assert.ok(hit,r.city+' '+r.page+'/'+r.row);
+      assert.equal(hit.url,market.get(r.city).url+(+r.page>1?'&page='+r.page:''));
+      assert.equal(hit.ambiguous,+r.link_codes>1);
+      if(hit.stop){
+        assert.ok(!used.has(hit.stop),hit.stop);
+        assert.equal(map.get(hit.stop)?.cc,'CN',hit.stop);
+        assert.equal(map.get(hit.stop)?.city,hit.city,hit.stop);
+        used.add(hit.stop);
+      }
+      if(hit.note){
+        assert.equal(hit.stop,hit.note);
+        assert.ok(notes.delete(hit.note),hit.note);
+      }
+    }
+    assert.equal(used.size,182);
+    assert.equal(notes.size,0);
+    assert.equal([...index.values()].filter(a=>a.length===2).length,1);
+    assert.equal([...index.values()].flat().filter(h=>h.ambiguous).length,818);
+    assert.equal([...index.values()].flat().length,8620);
+    for(const [query,city,page,row] of [[' 三明新市北路 ','三明市',1,3],['麦当劳上海龙腾大道餐厅','上海市',29,6],
+      ['昌都茶马广场','昌都市',1,1],['北京朝外','北京市',6,8],['宿州埇桥万达广场','宿州市',1,3]]){
+      const matches=await api.findNotice(index,query);
+      assert.equal(matches.length,1,query);
+      const hit=matches[0];
+      assert.deepEqual([hit.city,hit.page,hit.row],[city,page,row]);
+      if(query.includes('三明'))assert.equal(hit.note,'add-9504e7df7e9b1');
+    }
+    for(const input of ['','  ','麦当劳','餐厅','不是门店的单程食旅']){
+      assert.deepEqual(await api.findNotice(index,input),[]);
+    }
+    assert.equal(api.stationArea({cc:'US',region:'HI',country:'美国'}),'美国 · 夏威夷');
+    assert.equal(api.stationArea({cc:'US',region:'CA',country:'美国'}),'美国');
+    assert.throws(()=>api.nameIndex({...data,noticeLookup:{...data.noticeLookup,digests:''}}),/length/);
+  });
+
+  test('disclosure districts, signed map differences and search filters match both city exports',()=>{
+    const path='sources/field/dec_city/';
+    const old=keyed(csv(path+'revised'),r=>r.city);
+    const now=keyed(csv(path+'fieldcheck'),r=>r.city);
+    const notices=keyed(csv('sources/cn/disclosures'),r=>r.city);
+    const summary=JSON.parse(read('../'+path+'fieldcheck-summary.json'));
+    const index=api.cityIndex(data.notices);
+    assert.equal(index.rows.length,summary.matched_cities);
+    for(const row of index.rows){
+      const {city}=row, n=notices.get(city), curr=now.get(city);
+      assert.ok(n&&curr&&old.has(city),city);
+      assert.equal(+curr.notice_rows,+n.rows,city);
+      assert.equal(+curr.mcd_minus_notice,+curr.mcd-Number(n.rows),city);
+      assert.deepEqual(row,{city,n:+n.rows,pages:+n.pages,ambiguous:+n.ambiguous,url:n.url,
+        count:+curr.mcd,before:+old.get(city).mcd,diff:+curr.mcd_minus_notice},city);
+      const ids=api.cityNotes.get(city);
+      const omitted=api.cityRemoved.get(city);
+      assert.equal(ids.length-omitted.length,row.count-row.before,city);
+      for(const id of omitted)assert.ok(data.editions.fieldcheck.removed.some(
+        entry=>entry.id===id&&entry.action==='omit'),id);
+      for(const id of ids){
+        const note=data.editions.fieldcheck.changes.find(p=>p.id===id);
+        assert.ok(note&&note.brand==='mcd'&&note.country==='CN'&&note.action==='add',id);
+      }
+      notices.delete(city);now.delete(city);old.delete(city);
+    }
+    assert.equal(notices.size+now.size+old.size,0);
+    assert.equal(index.assigned,summary.mcd.assigned);
+    assert.equal(index.empty.length,summary.zero_cities);
+    assert.equal(index.emptyRows,summary.zero_notice_rows);
+    assert.deepEqual(index.empty,index.rows.filter(r=>r.count===0));
+    assert.throws(()=>api.cityIndex([['unknown',1,1,0,'']]),/Missing disclosure boundary/);
+    assert.equal(api.cityScope('unknown'),'all');
+    const filters={all:()=>true,empty:r=>!r.count,added:r=>api.cityNotes.get(r.city).length>0,excess:r=>r.count>r.n};
+    for(const [mode,include] of Object.entries(filters)){
+      assert.equal(api.cityScope(mode),mode);
+      const subset=index.rows.filter(include);
+      for(const query of ['', ' '+subset[0].city.slice(0,2)+' ', 'no-such-district']){
+        const wanted=subset.filter(r=>r.city.includes(query.trim()));
+        const {selected,noticeCount,mapCount,limit}=api.cityMatches(index,mode,query);
+        assert.deepEqual(selected.map(r=>r.city).sort(),wanted.map(r=>r.city).sort(),mode);
+        assert.equal(noticeCount,sum(wanted,'n'));
+        assert.equal(mapCount,sum(wanted,'count'));
+        assert.equal(limit,Math.max(1,...wanted.flatMap(r=>[r.n,r.count])));
+        for(let i=1;i<selected.length;i++){
+          const a=selected[i-1],b=selected[i];
+          if(mode==='excess')assert.ok(a.diff>=b.diff);
+          if(mode==='added'){
+            assert.ok(!a.before||b.before);
+            if(!!a.before===!!b.before)assert.ok(api.cityNotes.get(a.city).length>=api.cityNotes.get(b.city).length);
+          }
+        }
+      }
+    }
+  });
+
+  test('the address screen keeps every candidate, with four retired IDs, their successors and accurate plots',()=>{
+    const rows=csv('sources/field/dec_address/groups');
+    const groups=api.addressBook(data);
+    assert.equal(groups.length,134);
+    assert.equal(groups.filter(g=>g.min<=300).length,23);
+    assert.equal(groups.filter(g=>g.max<=300).length,22);
+    assert.equal(groups.filter(g=>g.merged).length,3);
+    const oldIDs=groups.flatMap(g=>g.members.filter(m=>m.index<0).map(m=>m.point.id)).sort();
+    assert.deepEqual(oldIDs,['k-6e24547387b91','m-1acf4e3ee9ee1','m-8bd915ec108fc','m-96fffaad48646']);
+    assert.equal(groups[0].merged.id,'k-6e24547387b91');
+    assert.equal(groups[0].merged.same_as,groups[0].key);
+    assert.equal(groups[1].key,'m-7f27d78e67364');
+    const preset=api.routeFor(data,'both','fieldcheck');
+    const lookup=keyed(rows,r=>r.ids);
+    const checked=new Set();
+    for(const g of groups){
+      const ids=g.members.map(m=>m.point.id);
+      const row=lookup.get(ids.join('|'));
+      assert.ok(row,g.key);
+      assert.ok(api.addressHint([g.min,g.max,ids]));
+      assert.deepEqual([g.min,g.max],[+row.min_m,+row.max_m]);
+      const spans=[];
+      const {pins,labels,bar,km}=api.addressPlot(g);
+      for(const [i,p] of labels.entries()){
+        assert.ok(p.x>=40&&p.x<=320&&p.y>=14&&p.y<=116);
+        for(const q of labels.slice(i+1))assert.ok(Math.hypot(q.x-p.x,q.y-p.y)>=25);
+      }
+      assert.ok(km>0&&bar>0&&bar<=56.0000001);
+      for(const [i,{point,index}] of g.members.entries()){
+        assert.equal(point.cc,row.country);
+        assert.equal(point.brand,row.brand);
+        assert.ok(!checked.has(point.id));
+        checked.add(point.id);
+        if(index<0){
+          const r=data.editions.fieldcheck.removed.find(p=>p.id===point.id);
+          assert.equal(r.same_as,g.merged.same_as);
+          assert.ok(preset.some(p=>p.id===r.same_as));
+        }
+        else assert.equal(point.id,preset[index].id);
+        assert.ok(pins[i].x>=71.99&&pins[i].x<=288.01&&pins[i].y>=23.99&&pins[i].y<=110.01);
+        if(i)close(Math.hypot(pins[i].x-pins[0].x,pins[i].y-pins[0].y)/bar*km,
+          api.distance(g.members[0].point,point),1e-5);
+        for(const peer of g.members.slice(i+1))spans.push(api.distance(point,peer.point)*1000);
+      }
+      close(g.min,Math.min(...spans),.00501);
+      close(g.max,Math.max(...spans),.00501);
+    }
+    assert.equal(checked.size,290);
+    const abasto=groups.find(g=>g.key==='add-cb49ac0f78a85');
+    assert.deepEqual(abasto.members.map(m=>m.point.id),
+      ['add-cb49ac0f78a85','m-65f6936448ba1','m-7e364e4442597']);
+    assert.ok(abasto.example.reason.includes('三个铺号'));
+    const local=preset.filter(p=>p.cc==='CN');
+    assert.equal(local.length,6359);
+    assert.equal(new Set(local.map(p=>[p.lat,p.lon].join(','))).size,data.editions.fieldcheck.mainlandSites);
+    assert.equal(data.editions.fieldcheck.mainlandSites,6352);
+  });
+
+  test('the radius experiment uses all accepted outlets and the actual nearest same-brand prior stop',()=>{
+    const rows=csv('sources/field/dec_locator/nearby').filter(r=>r.decision==='add');
+    const expected=keyed(rows,r=>r.id);
+    const before=api.routeFor(data,'both','revised');
+    const list=api.nearbyCases(data);
+    assert.equal(list.length,28);
+    assert.equal(list[0].entry.id,'add-cb49ac0f78a85');
+    assert.equal(list[0].km,.0525);
+    let last=0;
+    for(const {entry,other,km} of list){
+      const row=expected.get(entry.id);
+      assert.equal(other.brand,entry.brand);
+      assert.equal(other.id,row.nearest_id);
+      assert.equal(km,+row.nearest_km);
+      assert.ok(km>=last);
+      last=km;
+      let shortest=Infinity;
+      for(const p of before)if(p.brand===entry.brand)shortest=Math.min(shortest,api.distance(p,entry));
+      close(km,shortest,.00000051);
+      expected.delete(entry.id);
+    }
+    assert.equal(expected.size,0);
+    for(const [m,count] of [[0,0],[50,0],[60,1],[250,2],[260,3],[490,4],[500,4],[1000,6]]){
+      assert.equal(list.filter(row=>api.within(row.km,m)).length,count);
+      const q=new URLSearchParams({view:'coverage',topic:'radius',metres:String(m)});
+      assert.equal(api.initialRadius(q),m);
+    }
+    for(const m of ['','1.2','1e3','1001','-10','010','5','1100','null','Infinity']){
+      assert.equal(api.initialRadius(new URLSearchParams({view:'coverage',topic:'radius',metres:m})),500);
+    }
+    assert.equal(api.initialRadius(new URLSearchParams({view:'coverage',topic:'markets',metres:'20'})),500);
+  });
+
+  test('field notes reconcile additions, replacements, removals and their evidence exactly once',()=>{
+    const changes=csv('data/fieldcheck/extra'),removed=csv('data/fieldcheck/remove');
+    const {fieldcheck}=data.editions;
+    assert.deepEqual(fieldcheck.changes,changes);
+    assert.deepEqual(fieldcheck.removed,removed);
+    const {register,active,list}=api.reviewCases(data,true);
+    const published=keyed(csv('data/fieldcheck/stops'),p=>p.id);
+    const prior=keyed(register,p=>p.id),current=keyed(active,p=>p.id);
+    const retired=keyed(removed,r=>r.id);
+    const ledger=keyed([...changes,...removed.filter(r=>r.action==='omit')],r=>r.id);
+    const files=new Set();
+    assert.equal(register.length,data.editions.stats.revised.routes.both.stops);
+    assert.equal(active.length,register.length-removed.length+changes.length);
+    for(const {before,after,point,entry,paired,meters,search} of list){
+      const {id,action,same_as}=entry;
+      assert.deepEqual(entry,ledger.get(id),id);
+      ledger.delete(id);
+      assert.ok(search.includes(id)&&entry.reason,id);
+      assert.equal(!!before,action!=='add',id);
+      assert.equal(!!after,action!=='omit'||!!same_as,id);
+      assert.equal(paired,!!same_as,id);
+      if(before){
+        assert.equal(register[before.i].id,id);
+        assert.equal(before.point,prior.get(id));
+        assert.equal(retired.get(id)?.action,action,id);
+        retired.delete(id);
+      }else assert.ok(!prior.has(id),id);
+      if(after){
+        assert.equal(active[after.i].id,same_as||id);
+        assert.equal(after.point,current.get(same_as||id));
+      }
+      assert.equal(point,after?.point??before.point);
+      if(action==='omit'){
+        assert.ok(!current.has(id),id);
+        if(paired)assert.equal(before.point.brand,after.point.brand,id);
+      }else{
+        assert.ok(['add','edit','move'].includes(action));
+        const row=published.get(id);
+        assert.deepEqual([point.brand,point.cc,point.lat,point.lon,point.flags,point.region,point.ref,point.source],
+          [entry.brand,entry.country,+entry.lat,+entry.lon,row.flags,row.region,row.ref,row.sources],id);
+        assert.ok(point.flags.startsWith(entry.flags),id);
+        if(action==='edit'&&entry.country===before.point.cc){
+          assert.equal(point.region,before.point.region,id);
+          if(before.point.ref)assert.equal(point.ref,before.point.ref,id);
+        }
+      }
+      if(action==='edit')assert.equal(meters,0,id);
+      if(action==='move')assert.ok(meters>0,id);
+      close(meters,before&&after?1000*api.distance(before.point,after.point):0);
+      const links=api.evidenceLinks(entry);
+      const labelled=api.sourceLinks(entry);
+      assert.deepEqual(labelled.map(l=>l.href),links.map(l=>l.href),id);
+      assert.ok(labelled.every(l=>l.title&&l.site&&!l.sheet),id);
+      assert.equal(new Set(labelled.map(l=>l.title)).size,labelled.length,id);
+      assert.deepEqual(links.map(l=>l.href),[entry.url,entry.second_url].filter(Boolean).flatMap(u=>u.split('|')));
+      assert.ok(links.length&&links.every(l=>new URL(l.href).protocol==='https:'),id);
+      const paths=entry.review_file.split('|');
+      assert.deepEqual(api.reviewLinks(entry.review_file,'核对表','review_file').map(l=>l.href),
+        paths.map(path=>api.REPO+'/blob/main/'+path));
+      for(const path of paths)files.add(path);
+    }
+    assert.equal(ledger.size+retired.size,0);
+    for(const path of files)assert.ok(read('../'+path).trim(),path);
+  });
+
+  test('a brand-like address alone never earns an official source label',()=>{
+    const links=api.sourceLinks({url:'https://kfc.example/store|https://mcdonalds.example/shops'});
+    assert.deepEqual(links.map(l=>l.title),['kfc.example','mcdonalds.example']);
+  });
+
+  test('each displacement bound uses only the published additions with an explicit radius',()=>{
+    const changes=csv('data/fieldcheck/extra');
+    for(const brand of ['both','mcd','kfc']){
+      const selected=changes.filter(r=>r.action==='add'&&r.radius_m&&(brand==='both'||r.brand===brand));
+      const mm=selected.reduce((m,p)=>m+Math.round(1000*Number(p.radius_m)),0);
+      for(const percent of [0,1,25,50,99,100]){
+        const result=api.landmarkImpact(data.editions.fieldcheck.changes,brand,percent);
+        assert.equal(result.count,selected.length);
+        assert.equal(result.sumMeters,mm/1000);
+        assert.ok(result.radii.every(({mm},i,list)=>!i||mm<=list[i-1].mm));
+        const km=2*mm*percent/100_000_000;
+        assert.ok(result.changeKm>=km&&result.changeKm<km+.01);
+      }
+    }
+    assert.throws(()=>api.landmarkImpact([], 'both',101),/percentage/);
+    assert.throws(()=>api.landmarkImpact([{action:'add',radius_m:'?'}], 'both',50),/radius/);
+  });
+
+  test('field notes reject unknown IDs, dangling peers and conflicting actions',()=>{
+    const batch=data.editions.fieldcheck;
+    function invalid(patch){
+      const editions={...data.editions,fieldcheck:{...batch,...patch}};
+      assert.throws(()=>api.reviewCases({...data,editions},true),/Unpaired field note/);
+    }
+    invalid({removed:[...batch.removed,{action:'omit',id:'unknown',same_as:''}]});
+    invalid({removed:batch.removed.map(r=>r.action==='omit'?{...r,same_as:'unknown'}:r)});
+    invalid({changes:batch.changes.map(r=>r.action==='add'?{...r,action:'edit'}:r)});
+    invalid({changes:batch.changes.map(r=>r.action==='edit'?{...r,action:'add'}:r)});
+    assert.throws(()=>api.reviewLinks('https://example.com|http://example.org','依据','url'),/Invalid review link/);
+  });
+
+  for(const brand of ['kfc','mcd','both']){
+    test('fieldcheck '+brand+' stop links and custom ZIP preserve new IDs, flags and distances',async()=>{
+      const added=data.editions.fieldcheck.changes.find(r=>r.action==='add'&&(brand==='both'||r.brand===brand));
+      const q=new URLSearchParams({edition:'fieldcheck',view:'stop',route:brand,stop:added.id,from:added.id});
+      const edition=api.firstEdition(q);
+      assert.equal(edition,'fieldcheck');
+      assert.equal(api.firstEdition(new URLSearchParams({view:'fieldnotes',case:added.id})),'fieldcheck');
+      const route=api.routeFor(data,q.get('route'),edition);
+      const point=route.find(p=>p.id===q.get('stop'));
+      assert.equal(point.flags,added.flags);
+      assert.ok(!api.routeFor(data,brand,'revised').some(p=>p.id===added.id));
+      const sample=[...new Set([route[0],point,route.at(-1),route.find(p=>p.flags.startsWith('revised|'))])];
+      const seq=api.customRoute(sample,sample.findIndex(p=>p.id===q.get('from')));
+      assert.equal(seq[0].id,added.id);
+      const {name,guide,csv}=await captureZip(seq,brand,edition);
+      assert.equal(name,'one-way-feast-'+brand+'-fieldcheck-'+added.id+'.zip');
+      assert.ok(guide.includes('/data/fieldcheck')&&guide.includes(api.editionNames.fieldcheck));
+      const rows=records(csv);
+      assert.equal(rows.length,seq.length);
+      let total=0;
+      rows.forEach((r,i)=>{
+        const p=seq[i],leg=i?api.distance(seq[i-1],p):0;
+        total+=leg;
+        assert.deepEqual([+r.seq,r.id,r.brand,r.country,+r.lat,+r.lon,r.sources,r.flags],
+          [i+1,p.id,p.brand,p.cc,p.lat,p.lon,p.source,p.flags]);
+        close(+r.leg_km,leg);
+        close(+r.total_km,total);
+      });
+    });
+  }
+}

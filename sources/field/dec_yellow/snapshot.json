@@ -1,0 +1,130 @@
+{
+  "retrieved_utc": "2026-12-27",
+  "overpass": "2026-12-27T16:19:06Z",
+  "areas": "2026-12-27T12:41:34Z",
+  "sha256": {
+    "selection.json": "0e5a0021eb543437bdfeb647a59ae96b1e9bf41adcc70fe948d4840fd4f1fa42",
+    "district.json": "f79bc0149f5cbf6f46ebd95ffdc2ed324f6b73d881eb3314edd0fd64b47e874f",
+    "geometry.csv": "0f89a707fa6614eff2a0d218becb5cc0c717d85e2c3ab950d07095db8870d632",
+    "selection.ql": "54946a55936242e5a7b09940e1b287dc3bf708b1f34ab2d0b41756fa311a48b4",
+    "adm.ql": "ad67fd4c4013f7a06d46f7ad95d6bcc5f40ec828fa905b4871a1c3f1f3dce81b"
+  },
+  "areas_checked": [
+    [
+      4485608,
+      "文峰区"
+    ],
+    [
+      3263823,
+      "孝义市"
+    ],
+    [
+      2753356,
+      "红山区"
+    ],
+    [
+      2971125,
+      "商州区"
+    ],
+    [
+      2992279,
+      "湖滨区"
+    ],
+    [
+      3224226,
+      "盐湖区"
+    ]
+  ],
+  "history": {
+    "沧州市/5": [
+      "e4d6e3246947ff6c31d6ade7d5f373d413c870af40e1614503c35080a3a9d485",
+      "e4ee99f143d88ed48ecd93e7e57025050ae2ae4809a8a66b540a3015ad0798fa",
+      "47f7a0f9aae19c5e272c3776020b3a89e01e7851e00620484236cf2b46e8a176"
+    ],
+    "邯郸市/4": [
+      "a2715e9428c78b565d34d8a5d9151871edca4ff4e48acc607989bc840ae7b49c",
+      "1c3d141a9135a047ba50117b2d8d5fc268c95ec10fdf508430d84d8db4a9b26e",
+      "0e36f145a8910877a617fae56e61c3ab09cc3986d3f51046ba1bd71279839155"
+    ],
+    "安阳市/4": [
+      "ed5d3b1ee85a274861166c0af08d4282361c66e6e325a1bd5194086fc4257372",
+      "",
+      ""
+    ],
+    "鹤壁市/1": [
+      "6daf6f2614580de1e7f59d5dd1dee38c356c094843742cb6aa719e7f3eeb5a84",
+      "1b1bd4c4e20c849410b77ce750c5c96b3e2cfe4c382a31e47700654bc49eccbb",
+      "a4529031cd272be4f999f090a239b6addbaeecc7a76a17aae3f542f2e53dc696"
+    ],
+    "三门峡市/1": [
+      "590dcaad84e709aeac659f00e9921157746c5e05d58ca1142b4f7971bccc5737",
+      "4783b3e2392963687afab692460722bab81bdcfd151dc2d9f5ed251a6b8e5632",
+      "087cae55e7473aeb043cbe256b0ffd6f974c917ca0722df8e1db9fe05b84113a"
+    ],
+    "商丘市/1": [
+      "d013b9b0a12564f3a9dd97179733727adf594ad3527750b07d88920ab5a4feec",
+      "b99623d81623a1dd2f2c3095440ed89e735bbf70e13b62be1cf742806f08da75",
+      "add8bb4a12c1f4994a0b8fbbc45e67b8e0b499c06da668478e97553a9d8ed3c8"
+    ],
+    "商丘市/2": [
+      "d9fbae298cc9342a3d03530b4a5e54434c74e1961187ee1c5dddcf56218fd7d1",
+      "7f9deed6b3e6be3b1130dfec916ea96079106982a110440cc23ebd5cb00be36b",
+      "1c23c428756662f1284ec97af185d059ebf406a87ed068e91dc31c399e2c6b4a"
+    ],
+    "吕梁市/2": [
+      "154fbdff493037aaf8cdf5b6449061c41e15de6b748f45c6bac8638b4fbfcf4f",
+      "630d84f56481fbbde3da7240cd7f99c464327b9e50b7c3cf5ff3d15dbec48f71",
+      "2916440867d278e5fa513b462226849314517592a14ecf5141a903f2412a5e39"
+    ],
+    "朔州市/1": [
+      "e6fd4a8da443f543096cb4e76dad1fe899d32b65ec81911b3fbbb066c8c95bca",
+      "9d043c8fd687e39b78a60b24e0e183be40ff04c9e4191f1f243506a8947783e5",
+      "085124998e472dcaed4991edbf79a2a3fa2b2e3b43a1d70771f1bb1f5e803de3"
+    ],
+    "运城市/2": [
+      "40f8ad1f27b5acebf7cdf35f9f93f0cbd36fc81f7b5617477e33144137fdaedd",
+      "b02179dba1e9fc89cec7d3df8b08a669feaf769b428dd47a12ef0d35a5898e8f",
+      "547e90e695c3762fd2d67de6a3b43d1c8d8cc06b9a68acf86a1955c6ddebd761"
+    ],
+    "巴彦淖尔市/1": [
+      "79252358c220da827621bf682225f3841b355f9ee77a2a023c4171c9a41b2171",
+      "6d85e4dd998739293687bba18bf53c8d84dc72720a25db842e9d7652367a8202",
+      "741ebb28fd3a62899cd35c81060ef821ef22f098479720df6912271a57aeb71c"
+    ],
+    "巴彦淖尔市/2": [
+      "d1bf1a0c90707676098477291daebf2a31dd9c57d44e10ce16d7128f639ac6fb",
+      "",
+      ""
+    ],
+    "赤峰市/7": [
+      "02a78d9086d5e4a5ef9dd168a1b3e1c34e31db91568e066ce696bee368a9fdba",
+      "",
+      ""
+    ],
+    "通辽市/1": [
+      "9fe3a7023ad3abf8cdf19a0315fffdca9e3541226cd979d3552f8577e242794b",
+      "9f77874addc5f9b4559b12d3f373bc03696bd3c44d056340b1dcedd1b59fa767",
+      "74c5189f651c052872b6b0c71be27a06edd55f4a5649adfab1bbfff4fbd04b75"
+    ],
+    "汉中市/2": [
+      "b299bf1aa250525b6128912fd821d1e333a0091efbdc86c5dabd6846e81f0ab1",
+      "1030e46e8e7ecee2223946d8e6a1323585090fa9ceb006cbdc9b457f6daf5ca6",
+      "1892b939a7eb2b85c28af289d9182e3a39642b080b90696cf5220036b36d9bb0"
+    ],
+    "商洛市/1": [
+      "168252db0508be15ed292555a1125489d8c047d505feeae6689b98242017cd7a",
+      "",
+      ""
+    ],
+    "滨州市/1": [
+      "ae2106b3394aea132e5407f947298810b6263e3c6fa71576c7f36afcdb71f9c3",
+      "46c6e3582f114cdd39eeee41e9c8fd2ef8111102800048bbc67facae2f6a99bc",
+      "075c9e7c40d59ce82ee73228051678f5b410e9239831a970cce5dd21d39d069f"
+    ],
+    "德州市/1": [
+      "e54269c9e54f9b657ce908ea39ee6cc59986124d8f69098d17d4e0329bf68a87",
+      "7b5f2401f6d6a14b1f740777638af1f701601e991f1e86602b09fe83af370f73",
+      "df03f3d372f8bb64f961e48dd41d465138d8dfce438bce22bfb681a2d3ec2ae5"
+    ]
+  }
+}

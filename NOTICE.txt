@@ -12,7 +12,9 @@ sources/regional/ 下的 BizLocationDB 免费版对照数据采用 CC BY 4.0，
 sources/fsa/ is a separate comparison. Food Standards Agency, Food Hygiene
 Ratings, © Crown copyright 2026. Contains public sector information licensed
 under the Open Government Licence v3.0. Extracted 2026-12-26 and filtered
-by brand for a UK comparison. No ratings or logos are included.
+by brand for a UK comparison. Selected premises records were also checked
+against delivery kitchen listings for data/fieldcheck. No ratings or logos
+are included.
 https://ratings.food.gov.uk/open-data
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 
@@ -84,6 +86,32 @@ https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-restaurant-licences
 https://data.gov.hk/tc-data/dataset/hk-fehd-fehdlmis-food-licences
 https://data.gov.hk/tc/terms-and-conditions
 https://portal.csdi.gov.hk/csdi-webpage/doc/TNC
+
+Fieldcheck edition | 补漏版
+----------------------------
+The additional itinerary and visit-order files in data/fieldcheck are
+covered by the same ODbL terms as the database. See sources/field/dec_*
+for per-branch review notes, identifiers, links, extraction dates and
+geometry. We selected and reconciled new records, corrected conflicting
+addresses and country codes, excluded duplicates and old or delivery-only
+sites, and recomputed route orders, distances and bounds.
+https://github.com/Boulea7/one-way-feast/tree/main/data/fieldcheck
+https://github.com/Boulea7/one-way-feast/tree/main/sources/field
+
+Selected All The Places store-locator records from the 2026-12-12
+collection, CC0 1.0. Dates of individual spider runs vary.
+https://www.alltheplaces.xyz/
+Late changes through the 2026-12-26 23:00 UTC QLever snapshot, plus roads,
+shopping centres, buildings, boundary geometry and related references
+queried separately via QLever and Overpass, include © OpenStreetMap
+contributors, ODbL 1.0. We calculated centroids and checked footprints.
+https://www.openstreetmap.org/copyright
+https://qlever.dev/osm-planet
+Administrative-area comparisons use Overture Maps Foundation, Divisions
+2026-12-16.0, derived from © OpenStreetMap contributors, ODbL 1.0.
+314 administrative polygons were used to count markers by area.
+https://docs.overturemaps.org/attribution/
+https://github.com/Boulea7/one-way-feast/tree/main/sources/field/dec_city
 
 Station screening includes data from Wikidata, CC0.
 https://www.wikidata.org/wiki/Wikidata:Licensing
@@ -196,6 +224,11 @@ Restaurant counts and market checks cite McDonald's Corporation,
 Yum! Brands, Inc., Yum China Holdings, Inc. and other sources identified
 in sources/brand/, sources/cn/, sources/locators/ and sources/eligibility/.
 The cited reports and websites remain subject to their own terms.
+The Mauritius comparison in sources/field/dec_mu/ records selected facts from
+https://www.mcdonalds.mu/our-location/ and https://order.kfc.mu/en/store-locator
+on 2026-12-27. It does not redistribute their pages, photography or logos.
+Building and site outlines are © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
 
 Independent comparison data  |  sources/regional/
 ------------------------------------------------
@@ -218,7 +251,11 @@ The Drive Thru Index comparison is separate. Provincial counts were
 transcribed from the KFC China pricing page dated 2026-12-06, checked on
 2026-12-26. We aligned province names and compared to the corresponding
 BizLocationDB counts. No menu, restaurant list or coordinates were copied
-from the pricing site. https://drivethruindex.com/brands/kfc-cn
+from the pricing site. Separate branch-level checks in sources/field/dec_*
+use individual Drive Thru Index pages to corroborate branch names, outlet
+numbers, delivery-only status or addresses. The free BizLocationDB grid
+helps identify areas to check. We do not place restaurants at grid centres.
+https://drivethruindex.com/brands/kfc-cn
 
 Relief, coastline and background layers for the railway scenes include
 modified public domain Natural Earth data. Textures have been recoloured

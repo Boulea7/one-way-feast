@@ -1,0 +1,50 @@
+brand,key,locator,name,lat,lon,nearest,gap_m,next_id,next_m,decision,id
+kfc,bagatelle,9ccc09ec-3479-f763-6524-ad297c2a3e8f,BAGATELLE,-20.2254142,57.4967967,k-8a05d22afeb7a,114.200,k-f971738ed31dc,2002.204,match,k-8a05d22afeb7a
+kfc,beau-plan,cc75a211-2b69-516a-bdc4-d3ffc5b9541f,BEAU PLAN,-20.0996930,57.5767875,k-259f6d9ff414c,6735.201,k-53a081adc5989,8675.260,add,add-c65bdb61d7ca6
+kfc,beau-vallon,9e9c6f49-70dc-9f74-f63e-21308fbe1940,Beau Vallon,-20.4249222,57.7027134,k-5ba9df49ce8ab,2138.890,k-188f8c34e1b97,11133.444,add,add-20c494823fb28
+kfc,bel-air,702030b4-befc-d308-76b2-86e5f0c9cde2,BEL AIR,-20.2564471,57.7518702,k-78b712cba42cd,7590.393,k-7b4c4d4213ca6,8543.937,add,add-cd3dc12000fbd
+kfc,cascavelle,a8e7d7ec-bd2d-e2b6-c5c1-bf50a915d3a1,CASCAVELLE,-20.2788967,57.4028496,k-2deaba3606d81,161.571,k-8cbd7f456840b,5790.021,match,k-2deaba3606d81
+kfc,curepipe,e0fb8afb-fbd7-9b0a-6b7d-5ee6a5a7c309,CUREPIPE,-20.3218466,57.5265052,k-b53b149ce75b0,21.449,k-dc061c69400c3,4700.551,match,k-b53b149ce75b0
+kfc,ebene,df641341-a9a9-535c-046a-80c23bb9d88c,EBENE,-20.2432900,57.4880718,k-71e992daba6c2,85.998,k-f971738ed31dc,1005.648,match,k-71e992daba6c2
+kfc,flacq-centre,2eb57357-9db4-3037-9216-66f9ac239372,FLACQ CENTRE,-20.1928761,57.7282309,k-78b712cba42cd,239.159,k-7b4c4d4213ca6,1071.460,match,k-78b712cba42cd
+kfc,flacq-super-u,d8c04c62-98c5-d30d-f443-a4cf00936b46,FLACQ SUPER U,-20.1848280,57.7236239,k-7b4c4d4213ca6,58.413,k-78b712cba42cd,904.637,match,k-7b4c4d4213ca6
+kfc,floreal,6ae3858d-f302-a23e-73b3-c0ac12d0ec31,FLOREAL,-20.3096302,57.5132790,k-b53b149ce75b0,1941.213,k-dc061c69400c3,2894.864,add,add-028d26d1a9a7a
+kfc,goodlands,7eb8984f-7598-3561-5a1e-dded924a88b7,GOODLANDS,-20.0382671,57.6523690,k-5e4b044c7cb19,327.797,k-0cf4fc1ec51b5,498.909,unresolved,
+kfc,grand-bay-la-croisette,896c8c45-b049-1a05-04fc-94542aaa458c,GRAND BAY LA CROISETTE,-20.0219739,57.5787883,k-53a081adc5989,95.364,k-ba83f7ebbfad2,1363.287,match,k-53a081adc5989
+kfc,grand-bay-super-u,668215cb-4cba-dfc0-6a74-a17bf6f17a6c,GRAND BAY SUPER U,-20.0138712,57.5872787,k-ba83f7ebbfad2,178.462,k-53a081adc5989,1307.030,match,k-ba83f7ebbfad2
+kfc,mahebourg,bc8e39aa-54ce-a3ab-c834-37b60307629f,MAHEBOURG,-20.4050275,57.7097567,k-5ba9df49ce8ab,217.806,k-188f8c34e1b97,11571.369,match,k-5ba9df49ce8ab
+kfc,montebello,1afdfdca-0fac-6441-ef15-ca041f3d6d3e,Montebello,-20.1958125,57.4801875,k-8a05d22afeb7a,3619.685,k-85fa01b5b52f4,4313.639,add,add-2e8b8a52936cd
+kfc,phoenix,9803435d-01b4-c5fe-163f-1a746557a05d,PHOENIX,-20.2794070,57.4954403,k-45db64439ce52,63.214,k-efe112aa3bb84,2277.460,match,k-45db64439ce52
+kfc,port-louis-cathedral,eee9ffd2-6149-2324-bd91-25c57fefc288,PORT LOUIS CATHEDRAL,-20.1653186,57.5056450,k-85fa01b5b52f4,18.980,k-259f6d9ff414c,4230.141,match,k-85fa01b5b52f4
+kfc,quatre-bornes,53f37129-dfb4-953e-4712-f52f1b95e389,QUATRE BORNES,-20.2636420,57.4809523,k-efe112aa3bb84,229.516,k-45db64439ce52,2272.426,match,k-efe112aa3bb84
+kfc,riche-terre,a2fa7853-6e76-b14f-75a7-3f2fa4e2d7d8,RICHE TERRE,-20.1295650,57.5211002,k-259f6d9ff414c,62.067,k-85fa01b5b52f4,4279.966,match,k-259f6d9ff414c
+kfc,riviere-du-rempart,cbf8b0c7-f2d3-63f2-6431-51f870889f87,RIVIERE DU REMPART,-20.1098301,57.6891513,k-168643dfca769,14.037,k-0cf4fc1ec51b5,8342.706,match,k-168643dfca769
+kfc,roche-bois,5cf21e4a-41c3-eb3c-cac1-e2cd55f30ada,ROCHE BOIS,-20.1482714,57.5082643,k-85fa01b5b52f4,1901.167,k-259f6d9ff414c,2417.755,add,add-3ada438d315c6
+kfc,rose-belle,fe3218c6-eb94-a4d0-2467-ffcdce03686d,ROSE BELLE,-20.4017370,57.5987827,k-188f8c34e1b97,0.000,k-5ba9df49ce8ab,11422.527,match,k-188f8c34e1b97
+kfc,rose-hill,98aa1177-9479-ed2c-8c20-660b82f6e6fd,ROSE HILL,-20.2420329,57.4712116,k-e8b8f2ea179ba,790.283,k-71e992daba6c2,1770.054,match,k-e8b8f2ea179ba
+kfc,st-pierre,b08cda9b-1fb3-096b-f3b1-39edf770c5da,ST PIERRE,-20.2258833,57.5381501,k-459b1aba55369,55.190,k-8a05d22afeb7a,4317.215,match,k-459b1aba55369
+kfc,tamarin,6554a84f-02e0-11c9-64da-f63afaa7b474,TAMARIN,-20.3290585,57.3859479,k-8cbd7f456840b,150.923,k-2deaba3606d81,5986.832,match,k-8cbd7f456840b
+kfc,trianon,da210b95-62c3-7b7f-cf67-f68767cfb658,TRIANON,-20.2579292,57.4912709,k-efe112aa3bb84,1464.780,k-71e992daba6c2,1578.296,add,add-185650d0b24a2
+kfc,tribeca,accfd9b5-c53a-3691-186a-b46d0d3588e6,TRIBECA,-20.2449967,57.4979499,k-f971738ed31dc,179.293,k-71e992daba6c2,1039.114,match,k-f971738ed31dc
+kfc,vacoas,c4653e3f-4387-86b3-50ce-d5008da08e3d,VACOAS,-20.3019937,57.4868792,k-dc061c69400c3,17.644,k-45db64439ce52,2727.249,match,k-dc061c69400c3
+kfc,victoria-urban-terminal,a695b87e-5457-741f-4d0f-58862648fa3f,VICTORIA URBAN TERMINAL,-20.1633125,57.4979531,k-85fa01b5b52f4,818.943,k-259f6d9ff414c,4406.596,add,add-172756c1962ce
+mcd,bagatelle,mu-mcd-bagatelle,Bagatelle,-20.2250664,57.4965464,m-a5686712e4474,1091.764,m-d19e44c46cc6b,2327.682,add,add-8b51ca92005ef
+mcd,beau-bassin,mu-mcd-beau-bassin,Beau Bassin,-20.2242029,57.4678824,m-2456bf8f4e0a0,15.800,m-d19e44c46cc6b,3018.512,match,m-2456bf8f4e0a0
+mcd,beau-vallon,mu-mcd-beau-vallon,Beau Vallon,-20.4241177,57.6987075,m-5f87092bd554b,37.240,add-858afd48b5816,19862.927,match,m-5f87092bd554b
+mcd,cascavelle,mu-mcd-cascavelle,Cascavelle,-20.2798281,57.4027092,m-7803cc6cbd176,2.213,m-769916ed9d6ca,5812.626,match,m-7803cc6cbd176
+mcd,ebene,mu-mcd-ebene,Ebene,-20.2441270,57.4875960,m-d19e44c46cc6b,15.297,m-e0f1c1b6cd180,899.612,match,m-d19e44c46cc6b
+mcd,flacq,mu-mcd-flacq,Flacq,-20.1832744,57.7233959,m-4a6f400fba82b,7.727,m-d77170cbb723a,21997.270,match,m-4a6f400fba82b
+mcd,floreal,mu-mcd-floreal,Floreal,-20.3071705,57.5083538,m-4f7fe58172703,2676.298,m-53ed60dff535a,3070.484,add,add-fda03cb2ebb10
+mcd,goodlands,mu-mcd-goodlands,Goodlands,-20.0426766,57.6556911,m-f19ce37f340c6,7779.968,m-d77170cbb723a,17145.801,add,add-2d0b7eff1f14e
+mcd,grand-baie,mu-mcd-grand-baie,Grand Baie,-20.0138995,57.5876641,m-f19ce37f340c6,14.353,m-d77170cbb723a,14703.176,match,m-f19ce37f340c6
+mcd,la-vigie,mu-mcd-la-vigie,La Vigie,-20.3214284,57.5427998,add-858afd48b5816,9.967,m-4f7fe58172703,5254.560,match,add-858afd48b5816
+mcd,moka,mu-mcd-moka,Moka,-20.2270987,57.5069037,m-a5686712e4474,12.333,m-e0f1c1b6cd180,2430.406,match,m-a5686712e4474
+mcd,phoenix,mu-mcd-phoenix,Phoenix,-20.2775464,57.4956656,m-3d1956ed79fa0,10.057,m-53ed60dff535a,1144.187,match,m-3d1956ed79fa0
+mcd,port-louis,mu-mcd-port-louis,Port Louis,-20.1614972,57.5008924,m-19b137e06f6a1,28.674,m-d77170cbb723a,4045.835,match,m-19b137e06f6a1
+mcd,riche-terre,mu-mcd-riche-terre,Riche Terre,-20.1301107,57.5204644,m-d77170cbb723a,5.787,m-19b137e06f6a1,4028.216,match,m-d77170cbb723a
+mcd,rose-belle,mu-mcd-rose-belle,Rose belle,-20.4029290,57.5983237,m-5f87092bd554b,10756.209,add-858afd48b5816,10757.755,add,add-ded8a2ae62be2
+mcd,tamarin,mu-mcd-tamarin,Tamarin,-20.3291298,57.3845221,m-769916ed9d6ca,11.706,m-7803cc6cbd176,5799.453,match,m-769916ed9d6ca
+mcd,trianon,mu-mcd-trianon,Trianon,-20.2573306,57.4901394,m-6163cfe3afea5,7.120,m-e0f1c1b6cd180,1359.561,match,m-6163cfe3afea5
+mcd,tribeca,mu-mcd-tribeca,Tribeca,-20.2463780,57.4959848,m-e0f1c1b6cd180,10.657,m-d19e44c46cc6b,921.752,match,m-e0f1c1b6cd180
+mcd,tribeca-food-court,mu-mcd-tribeca-food-court,Tribeca Food Court,-20.2461824,57.4980989,m-e0f1c1b6cd180,231.741,m-d19e44c46cc6b,1131.491,add,add-6832341395909
+mcd,valentina,mu-mcd-valentina,Valentina,-20.2795851,57.5064558,m-53ed60dff535a,5.880,m-4f7fe58172703,789.561,match,m-53ed60dff535a

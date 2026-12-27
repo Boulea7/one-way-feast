@@ -1,0 +1,22 @@
+{
+  "retrieved_utc": "2026-12-27",
+  "overpass": {
+    "malls": "2026-12-27T16:05:02Z",
+    "anchors": "2026-12-27T16:08:04Z",
+    "inn": "2026-12-27T16:14:06Z"
+  },
+  "sha256": {
+    "malls.ql": "1c95d6e93ff685d7d630b929c255c9a6da97e6d1ec997c77e01fff7f099f68aa",
+    "malls.json": "e358ad9ec7dac1479a3a4c9a3fd123c7f4ca928d19f18b3ed910fddb981eb8bb",
+    "anchors.ql": "4f94c9f25944717948d24310feaa4698830be555c975bb4f78d9632ff70287a6",
+    "anchors.json": "737fe2870816bb68afd27477af6003076bdcaab76ca5be506d4f1b7132fc7b5b",
+    "name.rq": "7eae7ce4c6cb0cc1bc0618162ac337c45da8d6ace169320477afb41e0e19e816",
+    "name.csv": "c1056c460d7f82090fc47517542602f553a5a8741fa9d19bc0cc6efde03ace60",
+    "variants.rq": "ca6f21442955669eb57e452753ec30bdd2e8ad214dade243b3550589793be363",
+    "variants.csv": "65df87a2de1dbf923b3b79bccbb78913210c78bafb702006443ed36fbb11f62a",
+    "geometry.csv": "962f03338f0eabe44ad6c04749ec87199a27808d619db693a4f50fea8eff8e18",
+    "cases.csv": "9fd3dccef4b968e7253ea6ea1808661359e54465d1e8c9b1952ef5b54f426492",
+    "inn.ql": "6c14451a4b5c8679a492364e09ac628229fe1fbf162d7267b52c6738b55fde08",
+    "inn.json": "41fde9a1722d9c9c356ed3962f7e86bb027bbe095e47c12d6a012c15b64ecd33"
+  }
+}

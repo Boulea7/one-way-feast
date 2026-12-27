@@ -6,12 +6,15 @@ import hashlib
 import io
 import json
 import math
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SEMAS = ROOT / 'sources/semas'
+sys.path.insert(0, str(ROOT))
+from sources.field.peers import review_files
 
 
 def rows(path):
@@ -96,7 +99,7 @@ def main(archive):
                 ' '.join(r['address'].split()[-2:]))
         else:
             assert r['decision'] == 'hold' and not ref
-    for path in HERE.parent.glob('*/review.csv'):
+    for path in review_files():
         if path.parent != HERE:
             for r in rows(path):
                 if r.get('country') == 'KR' and r.get('decision') in ('propose', 'move', 'mall_building'):

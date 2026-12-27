@@ -7,7 +7,7 @@ function stop(q:typeof update.extra[number]|Correction):Stop{
   const {id,city,address,name,country:cc,source,source_id:ref}=q;
   const country=countryName(cc), brand=q.brand as Brand,lat=Number(q.lat),lon=Number(q.lon);
   const search=normalize([cc,country,name,address,city,ref,id,names[brand],
-    ...('action' in q?['复核',q.review_id,q.reason,q.basis,sources[q.source],q.action==='add'?'新增':'更正',
+    ...('action' in q?['复核',q.flags.includes('fieldcheck')?'查漏':'',q.review_id,q.reason,q.basis,sources[q.source],q.action==='add'?'新增':'更正',
       {poi:'餐厅',building:'建筑 楼宇',block:'街区'}[q.precision]]:['补站'])].join(' '));
   return {id,lat,lon,cc,city,address,name,source,ref,brand,country,search,
     nearby:null,region:'',flags:'flags' in q?q.flags:'added|check',xyz:position(lat,lon)};
@@ -23,8 +23,27 @@ export function ordered(data:Data,which:Route,extended:boolean) {
   }
   return seq;
 }
+// The atlas and all its panels share one immutable register per edition.
+// A different unpacked Data object must never reuse the preceding snapshot.
+type Preset={points?:Stop[];orders:Partial<Record<Route,Stop[]>>};
+const presets=new WeakMap<Data,Partial<Record<Edition,Preset>>>();
 export function routeFor(data:Data, which:Route, edition:Edition){
-  if(edition==='film'||edition==='plus')return ordered(data,which,edition==='plus');
+  let library=presets.get(data);
+  if(!library)presets.set(data,library={});
+  const entry:Preset=library[edition]??={orders:{}};
+  const existing=entry.orders[which];
+  if(existing)return existing;
+  if(edition==='film'||edition==='plus')
+    return entry.orders[which]=ordered(data,which,edition==='plus');
+  const points=entry.points??=register(data,edition);
+  const seq=data.editions.plans[edition][which].map(i=>points[i]);
+  const count=which==='both'?points.length:points.reduce((n,p)=>n+Number(p.brand===which),0);
+  if(seq.length!==count)throw Error('Incomplete route');
+  entry.orders[which]=seq;
+  return seq;
+}
+
+function register(data:Data,edition:Edition){
   const extra=edition!=='control'?data.editions.extra.map(r=>{
     const p=stop(r);
     const building=r.precision==='building';
@@ -33,27 +52,62 @@ export function routeFor(data:Data, which:Route, edition:Edition){
     return p;
   }):[];
   let all=data.nodes.concat(Array.from(additions.values()),extra);
-  if(edition==='revised'){
-    const removed=new Set(data.editions.removed.map(r=>r.id));
-    all=all.filter(p=>!removed.has(p.id)).concat(data.editions.changes.map(stop));
+  if(edition==='revised'||edition==='fieldcheck'){
+    const batches=edition==='revised'?[data.editions]:[data.editions,data.editions.fieldcheck];
+    for(const batch of batches){
+      const removed=new Set(batch.removed.map(r=>r.id));
+      const previous=new Map<string,Stop>();
+      const kept=all.filter(p=>{
+        if(!removed.has(p.id))return true;
+        previous.set(p.id,p);
+        return false;
+      });
+      // Match tools/fieldcheck.py. The correction retains the original shop
+      // number and location metadata, while the ledger retains the evidence ID.
+      const corrected=batch.changes.map(row=>{
+        const p=stop(row),was=previous.get(p.id);
+        if(batch===data.editions.fieldcheck&&row.action==='edit'&&was?.cc===p.cc){
+          p.region=was.region;
+          if(was.source.split('|').includes(row.source)){
+            p.ref=was.ref||row.source_id;
+            p.source=was.source;
+            if(was.flags.split('|').includes('inferred')&&!p.flags.split('|').includes('inferred'))p.flags+='|inferred';
+          }
+          p.search+=normalize(' '+p.region+' '+p.ref);
+        }
+        return p;
+      });
+      all=kept.concat(corrected);
+    }
   }
-  const seq=data.editions.plans[edition][which].map(i=>all[i]);
-  if(seq.length!==all.filter(p=>which==='both'||p.brand===which).length)throw Error('Incomplete route');
-  return seq;
+  return all;
 }
 
-export function marketsFor(data:Data,v:Edition):Market[]{
+type UnreportedMarket=[string,Brand,number,null,null,null];
+export function marketsFor(data:Data,v:Edition){
   const {routes}=data.editions.stats[v];
-  return data.markets.map(([cc,b,n,target,date,single])=>[cc,b,n+(routes[b].additional_points[cc]??0),target,date,single]);
+  const result:(Market|UnreportedMarket)[]=data.markets.map(([cc,b,n,target,date,single])=>
+    [cc,b,n+(routes[b].additional_points[cc]??0),target,date,single]);
+  // additional_points already uses the company reporting groups. A new
+  // market with no disclosure cannot be compared against a zero baseline.
+  const known=new Set(data.markets.map(([cc,b])=>b+'/'+cc));
+  for(const b of ['mcd','kfc'] as const){
+    for(const [cc,n] of Object.entries(routes[b].additional_points)){
+      if(n>0&&!known.has(b+'/'+cc))result.push([cc,b,n,null,null,null]);
+    }
+  }
+  return result;
 }
 
 export function firstEdition(q:URLSearchParams):Edition{
   const requested=q.get('edition');
-  if(requested==='revised'||requested==='film'||requested==='control'||requested==='record'||requested==='plus')return requested;
+  if(requested==='fieldcheck'||requested==='revised'||requested==='film'||requested==='control'||requested==='record'||requested==='plus')return requested;
   // Preserve all historical station links, including custom starting points and chapter links.
   if(q.has('from')||q.has('cut')||['flight','film','vertical','brazil','leg','plates','game'].includes(q.get('view')||''))return 'film';
   if(q.has('stop'))return q.get('stop')?.startsWith('add-')?'record':'film';
-  return ['questions','rail','interlocking'].includes(q.get('view')||'')?'record':'revised';
+  const view=q.get('view')||'';
+  if(['questions','rail','interlocking'].includes(view))return 'record';
+  return ['moon','review'].includes(view)?'revised':'fieldcheck';
 }
 
 export function manualStop(brand:Brand,latitude:string,longitude:string):Stop|null{

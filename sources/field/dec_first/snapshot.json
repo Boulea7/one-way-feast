@@ -1,0 +1,11 @@
+{
+  "overpass": "2026-12-27T15:52:51Z",
+  "retrieved_utc": "2026-12-27",
+  "sha256": {
+    "name.csv": "a2ffe9d480eba927faf529104edd4d197250197068580a4e9f559c0fdacf51c9",
+    "check.json": "502aab5d4feac6a843052fa5997939469fc49866ccb68fa0692787015e780c7b",
+    "geometry.csv": "35ff5464cee272844ac5b1ecb37982225ab4246c40f6f3c3cadac40332a107c2",
+    "name.rq": "8f53352e69071f2684786af8eed81c45372364361255463007bb2a210582fcc6",
+    "places.ql": "1e69417f4563b4eef2deb9f7e639c3e72b1f6b506ac8f0e4d449b63290a1f02b"
+  }
+}

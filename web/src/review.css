@@ -1,8 +1,15 @@
-.sheet.review{width:min(900px,94vw)}
+.sheet.review,.sheet.fieldnotes{width:min(900px,94vw)}
 .rv-page{font-variant-numeric:tabular-nums}
 .rv-filter,.rv-actions,.rv-nav,.rv-links,.rv-case>div,.rv-stop,.rv-map figcaption,.rv-map span,.rv-empty{display:flex;align-items:center}
 .rv-filter{gap:10px}
-.rv-page select{min-width:0;min-height:48px;background:var(--chip);border:1px solid var(--stroke);border-radius:10px;color:var(--body);padding:0 10px;font:14px var(--font);text-overflow:ellipsis}
+.rv-control{position:relative;display:flex;min-width:0;align-items:center}
+.rv-control select{appearance:none;min-width:0;width:100%;min-height:48px;background:var(--sheet);border:1px solid var(--stroke);border-radius:10px;color:var(--body);padding:0 36px 0 13px;font:14px var(--font);text-overflow:ellipsis;cursor:pointer}
+.rv-control select:hover{border-color:var(--dim)}
+.rv-control>svg{position:absolute;right:12px;width:16px;height:16px;pointer-events:none;color:var(--dim)}
+.rv-control .route-symbol{position:absolute;left:12px;pointer-events:none;font-size:14px}
+.rv-brands select{padding-left:38px}
+.rv-filter .rv-control{flex:none}
+@media(forced-colors:active){.rv-control select{appearance:auto;padding-right:4px}.rv-control>svg{display:none}}
 .rv-filter .searchbox{padding-block:6px}
 .rv-filter input::-webkit-search-cancel-button{display:none}
 .rv-actions{justify-content:space-between;margin:10px 0 0;gap:4px;border-bottom:1px solid var(--hair)}
@@ -35,7 +42,8 @@
 .rv-nav button{flex:none;border-radius:50%;color:var(--ink);background:var(--hover);width:44px;height:44px}
 .rv-nav button:disabled{opacity:.4}
 .rv-nav button:not(:disabled):hover{background:var(--ink);color:var(--paper)}
-.rv-nav select{flex:1;min-height:44px}
+.rv-nav .rv-control{flex:1}
+.rv-nav select{min-height:44px;background:var(--hover);border-color:var(--hair)}
 .rv-stop{width:100%;padding:12px 6px;border-top:1px solid var(--hair);gap:18px;text-align:left;justify-content:space-between;font-size:14px}
 .rv-stop:hover,.rv-actions button:not([aria-pressed=true]):hover{background-color:var(--hover);color:var(--accent)}
 .rv-stop span:first-child{width:185px;color:var(--ink);font-weight:550}
@@ -52,19 +60,21 @@
 .review-detail p{font-size:14px}
 .inside .review-detail a{color:var(--accent)}
 @media(max-width:760px){
-  .sheet.review{width:100%}
+  .sheet.review,.sheet.fieldnotes{width:100%}
   .rv-ticket{grid-template-columns:45% minmax(0,1fr)}
   .rv-map figcaption{gap:6px 14px}
   .rv-ticket{gap:16px}
 }
 @media(max-width:630px){
   .rv-ticket{display:block}
-  .rv-map svg{height:clamp(170px,52vw,220px);flex:auto}
+  .rv-map svg{height:clamp(194px,61vw,224px);flex:auto}
+  .rv-map .rv-tag{font-size:15px}
+  .rv-map .rv-readout{font-size:13px}
   .rv-map figcaption{justify-content:center;gap:12px;padding:7px 12px;font-size:11px}
   .rv-map small{margin:0}
   .rv-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .rv-filter .searchbox{grid-column:1/-1}
-  .rv-page select{font-size:14px;min-height:44px}
+  .rv-control select{font-size:14px;min-height:44px}
   .rv-actions{gap:4px;margin:10px 0}
   .rv-actions button{font-size:12px;flex-direction:column;gap:0;min-height:50px}
   .rv-actions button b{font-size:12px}
@@ -80,3 +90,37 @@
   .inside .rv-case h3{font-size:17px}
   .inside .rv-case p{font-size:13px;margin-bottom:3px}
 }
+.rv-case .rv-effect{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;margin:14px 0}
+.rv-effect span{padding:1px 6px 1px 0;color:var(--dim);font-size:13px}
+.rv-effect span+span{padding-left:18px;border-left:1px solid var(--hair)}
+.rv-effect span b{display:block;font-weight:790;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);font-size:clamp(21px,3.3vw,26px);line-height:1.24;margin-top:3px}
+.rv-effect span+span b{color:var(--accent)}
+.rv-effect small{font-size:12px;letter-spacing:0;font-weight:550}
+.rv-case h3,.rv-stop span,.rv-stop small{overflow-wrap:anywhere}
+@media(max-width:375px){
+  .rv-effect span,.rv-effect small{font-size:12px}
+  .rv-effect span+span{padding-left:12px}
+}
+
+.rv-evidence{font-size:13px;min-width:0}
+.rv-evidence .rv-links{gap:0 16px;flex-wrap:wrap}
+.rv-evidence a{overflow-wrap:anywhere;max-width:100%;font-weight:550}
+.rv-evidence summary{list-style:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;color:var(--body);font-weight:550;cursor:pointer}
+.rv-evidence summary::-webkit-details-marker{display:none}
+.rv-evidence details[open] summary svg{transform:rotate(180deg)}
+.rv-evidence summary:hover{color:var(--accent)}
+.rv-case .rv-location{gap:4px;margin:2px 0 6px}
+.rv-location svg,.rv-evidence summary svg{width:15px;height:15px;flex:none}
+.sf-basis{color:var(--dim);font-size:13px}
+@media(pointer:coarse){.rv-evidence a,.rv-evidence summary{min-height:44px}}
+
+.rv-site{min-width:0;background:#191d20;color:#fff;border-radius:12px}
+.rv-site>[role=group]{display:flex;padding:0 12px;gap:10px;border-bottom:1px solid #ffffff24}
+.rv-site>[role=group] button{min-height:44px;flex:1;color:#ccc;font-size:14px;border-bottom:2px solid transparent}
+.rv-site>[role=group] button[aria-pressed=true]{color:#fff;border-color:#ffbc0d;font-weight:640}
+.rv-site>[role=group] button:hover{background:#ffffff0d}
+.rv-site>[role=group] button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.rv-site .rv-map{border-radius:0 0 12px 12px}
+.rv-site .rv-footprint figcaption{justify-content:space-between;gap:2px 10px;padding:7px 12px;font-size:12px}
+.rv-footprint figcaption a{min-height:30px;color:#dededc;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.rv-footprint figcaption span{overflow-wrap:anywhere}

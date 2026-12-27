@@ -28,11 +28,14 @@ export type ReviewCase={
   search:string;
 };
 
-export function reviewCases(data:Data){
-  const register=routeFor(data,'both','record'), active=routeFor(data,'both','revised');
+const highlights=['add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99'];
+export function reviewCases(data:Data,field=false){
+  const register=routeFor(data,'both',field?'revised':'record'), active=routeFor(data,'both',field?'fieldcheck':'revised');
+  const {changes,removed}=field?data.editions.fieldcheck:data.editions;
+  const order=field?highlights:showcase;
   const ranks=(seq:Stop[])=>new Map(seq.map((point,i)=>[point.id,{point,i}]));
   const old=ranks(register),live=ranks(active);
-  const entries=[...data.editions.changes,...data.editions.removed.filter(q=>q.action==='omit')];
+  const entries=[...changes,...removed.filter(q=>q.action==='omit')];
   const list=entries.map(entry=>{
     const before=old.get(entry.id);
     const peer='same_as' in entry&&entry.same_as;
@@ -44,15 +47,15 @@ export function reviewCases(data:Data){
       entry.id,entry.reason,entry.review_file,actionLabel[entry.action],'basis' in entry?entry.basis:''].join(' '));
     return {point,before,after,entry,paired:!!peer,meters,search};
   });
-  const rank=(r:ReviewCase)=>{const i=showcase.indexOf(r.entry.id);return i<0?100:i};
+  const rank=(r:ReviewCase)=>{const i=order.indexOf(r.entry.id);return i<0?100:i};
   list.sort((a,b)=>rank(a)-rank(b)||a.point.cc.localeCompare(b.point.cc)||a.entry.id.localeCompare(b.entry.id));
-  return {active,list};
+  return {active,list,register};
 }
 
 // Local azimuthal equidistant view. Use the older point as the origin so
 // both bearing and distance to the corrected point remain exact here.
-export function neighborhood(active:Stop[],item:ReviewCase){
-  const origin=(item.before||item.after)!.point;
+export function neighborhood(active:Stop[],item:ReviewCase,near?:Stop){
+  const origin=near||(item.before||item.after)!.point;
   const vector=offsets(origin,item.point);
   const span=Math.hypot(vector.x,vector.y);
   const target=span>0?span*1.6:1.8;
@@ -63,7 +66,7 @@ export function neighborhood(active:Stop[],item:ReviewCase){
   const pins=[];
   const cells=new Set<string>();
   for(const site of active){
-    if(site.id===item.point.id||Math.abs(site.lat-origin.lat)*110>radius*3)continue;
+    if(site.id===near?.id||site.id===item.point.id||Math.abs(site.lat-origin.lat)*110>radius*3)continue;
     if(distance(site,origin)>radius*3)continue;
     const p=offsets(origin,site);
     const px=A.x+p.x*scale,py=A.y+p.y*scale;
@@ -77,4 +80,69 @@ export function neighborhood(active:Stop[],item:ReviewCase){
   const unit=10**Math.floor(Math.log10(limit));
   const km=([5,2,1].find(k=>k*unit<=limit)||1)*unit;
   return {A,B,pins,bar:km*scale,km,bearing:span>0?(360+Math.atan2(x,-y)*180/Math.PI)%360:null};
+}
+
+// Name checked sources explicitly. Other sites keep their visible hostname.
+const kfcSources=new Set([
+  'kfc.com.ph','kfc.kz','kfc.pt','kfc.com.py','kfc.co.th','kfc.com.mx','kfc.tj','kfc.de',
+  'kfc.bg','kfc.com.tn','kfc.hr','kfc.hu','kfc.co.uk','kfc.cz','kfc.co.tz','kfc.com.np',
+  'order.kfc.mu','kfc.ca','kfcbd.com','kfccostarica.cr','prensa.kfc.es',
+  'restaurants.kfc.co.in','search.kfc.co.jp','locations.kfc.com','kfckorea.com','kfcturkiye.com',
+]);
+const mcdSources=new Set([
+  'mcdonalds.com','mcdonalds.com.hk','mcdonalds.co.kr','mcdonalds.es','mcdonalds.fr',
+  'mcdonalds.com.tr','mcdonalds.it','mcdonalds.co.id','mcdonalds.co.za','mcdonalds.be',
+  'mcdonalds.at','mcd.lt','mcdonalds.com.my','mcdonaldsrestaurant.nl',
+  'mcdonalds.mu','mcdonalds.pt','mcdonalds.ge','mcdonalds.com.sg','map.mcdonalds.co.jp',
+]);
+function sourceName(url:URL){
+  const host=url.hostname.replace(/^www\./,'');
+  if(host==='openstreetmap.org'){
+    if(url.pathname.endsWith('/history'))return '制图历史';
+    if(url.pathname.startsWith('/changeset/'))return '地图编辑';
+    if(url.pathname.startsWith('/node/'))return '地图节点';
+    return '地图地物';
+  }
+  if(host==='mcdonalds.com.cn'){
+    if(url.pathname.includes('/deliveryinfo'))return '麦当劳公示';
+    if(url.pathname.includes('giftcard-available-stores'))return '礼品卡餐厅';
+    return '麦当劳中国';
+  }
+  if(host.endsWith('.gov.cn'))return '政府资料';
+  if(host==='mcdindia.com'||host==='mcdonaldsindia.com')return '麦当劳印度';
+  if(host==='kfc.it')return url.pathname==='/ristoranti'?'肯德基定位器':'肯德基签约门店';
+  if(host==='merlatabloommilano.com')return '商场餐厅目录';
+  if(host==='strapi-kfc-bucket.s3.eu-west-3.amazonaws.com')return '开业公告';
+  if(host==='arcosdoradosdigital.com')return 'Arcos Dorados 公告';
+  if(host==='drivethruindex.com')return '分店价目';
+  if(host==='alltheplaces.xyz')return 'All The Places';
+  if(host==='gasometer.at'||host==='mallcribbs.com'||host==='panorama.lt'||host==='ametzondoshopping.com'||host==='palaciodogelo.pt'||host==='marshopping.com'||host==='ubbo.pt'||host==='alegro.pt')return '商场目录';
+  if(host==='centerparcs.be'||host==='photo.centerparcs.com')return '度假村资料';
+  if(host==='mcdonalds-recrute.fr')return '麦当劳法国招聘页';
+  if(host==='kitchenchecked.com'||host==='localhealthinspections.com')return '卫生检查汇编';
+  if(host==='ratings.food.gov.uk')return '英国卫生评级';
+  if(host==='annual-reports.kfcku.com')return '运营方年报';
+  if(host==='epaper.ekantipur.com')return '报纸存档';
+  if(host==='ubereats.com')return 'Uber Eats';
+  if(host==='new-food.bolt.eu')return 'Bolt Food';
+  if(host==='github.com')return '仓库记录';
+  if(kfcSources.has(host))return '肯德基官网';
+  if(mcdSources.has(host))return '麦当劳官网';
+  return host;
+}
+
+export function sourceLinks(entry:Correction|Removal,withSheet=false){
+  const items=evidenceLinks(entry).map(({href})=>{
+    const url=new URL(href);
+    return {href,site:url.hostname,title:sourceName(url),sheet:false};
+  });
+  if(withSheet)items.push(...reviewLinks(entry.review_file,'核对表','review_file')
+    .map(l=>({...l,site:'github.com',sheet:true})));
+  const used=new Map<string,number>();
+  return items.map(l=>{
+    if(items.filter(o=>o.title===l.title).length===1)return l;
+    const n=(used.get(l.title)??0)+1;
+    used.set(l.title,n);
+    return {...l,title:l.title+' '+n};
+  });
 }

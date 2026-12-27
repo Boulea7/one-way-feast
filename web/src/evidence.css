@@ -120,3 +120,38 @@
   .ev-page .actions a{padding-inline:8px}
   .ev-filters input{font-size:15px}
 }
+
+.ev-scope,.rv-switch,.ed-field,.ed-field strong,.ev-brand{display:flex;align-items:center}
+.ev-scope{background:var(--chip);border-radius:14px;padding:4px;gap:4px}
+.ev-scope button{font-weight:550;color:var(--dim);font-size:14px;min-height:41px;border-radius:10px;flex:1 auto}
+.ev-scope button[aria-pressed=true]{background:var(--ink);color:var(--base)}
+.ev-brand{gap:5px;white-space:nowrap}
+.ev-brand .route-symbol{font-size:13px}
+.ev-markets td small{display:block;font-size:11px;color:var(--dim)}
+.ev-expand,.rv-switch button,.ed-field strong{color:var(--accent);font-weight:600;gap:4px;min-height:42px}
+.ev-expand svg,.rv-switch svg,.ed-field svg{width:16px;height:16px}
+.rv-switch,.ed-field{justify-content:space-between;gap:8px;font-size:14px}
+.rv-switch{margin-top:-12px;margin-bottom:10px}
+.ed-field{width:100%;padding-inline:14px;background:var(--chip);border-radius:11px;margin-block:10px}
+.ed-field:hover{background:var(--hover)}
+.ed-field span{font-size:14px;text-align:left}
+.ed-field strong{white-space:nowrap}
+@media(max-width:480px){
+  .ev-scope button,.rv-switch,.ed-field,.ed-field span,.ev-expand{font-size:13px}
+  .ev-brand{gap:4px}
+  .ev-brand .route-symbol{font-size:11px}
+  .ed-field{padding-inline:9px}
+}
+
+.ev-more+.ev-landmark{border-top:none;margin-top:0}
+.ev-landmark button{text-align:left;gap:10px}
+.ev-landmark button svg{flex-shrink:0}
+.ev-landmark figure{margin:16px 0;padding:18px clamp(12px,4cqw,24px);border-radius:14px;background:var(--hover)}
+.ev-landmark figcaption,.ev-landmark label,.ev-landmark output{display:flex;align-items:baseline;justify-content:space-between;gap:0 10px;flex-wrap:wrap;color:var(--body);font-variant-numeric:tabular-nums}
+.ev-landmark figure svg{display:block;margin:16px 0;width:100%;height:66px}
+.ev-landmark input{width:100%;margin:0;height:38px;accent-color:var(--accent);cursor:pointer}
+.ev-landmark input:focus-visible{outline-offset:-1px;border-radius:6px}
+.ev-brand-key{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap;margin:-6px 0 14px;font-size:12px;color:var(--body)}
+.ev-brand-key span{display:inline-flex;align-items:center;gap:5px}
+.ev-landmark output{padding-top:8px;border-top:1px solid var(--hair);line-height:1.6}
+.ev-landmark output strong{font-size:clamp(19px,4.5cqw,25px);letter-spacing:-.025em;white-space:nowrap;color:var(--ink)}

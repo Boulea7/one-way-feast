@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <title>单程食旅 · 吃遍全球，要走多远？</title>
   <meta name="description" content="麦当劳、肯德基、两家一起吃。看三分钟短片《从零米到月亮》，拖动 3D 地球，比较 {{STOPS}} 个门店参考点上的三条单程路线。">
   <meta property="og:title" content="单程食旅 · One Way Feast">
@@ -15,7 +15,14 @@
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script>try{if(localStorage.getItem('feast-theme-v2')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#141618'}}catch{}</script>
+  <script>
+    let savedTheme;
+    try { savedTheme=localStorage.getItem('feast-theme-v2'); } catch {}
+    if(savedTheme==='dark'||(!savedTheme&&matchMedia('(prefers-color-scheme: dark)').matches)){
+      document.documentElement.dataset.theme='dark';
+      document.querySelector('meta[name="theme-color"]').content='#101111';
+    }
+  </script>
   <link rel="stylesheet" href="./atlas.css">
   <script defer src="./tour.js"></script>
   <script defer src="./atlas.js" onerror="document.documentElement.dataset.atlas='failed'"></script>
@@ -30,14 +37,14 @@
         </header>
         <h1>吃遍全球，<span>要走多远？</span></h1>
         <div data-slot="table-container" data-variant="default">
-          <table data-slot="table" aria-label="复核版三条预设路线的距离">
+          <table data-slot="table" aria-label="补漏版三条预设路线的距离">
             <thead data-slot="table-header">
               <tr data-slot="table-row"><th scope="col">路线</th><th scope="col">站数</th><th scope="col">公里</th></tr>
             </thead>
             <tbody data-slot="table-body"><!--ROUTES--></tbody>
           </table>
         </div>
-        <p>复核版 · 沿球面连线，每店只去一次。门店有缺漏，全球最短仍未证明。</p>
+        <p>补漏版 · 沿球面连线，每店只去一次。门店有缺漏，全球最短仍未证明。</p>
         <div class="opening-status" role="status"><!--SPINNER-->正在展开三维地图…</div>
         <a class="opening-error" href="https://github.com/Boulea7/one-way-feast">地图未能载入，前往 GitHub 查看路线 ↗</a>
         <noscript>

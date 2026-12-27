@@ -1,0 +1,182 @@
+brand,scope,country,market,snapshot,benchmark,difference,as_of,mapping,source
+kfc,market,AE,United Arab Emirates,196,238,-42,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AG,Antigua,4,3,1,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AL,Albania,12,12,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AM,Armenia,15,18,-3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AO,Angola,10,12,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AR,Argentina,38,62,-24,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AT,Austria,23,23,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AU,Australia,870,848,22,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AW,Aruba,6,4,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AZ,Azerbaijan,27,41,-14,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BA,Bosnia,5,6,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BB,Barbados,13,12,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BD,Bangladesh,43,47,-4,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BE,Belgium,28,22,6,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BG,Bulgaria,40,41,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BH,Bahrain,25,24,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BM,Bermuda,1,1,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BN,Brunei,18,18,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BO,Bolivia,3,3,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BQ,Bonaire,1,1,0,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BR,Brazil,198,262,-64,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BS,Bahamas,14,13,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BW,Botswana,22,21,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,BY,Belarus,95,92,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CA,Canada,704,681,23,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CH,Switzerland,20,17,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CI,Ivory Coast,6,7,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CL,Chile,166,173,-7,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CN,China,3289,14307,-11018,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CO,Colombia,125,174,-49,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CR,Costa Rica,81,70,11,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CW,Curacao,6,6,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CY,Cyprus,19,28,-9,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CZ,Czech Republic,145,141,4,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,DE,Germany,234,220,14,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,DK,Denmark,2,2,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,DM,Dominica,1,1,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,DO,Dominican Republic,35,49,-14,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,DZ,Algeria,3,5,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,EC,Ecuador,177,180,-3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,EE,Estonia,10,10,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,EG,Egypt,146,173,-27,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,ES,Spain,320,302,18,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,FI,Finland,13,8,5,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,FR,France,407,400,7,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GA,Gabon,5,5,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GB,UK,1017,990,27,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GD,Grenada,4,4,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GE,Georgia,20,20,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GF,French Guiana,1,1,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GH,Ghana,33,45,-12,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GP,Guadeloupe,3,3,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GR,Greece,23,22,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GT,Guatemala,14,17,-3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GU,Guam,8,7,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,GY,Guyana,5,12,-7,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,HK,Hong Kong,81,80,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,HN,Honduras,17,29,-12,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,HR,Croatia,17,15,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,HU,Hungary,110,106,4,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,ID,Indonesia,690,675,15,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,IE,Ireland,37,35,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,IL,Israel,9,12,-3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,IN,India,1526,1487,39,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,IQ,Iraq,19,21,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,IS,Iceland,8,8,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,IT,Italy,175,160,15,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,JM,Jamaica,42,44,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,JO,Jordan,27,23,4,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,JP,Japan,1396,1360,36,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KE,Kenya,34,48,-14,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KG,Kyrgyzstan,18,27,-9,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KH,Cambodia,14,15,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KN,StKitts,2,2,0,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KR,Korea,316,265,51,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KW,Kuwait,83,81,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KY,Grand Cayman,3,3,0,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,KZ,Kazakhstan,96,98,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LB,Lebanon,25,17,8,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LC,StLucia,5,5,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LK,Sri Lanka,74,97,-23,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LS,Lesotho,11,12,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LT,Lithuania,11,12,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LU,Luxembourg,2,2,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,LV,Latvia,10,8,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MA,Morocco,33,50,-17,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MD,Moldova,4,4,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MG,Madagascar,3,3,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MK,Macedonia,7,8,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MM,Myanmar,37,41,-4,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MN,Mongolia,18,30,-12,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MO,Macau,3,2,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MP,Saipan,1,1,0,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MQ,Martinique,1,1,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MT,Malta,4,4,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MU,Mauritius,30,28,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MV,Maldives,4,2,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MW,Malawi,4,3,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MX,Mexico,683,617,66,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MY,Malaysia,761,758,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,MZ,Mozambique,13,11,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,NA,Namibia,25,22,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,NG,Nigeria,27,38,-11,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,NI,Nicaragua,4,3,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,NL,Netherlands,97,94,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,NP,Nepal,19,30,-11,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,NZ,New Zealand,130,124,6,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,OM,Oman,56,48,8,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PA,Panama,41,50,-9,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PE,Peru,138,169,-31,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PH,Philippines,635,475,160,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PK,Pakistan,122,146,-24,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PL,Poland,416,409,7,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PR,Puerto Rico,84,83,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PS,West Bank,12,16,-4,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PT,Portugal,82,84,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,PY,Paraguay,12,12,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,QA,Qatar,65,63,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,RE,Reunion Island,4,6,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,RO,Romania,137,114,23,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,RS,Serbia,26,23,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,RW,Rwanda,1,1,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SA,Saudi Arabia,287,318,-31,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SE,Sweden,26,26,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SG,Singapore,73,72,1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SI,Slovenia,5,5,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SK,Slovakia,17,17,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SN,Senegal,6,8,-2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SR,Suriname,7,8,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SV,El Salvador,17,22,-5,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SX,StMaarten,3,2,1,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,SZ,Swaziland,12,15,-3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TH,Thailand,1274,1242,32,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TJ,Tajikistan,7,15,-8,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TN,Tunisia,12,10,2,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TR,Turkey,48,43,5,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TT,Trinidad,61,59,2,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TW,Taiwan,218,200,18,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,TZ,Tanzania,9,13,-4,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,UA,Ukraine,64,74,-10,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,UG,Uganda,20,28,-8,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,US,United States,3464,3380,84,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,UY,Uruguay,3,4,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,UZ,Uzbekistan,29,40,-11,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,VC,StVincent,3,2,1,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,VE,Venezuela,22,34,-12,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,VI,USVI,4,5,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,VN,Vietnam,223,260,-37,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,XK,Kosovo,19,16,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,ZA,South Africa,1268,1242,26,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,ZM,Zambia,9,17,-8,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,ZW,Zimbabwe,9,20,-11,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,unmatched,AD,Andorra,1,,,2026-09-30,unmatched,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,unmatched,IM,Isle of Man,1,,,2026-09-30,unmatched,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,unmatched,JE,Jersey,1,,,2026-09-30,unmatched,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+mcd,market,AU,Australia,1101,1082,19,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,BR,Brazil,1296,1272,24,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,CA,Canada,1546,1525,21,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,CN,China,3070,8395,-5325,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,DE,Germany,1401,1388,13,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,ES,Spain,701,676,25,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,FR,France,1674,1652,22,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,GB,United Kingdom,1502,1519,-17,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,IN,India,666,810,-144,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,IT,Italy,854,834,20,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,JP,Japan,3082,3043,39,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,PH,Philippines,854,861,-7,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,PL,Poland,653,636,17,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,SA,Saudi Arabia,458,477,-19,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,TW,Taiwan,444,440,4,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,US,U.S.,14062,13821,241,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,other,,Other markets,8571,8123,448,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,global,,Global,41935,46554,-4619,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm
+mcd,mainland,CN,Mainland China,3070,8395,-5325,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,outside_mainland,,Outside mainland China,38865,38159,706,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+kfc,global,,Global,24568,35421,-10853,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
+kfc,mainland,CN,Mainland China,3289,14307,-11018,2026-09-30,aggregate,https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+kfc,outside_mainland,,Outside mainland China,21279,21114,165,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+both,global,,Global,66503,81975,-15472,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
+both,mainland,CN,Mainland China,6359,22702,-16343,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+both,outside_mainland,,Outside mainland China,60144,59273,871,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm|https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results

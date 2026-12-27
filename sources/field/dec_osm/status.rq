@@ -1,0 +1,56 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?key ?val WHERE {
+ VALUES ?place {
+  <https://www.openstreetmap.org/node/11281247669>
+  <https://www.openstreetmap.org/node/14503170171>
+  <https://www.openstreetmap.org/node/14505335543>
+  <https://www.openstreetmap.org/node/14505947710>
+  <https://www.openstreetmap.org/node/14506256075>
+  <https://www.openstreetmap.org/node/14506281659>
+  <https://www.openstreetmap.org/node/14506285127>
+  <https://www.openstreetmap.org/node/14506508165>
+  <https://www.openstreetmap.org/node/14506525569>
+  <https://www.openstreetmap.org/node/14508673551>
+  <https://www.openstreetmap.org/node/14509355585>
+  <https://www.openstreetmap.org/node/14511800673>
+  <https://www.openstreetmap.org/node/14512721634>
+  <https://www.openstreetmap.org/node/14513137211>
+  <https://www.openstreetmap.org/node/14513551266>
+  <https://www.openstreetmap.org/node/14513704324>
+  <https://www.openstreetmap.org/node/14513820368>
+  <https://www.openstreetmap.org/node/14514296613>
+  <https://www.openstreetmap.org/node/14515534258>
+  <https://www.openstreetmap.org/node/14515717134>
+  <https://www.openstreetmap.org/node/14515717135>
+  <https://www.openstreetmap.org/node/14516438759>
+  <https://www.openstreetmap.org/node/14518309028>
+  <https://www.openstreetmap.org/node/14518350897>
+  <https://www.openstreetmap.org/node/14518571131>
+  <https://www.openstreetmap.org/node/14518940183>
+  <https://www.openstreetmap.org/node/14519422079>
+  <https://www.openstreetmap.org/node/14520073274>
+  <https://www.openstreetmap.org/node/14520395923>
+  <https://www.openstreetmap.org/node/14520673487>
+  <https://www.openstreetmap.org/node/14520734292>
+  <https://www.openstreetmap.org/node/14520814901>
+  <https://www.openstreetmap.org/node/14522264202>
+  <https://www.openstreetmap.org/node/14522411105>
+  <https://www.openstreetmap.org/node/14522709441>
+  <https://www.openstreetmap.org/node/2408025033>
+  <https://www.openstreetmap.org/node/9633872046>
+  <https://www.openstreetmap.org/way/1484019167>
+  <https://www.openstreetmap.org/way/1557437861>
+  <https://www.openstreetmap.org/way/1573919127>
+  <https://www.openstreetmap.org/way/1596711420>
+  <https://www.openstreetmap.org/way/1596729938>
+  <https://www.openstreetmap.org/way/1597057566>
+  <https://www.openstreetmap.org/way/1597337577>
+  <https://www.openstreetmap.org/way/288204875>
+  <https://www.openstreetmap.org/way/82909799>
+ }
+ ?place ?key ?val .
+ VALUES ?key { osmkey:closed osmkey:vacant osmkey:disused osmkey:abandoned osmkey:demolished osmkey:construction osmkey:opening_hours osmkey:end_date osmkey:opening_date osmkey:proposed osmkey:access }
+ FILTER(?key != osmkey:opening_hours || REGEX(STR(?val), "^(closed|off)$", "i"))
+}

@@ -8,6 +8,7 @@ from shapely import Point, from_wkt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
+from sources.field.peers import review_files
 from tools.extra import csv_bytes
 from tools.verify import rows, expect, distance
 
@@ -29,7 +30,7 @@ def rebuild():
     old = [p for f in ("stores.csv", "updates/extra.csv", "records/extra.csv")
            for p in rows(ROOT / "data" / f) if p["brand"] == "kfc"]
     expect(len(old) == 24375, "v1.2.0 KFC count")
-    pending = [p for file in HERE.parent.glob("*/*.csv") if file.parent != HERE and file.name != "evidence.csv"
+    pending = [p for file in review_files("*.csv") if file.parent != HERE and file.name != "evidence.csv"
                for p in rows(file) if p.get("brand") == "kfc"
                and p.get("decision") in {"propose", "mall_building", "move", "edit"}]
     raw = [p for p in rows(ROOT / "data/inputs/world.csv.gz") if p["brand"] == "kfc"

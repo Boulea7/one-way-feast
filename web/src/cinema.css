@@ -39,9 +39,12 @@
 @container(max-width:595px){
   .film .sheet-title{padding:10px 14px;gap:8px}
   .film .sheet-title .cut-select{display:none}
+  .film .cut-mobile{display:flex}
   .film .sheet-title .library-button{width:auto;display:flex;gap:6px;font-size:14px}
   .film .sheet-title .library-button span{display:inline}
-  .film .cut-mobile{display:flex;align-items:center;position:relative;font-size:14px}
+}
+@container(max-width:680px){
+  .film .cut-mobile{align-items:center;position:relative;font-size:14px}
   .cut-mobile select{appearance:none;cursor:pointer;color:var(--ink);font-weight:550;border:1px solid var(--hair);
     background:var(--chip);padding:8px 30px 8px 12px;border-radius:10px;min-height:38px}
   .cut-mobile svg{position:absolute;right:9px;width:15px;pointer-events:none}
@@ -152,7 +155,7 @@
 @container(max-width:357px){
   .moon .ticket-mark{display:none}
   .moon .chapters button{font-size:12px;gap:3px;padding-inline:3px;text-wrap:balance}
-  .moon .chapters button em{font-size:10px}
+  .moon .chapters button em{font-size:11px}
   .moon .film-tools button svg:last-child{display:none}
   .moon .film-tools button{font-size:12px}
   .moon .film-tools .moon-stop+.scene-link svg:first-child{display:none}
@@ -209,4 +212,71 @@
   .film.moon .sheet-title{padding-block:5px}
   .film.moon .movie-screen{width:min(100%,calc((94dvh - 132px)*16/9));margin-inline:auto}
   .film.moon .moon-caption{font-size:13px}
+}
+
+/* An in-page alternative to the video element's native fullscreen button. */
+.film.moon .sheet-title :is(.cut-select,.cut-mobile){margin-inline:auto}
+.film.moon .screen-size{
+  gap:6px;padding-inline:11px;min-height:38px;border-radius:10px;
+  font-size:14px;font-weight:550;white-space:nowrap;color:var(--ink);background:var(--chip);
+}
+.film.moon .screen-size:hover{background:var(--hair)}
+.screen-size svg{width:17px;height:17px}
+@container(max-width:1120px){
+  .film.moon .cut-select button span{display:none}
+  .film.moon .screen-size[aria-expanded=false]{padding:0;min-width:38px}
+  .film.moon .screen-size[aria-expanded=false] span{display:none}
+}
+@container(max-width:680px){
+  .film.moon .sheet-title .cut-select{display:none}
+  .film.moon .cut-mobile{display:flex}
+}
+@container(max-width:357px){
+  .film.moon .sheet-title .library-button span{display:none}
+  .film.moon .sheet-title .library-button{width:36px}
+}
+.sheet.film.moon[data-cinema=wide]{
+  --stage:#0b0d0e;--bar:48px;--side:max(env(safe-area-inset-left),env(safe-area-inset-right));
+  width:100%;height:100dvh;max-height:none;padding:env(safe-area-inset-top) var(--side) env(safe-area-inset-bottom);
+  border:0;border-radius:0;color-scheme:dark;background:var(--stage);color:#fffdf7;outline-color:var(--mcd);
+}
+.moon[data-cinema=wide] .sheet-title{
+  flex:0 0 var(--bar);min-height:0;justify-content:flex-end;gap:10px;
+  padding:0 10px;border-bottom:0;
+}
+.film.moon[data-cinema=wide] .sheet-title :is(.cut-select,.cut-mobile,.library-button),
+.moon[data-cinema=wide] .film-info>:not(.film-tools),
+.moon[data-cinema=wide] .film-tools>:not(label){display:none}
+.moon[data-cinema=wide] .sheet-title :is(.screen-size,.sheet-close){
+  background:#ffffff18;color:#fffdf7;
+}
+.moon[data-cinema=wide] .sheet-title :is(.screen-size,.sheet-close):hover{background:#ffffff2c}
+.moon[data-cinema=wide] :focus-visible{outline-color:var(--mcd);outline-offset:0}
+.film.moon[data-cinema=wide] .inside{
+  display:flex;flex:1;min-height:0;padding:0;overflow:hidden;color:inherit;
+}
+.film.moon[data-cinema=wide] .film-info{display:contents}
+.film.moon[data-cinema=wide] .film-tools{
+  position:absolute;top:env(safe-area-inset-top);left:calc(var(--side) + 10px);height:var(--bar);min-height:0;
+  display:flex;padding:0;margin:0;border:0;color:inherit;
+}
+.film.moon[data-cinema=wide] .film-tools label{margin:0}
+.film.moon[data-cinema=wide] .film-tools label svg{display:block}
+.film.moon[data-cinema=wide] .film-tools select{color:inherit;font-size:14px}
+.film.moon[data-cinema=wide] .movie-screen{
+  width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;
+}
+.film.moon[data-cinema=wide] .movie-screen video:not(:fullscreen){
+  min-height:0;width:100%;height:auto;flex:0 1 auto;object-fit:contain;
+  background:var(--stage);border-radius:0;margin:0;
+}
+@supports selector(video::cue) and selector(:has(*)){
+  .film.moon[data-cinema=wide] .moon-caption{
+    display:grid;place-items:center;flex:none;min-height:3.4em;line-height:1.35;
+    padding:.35em 6px;color:inherit;background:var(--stage);font-size:clamp(13px,min(4vw,3.6dvh),27px);
+    text-align:center;text-wrap:balance;white-space:pre-line;
+  }
+  .moon[data-cinema=wide] .movie-screen:has(>.moon-caption:not(:empty)) video:not(:fullscreen)::cue{
+    color:transparent;background:transparent;text-shadow:none;opacity:0;
+  }
 }

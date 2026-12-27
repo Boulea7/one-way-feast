@@ -4,16 +4,18 @@ import {Button} from '@base-ui/react/button';
 import {findStops,pageFor,pageSize} from './storeSearch';
 import {Collapsible} from '@base-ui/react/collapsible';
 import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Search, SearchX, TriangleAlert, X} from 'lucide-react';
-import {type Data, type Stop, doubts, fmt, locationName, names, normalize, sources} from './data';
+import {addressHint} from './addresses';
+import {type AddressRow, type Data, type Stop, doubts, fmt, cityLabel, locationName, names, normalize, sources, REPO} from './data';
 import {update} from './additions';
-import {evidenceLinks} from './review';
+import {EvidenceLinks} from './EvidenceLinks';
 import burger from './burger.webp';
 import bucket from './bucket.webp';
+import {branchRefs,branchWarnings} from './mauritius';
 
 const generic=(s:Stop)=>!s.name||/^(?:kfc|mcdonald['’]?s|麦当劳|肯德基|mcd)$/i.test(s.name.trim());
 const item=(s:Stop)=>s.address||(!generic(s)?s.name:s.ref?'来源编号 '+s.ref:
   Math.abs(s.lat).toFixed(4)+'°'+(s.lat<0?'S':'N')+' · '+Math.abs(s.lon).toFixed(4)+'°'+(s.lon<0?'W':'E'));
-const nearbyName=(s:Stop)=>s.city||s.region||s.country;
+const nearbyName=(s:Stop)=>cityLabel(s)||branchRefs.get(s.id)?.label||s.region||s.country;
 const km=(d:number)=>d<1?fmt(d*1000)+' 米':fmt(d,d<10?2:1)+' 公里';
 const photo=(s:Stop)=>s.brand==='mcd'?burger:bucket;
 
@@ -130,7 +132,7 @@ export function StoreSearch({seq,at,choose,start,memory}:SearchProps){
             <img src={photo(s)} alt=""/>
             <span>
               <span className="sf-meta"><em>#{fmt(i+1)}</em> {names[s.brand]} · {locationName(s)}</span>
-              <strong dir="auto">{item(s)}</strong>
+              <strong dir="auto">{(branchWarnings.has(s.id)||doubts.has(s.id))&&'存疑 · '}{item(s)}</strong>
             </span>
           </button>
           <button className="sf-start" onClick={()=>start(i)} aria-label={'从这出发，第 '+(i+1)+' 站，'+item(s)}>
@@ -161,19 +163,21 @@ const cautions:Record<string,string>={
     'k-ac1d7fca82ca3':'与 k-5d3dc7e4f9805 同属 Santafé 商场，铺号相似，暂不能排除重复。',
     'k-5d3dc7e4f9805':'与 k-ac1d7fca82ca3 同属 Santafé 商场，铺号相似，暂不能排除重复。'
   };
-const flags:Record<string,string>={revised:'本版复核',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进站要求待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'有来源记录经位置校正'};
+const flags:Record<string,string>={fieldcheck:'本轮查漏',revised:'复核版',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进入条件待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'位置或资料已校正'};
 
 type InfoProps={
+  address?:AddressRow;showAddress:()=>void;
   seq:Stop[];acc:Float64Array;at:number;links:Data['links'];
   extra:Data['editions']['extra'];changes:Data['editions']['changes'];
   setStart:()=>void;go:(i:number)=>void;review:()=>void;showCase:()=>void;
 };
 
-export function StoreInfo({seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
+export function StoreInfo({address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
   const s=seq[at];
-  const link=links[s.brand+'/'+s.cc];
+  const link=links[s.brand+'/'+s.cc],marker=branchRefs.get(s.id),warning=branchWarnings.get(s.id);
   const clue=doubts.get(s.id);
-  const correction=s.flags.startsWith('revised|')?changes.find(q=>q.id===s.id):undefined;
+  const field=s.flags.startsWith('fieldcheck|');
+  const correction=field||s.flags.startsWith('revised|')?changes.find(q=>q.id===s.id):undefined;
   const flagLabel=(k:string)=>k==='inferred'&&correction&&s.cc==='HK'&&s.brand==='kfc'
     ?'按同批坐标偏移估算位置':flags[k]||k;
   const added=!correction?extra.find(q=>q.id===s.id):undefined;
@@ -200,7 +204,17 @@ export function StoreInfo({seq,acc,at,setStart,go,links,extra,review,changes,sho
       <strong><TriangleAlert aria-hidden="true"/>记录存疑 · {clue.tag}</strong><p>{clue.info}</p>
       <button onClick={review}>跳过这站，看看里程差多少<ChevronRight aria-hidden="true"/></button>
     </div>}
-    {!correction&&cautions[s.id]&&<p className="sf-warning">{cautions[s.id]}</p>}
+    {address&&<div className="sf-warning">
+      <strong><MapPinned aria-hidden="true"/>同址核查 · {address[2].length} 条记录</strong>
+      <p>{addressHint(address)}</p>
+      <button onClick={showAddress}>对照门牌与坐标<ChevronRight aria-hidden="true"/></button>
+    </div>}
+    {warning&&<div className="sf-warning">
+      <strong><TriangleAlert aria-hidden="true"/>记录存疑 · {s.brand==='kfc'?'分店对应关系':'营业状态'}</strong>
+      <p>{warning}</p>
+      <a href={REPO+'/tree/main/sources/field/dec_mu'} target="_blank" rel="noreferrer">查看毛里求斯核查记录<ArrowUpRight aria-hidden="true"/></a>
+    </div>}
+    {!field&&cautions[s.id]&&<p className="sf-warning">{cautions[s.id]}</p>}
     {warnings.length>0&&<p className="sf-warning">{warnings.join(' · ')}</p>}
     {added?.precision==='building'&&<p className="sf-warning">只定位到建筑范围。标记取楼宇中心，距最远的外轮廓点约 {fmt(+added.radius_m)} 米，柜台和入口位置待核。</p>}
     {correction&&correction.precision!=='poi'&&<p className="sf-warning">
@@ -224,22 +238,23 @@ export function StoreInfo({seq,acc,at,setStart,go,links,extra,review,changes,sho
       })}
     </div>
     {correction&&<div className="sf-note">
-      <b>复核版 · {{add:'新增点位',move:'校正位置',edit:'修订信息'}[correction.action]}</b>
+      <b>{field?'补漏版':'复核版'} · {{add:'新增点位',move:'校正位置',edit:'修订信息'}[correction.action]}</b>
       <p>{correction.reason}</p>
-      <button onClick={showCase}>查看复核手记<ChevronRight aria-hidden="true"/></button>
-      <div className="rv-links">{evidenceLinks(correction,correction.basis).map(({href,title})=>
-        <a key={href} href={href} target="_blank" rel="noreferrer">{title}<ArrowUpRight aria-hidden="true"/></a>)}</div>
+      <p className="sf-basis">依据为{correction.basis}</p>
+      <button onClick={showCase}>{field?'查看查漏手记':'查看复核手记'}<ChevronRight aria-hidden="true"/></button>
+      <EvidenceLinks entry={correction}/>
     </div>}
     {fresh&&<p className="fine">{fresh.evidence.replace(/。$/,'')}。<a href={fresh.url} target="_blank" rel="noreferrer">{fresh.basis} ↗</a></p>}
+    {marker&&<p className="fine sf-local">品牌目录中的 {marker.label} 餐厅{marker.metres<.5?'与本站共用坐标':'标记距本站约 '+fmt(marker.metres)+' 米'}。保留本站原始坐标。</p>}
     {link&&<p className="fine sf-local"><a target="_blank" rel="noreferrer" href={link[1]}>{link[0]==='brand'?'查看当地品牌资料':'查询当地门店'} ↗</a>　{link[2]}</p>}
     <Collapsible.Root className="sf-record">
       <Collapsible.Trigger><FileText aria-hidden="true"/>坐标与数据来源<ChevronDown aria-hidden="true"/></Collapsible.Trigger>
       <Collapsible.Panel>
         <dl>
           <dt>纬度，经度</dt><dd>{s.lat.toFixed(6)}, {s.lon.toFixed(6)}</dd>
-          {s.nearby&&<><dt>参考地名</dt><dd>距 {s.nearby[0]} 的地图标记约 {fmt(s.nearby[2],1)} 公里</dd></>}
+          {!marker&&s.nearby&&<><dt>参考地名</dt><dd>距 {s.nearby[0]} 的地图标记约 {fmt(s.nearby[2],1)} 公里</dd></>}
           <dt>门店 ID</dt><dd>{s.id}</dd>
-          {s.ref&&<><dt>来源编号</dt><dd>{s.ref}</dd></>}
+          {s.ref&&<><dt>{s.ref.startsWith('mu-mcd-')?'项目索引':'来源编号'}</dt><dd>{s.ref}</dd></>}
           <dt>数据来源</dt><dd>{s.source.split('|').map(k=>sources[k]||k).join(' · ')}</dd>
           {s.flags&&<><dt>核对提示</dt><dd>{s.flags.split('|').map(flagLabel).join(' · ')}</dd></>}
         </dl>

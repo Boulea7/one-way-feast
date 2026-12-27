@@ -1,0 +1,6 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX key: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?area ?name ?level ?shape WHERE {
+ VALUES ?name { "Arlon" "Audun-le-Tiche" "Mont-Saint-Martin" "Pedro Juan Caballero" "Eilat" "אילת" "Al Ain" "العين" "อำเภออรัญประเทศ" "ตำบลป่าไร่" "ตำบลอรัญประเทศ" "ตำบลท่าข้าม" "Paso Canoas" "إمارة أبو ظبي" "إمارة أبوظبي" "أبو ظبي" "أبوظبي" "Progreso" "Canoas" }
+ ?area key:boundary "administrative" ; key:name ?name ; key:admin_level ?level ; geo:hasGeometry/geo:asWKT ?shape .
+}

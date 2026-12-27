@@ -2,6 +2,10 @@
 import './interlocking.test.mjs';
 import './relief.test.mjs';
 import './roads.test.mjs';
+import './tests/fieldcheck.test.mjs';
+import {registerLinkTests} from './tests/links.mjs';
+import {registerEditionAudits} from './tests/edition-audit.mjs';
+import './tests/directory-gap.test.mjs';
 import {inflateSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -15,10 +19,10 @@ import {unzipSync} from 'fflate';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const {outputFiles} = await build({
   stdin: {
-    contents: 'export * from "./data"; export * from "./customRoute"; export * from "./review"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./moon"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
+    contents: 'export * from "./data"; export * from "./bookmarks"; export * from "./postcard"; export * from "./mauritius"; export * from "./customRoute"; export * from "./review"; export * from "./addresses"; export * from "./nearby"; export * from "./landmarks"; export * from "./quarter"; export * from "./city"; export * from "./notice-search"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,initPlanet,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./moon"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
     resolveDir: fileURLToPath(new URL('./src/', import.meta.url))
   },
-  loader: {'.txt': 'text','.webp':'dataurl'}, platform: 'browser', format: 'esm', bundle: true, write: false
+  loader: {'.txt': 'text','.webp':'dataurl','.svg':'dataurl'}, platform: 'browser', format: 'esm', bundle: true, write: false
 });
 const api = await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'));
 const {unpack, totals, distance, customRoute, cutRoute, zoomAt, scaleBar, baseRadius, nearbyTags, position, downloadRoute} = api;
@@ -387,15 +391,20 @@ const marketParent={
 };
 const editions={
   film:['routes',''], plus:['updates','.extra'],
-  control:['records/control','.extra'], record:['records','.records'], revised:['revised',null]
+  control:['records/control','.extra'], record:['records','.records'], revised:['revised',null], fieldcheck:['fieldcheck',null]
 };
 const stats=JSON.parse(read('../data/records/summary.json'));
+stats.fieldcheck=JSON.parse(read('../data/fieldcheck/summary.json'));
 stats.revised=JSON.parse(read('../data/revised/summary.json'));
 const lines=path=>read('../data/'+path+'.csv').trimEnd().split(/\r?\n/).slice(1);
 
-test('explicit editions win over historical links and new visits open the reviewed route',()=>{
+registerEditionAudits({api,data,read,captureZip,close});
+registerLinkTests({api,data});
+
+test('explicit editions win over historical links and new visits open the field-checked route',()=>{
   const select=query=>api.firstEdition(new URLSearchParams(query));
-  for(const q of ['','edition=invalid','brand=kfc'])assert.equal(select(q),'revised');
+  for(const q of ['','edition=invalid','route=kfc','view=fieldnotes'])assert.equal(select(q),'fieldcheck');
+  for(const q of ['view=review','view=moon','view=moon&t=95'])assert.equal(select(q),'revised');
   for(const q of ['view=rail','view=questions','view=interlocking','stop=add-5be4f7b9443a0'])assert.equal(select(q),'record');
   for(const q of ['stop='+data.nodes[0].id,'from=custom','view=flight','cut=mcd']){
     assert.equal(select(q),'film');
@@ -446,10 +455,12 @@ test('all 1,056 flight frames open an actual stop in the matching reviewed trip'
   assert.equal(api.moonStation(100*24),null);
   for(const [key,first,end] of [['kfc',56,70],['mcd',70,84],['both',84,100]]){
     const route=api.routeFor(data,key,'revised');
+    const published=lines('revised/'+key).map(row=>row.split(',',2)[1]);
     let previous=0;
     for(let frame=first*24;frame<end*24;frame++){
       const {route:brand,index}=api.moonStation(frame);
       assert.equal(brand,key);
+      assert.equal(route[index].id,published[index]);
       assert.equal(api.moonTopic(frame/24),key);
       assert.ok(index>=previous&&index<route.length);
       if(frame===first*24)assert.equal(index,0);
@@ -504,10 +515,11 @@ test('packaged edition statistics and reviewed additions match the published sna
 });
 
 for(const [edition,[folder,certificate]] of Object.entries(editions)){
+  const checked=edition==='revised'||edition==='fieldcheck';
   for(const brand of ['kfc','mcd','both']){
     test(edition+' '+brand+' matches every published step, certificate and market count',()=>{
       const r=data.editions.stats[edition].routes[brand];
-      const proof=edition==='revised'?JSON.parse(read('../data/revised/bounds.json'))[brand]:JSON.parse(read('../data/bounds/regions/'+brand+certificate+'.json'));
+      const proof=checked?JSON.parse(read('../data/'+folder+'/bounds.json'))[brand]:JSON.parse(read('../data/bounds/regions/'+brand+certificate+'.json'));
       const csv=read('../data/'+folder+'/'+brand+'.csv');
       assert.equal(createHash('sha256').update(csv).digest('hex'),r.route_sha256);
       const rows=csv.trimEnd().split(/\r?\n/);
@@ -515,10 +527,11 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
       const seq=api.routeFor(data,brand,edition);
       const points=new Map(byId);
       if(edition!=='film')for(const [id,p] of api.additions)points.set(id,p);
-      if(edition==='record'||edition==='revised')for(const p of data.editions.extra)points.set(p.id,p);
-      if(edition==='revised'){
-        for(const p of data.editions.removed)assert.ok(points.delete(p.id),'missing removal '+p.id);
-        for(const p of data.editions.changes){
+      if(edition==='record'||checked)for(const p of data.editions.extra)points.set(p.id,p);
+      const batches=edition==='fieldcheck'?[data.editions,data.editions.fieldcheck]:checked?[data.editions]:[];
+      for(const {removed,changes} of batches){
+        for(const p of removed)assert.ok(points.delete(p.id),'missing removal '+p.id);
+        for(const p of changes){
           assert.ok(!points.has(p.id),'duplicate replacement '+p.id);
           points.set(p.id,p);
         }
@@ -529,7 +542,7 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
       assert.equal(r.last,seq.at(-1).id);
       const acc=totals(seq),areas=new Set(),added={},markets=new Map();
       const market=p=>brand==='both'?p.cc:marketParent[p.brand][p.cc]??p.cc;
-      if(edition==='revised')for(const p of byId.values())if(brand==='both'||brand===p.brand){
+      if(checked)for(const p of byId.values())if(brand==='both'||brand===p.brand){
         added[market(p)]=(added[market(p)]??0)-1;
       }
       let changes=0;
@@ -546,11 +559,14 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
           assert.equal(p.lat,+expected.lat);
           assert.equal(p.lon,+expected.lon);
           assert.equal(p.flags.includes('building'),expected.precision==='building',id);
-          assert.ok(p.search.includes(expected.action?'复核':'扩展')&&api.sources[p.source],id);
+          assert.ok(p.search.includes(expected.action?'复核':'扩展'),id);
+          const evidence=p.source.split('|');
+          assert.ok(evidence.includes(expected.source),id);
+          for(const key of evidence)assert.ok(Object.hasOwn(api.sources,key),id+' '+key);
         }
         if(i&&p.brand!==seq[i-1].brand)changes++;
         areas.add(p.cc);
-        if(edition==='revised')added[market(p)]=(added[market(p)]??0)+1;
+        if(checked)added[market(p)]=(added[market(p)]??0)+1;
         else if(!byId.has(id))added[p.cc]=(added[p.cc]??0)+1;
         const key=p.brand+'/'+(marketParent[p.brand][p.cc]??p.cc);
         markets.set(key,(markets.get(key)??0)+1);
@@ -563,8 +579,8 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
       assert.deepEqual(added,r.additional_points);
       close(acc.at(-1),r.distance_km);
       close(acc.at(-1),+r.route_ceiling_km);
-      assert.equal(r.lower_km,edition==='revised'?+proof.lower_km:proof.lower_cm/1e5);
-      if(edition==='revised'){
+      assert.equal(r.lower_km,checked?+proof.lower_km:proof.lower_cm/1e5);
+      if(checked){
         assert.equal(proof.route_sha256,r.route_sha256);
         assert.equal(proof.route_ceiling_km,r.route_ceiling_km);
         assert.equal(+proof.gap_ceiling_pct,r.gap_ceiling_pct);
@@ -574,12 +590,17 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
       if(edition==='control')close(stats.plus.routes[brand].distance_km-r.distance_km,r.saved_km);
       if(brand==='both'){
         const table=api.marketsFor(data,edition);
-        assert.equal(table.length,data.markets.length);
+        const known=new Set(data.markets.map(([cc,b])=>b+'/'+cc));
+        assert.equal(table.length,new Set([...known,...markets.keys()]).size);
         for(const [i,[cc,b,n,...rest]] of table.entries()){
           const key=b+'/'+cc;
           assert.equal(n,markets.get(key)??0,key);
           markets.delete(key);
-          assert.deepEqual([cc,b,...rest],data.markets[i].filter((_,j)=>j!==2));
+          if(i>=data.markets.length){
+            assert.ok(!known.has(key)&&n>0,key);
+            assert.deepEqual(rest,[null,null,null]);
+          }
+          else assert.deepEqual([cc,b,...rest],data.markets[i].filter((_,j)=>j!==2));
         }
         assert.equal(markets.size,0);
       }
@@ -590,16 +611,19 @@ for(const [edition,[folder,certificate]] of Object.entries(editions)){
     const route=api.routeFor(data,'both',edition);
     const seq=[route[0],route.at(-1)];
     if(edition!=='film')seq.splice(1,0,route.find(p=>api.additions.has(p.id)));
-    if(edition==='record'||edition==='revised')seq.splice(2,0,route.find(p=>p.flags.includes('building')));
-    if(edition==='revised')seq.splice(3,0,route.find(p=>p.flags.includes('revised')));
+    if(edition==='record'||checked)seq.splice(2,0,route.find(p=>p.flags.includes('building')));
+    if(checked)seq.splice(3,0,route.find(p=>p.flags.includes('revised')));
+    if(edition==='fieldcheck')seq.splice(4,0,route.find(p=>p.flags.startsWith('fieldcheck|')));
     const {name,guide,csv}=await captureZip(seq,'both',edition);
     const suffix=edition==='film'?'':'-'+edition;
     assert.equal(name,'one-way-feast-both'+suffix+'-'+seq[0].id+'.zip');
     assert.ok(guide.includes(api.editionNames[edition]));
     if(edition!=='film')assert.ok(guide.includes('/data/updates'));
-    if(edition==='control'||edition==='record')assert.ok(guide.includes('/data/records'));
-    if(edition==='record'||edition==='revised')assert.ok(guide.includes('building')&&csv.includes('building'));
-    if(edition==='revised')assert.ok(guide.includes('/data/revised')&&csv.includes('revised|'));
+    if(edition==='control'||edition==='record'||checked)assert.ok(guide.includes('/data/records'));
+    if(edition==='record'||checked)assert.ok(guide.includes('building')&&csv.includes('building'));
+    if(checked)assert.ok(guide.includes('/data/revised')&&csv.includes('revised|'));
+    assert.equal(guide.includes('/data/fieldcheck'),edition==='fieldcheck');
+    assert.equal(csv.includes('fieldcheck|'),edition==='fieldcheck');
   });
 }
 
@@ -671,6 +695,100 @@ test('map, store cards, zip files and route sensitivity use the same four disput
       }
     }
   }
+});
+
+test('corrected locations keep the matching reference, provenance, region and inference flag',()=>{
+  const seq=api.routeFor(data,'both','fieldcheck');
+  const store=id=>seq.find(p=>p.id===id);
+  const ab=store('k-6dfd5c995a58f');
+  assert.deepEqual([ab.city,ab.region,ab.ref,ab.source],['Airdrie','AB','1796','atp|overture|fsq']);
+  assert.ok(ab.search.includes('1796'));
+  const cn=store('m-70b27eb56697f');
+  assert.deepEqual([cn.region,cn.ref,cn.source],['Beijing','node/4356817192','osm|overture|fsq']);
+  assert.ok(cn.flags.split('|').includes('inferred'));
+});
+
+test('cached routes use the correct edition and retain independent custom starts',()=>{
+  const joint=api.routeFor(data,'both','fieldcheck');
+  const single=api.routeFor(data,'kfc','fieldcheck');
+  const previous=api.routeFor(data,'both','revised');
+  assert.ok(api.routeFor(data,'both','fieldcheck')===joint);
+  assert.ok(joint!==previous&&joint!==single);
+  const id=joint[0].id;
+  const copy=api.customRoute(joint,7);
+  assert.equal(copy[0].id,joint[7].id);
+  assert.equal(api.routeFor(data,'both','fieldcheck')[0].id,id);
+  const candidate={...data};
+  assert.ok(api.routeFor(candidate,'both','fieldcheck')!==joint);
+  assert.equal(joint.length,data.editions.stats.fieldcheck.routes.both.stops);
+});
+
+test('city labels straddle whole-degree latitude bands, ignore distant stops and retain stable ties',()=>{
+  const stop=(lat,lon)=>({lat,lon,xyz:api.position(lat,lon)});
+  const stops=[stop(-34.01,151.21),stop(-34.02,151.21),stop(-34.01,151.21),
+    stop(35.68,139.7),stop(52,0),stop(1.32,104.09),stop(1.32,103.84)];
+  assert.deepEqual(api.cityTags(stops),[
+    {name:'东京',index:3},{name:'新加坡',index:6},{name:'悉尼',index:0}
+  ]);
+  assert.deepEqual(api.cityTags(stops.slice(4,6)),[]);
+  assert.deepEqual(api.cityTags([]),[]);
+});
+
+test('the planar renderer rescales marks without rebuilding capped terrain',()=>{
+  const original=new Map(['document','devicePixelRatio','Image','Path2D'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+  const radii=[];
+  let renders=0;
+  try{
+    globalThis.devicePixelRatio=1.5;
+    globalThis.document={createElement:()=>({})};
+    globalThis.Image=class {};
+    globalThis.Path2D=class {
+      moveTo(){}
+      arc(_x,_y,r){radii.push(r)}
+    };
+    const ctx={
+      createImageData:(w,h)=>{renders++;return {data:new Uint8ClampedArray(w*h*4)}},
+      putImageData(){},fill(){}
+    };
+    const globe=api.initPlanet({getContext:()=>ctx},[{xyz:api.position(0,0),brand:'mcd'}],()=>{},'2d');
+    const view={lon:0,lat:0,size:720,zoom:1,lines:false,dim:false,step:-1};
+    globe.paint(view);
+    globe.paint({...view,size:900});
+    globe.paint({...view,size:900});
+    globe.destroy();
+    assert.equal(renders,1);
+    assert.equal(radii.length,2);
+    close(radii[0]/radii[1],900/720);
+  }finally{
+    for(const [k,descriptor] of original){
+      if(descriptor)Object.defineProperty(globalThis,k,descriptor);
+      else delete globalThis[k];
+    }
+  }
+});
+
+test('local place labels preserve search aliases and approximate destinations',()=>{
+  for(const [brand,raw,name] of [['mcd','Eleele','ʻEleʻele'],['kfc','Lihue','Līhuʻe']]){
+    const seq=api.routeFor(data,brand,'fieldcheck');
+    assert.equal(seq[0].city,raw);
+    assert.equal(api.station(seq[0]),name);
+    assert.equal(api.locationName(seq[0]),'美国 · '+name);
+    assert.equal(api.findStops(seq,0,name)[0],0);
+    assert.equal(api.findStops(seq,0,raw)[0],0);
+  }
+  const seq=api.routeFor(data,'mcd','fieldcheck');
+  const southern=seq.find(s=>s.id==='m-5f87092bd554b');
+  assert.equal(api.station(southern),'Beau Vallon 附近');
+  assert.ok(api.findStops(seq,0,'Beau Vallon').some(i=>seq[i]===southern));
+  assert.equal(api.station(seq.at(-1)),'Port Louis');
+  assert.equal(seq.at(-1).id,'m-19b137e06f6a1');
+  const highlands=api.findStops(seq,0,'Highlands 存疑').map(i=>seq[i]);
+  assert.deepEqual(highlands.map(s=>s.id),['m-4f7fe58172703']);
+  assert.equal(api.locationName(highlands[0]),'毛里求斯 · Highlands 附近');
+  const joint=api.routeFor(data,'both','fieldcheck');
+  assert.equal(api.station(joint.at(-1)),'Rose Belle');
+  assert.equal(joint.at(-1).brand,'mcd');
+  assert.equal(api.findStops(joint,0,'Goodlands 存疑').length,2);
 });
 
 test('the globe assigns every arc to its destination and preserves the antimeridian and coincident visits',()=>{
@@ -840,10 +958,10 @@ test('brand queries include all translations of a business, not just English bus
 test('the initial HTML shows the three verified answers before any scripts run',()=>{
   const raw=read('../docs/index.html');
   assert.ok(!raw.includes('{{STOPS}}'));
-  assert.ok(raw.includes('复核版')&&raw.includes('全球最短仍未证明'));
+  assert.ok(raw.includes('补漏版')&&raw.includes('全球最短仍未证明'));
   for(const k of ['kfc','mcd','both']){
     const row=raw.split('data-route="'+k+'"')[1]?.split('</tr>')[0];
-    const r=stats.revised.routes[k];
+    const r=stats.fieldcheck.routes[k];
     assert.ok(row?.includes(api.fmt(r.stops))&&row.includes(api.fmt(r.distance_km)));
   }
   assert.ok(!read('../docs/atlas.css').includes('data:image/webp'));

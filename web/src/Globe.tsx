@@ -1,23 +1,16 @@
 import {HintButton} from './HintButton';
 import {useLayoutEffect, useRef, useState, type PointerEvent} from 'react';
 import { Crosshair, Minus, Plus, Route as PathIcon, RotateCcw, LocateFixed } from 'lucide-react';
-import {type Stop,position,locationName,radians} from './data';
+import {type Stop,locationName,radians} from './data';
 import {initPlanet,project,pick, type Planet,type View} from './planet';
 
-import {advanceCamera,baseRadius,nearbyTags,zoomAt,scaleBar,arcPoints,legFrame,legLabelLayout,placeLabel} from './viewport';
+import {advanceCamera,baseRadius,cityTags,nearbyTags,zoomAt,scaleBar,arcPoints,legFrame,legLabelLayout,placeLabel} from './viewport';
 
 export type Orbit={focus:(index:number,zoom?:number)=>void; reset:()=>void};
 type Props={seq:Stop[]; start:string; at:number; dark:boolean; orbit:React.RefObject<Orbit|null>; onSelect:(at:number)=>void; onLocate:()=>void; onDrag:()=>void;active:boolean; leg?:readonly string[]};
 // Include the Hawaiian departure point and East Asia in a single hemisphere.
 const home={lon:130,lat:18,zoom:1};
 const clamp=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x));
-const cities:[string,number,number][]=[
-  ['东京',35.68,139.7],['新加坡',1.32,103.84],['悉尼',-33.88,151.21],['迪拜',25.2,55.26],
-  ['北京',39.9,116.4],['伦敦',51.51,-.13],['开普敦',-33.91,18.43],['巴黎',48.86,2.3],
-  ['洛杉矶',34.06,-118.22],['墨西哥城',19.43,-99.14],['纽约',40.72,-74],['圣保罗',-23.55,-46.6],
-  ['檀香山',21.3,-157.85],['温哥华',49.28,-123.11],['雷克雅未克',64.13,-21.89],['奥克兰',-36.85,174.75],
-  ['孟买',19.07,72.88],['开罗',30.04,31.23],['布宜诺斯艾利斯',-34.6,-58.39],
-];
 export function Globe({seq,start,at,dark:dim,orbit,onSelect,onLocate,onDrag,active,leg}:Props) {
   const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null);
   const [renderer,setRenderer]=useState<'webgl2'|'2d'>(()=>
@@ -178,19 +171,7 @@ export function Globe({seq,start,at,dark:dim,orbit,onSelect,onLocate,onDrag,acti
       goal.current={...home};previous.current=seq;
       clearHover();setNearby([]);lastLabels.current='';
     }
-    // Only add a city tag when a restaurant in the current selection lies within ~25 km.
-    const tags:{name:string;index:number}[]=[];
-    for(const [name,lat,lon] of cities){
-      const [x,y,z]=position(lat,lon);
-      let best=(25/6371)**2,index=-1;
-      for(let i=0;i<seq.length;i++){
-        const q=seq[i].xyz;
-        const dist=(q[0]-x)**2+(q[1]-y)**2+(q[2]-z)**2;
-        if(dist<best){best=dist;index=i}
-      }
-      if(index!==-1)tags.push({name,index});
-    }
-    setLabels(tags);
+    setLabels(cityTags(seq));
     update.current();
   },[seq]);
   function center(i:number,value?:number){

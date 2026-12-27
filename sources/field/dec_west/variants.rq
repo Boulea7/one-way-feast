@@ -1,0 +1,7 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?name ?building ?coord WHERE {
+ VALUES ?name { "邱家嘴" "邱家嘴立交桥" "邱家嘴广场" "俊麟大厦" "俊林大厦" "俊临大厦" "邱家嘴立交" "邱家嘴站" "俊麟百货" "邱家嘴车站" "邱家嘴公交站" "丘家嘴" "俊麟广场" "西林大桥" "兴达大厦" "兴达商业中心" "茂业百货" "吾悦广场站" "共青大道" "遵义吾悦" "华诚大都汇购物中心" "星力城A区" "星力城B馆" "星力城A栋" "射洪万达" "万达金街" "招商花园" "水井沟" "步步高" "涪城万达" "花园万达" "经开万达" "万福大都汇广场" "绵阳万达" "泸州万达" "遂宁万达" "樊华广场站" "星汇广场" "新益大楼" "绵州新益大厦" "内江万晟汇" "万晟汇商场" "万晟汇广场" "南充万达广场" "樊华似锦" "雕像国际" "眉山雕像国际" "绵阳新世界" "眉山三苏雕像" "银河城" "园艺山星汇馆" "绵阳星汇馆" "三台中学" "学街" "玉蟾大道西段" "红庙村" "松潘站" "黄龙九寨站" "九寨沟" "九寨沟游客中心" "九寨沟风景名胜区" "九寨沟景区" }
+ ?place osmkey:name ?name ; geo:hasGeometry/geo:asWKT ?coord .
+ OPTIONAL { ?place osmkey:building ?building }
+}

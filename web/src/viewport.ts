@@ -1,4 +1,4 @@
-import { radians as rad, type Stop } from './data';
+import { position, radians as rad, type Stop } from './data';
 
 export const baseRadius=.417;
 type Camera={lon:number;lat:number;zoom:number};
@@ -162,4 +162,43 @@ export function placeLabel(x:number,y:number,size:number,width:number,used:Label
     return right;
   }
   return null;
+}
+
+const cities:[string,number,number][]=[
+  ['东京',35.68,139.7],['新加坡',1.32,103.84],['悉尼',-33.88,151.21],['迪拜',25.2,55.26],
+  ['北京',39.9,116.4],['伦敦',51.51,-.13],['开普敦',-33.91,18.43],['巴黎',48.86,2.3],
+  ['洛杉矶',34.06,-118.22],['墨西哥城',19.43,-99.14],['纽约',40.72,-74],['圣保罗',-23.55,-46.6],
+  ['檀香山',21.3,-157.85],['温哥华',49.28,-123.11],['雷克雅未克',64.13,-21.89],['奥克兰',-36.85,174.75],
+  ['孟买',19.07,72.88],['开罗',30.04,31.23],['布宜诺斯艾利斯',-34.6,-58.39],
+];
+
+// Only stops in the latitude bands touching the 25 km circle can label
+// a city. Inspect each stop once, keeping ties in the original route order.
+const nearbyCities=new Map<number,number[]>();
+const cityVectors=cities.map(([,lat,lon],i)=>{
+  for(let k=Math.floor(lat-.23);k<=Math.floor(lat+.23);k++){
+    const list=nearbyCities.get(k)||[];
+    list.push(i);
+    nearbyCities.set(k,list);
+  }
+  return position(lat,lon);
+});
+const labelsFor=new WeakMap<Stop[],{name:string;index:number}[]>();
+export function cityTags(seq:Stop[]){
+  const existing=labelsFor.get(seq);
+  if(existing)return existing;
+  const best=cities.map(()=>(25/6371)**2),closest=cities.map(()=>-1);
+  for(let i=0;i<seq.length;i++){
+    const p=seq[i],near=nearbyCities.get(Math.floor(p.lat));
+    if(!near)continue;
+    const q=p.xyz;
+    for(const k of near){
+      const [x,y,z]=cityVectors[k];
+      const dist=(q[0]-x)**2+(q[1]-y)**2+(q[2]-z)**2;
+      if(dist<best[k]){best[k]=dist;closest[k]=i}
+    }
+  }
+  const tags=cities.flatMap(([name],i)=>closest[i]<0?[]:[{name,index:closest[i]}]);
+  labelsFor.set(seq,tags);
+  return tags;
 }

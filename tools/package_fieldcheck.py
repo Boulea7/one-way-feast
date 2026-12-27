@@ -1,0 +1,139 @@
+"""Build v1.6.0 after staging research inputs and rebuilding docs. No uploads.
+
+Run from a Git checkout with --output DIR. Add --check for read-only validation
+against the current files, regenerated routes and external SHA256SUMS.
+"""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import export_fieldcheck as routes, package_release as release
+from tools.verify import expect
+
+SUMS = "SHA256SUMS"
+DATA = "data/fieldcheck/"
+REQUIRED = {
+    *routes.trips.LICENSES, "requirements.txt", "data/revised/stops.csv",
+    "tools/fieldcheck.py", "tools/field_sources.py", "tools/export_fieldcheck.py",
+    "tools/package_fieldcheck.py", "tests/test_fieldcheck.py", "tests/test_export_fieldcheck.py",
+    "tests/test_package_fieldcheck.py", "solver/followup/README.md", "solver/followup/run.py",
+    "solver/followup/polish.py", "solver/followup/test_run.py", "solver/followup/island.py",
+    *(f"sources/field/dec_mu/{name}" for name in (
+        "README.md", "audit.py", "review.csv", "markers.csv", "atlas.json", "sites.geojson",
+        "kfc-sites.csv", "additions.csv", "extra.csv")),
+    *(DATA + name for name in ("extra.csv", "remove.csv", "stops.csv", "summary.json",
+                               "bounds.json", "audit.jsonl")),
+    *(DATA + name for b in release.MODES for name in (f"{b}.csv", f"bounds/{b}.json")),
+}
+# Match concrete local paths and common live credential formats, not references
+# to environment variables or checks for forbidden path prefixes in source code.
+PRIVATE = re.compile(
+    rb"/(?:Users|home|Volumes|private/var)/[\w.-]+/|[A-Za-z]:\\Users\\[\w.-]+\\"
+    rb"|-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----"
+    rb"|(?:gh[pousr]_|github_pat_|sk-proj-)[\w-]{24,}|(?:AKIA|ASIA)[A-Z0-9]{16}"
+    rb"|https?://[^\s/@:]{1,80}:[^\s/@]{1,160}@|Bearer [\w.-]{24,}"
+    rb"|[?&](?:access_token|api_key|X-Amz-Signature)=[\w.-]{16,}"
+)
+
+
+def review(name, path):
+    expect(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT),
+           f"Non-local or missing file: {name}")
+    expect(path.suffix.lower() not in {".key", ".p12", ".pem", ".pfx", ".env", ".sqlite"},
+           f"Review private file type: {name}")
+    if path.suffix in {".jpg", ".mp4", ".webp", ".z"}:
+        return
+    with (gzip.open if path.suffix == ".gz" else open)(path, "rb") as src:
+        tail = b""
+        for block in iter(lambda: src.read(1024 * 1024), b""):
+            expect(not PRIVATE.search(tail + block), f"Review credentials or private path in {name}")
+            tail = block[-512:]
+
+
+def verify_web(web, data):
+    index = web["index.html"].read_text(encoding="utf-8")
+    for name in ("atlas.js", "tour.js", "atlas.css", "icon.svg"):
+        expect(f"./{name}?v={release.digest(web[name])[:12]}" in index, f"Rebuild index for {name}")
+    payload = web["tour.js"].read_bytes().partition(b'window.FEAST="')[2].partition(b'"')[0]
+    editions = json.loads(gzip.decompress(base64.b64decode(payload, validate=True)))["editions"]
+    expect(editions["stats"].get("fieldcheck") == json.loads(data[DATA + "summary.json"].read_bytes())
+           and set(editions["plans"].get("fieldcheck", {})) == set(release.MODES),
+           "Rebuild docs/tour.js for the current fieldcheck edition")
+
+
+def manifests():
+    untracked = subprocess.check_output(
+        ["git", "ls-files", "-zo", "--exclude-standard", "--", "data", "report", "sources",
+         "solver", "tests", "tools", "requirements.txt"], cwd=ROOT).split(b"\0")
+    expect(not untracked[0], f"Review untracked research file before packaging: {untracked[0]!r}")
+    data = release.archived_files("data", None)
+    web = release.archived_files("offline", None)
+    web["moon-en.jpg"] = ROOT / "docs/moon-en.jpg"
+    expect(REQUIRED <= data.keys(), f"Missing release files: {sorted(REQUIRED - data.keys())}")
+    for name in ("extra.csv", "remove.csv"):
+        for row in routes.fieldcheck.read(data[DATA + name], ["review_file"]):
+            for ref in row["review_file"].split("|"):
+                expect(ref in data, f"Missing evidence in data archive: {ref}")
+    for files in (data, web):
+        for name, path in files.items():
+            review(name, path)
+    verify_web(web, data)
+    return {"feast-data.zip": data, "feast-offline.zip": web}
+
+
+def compare(path, files):
+    with ZipFile(path) as z:
+        expect(set(z.namelist()) == files.keys(), f"Unexpected members in {path.name}")
+        for name, source in files.items():
+            with z.open(name) as fp:
+                expect(hashlib.file_digest(fp, "sha256").hexdigest() == release.digest(source),
+                       f"Stale member: {name}")
+
+
+def package(folder, files, check):
+    routes.build(folder, check=check)
+    for name, entries in files.items():
+        if check:
+            compare(folder / name, entries)
+        else:
+            release.bundle(folder / name, entries)
+    lines = []
+    for name in sorted([routes.NAME, *files]):
+        release.audit(folder / name)
+        lines.append(f"{release.digest(folder / name)}  {name}\n")
+    expected = "".join(lines).encode()
+    if check:
+        expect((folder / SUMS).read_bytes() == expected, "Stale SHA256SUMS")
+    else:
+        (folder / SUMS).write_bytes(expected)
+
+
+def build(output, check=False):
+    files = manifests()
+    if check:
+        package(output, files, True)
+        return
+    output.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=output) as temp:
+        stage = Path(temp)
+        package(stage, files, False)
+        for name in (routes.NAME, *files, SUMS):
+            (stage / name).replace(output / name)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    build(args.output, args.check)

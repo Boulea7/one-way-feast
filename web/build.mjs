@@ -34,7 +34,7 @@ const roads={
   url:'data:image/webp;base64,'+(await readFile('src/land/roads.webp')).toString('base64')
 };
 await writeFile('../docs/terrain/roads.js','window.FEAST_ROADS='+JSON.stringify(roads)+';\n');
-const summary=JSON.parse(await readFile('../data/revised/summary.json','utf8'));
+const summary=JSON.parse(await readFile('../data/fieldcheck/summary.json','utf8'));
 let html=openingPage(await readFile('index.html','utf8'),summary);
 for(const file of ['atlas.js','tour.js','atlas.css','icon.svg']){
   const hash=createHash('sha256').update(await readFile('../docs/'+file)).digest('hex').slice(0,12);
@@ -55,8 +55,11 @@ for(const dep of [...deps].sort()){
   for(const name of ['LICENSE','LICENSE.md','LICENSE.txt','license','LICENSE-MIT','LICENSE-MIT.txt']){
     try{license=await readFile(dir+name,'utf8');break}catch{}
   }
+  if(!license&&dep==='qrcode-generator'&&pkg.license==='MIT'){
+    license=await readFile('licenses/qrcode-generator.txt','utf8');
+  }
   if(!license)throw new Error('Review third-party license: '+dep);
   text+='\n--- '+dep+' '+pkg.version+' ---\n'+license+'\n';
 }
-await writeFile('../docs/web-licenses.txt',text.trimEnd()+'\n');
+await writeFile('../docs/web-licenses.txt',text.replace(/[ \t]+(?=\r?$)/gm,'').trimEnd()+'\n');
 console.log('Wrote offline atlas and notices for '+deps.size+' bundled dependencies.');

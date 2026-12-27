@@ -1,0 +1,66 @@
+line,decision,id,nearest_id,nearest_name,nearest_address,nearest_km
+15,add,add-b268d3488b6df,k-f6d5b9f158096,KFC,Dircksenstraße 117 (Alexanderplatz),2.881399
+16,add,add-1ea6ca8bca4a2,k-e1cb6b3b81ebe,KFC · Marbella CC La Cañada,"Autovía del Mediterráneo, s/n, salida, 29600 Ojén, Málaga, Spain",1.827223
+18,hold,,k-9ccba0c349072,KFC Rozzano - C.C. Fiordaliso,Via Eugenio Curiel 25,27.227836
+19,add,add-7154d390c8d75,k-7fdec71679d93,KFC · VANDERBIJLPARK SW5,"Junction Centre, Corner Chopin Street and Beethoven Street",2.185487
+20,add,add-d3ae6c17a6d69,k-2cf4a79566b75,KFC · KOMATIPOORT,"Komati Gate Shopping Centre, R571, Rissik Street",2.522580
+21,add,add-ecc1123c58c67,k-5e01dc2240108,KFC · FIELD STREET,"145 Joe Slovo St, Durban Central, Durban, 4001",0.487144
+22,hold,,k-dfdd568dd3f11,KFC · MIDDELBURG EAST,182 Cowen Ntuli Street,2.706888
+23,add,add-c6eb50055e91d,k-93236099dcf32,KFC · SESHEGO PLAZA,Shop 28 Seshego Plaza Seshego,12.610940
+25,add,add-7c5977b99389f,k-81516b5d74842,KFC · GINGINDLOVU,"Route 66 Shopping Centre, Erf 820 Main St",16.594479
+32,add,add-facb8b9b04051,k-7a3996d09900c,KFC · Praha Národní,Národní,0.130614
+34,add,add-0765e75306cda,k-a7419ea81fab3,KFC BINTULU TIMES SQUARE,"Level 1, Lot No. 23A, Times Square Megamall, 97008 Bintulu, Sarawak.",7.810839
+35,hold,,k-852a92710ed20,KFC DENAI ALAM,"Lot No. 11 (Ground & 1st) & 13-1 (Ground), Jalan Elektron U16/J, Denai Alam 40160 Shah Alam",2.970158
+36,add,add-77f1b1f77b86e,k-04cd8f885504c,KFC JALAN SULTAN,"NO 117, JALAN SULTAN 50000 KL",0.611892
+37,hold,,k-4c941bf9ad4f4,KFC MEDINI MALL,"Lot G-35 Ground Floor, Medini Lifestyle Mall, Seri Iskandar Johor",1.587489
+38,hold,,k-ff548e4018a2c,KFC WISMA HUALANG,"Ground Floor 437 WISMA HUALANG, JALAN IPOH 51200 KL",1.780548
+39,add,add-0a945f3c7f8d0,k-9b0d48288621a,KFC · ADVINCULA KAWIT,"Advincula Ave & Azalea St, Kawit, 4104 Cavite, Philippines",2.652360
+42,hold,,k-62bac37f76e81,KFC · LOTUS NAVANAKORN,"98/103 Moo 13, Khlong Nueng Subdistrict",1.322912
+47,match,,k-8f464e46e88d2,KFC,Irlam Drive,0.004640
+48,match,,add-d49446aaac7e1,맥도날드 · 경기광주신현DT점,경기도 광주시 태재로 55,0.013336
+49,match,,add-089656b2be628,맥도날드 · 광주수완DT점,전남광주통합특별시 광산구 임방울대로 520,0.005540
+50,add,add-ac8e197d7d126,m-9fbd3c00f1519,맥도날드 · 대구태전 DT,대구 북구 칠곡중앙대로 303,3.420336
+51,match,,add-e31cdf0ae169d,맥도날드 · 동작구청,서울특별시 동작구 상도로 195,0.001933
+52,match,,add-b7c710244919a,맥도날드 · 송도센트럴파크점,인천광역시 연수구 컨벤시아대로130번길 18,0.000681
+59,hold,,m-c3761f9e9760e,McDonald's · Papalaguinda,"Paseo de Papalaguinda, s/n",1.515163
+60,add,add-fa4d7eb60b52a,m-6a49e74d2fc9d,McDonald's · Alicante Vistahermosa,"Avenida Antonio Ramos Carratalá, 26",1.311377
+61,add,add-94174555ecad8,m-18f69b9ad0a26,McDonald's · Grugliasco,c/o C.C. Shopville Le Gru - Via Crea 10,0.250030
+65,hold,,m-680b14e5db2c8,McDonald's · Lesneven,Restaurant McDonald'sRue de la MarneLieu dit Bel Air,15.039942
+66,hold,,m-bce3bec545abb,McDonald's · Neydens,Centre de Loisir VITAM'PARC500 Route des Envignes,9.299294
+67,add,add-cc80efa8496a4,m-3a04c24208a7d,McDonald's · Condom,1 Rue de Guyenne,22.098105
+70,hold,,m-944b5d77f9f95,McDonald's · Saint Etienne Les Remiremont,McDonald's Rue des Pêcheurs,20.640600
+72,add,add-4aab44d59fb5e,m-b4b69ea2073c5,McDonald's · Cognac,95 Avenue Victor Hugo,12.197955
+73,add,add-e3e298f3a2c8c,m-b96161db9cd73,McDonald's · Saran,940 Route Nationale 20,4.641547
+74,add,add-21fd4d0eb569c,m-2f44a71b62d24,McDonald's · Givors,Centre Commercial du Gier,5.058874
+75,add,add-291b2b9887d85,m-8efad3f1153e7,McDonald's · Gruchet Le Valasse,Rue de l'Abbaye,10.694502
+76,add,add-c40ca16d86726,m-4b48f85f990f0,McDonald's · Ankara Etlik,Etlik Mah. Ayvalı Caddesi Hamesa Cadde İş Merkezi No : 142 / 5-6 Keçiören/Ankara,2.716134
+77,hold,,m-70d8ecad9c742,מקדונלד'ס · סטאר נהריה (כשר),"שדרות בן צבי 1, נהריה",1.399981
+78,add,add-cb49ac0f78a85,m-65f6936448ba1,Abasto-Patio de comidas,"Avenida Corrientes, 3247",0.052500
+80,hold,,m-4159b366a836c,SHOPPING GOV. VALADARES - GVD,3500 Rua Sete de Setembro,20.115991
+81,add,add-fc0ae71adc117,m-4982acc9b611b,BOULEVARD SHOPPING BAURU - BSN,,0.940027
+82,add,add-4c3766c6c5922,m-82a8aa2589a97,Nações Unidas Bauru - BAU,Avenida Nações Unidas,1.649537
+83,add,add-5d607065f35ed,m-aba7921a45326,BRAGANÇA PAULISTA- TABOÃO - BRP,161 Rua Jan Tomaz Bata,2.954260
+85,add,add-57c12ac2c571b,m-f7b017aa42dad,SANTA CRUZ DRIVE - SCZ,"RUA FELIPE CARDOSO, 681",9.194604
+86,hold,,m-3fba52819a1db,McDonald's,"Rua José de Alvarenga, 95-B - lj. 33",0.046460
+87,hold,,m-2443a85d765ba,Via Lagos - VLA,,12.906474
+88,add,add-082bd3bffc2ac,m-d826276f95510,Santiago Interamericana,Pan-American Hwy,1.873962
+89,match,,m-7a261fd314a1a,McDonald's,Vialidad Toluca Naucalpan No.1101 Col. San Mateo Otzacatipan,0.013662
+90,add,add-658fb7d0d2487,m-732abbd84698e,Plaza Citadel,,5.757772
+92,match,,m-c545d9d7a9e4f,McDonald's,"Rua Treze de Maio,1006",0.014750
+94,add,add-04dd689f0e455,m-5c92c83ec43d5,Capão Canoa- MCC,,1.406450
+96,match,,m-3129a61258e6c,McDonald's,,0.010176
+97,match,,m-da95185c39baf,McDonald's,,0.057910
+98,match,,m-76c721161026a,McDonald's,2156 Avenida Luísa Todi,0.008778
+99,match,,m-9067b640e688a,McDonald's,"Estrada de Palmela com, Av. da Europa",0.052048
+100,match,,m-3b38c779b42a7,McDonald's,Palácio do Gelo,0.062815
+101,match,,m-88a774b9cd87c,McDonald's,LT 1 Avenida de Santa Teresa do Menino Jesus,0.039455
+102,match,,m-4fb2c116074d9,McDonald's,"Av. Arq. Fernando Távora, no 231Loja 1.53 – Leça da Palmeira",0.000000
+103,match,,m-0335b37b3d6ad,McDonald's,EN 8,0.418520
+104,match,,m-6de73808fa038,McDonald's,"MaiaShopping, Lugar de Ardegães Piso 2 Lj238",0.088268
+105,match,,m-4d395d809e62e,McDonald's,EN 14,0.169992
+106,match,,m-913a0d6cc4d0e,McDonald's,,0.034311
+107,match,,m-4e1eb2a5f3b2e,McDonald's,Rua do Campo Santo,0.024126
+108,match,,m-e0db58ada13d7,McDonald's,,0.058749
+109,match,,m-6be6501ec744d,McDonald's,C. C. Évora Plaza,0.119192
+110,match,,m-d3b3bfef5cf7b,McDonald's,390 Estrada Monumental,0.082314
+111,match,,m-9880bc475f7b8,McDonald's,"Forum Aveiro, Loja 2, 17 - piso 1",0.089937

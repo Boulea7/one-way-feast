@@ -8,6 +8,7 @@ from shapely import Point, from_wkt
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
+from sources.field.peers import review_files
 from tools import revised_points as rev
 
 
@@ -30,7 +31,7 @@ def audit():
                 if r["country"] in ("KZ", "MN", "AZ") and r["brand"] == "kfc"}
     assert len(deferred) == 25
     peers = []
-    for other in HERE.parent.glob("*/review.csv"):
+    for other in review_files():
         if other != path:
             peers.extend(t for t in rev.rows(other) if t.get("brand") == "kfc"
                          and t.get("decision") in rev.DECISIONS)

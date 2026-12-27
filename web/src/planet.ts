@@ -1,7 +1,7 @@
 import relief from './relief.webp';
 import { type Stop, radians } from './data';
 
-export type View={lon:number;lat:number;zoom:number;size:number;dim:boolean;lines:boolean;step:number;fast?:boolean;adaptive?:boolean;highlightLeg?:number};
+export type View={lon:number;lat:number;zoom:number;size:number;dim:boolean;lines:boolean;step:number;fast?:boolean;adaptive?:boolean;highlightLeg?:number;print?:boolean};
 export interface Planet {
   paint(view:View):void;
   setRoute(seq:Stop[]):void;
@@ -48,7 +48,7 @@ uniform float light;
 void main(){
   vec2 p=xy/scale;
   float r=length(p);
-  vec3 rim=vec3(.81,.91,.97);
+  vec3 rim=vec3(.98,.89,.73);
   float coverage=1.-smoothstep(1.-fwidth(r)*.60,1.+fwidth(r)*.60,r);
   float u=max(0.,r-1.);
   float a=(.18*exp(-u*132.)+.05*exp(-u*32.))*(1.-light);
@@ -66,8 +66,8 @@ void main(){
   float bias=1.-.22*light;
   float h=textureGrad(relief,uv,dx*bias,dy*bias).g;
   float land=smoothstep(.109,.236,h);
-  vec3 sea=mix(vec3(15.,33.,46.),vec3(161.,183.,189.),light)/255.;
-  vec3 stone=mix(vec3(67.,85.,98.),vec3(235.,230.,217.),light)/255.;
+  vec3 sea=mix(vec3(19.,19.,20.),vec3(176.,192.,198.),light)/255.;
+  vec3 stone=mix(vec3(82.,80.,74.),vec3(255.,251.,239.),light)/255.;
   float nearView=smoothstep(4.,42.,scale);
   float reliefInk=mix(.46*clamp(h-.079,-.02,.042),.74*clamp(h-.355,-.11,.098),land);
   float side=dot(normalize(vec3(-.57,.73,1.)),n);
@@ -81,18 +81,18 @@ void main(){
     float coast=(land-smoothstep(.109,.236,slope))*smoothstep(.06,.38,z);
     float incident=dot(normalize(vec3(-.61,.75,1.22)),n);
     float diffuse=.49*(incident+sqrt(incident*incident+.09));
-    vec3 reflected=vec3(.032,.077,.103)*(1.-diffuse);
+    vec3 reflected=vec3(.063,.055,.039)*(1.-diffuse);
     vec3 clay=mix(sea,stone,land)+(reliefInk*1.48+coast*.085)*(1.-nearView);
     c=clay*(.45+.55*diffuse)+reflected;
-    c+=vec3(.99,.98,.92)*shine*(.079-.058*land);
+    c+=vec3(.99,.99,.97)*shine*(.113-.107*land);
     c+=vec3(.96,.96,.91)*edge*edge*edge*(.116-.084*diffuse);
     c*=.93+.07*smoothstep(.0,.35,z);
   }else{
     vec3 base=mix(sea,stone,land)+reliefInk*(1.-.92*nearView);
-    c=mix(base*.49+vec3(.011,.025,.044),base,key);
+    c=mix(base*.49+vec3(.02),base,key);
     c+=vec3(1.,.99,.94)*shine*(.104-.077*land);
     c+=rim*edge*edge*edge*(.09+.22*key);
-    c+=vec3(.88,.95,1.)*pow(edge,12.)*(.16+.16*key);
+    c+=vec3(.99,.95,.87)*pow(edge,12.)*(.16+.16*key);
   }
   c=mix(c,mix(sea,stone,.44),nearView*.78);
   // Widely spaced meridians on open water. Fade out where they converge.
@@ -196,11 +196,23 @@ void main(){
 
 export function buildData(route:Stop[]){
   const points=new Float32Array(route.length*5);
-  const trail:number[]=[];
+  // Most legs are short. Expand only for long great-circle arcs and
+  // custom itineraries, avoiding arrays of boxed numbers per vertex.
+  let trail=new Float32Array(Math.ceil(route.length*1.5)*6),offset=0;
+  function vertex(x:number,y:number,z:number,brand:number,index:number,angle:number){
+    if(offset===trail.length){
+      const buffer=new Float32Array(trail.length*2);
+      buffer.set(trail);
+      trail=buffer;
+    }
+    trail[offset++]=x;trail[offset++]=y;trail[offset++]=z;
+    trail[offset++]=brand;trail[offset++]=index;trail[offset++]=angle;
+  }
   for(let i=0;i<route.length;i++){
     const s=route[i],v=s.xyz,color=s.brand==='kfc'?1:0;
     let angle=0;
-    points.set([v[0],v[1],v[2],color,i],i*5);
+    const j=i*5;
+    points[j]=v[0];points[j+1]=v[1];points[j+2]=v[2];points[j+3]=color;points[j+4]=i;
     if(i){
       const u=route[i-1].xyz;
       angle=Math.acos(Math.min(1,Math.max(-1,u[0]*v[0]+u[1]*v[1]+u[2]*v[2])));
@@ -211,19 +223,19 @@ export function buildData(route:Stop[]){
           const lift=Math.min(.078,Math.max(0,(angle-.05)*.145));
           const co=(1+lift*Math.sin(t*Math.PI))/Math.sin(angle);
           const a=Math.sin((1-t)*angle)*co,b=Math.sin(t*angle)*co;
-          trail.push(a*u[0]+b*v[0],a*u[1]+b*v[1],a*u[2]+b*v[2],color,i-1+t,angle*t);
+          vertex(a*u[0]+b*v[0],a*u[1]+b*v[1],a*u[2]+b*v[2],color,i-1+t,angle*t);
         }
       }
     }
-    trail.push(v[0],v[1],v[2],color,i,angle);
+    vertex(v[0],v[1],v[2],color,i,angle);
   }
-  return [points,new Float32Array(trail)];
+  return [points,trail.subarray(0,offset)];
 }
 
 // A canvas that acquired WebGL cannot be reused for 2D. Return null only
 // for GPU setup failures so the caller can mount a fresh drawing surface.
-export function initPlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,renderer:'webgl2'|'2d'):Planet|null{
-  if(renderer==='2d')return simplePlanet(canvas,seq,repaint);
+export function initPlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,renderer:'webgl2'|'2d',onError?:(e:unknown)=>void):Planet|null{
+  if(renderer==='2d')return simplePlanet(canvas,seq,repaint,onError);
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,depth:false,premultipliedAlpha:true});
   if(!gl)return null;
   const context=gl;
@@ -351,13 +363,17 @@ export function flattenFactor(zoom:number){
 }
 
 // CPU orthographic fallback for browsers with GPU acceleration disabled.
-function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Planet{
+function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onError?:(e:unknown)=>void):Planet{
   const ctx=canvas.getContext('2d')!, image=new Image(), temp=document.createElement('canvas');
   let pixels:Uint8ClampedArray|undefined;
+  image.onerror=()=>onError?.(Error('Missing terrain texture'));
   image.onload=()=>{
-    temp.width=2048;temp.height=1024;
-    const c=temp.getContext('2d')!;c.drawImage(image,0,0,2048,1024);
-    pixels=c.getImageData(0,0,2048,1024).data;repaint();
+    try{
+      temp.width=2048;temp.height=1024;
+      const c=temp.getContext('2d')!;c.drawImage(image,0,0,2048,1024);
+      pixels=c.getImageData(0,0,2048,1024).data;
+    }catch(e){if(onError){onError(e);return}}
+    repaint();
   };
   image.src=relief;
   let cache:ImageData|undefined,terrain='',lastDraw='',trail=buildData(seq)[1];
@@ -366,16 +382,16 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Plan
       const n=Math.min(view.fast?472:1050,Math.round(view.size*Math.min(devicePixelRatio,1.5)));
       const ratio=n/view.size,r=n*baseRadius*view.zoom,c=n/2;
       const key=[n,view.lon,view.lat,view.zoom,view.dim,!!pixels].join('/');
-      const signature=[key,view.lines,view.step,view.highlightLeg].join('/');
+      const signature=[key,view.size,view.lines,view.step,view.highlightLeg,view.print].join('/');
       if(lastDraw===signature)return;
       lastDraw=signature;
       if(canvas.width!==n)canvas.width=canvas.height=n;
       const t=view.lon*D,u=view.lat*D,st=Math.sin(t),ct=Math.cos(t),su=Math.sin(u),cu=Math.cos(u);
       if(!cache||key!==terrain){
         const raw=ctx.createImageData(n,n);
-        const sea=view.dim?[15,33,46]:[161,183,189];
-        const stone=view.dim?[67,85,98]:[235,230,217];
-        const shadow=view.dim?[3,6,11]:[8,20,26];
+        const sea=view.dim?[19,19,20]:[176,192,198];
+        const stone=view.dim?[82,80,74]:[255,251,239];
+        const shadow=view.dim?[5,5,5]:[16,14,10];
         const near=smooth((view.zoom*baseRadius*2-4)/38);
         // Precompute the plate response for each value of its green channel.
         const ink=new Float32Array(256*4);
@@ -385,7 +401,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Plan
           mask[h]=land;
           const marks=(1-land)*.46*Math.max(-5,Math.min(11,h-20))+land*.74*Math.max(-28,Math.min(25,h-91));
           for(let k=0;k<3;k++)ink[h*4+k]=sea[k]+(stone[k]-sea[k])*land+marks*(view.dim?1-.92*near:1.48*(1-near));
-          ink[h*4+3]=view.dim?26.5-19.6*land:20.1-14.8*land;
+          ink[h*4+3]=view.dim?26.5-19.6*land:28.8-27.3*land;
         }
         for(let j=0;j<n;j++) for(let i=0;i<n;i++) {
           const x=(i+.5-c)/r,y=(c-j-.5)/r,z2=1-x*x-y*y;
@@ -414,7 +430,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Plan
           }
           const glow=edge*(23+56*key)+edge**4*(41+41*key);
           for(let k=0;k<3;k++){
-            const lit=ink[h+k]*(.49+.51*key)+shadow[k]*(1-key)+shine+glow*(.81+.08*k);
+            const lit=ink[h+k]*(.49+.51*key)+shadow[k]*(1-key)+shine+glow*(.98-.09*k);
             raw.data[a+k]=lit+near*.78*(sea[k]*.56+stone[k]*.44-lit);
           }
           raw.data[a+3]=255*Math.min(1,z2*r*.5);
@@ -451,12 +467,14 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Plan
         for(const [i,path] of paths.entries()){
           const dashed=i===4?seq[view.step]?.brand==='kfc':i%2;
           const alpha=routeOpacity(view)*(i===4?1:i<2?.32:.86);
-          ctx.lineWidth=lineWidth(view)*ratio*(i===4?1.8:1);
-          ctx.lineWidth+=ratio;ctx.globalAlpha=(view.dim?.66:dashed?.4:.85)*alpha;
+          ctx.lineWidth=lineWidth(view)*ratio*(view.print?1.82:i===4?1.8:1);
+          const underlay=ratio*(view.print?1.5:1);
+          ctx.lineWidth+=underlay;
+          ctx.globalAlpha=(view.dim?.66:dashed?(view.print?.65:.4):.85)*alpha;
           ctx.strokeStyle=view.dim?'#060d13':dashed?'#750615':'#592e01';
           if(dashed)ctx.setLineDash([5*ratio,3*ratio]);
           ctx.stroke(path);
-          ctx.lineWidth-=ratio;
+          ctx.lineWidth-=underlay;
           ctx.strokeStyle=i===4?headColor:colours[i%2];
           if(dashed){
             ctx.setLineDash([]);ctx.globalAlpha=.22*alpha;ctx.stroke(path);ctx.setLineDash([5*ratio,3*ratio]);
@@ -464,7 +482,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Plan
           ctx.globalAlpha=alpha;ctx.stroke(path);ctx.setLineDash([]);
         }
       }
-      const radius=ratio*Math.min(3.35,.69+Math.log2(view.zoom)*.38);
+      const radius=ratio*(view.print?1.20:Math.min(3.35,.69+Math.log2(view.zoom)*.38));
       const marks=Array.from({length:5},()=>new Path2D());
       for(let i=0;i<seq.length;i++){
         const s=seq[i],[x,y,z]=projectFast(...s.xyz);
@@ -480,7 +498,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void):Plan
         ctx.fill(draw);
       }
       ctx.globalAlpha=1;
-    },destroy(){image.onload=null;pixels=undefined;cache=undefined}
+    },destroy(){image.onload=null;image.onerror=null;pixels=undefined;cache=undefined}
   };
 }
 

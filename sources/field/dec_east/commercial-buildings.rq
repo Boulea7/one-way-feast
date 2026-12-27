@@ -1,0 +1,7 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT DISTINCT ?place ?name ?coord WHERE {
+ VALUES ?cat { "commercial" "retail" "supermarket" "mall" "office" "department_store" "shopping_centre" }
+ ?place osmkey:building ?cat ; osmkey:name ?name ; geo:hasGeometry/geo:asWKT ?coord .
+ FILTER (REGEX(STR(?name), "[一-龥]") && STRLEN(STR(?name)) >= 4 && !STRSTARTS(STR(?place),"https://www.openstreetmap.org/node/"))
+}

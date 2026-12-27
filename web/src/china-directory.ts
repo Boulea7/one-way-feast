@@ -1,4 +1,8 @@
 /** Standalone 0.01° coordinate pairs, intentionally kept out of the tour. */
+import {position, type Stop} from './data';
+
+export type Gap=0|5|20;
+export type Match={stop:Stop;seq:number;km:number};
 export type Category='restaurant_name'|'review'|'excluded';
 export type Filter=Category|'all';
 export type DirectoryRow=[
@@ -32,7 +36,44 @@ export const degree=(angle:number)=>(angle/100).toFixed(2)+'°';
 export const coordinates=(p:Group)=>degree(p.lat)+' N   '+degree(p.lon)+' E';
 export const locality=(p:Place)=>p.region===p.alias?p.alias:p.region+' · '+p.alias;
 
-export function readDirectory({places,comparisons}:DirectoryRows){
+/**
+ * A sorted latitude index over unit vectors. Squared chord distance is
+ * monotone in great-circle distance over the whole sphere. Visit neighbours
+ * in order of absolute y offset: its square lower-bounds every remaining
+ * chord, so we can stop early without excluding cross-border or polar hits.
+ */
+export function closestStops(cells:Iterable<Group>,route:readonly Stop[]){
+  if(!route.length)throw Error('No KFC stops for comparison');
+  const sorted=route.map((stop,i)=>({stop,seq:i+1,y:stop.xyz[1]})).sort((a,b)=>a.y-b.y);
+  const matches=new Map<number,Match>();
+  for(const cell of cells){
+    const [x,y,z]=position(cell.lat/100,cell.lon/100);
+    let lo=0,hi=sorted.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>>1;
+      if(sorted[mid].y<y)lo=mid+1;
+      else hi=mid;
+    }
+    let left=lo-1,right=lo,nearest=sorted[0],best=Infinity;
+    while(left>=0||right<sorted.length){
+      const a=left>=0?y-sorted[left].y:Infinity;
+      const b=right<sorted.length?sorted[right].y-y:Infinity;
+      const dy=Math.min(a,b);
+      if(dy*dy>best)break;
+      const candidate=a<b?sorted[left--]:sorted[right++];
+      const xyz=candidate.stop.xyz;
+      const d2=(xyz[0]-x)**2+dy*dy+(xyz[2]-z)**2;
+      if(d2<best||(d2===best&&candidate.seq<nearest.seq)){
+        best=d2;nearest=candidate;
+      }
+    }
+    matches.set(cell.cell,{stop:nearest.stop,seq:nearest.seq,
+      km:12742.0176*Math.asin(Math.min(1,Math.sqrt(best)/2))});
+  }
+  return matches;
+}
+
+export function readDirectory({places,comparisons}:DirectoryRows,route?:readonly Stop[]){
   const regions=new Map<string,{total:number;menu:number;url:string}>();
   for(const [region,n,url] of comparisons)regions.set(region,{total:0,menu:n,url});
   const cells=new Map<number,Group>();
@@ -53,21 +94,25 @@ export function readDirectory({places,comparisons}:DirectoryRows){
     else cells.set(cell,{cell,lat,lon,items:[item]});
     return item;
   });
-  return {all,cells,regions,exact,menu:comparisons.reduce((sum,[,n])=>sum+n,0)};
+  const matches=route?closestStops(cells.values(),route):new Map<number,Match>();
+  return {all,cells,regions,exact,matches,menu:comparisons.reduce((sum,[,n])=>sum+n,0)};
 }
 
 
-export function findPlaces(index:Directory,region:string,query:string,filter:Filter){
+export function findPlaces(index:Directory,region:string,query:string,filter:Filter,gap:Gap=0){
   const tokens=query.trim().split(/\s+/).map(clean).filter(Boolean);
   const counts:Record<Filter,number>={all:0,restaurant_name:0,review:0,excluded:0};
   const byCell=new Map<number,Group>();
-  let records=0;
+  let records=0,matchedRows=0;
+  if(gap&&index.matches.size!==index.cells.size)throw Error('Directory comparison is incomplete');
   // A full city label should match its own records. "Xi'an" also occurs
   // inside "Xianyang", and businesses in other cities can share the name.
   const matched=index.exact.get(clean(query));
   for(const place of matched??index.all){
     if(region&&region!==place.region)continue;
     if(!matched&&tokens.length&&!tokens.every(word=>place.search.includes(word)))continue;
+    matchedRows++;
+    if(gap&&index.matches.get(place.cell)!.km<=gap)continue;
     counts.all++;
     counts[place.category]++;
     if(filter!=='all'&&filter!==place.category)continue;
@@ -77,8 +122,10 @@ export function findPlaces(index:Directory,region:string,query:string,filter:Fil
     else byCell.set(place.cell,{cell:place.cell,lat:place.lat,lon:place.lon,items:[place]});
   }
   const groups=Array.from(byCell.values());
-  groups.sort((a,b)=>b.items.length-a.items.length);
-  return {records,counts,groups};
+  groups.sort(gap
+    ?(a,b)=>index.matches.get(b.cell)!.km-index.matches.get(a.cell)!.km||b.items.length-a.items.length
+    :(a,b)=>b.items.length-a.items.length);
+  return {records,counts,groups,matchedRows,gap,matches:index.matches};
 }
 
 export function nearby(index:Directory,center:Group){
@@ -214,7 +261,7 @@ export function drawDirectory(canvas:HTMLCanvasElement,groups:Group[]):Dot[]{
     const {x,y}=map(lat,lon);
     ctx.fillRect(x-.75,y-.75,1.5,1.5);
   }
-  const warm=glow('#e30027'),cool=glow('#fff7e1');
+  const warm=glow('#e4002b'),cool=glow('#f7f4ef');
   const spread=Math.max(1,Math.min(3,15/Math.sqrt(dots.length)));
   // Limit additive glow by screen area, not by city population. Every
   // coordinate is drawn at its own projected location below.

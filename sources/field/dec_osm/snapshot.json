@@ -1,0 +1,16 @@
+{
+  "index": "OpenStreetMap, PBF from https://planet.openstreetmap.org/pbf/planet-261214.osm.pbf, converted to RDF TTL using osm2rdf, with the updates until 2026-12-26 23:00 UTC",
+  "raw_sha256": {
+    "recent.csv": "526f41286369ddebb77f5d8ffd53ec9910b188721cc1678a153fa8fa70f25601",
+    "other.csv": "e817731a653781b8edf2ad1f0784d5d35f29f3776e89f90dd81ea9e09877aed9",
+    "status.csv": "b33796a599af2ca5c3e87e5ea3b0e230bd80d70dbea52b4e0aa589fd6e871ce3"
+  },
+  "saved_sha256": {
+    "recent.rq": "8afab3f695c583a33e5abd044f345f3d2c6bc894c33181072b32cdf10febfab4",
+    "other.rq": "511e88c7c16977de4a7c62898557a70019ec4ad01cb46cd42c9fe8018288b667",
+    "status.rq": "881f5db225eec5655172c23a95ded25e2a6772e2dfee4c8b9b15710246b6936e",
+    "status.csv": "b33796a599af2ca5c3e87e5ea3b0e230bd80d70dbea52b4e0aa589fd6e871ce3",
+    "delta.csv.gz": "295354712662220a07d6d22be4e61c9faa1ae25cc969392c8df7cc1d282909ca",
+    "malls.csv": "b582b3a0a9e312a7b97040074aa8083f1fa64b0622bb8050cfb3a90387bf16ad"
+  }
+}

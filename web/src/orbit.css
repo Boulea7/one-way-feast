@@ -6,15 +6,15 @@
   --leader:#334d58b5;
   --tag-edge:#253d4a30;
   --tag-shadow:0 2px 4px #263e4914,0 5px 12px #253b4514;
-  --marker:#273942;
+  --marker:#262625;
   --marker-inner:#fff;
 }
 .sphere[data-earth=night] {
-  --map:#11212ef2;
-  --on-map:#f4f7f8;
-  --leader:#d7e8f4a8;
-  --tag-edge:#ddf0fc37;
-  --tag-shadow:0 3px 9px #04111a40;
+  --map:#22221ff2;
+  --on-map:#fffdf8;
+  --leader:#fff9eda8;
+  --tag-edge:#fff4d83b;
+  --tag-shadow:0 3px 9px #04040440;
   --marker:#fff;
   --marker-inner:#1c2b36;
 }
@@ -135,7 +135,7 @@
   width:max-content;
 }
 .sphere .leg-arc[data-arrival=kfc] {
-  --arrival:#f42c43;
+  --arrival:var(--kfc);
 }
 .sphere .leg-arc path:nth-child(2) {
   stroke:var(--arrival);

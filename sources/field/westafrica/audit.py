@@ -8,6 +8,7 @@ from shapely.geometry import LineString, Point, Polygon
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
+from sources.field.peers import review_files
 from tools import revised_points as rev
 
 
@@ -36,7 +37,7 @@ def audit():
               "KFC Almadies Vibes": (361852073, 5)}
     # Check every other field review that has used the same normalized schema.
     peers = [r for r in old.values() if r["brand"] == "kfc"]
-    for path in HERE.parent.glob("*/review.csv"):
+    for path in review_files():
         if path.parent == HERE:
             continue
         for t in rev.rows(path):

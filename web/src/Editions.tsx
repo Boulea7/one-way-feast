@@ -7,20 +7,24 @@ import './editions.css';
 
 type Props={
   data:Data;which:Route;version:Edition;apply:(b:Route,v:Edition,i?:number)=>void;
-  review:()=>void;updates:()=>void;research:()=>void;interlocking:()=>void;
+  fieldNotes:()=>void;review:()=>void;updates:()=>void;research:()=>void;interlocking:()=>void;
 };
-const versions:Edition[]=['revised','record','control','plus','film'];
-const labels={film:'正片与长镜头',plus:'保留影片版顺序',control:'重排补站版',record:'第二批补站',revised:'增补、校位与去重'};
+const versions:Edition[]=['fieldcheck','revised','record','control','plus','film'];
+const labels={fieldcheck:'本次新增与校验',film:'84 秒原版与长镜头',plus:'保留影片版顺序',control:'重排补站版',record:'第二批补站',revised:'三分钟正片'};
 const step=6;
 
-export function Editions({data,which,version,apply,updates,research,interlocking,review}:Props){
+export function Editions({data,which,version,apply,updates,research,interlocking,review,fieldNotes}:Props){
   const [focus,setFocus]=useState(which);
   const [filter,setFilter]=useState('');
   const [page,setPage]=useState(0);
   const {stats,extra,changes,removed}=data.editions;
   const main=stats.record.routes[focus];
   const revised=stats.revised.routes[focus];
-  const delta=revised.stops-main.stops;
+  const field=stats.fieldcheck.routes[focus];
+  const delta=field.stops-revised.stops;
+  const additions=data.editions.fieldcheck.changes.filter(s=>s.action==='add'&&(focus==='both'||s.brand===focus)).length;
+  const withdrawn=additions-delta;
+  const amended=data.editions.fieldcheck.changes.filter(s=>s.action!=='add'&&(focus==='both'||s.brand===focus)).length;
   const reviewed=changes.length+removed.filter(r=>r.action==='omit').length;
   const kept=stats.plus.routes[focus];
   const free=stats.control.routes[focus];
@@ -47,11 +51,14 @@ export function Editions({data,which,version,apply,updates,research,interlocking
   return <div className="ed-page">
     <RoutePicker which={focus} label="选择对比品牌" onChoose={k=>{setFocus(k);find('')}}/>
     <div className="ed-score" aria-live="polite" aria-atomic="true">
-      <span>复核版 · {names[focus]}</span>
-      <div><b>{fmt(revised.stops)} <small>站</small></b>
-        <span>{delta===0?'与扩展版站数相同':<>比扩展版{delta<0?'少':'多'} {fmt(Math.abs(delta))} 站</>}</span>
+      <span>补漏版 · {names[focus]}</span>
+      <div><b>{fmt(field.stops)} <small>站</small></b>
+        <span>{delta===0?'与复核版站数相同':<>比复核版{delta<0?'少':'多'} {fmt(Math.abs(delta))} 站</>}</span>
       </div>
-      <p className="ed-summary">新增 {fmt(counts.add)} 站，移出 {fmt(counts.omit)} 站。另有 {fmt(counts.move)} 站校正位置、{fmt(counts.edit)} 站更新资料。</p>
+      <button className="ed-field" onClick={fieldNotes}>
+        <span>新增 {fmt(additions)} 站，移出 {fmt(withdrawn)} 条记录{amended>0&&<>，修订 {fmt(amended)} 站</>}</span>
+        <strong>查漏手记<ChevronRight/></strong>
+      </button>
     </div>
     <div className="ed-grid">
       <div><span>版本</span><span>站数</span><span>公里</span><span>差距上限</span><i/></div>
@@ -66,6 +73,7 @@ export function Editions({data,which,version,apply,updates,research,interlocking
       })}
     </div>
     <p className="fine">差距上限表示这条路线最多比同一批站点的最短路线长多少。里程按球面短弧计算。点选版本，从预设起点出发。</p>
+    <p className="ed-summary">三分钟正片沿用复核版。复核版在扩展版上新增 {fmt(counts.add)} 站，移出 {fmt(counts.omit)} 站，校正 {fmt(counts.move)} 站位置，更新 {fmt(counts.edit)} 站资料。</p>
     <button className="ed-review" onClick={review}>
       <span>复核手记 · 两个品牌共 {fmt(reviewed)} 条</span><span>对照新旧坐标和依据</span><ChevronRight/>
     </button>
@@ -101,6 +109,7 @@ export function Editions({data,which,version,apply,updates,research,interlocking
         <strong>{s.address||s.name}</strong></span><ChevronRight/>
     </button>)}
     <div className="actions">
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data/fieldcheck'}>补漏版数据<ArrowUpRight/></a>
       <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data/revised'}>复核版数据<ArrowUpRight/></a>
       <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data/records'}>扩展版数据<ArrowUpRight/></a>
     </div>
