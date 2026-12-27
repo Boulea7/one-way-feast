@@ -2,11 +2,11 @@
 
 **从一家店出发，一路不折返，能吃遍全球的麦当劳和肯德基吗？**　[English](README.en.md)
 
-[![在红金地球仪上选择一条路线](docs/tabletop.jpg)](https://boulea7.github.io/one-way-feast/)
+[![从零米到月亮，播放三分钟正片](docs/moon.jpg)](https://boulea7.github.io/one-way-feast/?view=moon)
 
-[地图数据 © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [拍摄桌面与两色路线](studio/dispatch/)
+**[看三分钟正片](https://boulea7.github.io/one-way-feast/?view=moon)**　·　[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[下载 4K 中文字幕版](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k-zh.mp4)　·　[Blender 工程](studio/feature/)　·　[九部影片](https://boulea7.github.io/one-way-feast/?view=watch)　·　[所有成品](https://github.com/Boulea7/one-way-feast/releases)
 
-[转动 3D 地球](https://boulea7.github.io/one-way-feast/)　·　[看 84 秒正片](https://boulea7.github.io/one-way-feast/?view=film)　·　[看换线篇](https://boulea7.github.io/one-way-feast/?view=rail)　·　[看冰岛篇](https://boulea7.github.io/one-way-feast/?view=ice)　·　[八部短片](https://boulea7.github.io/one-way-feast/?view=watch)　·　[看巴西篇](https://boulea7.github.io/one-way-feast/?view=brazil)　·　[读 12 页图册](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-atlas.pdf)　·　[下载全部成品](https://github.com/Boulea7/one-way-feast/releases)
+[地图数据 © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [数据来源与许可](NOTICE.txt)
 
 沿公路走，三条路线都无解。夏威夷与美国本土没有公路相连。即使只走加拿大，三条各有一个出口的支路也容不下只有两个端点的行程。影片把这道题摆成了一座[可以看见回头路的微缩路网](report/roads.md)。
 
@@ -26,7 +26,7 @@
 
 联合路线比两趟分开吃少走 **371,461 公里**，缩短 35.86%。途中换了 29,975 次品牌。[最长一跳](https://boulea7.github.io/one-way-feast/?edition=revised&view=leg)从夏威夷到塔希提岛，约 4,160 公里。即使赶路不占时间，每天吃三家，也要 **60.6 年**。若三条路线都能求到理论最短，合走可节省 **35.27% 到 36.45%**。[距离与证明](data/revised/bounds.json)
 
-84 秒正片、三条长镜头、下方印刷地图和图册记录的是 12 月 19 日影片版，共 65,843 个点。[原起终点核对](report/endpoints.md) · [原版里程拆解](report/journey.md)
+[84 秒原版](https://boulea7.github.io/one-way-feast/?view=film)、三条长镜头、下方印刷地图和图册记录的是 12 月 19 日影片版，共 65,843 个点。[原起终点核对](report/endpoints.md) · [原版里程拆解](report/journey.md)
 
 [![合并路线 · 两个品牌的全球分布和路径](docs/plates/both.jpg)](https://boulea7.github.io/one-way-feast/?view=plates)
 
@@ -34,7 +34,7 @@
 
 - **两站之间能是零米吗？** [第 30,477 站](https://boulea7.github.io/one-way-feast/?edition=revised&view=stop&stop=k-cbf7063415c64)和[下一站](https://boulea7.github.io/one-way-feast/?edition=revised&view=stop&stop=m-ab687618473bc)是波兰同一商场里的两家店。在「两家一起」复核版点进度条上方的站号，输入 `30477`，前进一步。里程表没动，因为地图坐标一样，实际去两个柜台仍要走路。
 - **从我家旁边那家出发呢？** 在[地球](https://boulea7.github.io/one-way-feast/)上按 `/` 搜城市、地址、编号或 `#站号`，点「从这家出发」。网页会重排行程并更新里程，可直接导出。自选起点的结果没有最短保证。
-- **能不能只换一次品牌？** [拖动换店次数](https://boulea7.github.io/one-way-feast/?view=changes)，看少换品牌的代价。要走得和影片的联合路线一样短，至少要换 12,742 次。[证明](solver/switch/)
+- **能不能只换一次品牌？** [拖动换店次数](https://boulea7.github.io/one-way-feast/?view=changes)，看少换品牌的代价。要走得和 84 秒原版的联合路线一样短，至少要换 12,742 次。[证明](solver/switch/)
 - **最短到底能不能证明？** [冰岛八站挑战](https://boulea7.github.io/one-way-feast/?view=game)可以亲手连线。八家肯德基只有 40,320 种排列，全部算完最短是 94.23 公里。[穷举记录](report/iceland.md)
 - **加 23 家店只绕 1.92 公里？** [巴西商场实验](https://boulea7.github.io/one-way-feast/?view=rio)里，把一个点向西挪 60 米，访问顺序就会改变。[检查这个例子](data/updates/)
 - **地图写着 KFC，能信吗？** 试着[跳过山罗、玉树、达哈布和青海的存疑点](https://boulea7.github.io/one-way-feast/?view=questions)。其中有条地址写着澳门，坐标却在青海。复算时不改变其他站的相对顺序。
@@ -56,6 +56,12 @@
 半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[逐站插入与重排](solver/revised_path/)和[局部重排](solver/refine_path/)找出可行上界 `U`，另用[全图下界证书](solver/refine_bound/)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。三条全球路线都还没有证明绝对最短。
 
 [独立核验](data/revised/audit.jsonl)检查了编号无重复、无漏访、无重复无向边。未检测出正长度的球面短弧重叠或内部交叉。联合路线在同一处坐标连续访问两个品牌，形成一段零距离。上述检验针对三条预设路线。自选起点会快速重排，未经同样的几何核验。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
+
+## 从零米到月亮
+
+在波兰一座商场，从肯德基走到麦当劳，为什么里程表停在零？[从开头看](https://boulea7.github.io/one-way-feast/?view=moon)，或直接飞一趟 [肯德基 0:56](https://boulea7.github.io/one-way-feast/?view=moon&t=56)、[麦当劳 1:10](https://boulea7.github.io/one-way-feast/?view=moon&t=70) 和 [两家一起 1:24](https://boulea7.github.io/one-way-feast/?view=moon&t=84)。飞行时点「定位第几站」进入地图，查看这帧对应的门店，再从原处续播。
+
+两趟合并后省下的路，相当于[地月平均距离](https://science.nasa.gov/moon/facts/)的 **96.63%**。[2:12 看机械尺停在哪儿](https://boulea7.github.io/one-way-feast/?view=moon&t=132)。主片用复核版 66,415 个编号，保留巴西早期补站实验。原创配乐《月亮邮差》与纸张、海浪和钟表声都可以在[剪辑台](studio/feature/EDIT.md)里单独听。
 
 ## 两处换线
 
@@ -89,15 +95,17 @@
 
 | 想看什么 | 入口 |
 |---|---|
-| 4K 正片 | [中文字幕版](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k.mp4) · [双音轨及可切换中英字幕版](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [36 秒竖版](https://boulea7.github.io/one-way-feast/?view=vertical) |
+| 三分钟正片 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k-zh.mp4) · [4K 双音轨与可切换中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k.mp4) · [1080p](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-web.mp4) |
+| 《从零米到月亮》制作包 | [12 个场景、剪辑工程、五路原声与路线表](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-moon.zip) · [4K 海报](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-poster.jpg) · [十二幅分镜](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-contact.jpg) |
+| 84 秒原版 | [中文字幕版](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k.mp4) · [双音轨及可切换中英字幕版](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [36 秒竖版](https://boulea7.github.io/one-way-feast/?view=vertical) |
 | 三部 4K 长镜头 | [肯德基](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-kfc-4k.mp4) · [麦当劳](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-mcd-4k.mp4) · [两个品牌](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-both-4k.mp4) · [摄影方法](studio/journeys/) |
-| Blender 5.3 | [九个场景](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-blender.zip) · [可重剪时间线](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-studio.zip) · [制作手记与灵感来源](studio/film/) |
-| 原创音乐与声音 | [配乐、拟音、合成普通话旁白分轨](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-soundtrack.zip) · [合成器与曲谱](studio/score/) |
+| 原版 Blender 5.3 | [九个场景](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-blender.zip) · [可重剪时间线](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-studio.zip) · [制作手记与灵感来源](studio/film/) |
+| 原版音乐与声音 | [配乐、拟音、合成普通话旁白分轨](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-soundtrack.zip) · [合成器与曲谱](studio/score/) |
 | 巴西篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) · [五个场景、剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) |
 | 换线篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [五个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) |
 | 冰岛篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k.mp4) · [四个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-ice.zip) |
 | 桌上的地球 | [自包含 Blender 地球仪与三张 4K 封面](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip) · [建模过程与图钉](studio/dispatch/) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-data.zip) · [行程说明](report/exports.md) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 
@@ -112,6 +120,6 @@ make PYTHON=.venv/bin/python check rebuild-data
 make PYTHON=.venv/bin/python web
 ```
 
-`check` 验证路线、证明、插入算法、来源和网页。`rebuild-data` 在 `.local/replay` 离线重建六张底表并逐字节比较。`coord-convert` 只用于[坐标系对照实验](sources/regional/)，可选。重做影片还需另行准备 Blender、FFmpeg 和[制作依赖](studio/requirements.txt)。本次使用 Apple Silicon、Metal 和 macOS 中文字体，其他平台可能有排版或渲染差异。
+`check` 验证路线、证明、插入算法、来源和网页。`rebuild-data` 在 `.local/replay` 离线重建六张底表并逐字节比较。`make check` 中的[学术样本复核](sources/academic/)需要 `coord-convert`，[坐标系对照实验](sources/regional/)也用到它。重做影片还需另行准备 Blender、FFmpeg 和[制作依赖](studio/requirements.txt)。本次使用 Apple Silicon、Metal 和 macOS 中文字体，其他平台可能有排版或渲染差异。
 
 合并数据库和派生路线按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 发布，含 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。其他输入和素材的许可、来源及改动见 [NOTICE.txt](NOTICE.txt)。品牌名称仅用于识别研究对象。本项目独立制作，与所列品牌没有隶属或赞助关系。

@@ -2,11 +2,11 @@
 
 [简体中文](README.md)
 
-[![Explore the globe, burger and bucket in One Way Feast](docs/tabletop-en.jpg)](https://boulea7.github.io/one-way-feast/)
+[![Watch Postmarked Moon, a three-minute journey through the reviewed register](docs/moon-en.jpg)](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)
 
-[Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Build the desk atlas](studio/dispatch/) · [Blender file and three 4K stills](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip)
+**[Watch with English captions](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)** · [Explore the globe](https://boulea7.github.io/one-way-feast/) · [4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k.mp4) · [Blender studio kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-moon.zip) · [All nine films](https://boulea7.github.io/one-way-feast/?view=watch) · [Offline atlas and films](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-offline.zip) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
 
-[Explore the globe](https://boulea7.github.io/one-way-feast/) · [Watch with English captions](https://boulea7.github.io/one-way-feast/?view=film) · [Download the 4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/latest/download/one-way-feast-4k-clean.mp4) · [The Iceland film](https://boulea7.github.io/one-way-feast/?view=ice) · [All eight films](https://boulea7.github.io/one-way-feast/?view=watch) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
+[Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Sources and data licences](NOTICE.txt)
 
 **Can one traveler visit every McDonald’s or KFC in a single journey without turning back?** A continuous drive is impossible for all three versions of the question. Hawaiʻi has no road connection to the continental United States. Even within Canada, three separate road branches would each need an endpoint if the traveler could never reuse a physical road segment. One open path only has two. [Road evidence](report/roads.md)
 
@@ -14,7 +14,7 @@ We also solved a geometric version. Each stop ID must occur exactly once. A leg 
 
 ## Choose a journey
 
-Click a title to explore the updated globe. Each leg uses the destination's symbol. McDonald's gets a solid gold line and circles, KFC a dashed red line and squares. Use the `revised/` folder in each download for the reviewed routes. The 84-second film, the three tracking shots and the PDF retain the original December 19 snapshot. The map packages contain the ordered stops, coordinates, cumulative distances, source information, an overview and chapters of up to 500 stops each.
+Click a title to explore the updated globe. Each leg uses the destination's symbol. McDonald's gets a solid gold line and circles, KFC a dashed red line and squares. Use the `revised/` folder in each download for the reviewed routes. The [84-second original](https://boulea7.github.io/one-way-feast/?view=film), the three tracking shots and the PDF retain the original December 19 snapshot. The map packages contain the ordered stops, coordinates, cumulative distances, source information, an overview and chapters of up to 500 stops each.
 
 | Reviewed routes | Stops | Distance | At most this far above the optimum | CSV + KMZ |
 |---|---:|---:|---:|---|
@@ -28,7 +28,7 @@ The [optimizer](solver/refine_path/) supplies feasible routes. [Separate lower b
 
 ## Coverage matters
 
-We combined 265,246 geolocated candidate records from Overture, Foursquare, All The Places and OpenStreetMap. The December film snapshot contains 65,843 stop IDs across 164 countries and territories. At 30 September 2026 [McDonald’s reported 46,554 restaurants](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm) and [Yum! reported 35,421 KFC units](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm). The sources have different dates and definitions. The ratio of those totals cannot establish store-level coverage. Closures, duplicate records and missing locations remain possible. Mainland China has the largest visible shortfall. The [official city notice index](https://boulea7.github.io/one-way-feast/?view=notices) was checked separately.
+We combined 265,246 geolocated candidate records from Overture, Foursquare, All The Places and OpenStreetMap. The original December 19 film snapshot contains 65,843 stop IDs across 164 countries and territories. At 30 September 2026 [McDonald’s reported 46,554 restaurants](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm) and [Yum! reported 35,421 KFC units](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm). The sources have different dates and definitions. The ratio of those totals cannot establish store-level coverage. Closures, duplicate records and missing locations remain possible. Mainland China has the largest visible shortfall. The [official city notice index](https://boulea7.github.io/one-way-feast/?view=notices) was checked separately.
 
 The [26 December supplement](data/updates/) adds 35 independently reviewed points from Brazil, South Korea, the UK and Japan. Each map package contains a complete `supplement/` edition. The [joint update](https://boulea7.github.io/one-way-feast/?edition=plus) has 65,878 stops and covers 665,857.85 km. We certify the unique shortest insertions under the condition that all original stops keep their relative order. [Move a point in a Brazilian mall](https://boulea7.github.io/one-way-feast/?view=rio) to see how a 60 metre change can alter the result.
 
@@ -36,6 +36,12 @@ The [26 December supplement](data/updates/) adds 35 independently reviewed point
 The [expanded dataset](data/records/) adds 325 more points. The five editions can be [compared directly](https://boulea7.github.io/one-way-feast/?view=editions). In that edition mainland China has 6,189 reference points against a quarterly total of 22,702 units. Compare those points with the [separate coarse directory](https://boulea7.github.io/one-way-feast/?view=directory). Try [skipping four disputed locations](https://boulea7.github.io/one-way-feast/?view=questions), where a mislabeled restaurant or a distant coordinate can change the result.
 
 The [reviewed register](data/revised/) adds 271 IDs, removes 59, moves 80 and edits 11. [Read the 421 notes](https://boulea7.github.io/one-way-feast/?view=review) or [download the database](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-data.zip). The register lists 66,415 IDs, including 6,251 in mainland China. This is 15,560 fewer records worldwide than the disclosed restaurant count. A count difference cannot tell us exactly which outlets are missing.
+
+## Postmarked Moon
+
+What if you walked from KFC to McDonald’s and the odometer stayed at zero? Follow the two receipts across a Polish food court. Then jump to [KFC at 0:56](https://boulea7.github.io/one-way-feast/?view=moon&t=56&lang=en), [McDonald’s at 1:10](https://boulea7.github.io/one-way-feast/?view=moon&t=70&lang=en) or [both chains at 1:24](https://boulea7.github.io/one-way-feast/?view=moon&t=84&lang=en). The pin beneath the player opens the stop shown in that frame. Return to resume with the same captions.
+
+Combining the trips saves **96.63%** of the [mean Earth–Moon distance](https://science.nasa.gov/moon/facts/). [Watch the ruler stop](https://boulea7.github.io/one-way-feast/?view=moon&t=132&lang=en). The film uses 66,415 reviewed stop IDs and revisits a historical insertion experiment in Brazil. The [production guide](studio/feature/#postmarked-moon) covers the twelve Blender sets, editable timeline, original score and five audio stems.
 
 ## The Switches
 
@@ -63,7 +69,7 @@ The [Iceland street experiment](solver/iceland/) allows one-way streets and mode
 
 In São José do Rio Preto, adding one KFC takes the KFC tour 161.68 km out of its way. The combined tour already stops at a McDonald’s in the same mall. The same KFC adds just 8.62 metres. These are increases in spherical distance with the original stops in order. Walking distances inside the mall are unknown.
 
-Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all eight films](https://github.com/Boulea7/one-way-feast/releases/download/v1.4.0/feast-offline.zip).
+Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all nine films](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-offline.zip).
 
 ## Reproduce the work
 
@@ -78,6 +84,6 @@ make PYTHON=.venv/bin/python check rebuild-data
 make PYTHON=.venv/bin/python web
 ```
 
-`coord-convert` is only used by an optional sensitivity test. [Data and provenance](data/), [film notes](studio/film/), [Blender timeline](studio/timeline/), [three tracking cameras](studio/journeys/), [original music](studio/score/) and [print atlas](studio/book/) are documented in Chinese. The creative workflow uses Blender 5.3, FFmpeg, macOS fonts and Apple Metal. The master has a synthetic Mandarin narrator, a separate music and effects track, and switchable Chinese and English subtitles.
+`make check` requires `coord-convert` to check the [academic sample](sources/academic/). The [regional coordinate comparison](sources/regional/) uses it too. [Data and provenance](data/), [film notes](studio/film/), [Blender timeline](studio/timeline/), [three tracking cameras](studio/journeys/), [original music](studio/score/) and [print atlas](studio/book/) are documented in Chinese. The creative workflow uses Blender 5.3, FFmpeg, macOS fonts and Apple Metal. The master has a synthetic Mandarin narrator, a separate music and effects track, and switchable Chinese and English subtitles.
 
 Contains © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The combined database and derived routes are released under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [NOTICE.txt](NOTICE.txt) for attribution and separate source terms. This independent study is unaffiliated with the restaurant brands.

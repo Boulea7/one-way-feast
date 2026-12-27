@@ -15,7 +15,7 @@ import {unzipSync} from 'fflate';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const {outputFiles} = await build({
   stdin: {
-    contents: 'export * from "./data"; export * from "./customRoute"; export * from "./review"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
+    contents: 'export * from "./data"; export * from "./customRoute"; export * from "./review"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./moon"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
     resolveDir: fileURLToPath(new URL('./src/', import.meta.url))
   },
   loader: {'.txt': 'text','.webp':'dataurl'}, platform: 'browser', format: 'esm', bundle: true, write: false
@@ -401,6 +401,71 @@ test('explicit editions win over historical links and new visits open the review
     assert.equal(select(q),'film');
     assert.equal(select('edition=invalid&'+q),'film');
     for(const edition of Object.keys(editions))assert.equal(select(q+'&edition='+edition),edition);
+  }
+});
+
+test('the new three-minute cut preserves bookmarks, chapter order and boundaries',()=>{
+  assert.equal(api.moonSeconds,180);
+  assert.equal(api.moonFrames,4320);
+  for(let frame=0;frame<api.moonFrames;frame++){
+    for(const edge of [0,.999]){
+      const link=api.moonLinkTime((frame+edge)/api.fps);
+      assert.equal(api.frameAt(Number(link),api.moonFrames),frame);
+    }
+  }
+  assert.equal(api.moonLinkTime(179.999999),'179.999');
+  assert.deepEqual(api.moonMarks.map(([n])=>n),[0,10,22,34,44,56,70,84,100,108,116,132,142,150,158,174]);
+  assert.equal(api.firstEdition(new URLSearchParams('view=moon&t=70')),'revised');
+  const bookmark=q=>api.moonBookmark(new URLSearchParams(q));
+  for(const t of [0,56,70,84,179.9])assert.deepEqual(bookmark('view=moon&lang=en&t='+t),{lang:'en',t});
+  for(const t of [-1,180,'NaN','Infinity','hello'])assert.equal(bookmark('view=moon&t='+t).t,0);
+  assert.deepEqual(bookmark('view=film&t=70&lang=en'),{t:0,lang:'zh'});
+  const poland=api.routeFor(data,'both','revised');
+  assert.equal(poland[30476].id,'k-cbf7063415c64');
+  assert.equal(poland[30477].id,'m-ab687618473bc');
+  assert.equal(distance(poland[30476],poland[30477]),0);
+  assert.equal(api.moonTopic(15.7),'poland');
+  assert.equal(api.moonTopic(104),'rio');
+  assert.equal(api.moonTopic(144),'game');
+  assert.equal(api.moonTopic(158),'coverage');
+});
+test('movie links preserve all three caption settings through a map visit',()=>{
+  const q=new URLSearchParams('view=moon&t=93.29&edition=revised&lang=en');
+  for(const [lang,expected] of [['','off'],['en','en'],['zh',null],['','off'],['zh',null]]){
+    api.moonCaptionParams(q,lang);
+    assert.equal(q.get('lang'),expected);
+    assert.deepEqual(api.moonBookmark(q),{lang,t:93.29});
+    assert.equal(q.get('edition'),'revised');
+  }
+  for(const url of ['view=moon&lang=de','view=stop&lang=off','view=moon&lang=']){
+    assert.equal(api.moonBookmark(new URLSearchParams(url)).lang,'zh');
+  }
+});
+test('all 1,056 flight frames open an actual stop in the matching reviewed trip',()=>{
+  assert.equal(api.moonStation(56*24-1),null);
+  assert.equal(api.moonStation(100*24),null);
+  for(const [key,first,end] of [['kfc',56,70],['mcd',70,84],['both',84,100]]){
+    const route=api.routeFor(data,key,'revised');
+    let previous=0;
+    for(let frame=first*24;frame<end*24;frame++){
+      const {route:brand,index}=api.moonStation(frame);
+      assert.equal(brand,key);
+      assert.equal(api.moonTopic(frame/24),key);
+      assert.ok(index>=previous&&index<route.length);
+      if(frame===first*24)assert.equal(index,0);
+      if(key!=='both')assert.equal(route[index].brand,key);
+      previous=index;
+    }
+    assert.equal(previous,route.length-1);
+  }
+});
+test('both published caption tracks match the reviewed dialogue',()=>{
+  const lines=JSON.parse(read('../studio/feature/subtitles.json'));
+  assert.equal(lines.length,43);
+  for(const [file,n] of [['moon.vtt',2],['moon.en.vtt',3]]){
+    const [head,...entries]=read('../docs/'+file).trim().split('\n\n');
+    assert.equal(head,'WEBVTT');
+    assert.deepEqual(entries.map(c=>c.split('\n').slice(2).join('\n')),lines.map(row=>row[n]));
   }
 });
 

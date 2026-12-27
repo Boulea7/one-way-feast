@@ -1,0 +1,212 @@
+/* Use the real pull-back. Keep both the food and the top of the globe in frame. */
+.watch .screen-lead{background:#070c0c}
+.watch .screen-lead video{
+  inset:0 0 0 auto;width:79%;height:100%;object-position:69% 46%;
+  mask-image:linear-gradient(90deg,transparent,#000 27%);
+}
+.watch .screen-lead::before{
+  background:linear-gradient(90deg,#070c0c 0%,#070c0ca8 23%,transparent 54%),
+    linear-gradient(0deg,#190d032a,transparent 22%);
+}
+.watch .screen-lead .screen-start{gap:10px;padding-inline:18px;background:#dc0028}
+.watch .screen-lead:hover .screen-start,.watch .screen-lead:focus-visible .screen-start{background:#bc001e}
+.watch .screen-lead:focus-visible{outline-offset:-4px;outline-color:var(--mcd)}
+.watch .screen-lead .screen-flag{color:#ffcb50}
+.watch .reel-crop video{pointer-events:none}
+.watch .reel-crop img{inset:0}
+@container(max-width:810px) and (min-width:601px){
+  .shorts .reel strong{font-size:13px;text-wrap:balance}
+}
+@container(max-width:600px){
+  .watch .screen-lead video{width:100%;object-position:43% 50%}
+  .watch .screen-lead::before{background:linear-gradient(90deg,#0c0f0ee3,transparent 65%)}
+  .watch .screen-lead{aspect-ratio:1.75}
+  .watch .screen-lead .screen-start{padding-inline:13px}
+}
+@container(max-width:400px){
+  .watch .screen-lead video{object-position:33% 51%}
+  .watch .lead-locale{font-size:12px;letter-spacing:0}
+  .watch .screen-lead::before{background:linear-gradient(90deg,#070c0cda 2%,#070c0c78 36%,transparent 58%)}
+}
+
+.sheet.film.moon{width:min(1280px,95vw,145dvh);max-height:94dvh;--gap:clamp(17px,2vw,26px)}
+.film.moon .sheet-title{padding-block:14px}
+.film .cut-mobile{display:none}
+.film .cut-select button{font-variant-numeric:tabular-nums}
+@container(min-width:1001px){
+  .film .sheet-title .cut-select button{padding:9px 12px;font-size:13px}
+}
+@container(max-width:595px){
+  .film .sheet-title{padding:10px 14px;gap:8px}
+  .film .sheet-title .cut-select{display:none}
+  .film .sheet-title .library-button{width:auto;display:flex;gap:6px;font-size:14px}
+  .film .sheet-title .library-button span{display:inline}
+  .film .cut-mobile{display:flex;align-items:center;position:relative;font-size:14px}
+  .cut-mobile select{appearance:none;cursor:pointer;color:var(--ink);font-weight:550;border:1px solid var(--hair);
+    background:var(--chip);padding:8px 30px 8px 12px;border-radius:10px;min-height:38px}
+  .cut-mobile svg{position:absolute;right:9px;width:15px;pointer-events:none}
+  .cut-mobile select:focus-visible{outline-offset:1px}
+}
+.moon .movie-screen video{width:100%;max-height:none;aspect-ratio:16/9;border-radius:12px;background:#090b0c}
+.moon .film-tools{gap:0 12px;min-height:48px}
+.moon .film-tools h3{font:800 clamp(20px,2.23cqw,29px)/1.2 "Feast Headline",serif;color:var(--ink);letter-spacing:.025em}
+.moon .film-tools button{gap:5px;min-width:0;font-size:14px}
+.moon .film-tools button svg{width:15px}
+.film.moon .film-tools .moon-stop{min-width:11em;justify-content:flex-start}
+.film.moon .film-tools .scene-link{min-width:max-content}
+.film.moon .film-tools .moon-stop+.scene-link{min-width:9.4em}
+.moon .moon-stop span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.moon .chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px}
+.moon .chapter-order{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;margin-bottom:5px}
+.moon .chapter-order strong{color:var(--ink);font-size:16px}
+.moon .chapter-order em{font-size:12px;color:var(--dim)}
+.moon .chapters button{
+  gap:11px;border-radius:8px;justify-content:flex-start;padding:8px 10px;text-align:left;
+  border-color:transparent;line-height:1.35;font-size:14px;min-height:34px;
+}
+.moon .chapters button em{font-size:12px;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
+.moon .chapters button:hover{background:var(--hover);border-color:transparent}
+.moon .chapters button[aria-pressed=true]{
+  color:var(--ink);background:color-mix(in srgb, var(--mcd) 19%,transparent);font-weight:600;
+}
+.moon .chapters button[aria-pressed=true] em{color:var(--accent)}
+.moon .chapters button:focus-visible{outline-offset:0}
+.ticket-mark{width:9px;height:9px;background:var(--kfc);margin-left:auto;border-radius:2px}
+.ticket-mark.mark-mcd{background:var(--mcd);border-radius:50%}
+.ticket-mark.mark-both{position:relative}
+.ticket-mark.mark-both::before{content:"";position:absolute;top:0;right:12px;width:9px;height:9px;background:var(--mcd);border-radius:50%}
+.moon-files .fine{line-height:1.65;margin:9px 0 0}
+.moon-files .fine+.fine{margin-top:2px}
+.moon-files .fine a{white-space:nowrap}
+.moon-files .actions{gap:9px}
+.moon-files .actions a{padding:11px 14px;min-height:41px;font-size:14px}
+@container(min-width:920px){
+  .moon .inside{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,20cqw,255px);
+    column-gap:var(--gap);grid-template-rows:auto auto 1fr;
+  }
+  .moon .film-info{display:contents}
+  .moon .film-tools,.moon .movie-screen,.moon .moon-files{grid-column:1}
+  .moon .film-tools{margin-top:11px}
+  .moon .film-info>p{grid-column:2;grid-row:1}
+  .moon .chapters{
+    grid-column:2;grid-row:1/4;grid-template-columns:minmax(0,1fr);grid-template-rows:auto repeat(16,1fr);
+    gap:1px;padding:0 0 0 17px;border-left:1px solid var(--hair);
+  }
+  .moon .chapter-order{padding:3px 9px 6px}
+  .moon .chapters button{padding:5px 9px;min-height:32px}
+  .moon .chapters button em{width:4.6ch}
+  .moon .film-tools h3{font-size:clamp(21px,2.1cqw,29px)}
+}
+@container(max-width:919px){
+  .moon .chapters{column-gap:3px}
+  .moon .chapters button{font-size:13px;gap:8px;padding:8px 7px;white-space:normal}
+}
+@container(max-width:800px){
+  .moon .chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .moon .chapters button:last-child{grid-column:span 3}
+}
+@container(max-width:640px){
+  .moon .chapters{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:13px}
+  .moon .chapters button:last-child{grid-column:auto}
+  .moon .film-tools{display:grid;grid-template-columns:max-content 1fr;gap:0 9px;margin-top:8px}
+  .moon .film-tools label{margin-left:auto}
+  .moon .film-tools button{gap:3px;font-size:13px}
+  .film.moon .film-tools .moon-stop{grid-column:1;min-width:0;justify-self:start}
+  .film.moon .film-tools .scene-link{grid-column:1/-1;justify-self:start}
+  .film.moon .film-tools .moon-stop+.scene-link{grid-column:2;justify-self:end;min-width:0}
+  .moon .film-tools h3{white-space:nowrap}
+  .moon .chapters button{min-height:40px;padding:7px 6px;gap:7px}
+  .moon .chapter-order{margin:0 5px 3px}
+  .moon .chapters em{font-size:11px}
+  .moon .moon-files .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .moon .moon-files .actions a{font-size:13px;padding:10px 5px;white-space:normal}
+}
+/* Reserve two lines between cues so the station button never jumps.
+   Unknown cue styling or an unavailable active cue keeps native subtitles. */
+.moon-caption{display:none}
+@supports selector(video::cue) and selector(:has(*)){
+  @container(max-width:919px){
+    .moon .movie-screen:has(>.moon-caption) video{border-radius:12px 12px 0 0}
+    .moon .moon-caption{
+      display:grid;place-items:center;min-height:3.65em;padding:.4em 8px;
+      background:#0b0d0e;color:#fffdf7;border-radius:0 0 12px 12px;
+      font-size:clamp(13px,3.8cqw,17px);line-height:1.4;text-align:center;
+      text-wrap:balance;font-variant-numeric:tabular-nums;
+    }
+    .moon .moon-caption:lang(en){white-space:pre-line}
+    .moon .movie-screen:has(>.moon-caption:not(:empty)) video:not(:fullscreen)::cue{
+      color:transparent;background:transparent;text-shadow:none;opacity:0;
+    }
+  }
+}
+@media(max-width:560px){
+  .sheet.film.moon{width:100%;--gap:14px}
+  .moon .inside{padding-top:12px}
+  .moon .film-tools .scene-link{white-space:nowrap}
+  .moon .movie-screen video:not(:fullscreen)::cue{
+    font-size:clamp(11px,3.35vw,15px);
+    background:rgb(7 7 6 / 78%);
+  }
+}
+@container(max-width:357px){
+  .moon .ticket-mark{display:none}
+  .moon .chapters button{font-size:12px;gap:3px;padding-inline:3px;text-wrap:balance}
+  .moon .chapters button em{font-size:10px}
+  .moon .film-tools button svg:last-child{display:none}
+  .moon .film-tools button{font-size:12px}
+  .moon .film-tools .moon-stop+.scene-link svg:first-child{display:none}
+}
+
+@media(max-height:815px){
+  @container(min-width:920px){
+    .moon .chapters{align-self:start;height:100%;max-height:calc(94dvh - 112px)}
+    .moon .chapters button{min-height:29px;padding-block:4px}
+    .moon .inside{padding-block:10px 12px}
+    .moon .moon-files .actions{margin-top:9px}
+    .moon .moon-files .fine{font-size:12px;line-height:1.45;margin-top:6px}
+    .moon .moon-files .fine+.fine{margin-top:2px}
+    .moon .film-tools{min-height:42px;margin-top:7px}
+  }
+}
+@media(min-height:810px){
+  @container(min-width:810px){
+    .watch .screen-lead{aspect-ratio:2.82}
+    .watch .screen-lead video{width:74%;object-position:78% 45%}
+    .watch .shelf-name h3{margin:13px 0 8px}
+    .watch .reel-row:not(.shorts) .reel-crop{aspect-ratio:2.34}
+    .watch .shelf-note{margin-top:14px;padding-top:12px}
+    .watch .film-shelf{padding-bottom:13px}
+  }
+}
+
+/* Landscape phones keep the picture and captions visible while the viewer
+   scrolls the chapters. The media controls stay on the original video. */
+@media(min-width:560px) and (max-height:634px) and (orientation:landscape){
+  .sheet.film.moon{
+    width:min(98vw,calc(170dvh + 85px),910px);height:min(98dvh,calc(39vw + 120px),498px);
+    max-height:98dvh;--gap:12px;
+  }
+  .film.moon .sheet-title{padding:6px var(--gap);min-height:52px}
+  .film.moon .inside{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(206px,29vw,256px);
+    gap:var(--gap);padding:9px var(--gap);flex:1;min-height:0;overflow:hidden;
+  }
+  .film.moon .movie-screen{place-self:center;width:min(100%,calc((98dvh - 132px)*16/9))}
+  .film.moon .moon-caption{font-size:clamp(13px,3.55dvh,14px)}
+  .film.moon .film-info{overflow:auto;overscroll-behavior:contain;padding-inline:8px 3px;border-left:1px solid var(--hair)}
+  .film.moon .film-tools{display:flex;gap:0 5px;margin:0;padding:0 4px 3px}
+  .film.moon .film-tools h3{font-size:17px}
+  .film.moon .film-tools select,.film.moon .film-tools button{font-size:13px;min-height:34px}
+  .film.moon .film-tools label svg{display:none}
+  .film.moon .film-tools button{flex-basis:100%;justify-content:flex-start}
+  .film.moon .chapters,.film.moon .moon-files .actions{grid-template-columns:1fr}
+  .film.moon .chapters button{grid-column:auto;min-height:35px;gap:9px;padding:6px}
+  .film.moon .chapters button em{width:4.6ch}
+  .film.moon .chapter-order{margin-inline:6px}
+}
+@media(max-width:559px) and (max-height:520px) and (orientation:landscape){
+  .film.moon .sheet-title{padding-block:5px}
+  .film.moon .movie-screen{width:min(100%,calc((94dvh - 132px)*16/9));margin-inline:auto}
+  .film.moon .moon-caption{font-size:13px}
+}

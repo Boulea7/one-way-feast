@@ -14,7 +14,8 @@ type Props={
 };
 
 const films:[Movie,string,string,number][]=[
-  ['film','吃遍全球，要走多远？','正片',84],
+  ['film','吃遍全球，要走多远？','原版',84],
+  ['ice','只差三十九米','冰岛篇',104],
   ['rail','两处换线','换线篇',88],
   ['brazil','一座商场，两个答案','巴西篇',44],
   ['vertical','三条路线，一把尺','竖屏预告',36]
@@ -23,11 +24,23 @@ const films:[Movie,string,string,number][]=[
 function Reel({name,title,label,seconds,position,select}:{
     name:string; title:string;label:string; seconds:number; position:number;select:()=>void;
   }){
+  const hover=useRef<HTMLVideoElement>(null);
+  function playPreview(){
+    const v=hover.current;
+    if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!v.hasAttribute('src'))v.src='./screen/aurora.mp4';
+    void v.play().catch(()=>{});
+  }
   const started=position>=1&&position<seconds-.125;
   return <button className="reel" data-film={name} onClick={select}
+    onPointerEnter={e=>{if(e.pointerType==='mouse')playPreview()}}
+    onPointerLeave={()=>hover.current?.pause()}
+    onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))playPreview()}}
+    onBlur={()=>hover.current?.pause()}
     aria-label={title+(/[？。！？]$/.test(title)?' ':'，')+label+'，'+(started?'从 '+time(position)+' 继续播放':'播放')}>
     <span className="reel-crop">
-      <img alt="" width={800} height={450} src={'./screen/'+name+'.webp'}/>
+      {name==='ice'?<video ref={hover} muted playsInline aria-hidden tabIndex={-1} preload="none" poster="./screen/ice.webp"/>:
+        <img alt="" width={800} height={450} src={'./screen/'+name+'.webp'}/>}
       <span className="reel-play"><Play fill="currentColor" aria-hidden/></span>
       <em>{time(seconds)}</em>
       {started&&<span className="reel-line" style={{width:(position/seconds*100)+'%'}}/>}
@@ -38,7 +51,7 @@ function Reel({name,title,label,seconds,position,select}:{
 }
 
 export function VideoLibrary({marks,tours,play,tour,memory}:Props){
-  const t=marks.ice.t;
+  const t=marks.moon.t;
   const preview=useRef<HTMLVideoElement>(null);
   const chapter=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
@@ -64,22 +77,22 @@ export function VideoLibrary({marks,tours,play,tour,memory}:Props){
   function depart(){
     const v=preview.current;
     if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    if(!v.hasAttribute('src'))v.src='./screen/aurora.mp4';
+    if(!v.hasAttribute('src'))v.src='./screen/moon-loop.mp4';
     void v.play().catch(()=>{ /* A still cover is also available. */ });
   }
   return <>
-    <button className="screen-lead" data-film="ice" aria-label={t>=1?'只差三十九米，从 '+time(t)+' 继续播放':'只差三十九米，播放 104 秒冰岛篇'} onClick={()=>{remember('ice');play('ice')}}
+    <button className="screen-lead" data-film="moon" aria-label={t>=1?'从零米到月亮，从 '+time(t)+' 继续播放':'从零米到月亮，播放 180 秒正片'} onClick={()=>{remember('moon');play('moon')}}
       onPointerEnter={e=>{if(e.pointerType==='mouse')depart()}}
       onPointerLeave={()=>preview.current?.pause()}
       onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))depart()}}
       onBlur={()=>preview.current?.pause()}>
-      <video ref={preview} muted playsInline aria-hidden tabIndex={-1} preload="none" poster="./screen/ice.webp"/>
+      <video ref={preview} muted playsInline aria-hidden tabIndex={-1} preload="none" poster="./screen/moon.webp"/>
       <span className="lead-copy">
-        <span className="screen-flag"><i/> 最新短片　/　01:44</span>
-        <strong>只差<em>三十九米</em></strong>
-        <span className="lead-locale">冰岛 · 八家肯德基</span>
-        <span className="screen-pitch">八家肯德基，一座环岛。<br/>同一段路，能只走一次吗？</span>
-        <span className="screen-start"><Play fill="currentColor"/>{t>=1?'继续看 · '+time(t):'播放冰岛篇'}</span>
+        <span className="screen-flag"><i/> 最新正片　/　03:00</span>
+        <strong>从零米<em>到月亮</em></strong>
+        <span className="lead-locale">66,415 家店 · 三条路线</span>
+        <span className="screen-pitch">把肯德基和麦当劳串成一趟，<br/>省下的路够到月亮吗？</span>
+        <span className="screen-start"><Play fill="currentColor"/>{t>=1?'继续看 · '+time(t):'播放正片'}</span>
       </span>
     </button>
     <div className="film-shelf">

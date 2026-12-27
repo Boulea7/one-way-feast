@@ -1,0 +1,199 @@
+WEBVTT
+
+1
+00:00:01.120 --> 00:00:02.710
+We’ve just had KFC.
+
+2
+00:00:03.040 --> 00:00:05.220
+Next stop, McDonald’s.
+
+3
+00:00:06.080 --> 00:00:09.230
+Wait. Why hasn’t the odometer moved?
+
+4
+00:00:10.540 --> 00:00:14.970
+In Poland, these two restaurants
+share a floor in the same mall.
+
+5
+00:00:15.380 --> 00:00:18.430
+Even the coordinates
+on the map are identical.
+
+6
+00:00:18.820 --> 00:00:21.640
+What if we tried every one on Earth?
+
+7
+00:00:22.510 --> 00:00:25.320
+Let’s start at a restaurant in Hawaii.
+
+8
+00:00:25.690 --> 00:00:28.740
+One trip. No stretch of road twice.
+
+9
+00:00:29.190 --> 00:00:33.800
+But no road leads from here
+to mainland North America.
+
+10
+00:00:34.160 --> 00:00:37.940
+In Canada, each of these three
+has a bridge we can’t avoid.
+
+11
+00:00:38.190 --> 00:00:40.610
+Only two can be our endpoints.
+
+12
+00:00:41.080 --> 00:00:43.610
+At the third, we’d have to backtrack.
+
+13
+00:00:44.540 --> 00:00:47.950
+What if we folded the road
+into a paper plane?
+
+14
+00:00:48.150 --> 00:00:52.140
+We fly from stop to stop
+along the shortest arc on the globe.
+
+15
+00:00:52.460 --> 00:00:55.530
+One visit per stop. No flight back.
+
+16
+00:00:56.530 --> 00:01:00.550
+First, just KFC.
+From Hawaii, we fly to California.
+
+17
+00:01:01.060 --> 00:01:04.880
+Public data gave us over 24,000
+points on the map.
+
+18
+00:01:05.380 --> 00:01:09.490
+All the way to New Zealand,
+that’s about 490,000 km.
+
+19
+00:01:10.170 --> 00:01:12.180
+For McDonald’s, we fly south.
+
+20
+00:01:12.290 --> 00:01:14.290
+First up, Tahiti.
+
+21
+00:01:17.250 --> 00:01:21.680
+Our longest hop is nearly 6,000 km,
+from Brazil to South Africa.
+
+22
+00:01:21.970 --> 00:01:23.990
+About 550,000 km in all.
+
+23
+00:01:24.460 --> 00:01:28.220
+On trip three, we mix
+fried chicken and burgers.
+
+24
+00:01:28.410 --> 00:01:31.490
+We switch brands nearly 30,000 times.
+
+25
+00:01:31.970 --> 00:01:36.080
+The map’s still growing.
+We can now link over 66,000 points.
+
+26
+00:01:36.410 --> 00:01:39.510
+We reach Mauritius after
+roughly 660,000 km.
+
+27
+00:01:40.360 --> 00:01:44.020
+Take our earlier routes.
+Keep the stops in the same order.
+
+28
+00:01:44.280 --> 00:01:48.850
+On the KFC route, adding this stop
+in Brazil means a 162 km detour.
+
+29
+00:01:49.070 --> 00:01:52.960
+Both chains? We’re already
+heading to that mall.
+
+30
+00:01:53.210 --> 00:01:55.730
+On the map, just 9 metres extra.
+
+31
+00:01:56.880 --> 00:02:00.240
+Now add up the distances
+of our two separate trips.
+
+32
+00:02:00.420 --> 00:02:04.250
+How does that compare
+with our third trip?
+
+33
+00:02:05.270 --> 00:02:08.880
+Visiting both in one trip
+saves over 370,000 km.
+
+34
+00:02:10.110 --> 00:02:14.800
+Lay those kilometres end to end
+towards the Moon…
+
+35
+00:02:16.840 --> 00:02:19.540
+We’d fall just this far short.
+
+36
+00:02:22.350 --> 00:02:24.060
+Can we cut that down?
+
+37
+00:02:24.460 --> 00:02:29.330
+We could visit Iceland’s eight KFCs
+in 40,320 different orders.
+
+38
+00:02:30.140 --> 00:02:33.470
+We found a lower bound
+for each of our three trips.
+
+39
+00:02:33.780 --> 00:02:37.670
+Even the shortest routes would save
+less than 1% on each trip.
+
+40
+00:02:39.160 --> 00:02:41.430
+But we left one thing out.
+
+41
+00:02:41.950 --> 00:02:46.310
+One stop for breakfast,
+one for lunch, one for dinner.
+
+42
+00:02:46.480 --> 00:02:50.940
+Even with zero travel time,
+that’s over 60 years of meals.
+
+43
+00:02:53.180 --> 00:02:57.810
+Sixty years from now,
+who would you share that dinner with?

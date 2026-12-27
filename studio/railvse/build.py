@@ -86,7 +86,7 @@ def fill(kit, plan, args):
 def blender(work, queue, *args):
     env = dict(os.environ, TMPDIR=str(work)+os.sep, PYTHONDONTWRITEBYTECODE='1')
     launcher = [sys.executable, '-B', queue] if queue else []
-    subprocess.run([*launcher, 'blender', '-b', '--factory-startup', '--disable-autoexec', '-t', '2',
+    subprocess.run([*launcher, 'blender', '-b', '--factory-startup', '--offline-mode', '--disable-autoexec', '-t', '2',
                     '--python-exit-code', '1', *args], env=env, check=True)
 
 

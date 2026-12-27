@@ -14,6 +14,7 @@ import {StoreSearch,StoreInfo,type SearchMemory} from './StopFinder';
 import mark from '../public/icon.svg';
 import {Globe,type Orbit} from './Globe';
 import Film, {type Movie,type Topic,time} from './Film';
+import {moonBookmark,moonCaptionParams,moonLinkTime} from './moon';
 import RouteFilm from './RouteFilm';
 import {fps, initialCut, newMark} from './flight';
 import {VideoLibrary} from './VideoLibrary';
@@ -43,16 +44,22 @@ import './journey.css';
 import {TripTrack} from './TripTrack';
 import {customRoute} from './customRoute';
 import './trip-track.css';
+import './cinema.css';
 
-const panels={review:'复核手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'五个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
+const panels={moon:'从零米到月亮',review:'复核手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'五个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
 type Panel=keyof typeof panels;
-const isMovie=(p:Panel|null):p is Movie=>p==='film'||p==='vertical'||p==='brazil'||p==='rail'||p==='ice';
+const isMovie=(p:Panel|null):p is Movie=>p==='moon'||p==='film'||p==='vertical'||p==='brazil'||p==='rail'||p==='ice';
 const isFilm=(p:Panel|null)=>isMovie(p)||p==='flight';
 const crossings={
   both:{ocean:'太平洋',places:['夏威夷','塔希提岛'],title:'从夏威夷到塔希提岛'},
   kfc:{ocean:'太平洋',places:['夏威夷','加利福尼亚'],title:'从夏威夷到加利福尼亚'},
   mcd:{ocean:'大西洋',places:['巴西','南非'],title:'从巴西到南非'}
 } as const;
+const programme:[Movie|'flight',string,string][]=[
+  ['moon','正片',' · 180 秒'],['film','原版',' · 84 秒'],['ice','冰岛','篇 · 104 秒'],
+  ['rail','换线','篇 · 88 秒'],['brazil','巴西','篇 · 44 秒'],['vertical','竖屏',' · 36 秒'],
+  ['flight','长镜头','']
+];
 const entry=new URLSearchParams(location.search);
 const firstPanel=()=>{
   const v=entry.get('view');
@@ -99,7 +106,7 @@ function App({data}:{data:Data}){
   const [viaSearch,setViaSearch]=useState(false);
   const [caseId,setCaseId]=useState(()=>entry.get('case')||'');
   const [rule,roadRule]=useState<Rule>(()=>modes.find(k=>k===entry.get('rule'))||'strict');
-  const movies=useRef({ice:{t:0,lang:'zh'},film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'},rail:{t:0,lang:'zh'}});
+  const movies=useRef({moon:moonBookmark(entry),ice:{t:0,lang:'zh'},film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'},rail:{t:0,lang:'zh'}});
   const [cut,setCut]=useState<Route>(()=>initialCut(entry,which));
   const flightMarks=useRef({kfc:newMark(),mcd:newMark(),both:newMark()});
   const [resume,setResume]=useState<Movie|'flight'|null>(null);
@@ -119,9 +126,17 @@ function App({data}:{data:Data}){
   useEffect(()=>{
     if(!/^https?:$/.test(location.protocol))return;
     const url=new URL(location.href);
+    const leavingMoon=url.searchParams.get('view')==='moon'&&tab!=='moon';
     const values={route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version,case:tab==='review'?caseId:'',rule:tab==='roads'?rule:''};
     for(const [key,value] of Object.entries(values)){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
+    }
+    if(leavingMoon){
+      url.searchParams.delete('t');url.searchParams.delete('lang');
+    }else if(tab==='moon'){
+      const {t,lang}=movies.current.moon;
+      if(t>0)url.searchParams.set('t',moonLinkTime(t));else url.searchParams.delete('t');
+      moonCaptionParams(url.searchParams,lang);
     }
     if(url.href!==location.href)history.replaceState(null,'',url);
   },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId]);
@@ -162,13 +177,16 @@ function App({data}:{data:Data}){
     setPlaying(false);setWhich(b);setOffset(0);setTab(null);
     setAt(data.editions.stats[v].routes[b].top_legs[0].seq-1);setActive(true);setLeg(true);
   }
-  function explore(t:Topic){
+  function explore(t:Topic,index?:number){
     if(t==='roads'&&tab==='ice'){
       const t0=movies.current.ice.t;
       roadRule(t0<12?'strict':t0<20?'sphere':t0<48?'baseline':t0<64?'strict':t0<76?'detour':t0<92?'near':'strict');
     }
-    if(isMovie(tab)&&(tab==='ice'||tab==='rail'||tab==='brazil'||movies.current[tab].t>0))setResume(tab);
-    if(t==='pacific'){
+    if(isMovie(tab)&&(tab==='moon'||tab==='ice'||tab==='rail'||tab==='brazil'||movies.current[tab].t>0))setResume(tab);
+    if(t==='poland'){
+      const i=routeFor(data,'both','revised').findIndex(s=>s.id==='k-cbf7063415c64');
+      chooseVersion('both','revised',i>=0?i:undefined);
+    }else if(t==='pacific'){
       crossing('both','film');
     }else if(t==='iquitos'){
       const i=routeFor(data,'kfc','record').findIndex(s=>s.id==='add-5be4f7b9443a0');
@@ -177,7 +195,7 @@ function App({data}:{data:Data}){
     }else if(t==='rioKfc'||t==='rioBoth'){
       locateMall(t==='rioKfc'?'kfc':'both');
     }else if(t==='kfc'||t==='mcd'||t==='both'){
-      setVersion('film');switchTo(t);setTab(null);
+      chooseVersion(t,tab==='moon'?'revised':'film',index);
     }else if(t==='research')panel(t,'roads');
     else if(t==='coverage')panel(t,'markets');
     else panel(t);
@@ -270,7 +288,8 @@ function App({data}:{data:Data}){
         <button aria-label="搜索门店" aria-keyshortcuts="/" className="finder" onClick={()=>panel('search')}>
           <Search/><span>搜索门店</span><kbd>/</kbd>
         </button>
-        <button onClick={()=>panel(resume||'watch')} aria-label={resumeLabel||'观看短片'}
+        <button onClick={()=>panel(resume||'watch')} aria-label={resumeLabel||'放映厅，观看三分钟正片和其他短片'}
+          title={resumeLabel||'《从零米到月亮》 · 03:00'}
           className={resume?'resume-link':'cinema-link'}><Clapperboard/><span>{resumeLabel||'放映厅'}</span></button>
         {pages.map(({label,name,icon,click})=>
           <button key={name} className="full-link" aria-label={label} onClick={click}>{icon}{name}</button>)}
@@ -387,17 +406,23 @@ function App({data}:{data:Data}){
         <div className="sheet-title">
         {tab==='stop'&&viaSearch&&<button className="finder-back" aria-label="返回搜索结果" onClick={()=>setTab('search')}><ArrowLeft/><span>搜索结果</span></button>}
         <Dialog.Title className={isFilm(tab)?'movie-project':undefined}>{tab&&panels[tab]}</Dialog.Title>
-        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　08</span>}
+        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　09</span>}
         {resume&&<button className="resume-link" onClick={()=>panel(resume)}><CirclePlay/>{resumeLabel}</button>}
         {isFilm(tab)&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
-        {isFilm(tab)&&<div className="cut-select" role="group" aria-label="影片版本">
-          <button aria-label="正片 · 84 秒" aria-pressed={tab==='film'} onClick={()=>panel('film')}>正片<span> · 84 秒</span></button>
-          <button aria-label="冰岛篇 · 104 秒" aria-pressed={tab==='ice'} onClick={()=>panel('ice')}>冰岛<span>篇 · 104 秒</span></button>
-          <button aria-label="换线篇 · 88 秒" aria-pressed={tab==='rail'} onClick={()=>panel('rail')}>换线<span>篇 · 88 秒</span></button>
-          <button aria-label="竖屏 · 36 秒" aria-pressed={tab==='vertical'} onClick={()=>panel('vertical')}>竖屏<span> · 36 秒</span></button>
-          <button aria-label="路线长镜头" aria-pressed={tab==='flight'} onClick={()=>panel('flight')}><span>路线</span>长镜头</button>
-          <button aria-label="巴西篇 · 44 秒" aria-pressed={tab==='brazil'} onClick={()=>panel('brazil')}>巴西<span>篇 · 44 秒</span></button>
-        </div>}
+        {isFilm(tab)&&<>
+          <div className="cut-select" role="group" aria-label="影片版本">
+            {programme.map(([key,label,detail])=>
+              <button key={key} aria-label={key==='flight'?'路线长镜头':label+detail}
+                aria-pressed={tab===key} onClick={()=>panel(key)}>{label}<span>{detail}</span></button>)}
+          </div>
+          <label className="cut-mobile">
+            <select aria-label="切换影片" value={tab!} onChange={e=>panel(e.target.value as Movie|'flight')}>
+              {programme.map(([key,label,detail])=><option key={key} value={key}>
+                {key==='flight'?'路线长镜头':label+detail}
+              </option>)}
+            </select><ChevronDown aria-hidden/>
+          </label>
+        </>}
         <Dialog.Close className="sheet-close" aria-label="关闭"><X/></Dialog.Close></div>
         <div className="inside" key={tab??'closed'}>
           {tab==='plates'&&<Plates data={data} which={which}/>}

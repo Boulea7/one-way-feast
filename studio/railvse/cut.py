@@ -25,7 +25,7 @@ Shift + ← 回到片头。
 09   中文  ·  可改字
 08   English  ·  Original
 07   中文  ·  原画
-06   画面  ·  7 段
+06   画面  ·  {picture_count} 段
 05   普通话全混音
 04   音乐与拟音
 03   普通话旁白  ·  {takes} 段
@@ -76,7 +76,8 @@ def create(plan, target):
     guide.clear()
     episode = EPISODES[plan['slug']]
     running = '%02d:%02d' % divmod(episode['seconds'],60)
-    guide.write(GUIDE.format(**episode,english=episode['name'].upper(),running=running))
+    guide.write(GUIDE.format(**episode,english=episode['name'].upper(),running=running,
+                             picture_count=len(plan['clips'])))
     opening = plan['title_frames'][0]
     guide.current_line_index = guide.current_character = 0
     scene.name = ('TEST ONLY  /  ' if plan['proof'] else '') + episode['title'] + '  ·  ' + episode['name']

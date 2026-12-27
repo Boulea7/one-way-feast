@@ -10,8 +10,13 @@ MOVIE = 'media/picture.mp4'
 SIZE = (3840, 2160)
 TRACKS = {7: 'zh', 8: 'en'}
 COLOURS = {'nighttrain': 5, 'switchmap': 2, 'signalbox': 3, 'mileage': 1, 'iquitos': 4,
-           'frostcar': 2, 'icefield': 5, 'looproad': 4, 'lastmetres': 1}
+           'frostcar': 2, 'icefield': 5, 'looproad': 4, 'lastmetres': 1,
+           'stamp': 1, 'poptown': 2, 'shore': 5, 'bridges': 3, 'origami': 1, 'passage': 5,
+           'brazilmap': 4, 'mall': 2, 'orrery': 3, 'gauges': 1, 'sundial': 2}
 EPISODES = {
+    'moon': dict(folder='feature', sound='feature', frames=4320, seconds=180, cues=43, chapters=16,
+                 takes=33, clips=12, probes=[286, 2176, 4032], title='从零米到月亮', name='Postmarked Moon',
+                 music='月亮邮差', fx='齿轮、纸张与海浪', model='球面示意'),
     'rail': dict(folder='railway', sound='signal', frames=2112, seconds=88, cues=24, chapters=11,
                  takes=17, probes=[109, 1461], title='两处换线', name='The Switches',
                  music='灯阵', fx='车轮、道岔与河流', model='球面示意'),
@@ -47,13 +52,14 @@ def schedule(voice, slug='rail'):
     markers = {1 + s*FPS: name for s, name in CHAPTERS}
     clips = []
     pos = 1
-    for i, (key, first, count) in enumerate(CUTS, 1):
+    timeline = [(c.name, c.first, c.count) for c in CUTS] if slug == 'moon' else CUTS
+    for i, (key, first, count) in enumerate(timeline, 1):
         end = pos + count
         assert FRAMES[pos-1:end-1] == [(key, j) for j in range(first, first+count)]
         title = f'{i:02d}  {markers[pos]}'
         clips.append([pos, end, title, COLOURS[key], key, first])
         pos = end
-    assert pos == LENGTH+1 and len(clips) == 7
+    assert pos == LENGTH+1 and len(clips) == episode.get('clips', 7)
 
     # Preserve every sample of the processed narration. Locate real gaps in the
     # 48 kHz stem near the locked takes, leaving silence on both handles.
@@ -73,7 +79,7 @@ def schedule(voice, slug='rail'):
         # In 5.3.1, Audaspace seek rounding can pull a trimmed phrase one
         # sample early or late. Adjust only boundaries verified in the
         # reopened file, then test all 48 kHz samples against the stem.
-        verified = {'rail': (828, 948, 1029), 'ice': (795, 858, 951, 1017)}
+        verified = {'rail': (828, 948, 1029), 'ice': (795, 858, 951, 1017), 'moon': (231, 816, 912)}
         if cut in verified[slug]:
             cut += 1
         assert prev + 512 < cut*step < nxt - 512
