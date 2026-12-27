@@ -105,6 +105,7 @@
 .folio button:hover,.terminals button:hover,.coverage-line button:hover{color:var(--accent)}
 .folio .version-link span{font-weight:600;color:var(--body)}
 .go-overview b{font-weight:inherit}
+.itinerary .mileage .leg-kind{display:none}
 .folio i,.coverage-line i,.ticket em>i,.ticket-number>i{
   display:inline-block;flex:none;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.7;
 }
@@ -651,7 +652,7 @@
   .map-tools button{height:40px}
   .map-tools button:after{inset:-1px -4px}
   .colophon{font-size:10px}
-  .world{min-height:clamp(212px,36svh,254px)}
+  .world{min-height:clamp(212px,34svh,240px)}
   .map-tools{top:calc(50% - 9px)}
   .sphere{width:min(99cqh,97cqw);margin-top:-6%}
 }
@@ -769,11 +770,33 @@
   .colophon{padding-block:4px}
 }
 
-@media(max-width:600px) and (max-height:740px) and (orientation:portrait){
-  .itinerary:has(.go-overview) .folio{position:absolute;left:0;top:0}
-  .itinerary:has(.go-overview) .folio button{font-size:12px;gap:4px;min-height:32px}
+/* Keep the back action beside the title so the mobile controls and credits
+   stay in place when switching between the full tour and its longest arc. */
+@media(max-width:820px) and (orientation:portrait){
+  .itinerary:has(.go-overview) .folio{position:absolute;left:0;top:auto}
+  .itinerary:has(.go-overview) .folio button{
+    font-size:13px;gap:6px;min-height:clamp(40px,10.16vw,51px)
+  }
   .itinerary:has(.go-overview) h1{margin-top:0}
   .go-overview b{display:none}
+}
+@media(max-width:600px) and (max-height:795px) and (orientation:portrait){
+  .itinerary:has(.go-overview) .folio button{font-size:12px;gap:4px;min-height:34px}
+}
+/* Both endpoints already appear by the map. In short portrait views
+   put the essential context beside the distance instead of repeating it. */
+@media(max-width:600px) and (max-height:703px) and (orientation:portrait){
+  .itinerary:has(.go-overview) .route-intro{display:none}
+  .itinerary:has(.go-overview) .route-picker{margin-top:7px}
+  .itinerary .mileage .leg-kind{display:inline;font-size:13px;color:var(--dim);margin-right:3px}
+}
+@media(max-width:600px) and (max-height:832px) and (min-height:704px) and (orientation:portrait){
+  .world{min-height:min(80vw,36svh)}
+}
+@media(max-width:600px) and (max-height:662px) and (orientation:portrait){
+  .itinerary .route-intro{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .itinerary .route-picker{margin-top:7px}
+  .colophon{padding-block:4px max(5px,env(safe-area-inset-bottom))}
 }
 @media(max-width:375px){
   .ticket strong{font-size:13px}

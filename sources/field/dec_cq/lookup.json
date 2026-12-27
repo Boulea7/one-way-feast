@@ -1,0 +1,38 @@
+{
+  "CHQ049": {
+    "basis": "exact_name",
+    "branch": "大礼堂餐厅",
+    "day": "2026-09-20",
+    "permit": "JY25001030006831",
+    "row": 51,
+    "url": "https://scjgj.cq.gov.cn/zz/yzq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/202609/t20260920_16104110.html",
+    "warning": ""
+  },
+  "CHQ351": {
+    "basis": "exact_name",
+    "branch": "大坪协信星光天地餐厅",
+    "day": "2026-03-16",
+    "permit": "JY25001030002285",
+    "row": 130,
+    "url": "https://scjgj.cq.gov.cn/zz/yzq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/202603/t20260316_15533454.html",
+    "warning": ""
+  },
+  "CHQ352": {
+    "basis": "exact_name",
+    "branch": "开埠遗址公园餐厅",
+    "day": "2026-02-11",
+    "permit": "JY25001080002222",
+    "row": 1,
+    "url": "https://scjgj.cq.gov.cn/zz/naq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/202602/t20260211_15433902.html",
+    "warning": ""
+  },
+  "CHQ370": {
+    "basis": "prior_address",
+    "branch": "重庆上海城餐厅",
+    "day": "2026-06-02",
+    "permit": "JY25001080002548",
+    "row": 2,
+    "url": "https://scjgj.cq.gov.cn/zz/naq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/202606/t20260602_15721841.html",
+    "warning": "inverted_dates"
+  }
+}

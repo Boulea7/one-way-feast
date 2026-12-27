@@ -59,7 +59,7 @@ def archived_files(kind, art):
         if digest(web / "NOTICE.txt") != digest(NOTICE):
             raise ValueError("Build the atlas again after editing NOTICE.txt.")
         for name in ("index.html", "atlas.css", "atlas.js", "tour.js", "web-licenses.txt",
-                     "cover.jpg", "terrain/iceland.webp", "tabletop.jpg", "tabletop-en.jpg", "icon.svg", "film.mp4", "vertical.mp4", "vertical.jpg",
+                     "cover.jpg", "one-way-feast-tickets.pdf", "terrain/iceland.webp", "tabletop.jpg", "tabletop-en.jpg", "icon.svg", "film.mp4", "vertical.mp4", "vertical.jpg",
                      "film.vtt", "film.en.vtt", "brazil.mp4", "brazil.jpg",
                      "brazil.vtt", "brazil.en.vtt", "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt",
                      "moon.mp4", "moon.jpg", "moon.vtt", "moon.en.vtt", "screen/moon-loop.mp4",

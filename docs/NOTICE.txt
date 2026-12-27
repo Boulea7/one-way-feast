@@ -113,6 +113,31 @@ Administrative-area comparisons use Overture Maps Foundation, Divisions
 https://docs.overturemaps.org/attribution/
 https://github.com/Boulea7/one-way-feast/tree/main/sources/field/dec_city
 
+Additional checks in sources/field/dec_cq, dec_leads, dec_linping and
+dec_india_followup (2026-12-27 UTC) left the fieldcheck routes unchanged.
+Municipal food permit notices from the Chongqing Administration for Market
+Regulation, Nan'an and Yuzhong districts. Selected business facts, source
+URLs, row references, file digests and duplicate review. No full registers.
+https://scjgj.cq.gov.cn/zz/naq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/
+https://scjgj.cq.gov.cn/zz/yzq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/
+The Chinese mall comparison uses McDonald's China disclosures and earlier
+brand lists, Foursquare, Overture and OpenStreetMap as detailed below.
+Linping insets are simplified street, rail, park and water features from
+Overpass, © OpenStreetMap contributors, ODbL 1.0, 2026-12-27 23:10:09 UTC.
+https://www.openstreetmap.org/copyright
+Indian state pages, the McDelivery sitemap, the McDonald's India historical
+offer list, District and Drive Thru Index were checked for branch identity.
+Published items include selected links, distances and review notes only.
+https://mcdonaldsindia.com/
+https://mcdonaldsindia.com/tac.html
+https://www.district.in/dining/vapi/mcdonalds-2-vapi-locality
+https://drivethruindex.com/restaurants/in/ts/hyderabad/mcdonalds-41
+
+The two-sided A4 tickets use the same fieldcheck register and atlas art.
+Made with Natural Earth, 1:10m land. Font subsets and source files are
+credited in studio/tickets/README.md and docs/web-licenses.txt.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/
+
 Station screening includes data from Wikidata, CC0.
 https://www.wikidata.org/wiki/Wikidata:Licensing
 Station, building and service area geometry © OpenStreetMap contributors.

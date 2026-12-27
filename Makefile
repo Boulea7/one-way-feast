@@ -85,6 +85,10 @@ fieldcheck:
 	$(PYTHON) sources/brand/quarter/compare.py --edition fieldcheck
 	$(PYTHON) sources/field/dec_cnbox/audit.py
 	$(PYTHON) sources/field/dec_cnbox/audit.py --stops data/fieldcheck/stops.csv
+	$(PYTHON) sources/field/dec_cq/audit.py
+	$(PYTHON) sources/field/dec_leads/audit.py
+	$(PYTHON) sources/field/dec_linping/audit.py
+	$(PYTHON) sources/field/dec_india_followup/audit.py
 
 # Optional. The city boundary check needs the pinned Overture Parquet cache.
 FIELD_AREAS_CACHE ?= $(HOME)/.cache/one-way-feast/qa/proof16/city

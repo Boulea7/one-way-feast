@@ -129,6 +129,11 @@ function App({data}:{data:Data}){
   const [radius,setRadius]=useState(()=>initialRadius(entry));
   const [radiusId,setRadiusId]=useState(()=>firstChapter(entry)==='radius'&&data.editions.fieldcheck.comparisons.some(([id])=>id===entry.get('case'))?entry.get('case')||'':'');
   const [returnChapter,returnTo]=useState<Chapter>();
+  const [fromCq,setFromCq]=useState(false);
+  const [directoryId,setDirectoryId]=useState(()=>{
+    const id=entry.get('view')==='directory'?entry.get('case'):null;
+    return id&&data.directory.places.some(row=>row[0]===id)?id:'';
+  });
   const [addressId,setAddressId]=useState(()=>firstChapter(entry)==='addresses'?entry.get('case')||'':'');
   const [caseId,setCaseId]=useState(()=>['fieldnotes','review'].includes(entry.get('view')||'')?entry.get('case')||'':'');
   const [rule,roadRule]=useState<Rule>(()=>modes.find(k=>k===entry.get('rule'))||'strict');
@@ -162,7 +167,7 @@ function App({data}:{data:Data}){
       studyRoute:q?.brand||'',studyEdition:q?.edition||'',skip:q?.omitted.join(',')||'',
       city:tab==='notices'&&!byName?cityQuery:'',scope:tab==='notices'?(byName?'lookup':cityMode==='all'?'':cityMode):'',
       route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version,
-      case:tab==='coverage'&&chapter==='radius'?radiusId:tab==='coverage'&&chapter==='addresses'?addressId:
+      case:tab==='directory'?directoryId:tab==='coverage'&&chapter==='radius'?radiusId:tab==='coverage'&&chapter==='addresses'?addressId:
         tab==='review'||tab==='fieldnotes'?caseId:q?.id||'',
       rule:tab==='roads'?rule:''};
     for(const [key,value] of Object.entries(values)){
@@ -176,7 +181,7 @@ function App({data}:{data:Data}){
       moonCaptionParams(url.searchParams,lang);
     }
     if(url.href!==location.href)history.replaceState(null,'',url);
-  },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId,addressId,cityQuery,cityMode,byName,chapter,study,radius,radiusId]);
+  },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId,addressId,directoryId,cityQuery,cityMode,byName,chapter,study,radius,radiusId]);
   const gap=custom?Math.ceil((total/stats.lower_km-1)*1e4)/100:stats.gap_ceiling_pct;
   useLayoutEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light';
@@ -185,6 +190,7 @@ function App({data}:{data:Data}){
     document.querySelector('meta[name=theme-color]')?.setAttribute('content',base);
   },[dark,which]);
   function panel(name:Panel,target?:Chapter){
+    setFromCq(tab==='directory'&&name==='coverage'&&target==='sources');
     returnTo(name==='fieldnotes'&&tab==='coverage'&&(chapter==='addresses'||chapter==='radius')?chapter:undefined);
     setChapter(target);
     goBackToCity(name==='fieldnotes'&&tab==='notices');
@@ -364,6 +370,7 @@ function App({data}:{data:Data}){
           }}/>
         <div className="answer" aria-live="polite" aria-atomic="true">
           <div className="mileage" key={which+(leg?'leg':version)}>
+            {leg&&<span className="leg-kind">最长一段</span>}
             <strong>{fmt(leg?stats.top_legs[0].km:total)}</strong><span>公里</span>
             {!leg&&<span className="circuits"><Globe2/>绕地球约 {circles} 圈</span>}
           </div>
@@ -438,7 +445,7 @@ function App({data}:{data:Data}){
           items={[
             {label:'保存环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
             {label:'当前行程 · CSV 压缩包',icon:<FileArchive/>,click:()=>downloadRoute(seq,acc,which,version)},
-            {label:'三条预设路线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.6.0/feast-routes.zip'}
+            {label:'三条预设路线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.6.1/feast-routes.zip'}
           ]}/>
       </div>
     </section>
@@ -497,11 +504,12 @@ function App({data}:{data:Data}){
             back={()=>returnChapter?panel('coverage',returnChapter):panel(cityBack?'notices':'editions')} apply={chooseVersion}/>}
           {tab==='editions'&&<Editions fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} which={which} version={version} apply={chooseVersion} interlocking={()=>panel('interlocking')}
             updates={()=>panel('updates')} research={()=>panel('research')}/>}
-          {tab==='coverage'&&<Coverage chapter={chapter} chooseChapter={setChapter}
+          {tab==='coverage'&&<Coverage returnCq={fromCq} chapter={chapter} chooseChapter={c=>{setFromCq(false);setChapter(c)}}
             metres={radius} setMetres={setRadius} selectedId={radiusId} selectId={setRadiusId} selectedAddress={addressId} pickAddress={setAddressId}
             showAddressStop={i=>chooseVersion('both','fieldcheck',i)}
-            showMerge={id=>{setCaseId(id);panel('fieldnotes')}} fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} version={version} questions={()=>panel('questions')} compare={()=>panel('editions')} directory={()=>panel('directory')} updates={()=>panel('updates')} notices={()=>panel('notices')}/>}
-          {tab==='directory'&&<ChinaDirectory data={data} rows={data.directory} back={()=>panel('coverage','mainland')}/>}
+            showMerge={id=>{setCaseId(id);panel('fieldnotes')}} fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} version={version} questions={()=>panel('questions')} compare={()=>panel('editions')} directory={(id='')=>{setDirectoryId(id);panel('directory');setFromCq(!!id)}} updates={()=>panel('updates')} notices={()=>panel('notices')}/>}
+          {tab==='directory'&&<ChinaDirectory data={data} rows={data.directory} selection={directoryId} change={setDirectoryId}
+            backToReport={fromCq?()=>panel('coverage','sources'):undefined} back={()=>panel('coverage','mainland')}/>}
           {tab==='notices'&&<Notices data={data} byName={byName} toggleName={toggleName} branchText={branchText} setBranchText={setBranchText}
             query={cityQuery} setQuery={searchCity} mode={cityMode} setMode={setCityMode}
             showNote={id=>{setCaseId(id);panel('fieldnotes')}} back={()=>panel('coverage','mainland')}

@@ -7,6 +7,7 @@ import {Tabs} from '@base-ui/react/tabs';
 import {Collapsible} from '@base-ui/react/collapsible';
 import {Input} from '@base-ui/react/input';
 import {NearbyStudy,type NearbyView} from './NearbyStudy';
+import {FieldEvidence} from './FieldEvidence';
 import {AddressReview,type AddressView} from './AddressReview';
 import {RoutePicker, RouteSymbol} from './RoutePicker';
 import './evidence.css';
@@ -239,12 +240,12 @@ export function Research({data,b,custom,version,compare,roads,chapter,chooseChap
 }
 
 type CoverageProps=EditionProps&AddressView&NearbyView&{
-  fieldNotes:()=>void;updates:()=>void;notices:()=>void;directory:()=>void;questions:()=>void;review:()=>void;
+  fieldNotes:()=>void;updates:()=>void;notices:()=>void;directory:(id?:string)=>void;returnCq:boolean;questions:()=>void;review:()=>void;
 };
 const signed=(value:number)=>(value>0?'+':'')+fmt(value);
 const compared=(n:number,ref:number)=>n===ref?'与披露数相同':'比披露数'+(n<ref?'少 ':'多 ')+fmt(Math.abs(n-ref));
 
-function CoverageSummary({data,version,compare,fieldNotes}:CoverageProps){
+function CoverageSummary({data,version,compare,fieldNotes,chooseChapter}:CoverageProps&ChapterSelect){
   const routes=data.editions.stats[version].routes;
   const count=routes.both.stops;
   const max=Math.max(data.official.mcd,data.official.kfc,routes.mcd.stops,routes.kfc.stops);
@@ -268,15 +269,16 @@ function CoverageSummary({data,version,compare,fieldNotes}:CoverageProps){
     </figure>
     <p><strong>两家合计，地图{compared(count,data.official.both)} 条记录。</strong>两份数据日期不同，漏记和重记可能抵消。这个差额无法说明具体漏了多少家。</p>
     {version==='fieldcheck'&&<Topic icon={NotebookPen} title="查漏手记" action={fieldNotes}>查看本轮新增和移出的记录</Topic>}
+    {version==='fieldcheck'&&<Topic icon={MapPinPlus} title="临平多一站，要多走多远？" action={()=>chooseChapter('sources')}>切换两条路线，比较绕行距离</Topic>}
     <div className="actions">
       <a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
-      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.6.0'}><Download/>下载成品</a>
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.6.1'}><Download/>下载成品</a>
     </div>
     <p className="fine">数据库按 ODbL 1.0 共享。© OpenStreetMap contributors · Overture Maps Foundation · Foursquare · All The Places。地形来自 Natural Earth。<a href="./NOTICE.txt" target="_blank" rel="noreferrer">许可与署名 ↗</a></p>
   </>;
 }
 
-function SourceReview({data,version,review,updates,questions,fieldNotes}:CoverageProps){
+function SourceReview({data,version,review,updates,questions,fieldNotes,directory,returnCq}:CoverageProps){
   const {changes,removed}=data.editions.fieldcheck;
   const additions=changes.filter(p=>p.action==='add').length;
   const dropped=removed.filter(p=>p.action==='omit');
@@ -286,7 +288,8 @@ function SourceReview({data,version,review,updates,questions,fieldNotes}:Coverag
   const total=inputs.reduce((sum,[,n])=>sum+n,0);
   return <>
     {version==='fieldcheck'&&<>
-      <h3>这次增减了哪些门店？</h3>
+      <FieldEvidence directory={directory} returnCq={returnCq}/>
+      <h3>补漏版增减了哪些门店？</h3>
       <p>把门店目录、开放地图与品牌公告按地址和店号交叉核对。本轮新增 {fmt(additions)} 站，合并 {fmt(duplicate)} 条重复记录，另移出 {fmt(dropped.length-duplicate)} 条记录，修订 {fmt(changes.length-additions)} 站资料。部分坐标只代表商场位置。</p>
       <Topic icon={NotebookPen} title="查漏手记" action={fieldNotes}>查证据、坐标和新旧站号</Topic>
     </>}
@@ -388,7 +391,7 @@ function Mainland({data,version,compare,directory,notices}:CoverageProps){
       </tbody>
     </table>
     {count<disclosed&&rest>restRef&&<p>内地少了 {fmt(disclosed-count)} 条记录，其他地区合计多了 {fmt(rest-restRef)} 条。相抵后，全球{compared(count+rest,data.official.both)} 条。</p>}
-    <Topic icon={BookOpen} action={directory} title="中国内地肯德基目录">{fmt(data.directory.places.length)} 个编号 · 按距离筛选</Topic>
+    <Topic icon={BookOpen} action={()=>directory()} title="中国内地肯德基目录">{fmt(data.directory.places.length)} 个编号 · 按距离筛选</Topic>
     <Topic icon={ListChecks} action={notices} title="中国内地麦当劳公示">{fmt(data.notices.length)} 个地区 · 查空白地区和本次补站</Topic>
     <p className="fine">路线只采用许可开放、可以定位的记录。独立的<a target="_blank" rel="noreferrer" href={REPO+'/tree/main/sources/regional'}>中国内地目录</a>坐标只到两位小数，未用于计算。公示条数也不能直接当作门店数。</p>
     <div className="ev-links">

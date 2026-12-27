@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {Check,Copy,Download,FileArchive,RefreshCcw,Rotate3d} from 'lucide-react';
+import {Check,Copy,Download,FileArchive,Printer,RefreshCcw,Rotate3d} from 'lucide-react';
 import {cardLink,cardName,paintCard,station,stationArea,type CardInput} from './postcard';
 import {editionNames,fmt,names} from './data';
 import {RouteSymbol} from './RoutePicker';
@@ -20,7 +20,7 @@ export function RouteCard(p:CardInput&{download:()=>void}){
   const [result,finish]=useState<{request:typeof request;src:string|null}>();
   const ready=result?.request===request?result.src:undefined;
   const failed=ready===null;
-  const face=reverse?'背面视角':'起点视角';
+  const face=reverse?'地球另一面':'起点视角';
   const [copied,copy]=useState<'ok'|'manual'|null>(null);
   const input=useRef<HTMLInputElement>(null);
   const url=cardLink(p);
@@ -66,13 +66,17 @@ export function RouteCard(p:CardInput&{download:()=>void}){
       <p>扫一扫，打开{custom?'从 '+station(seq[0])+' 出发的自选行程':'同一版本的完整路线'}。切换地球视角可以看另一面。</p>
       <div className="card-ops">
         <a className="action" href={ready||undefined} aria-disabled={!ready} download={cardName(p,reverse)}><Download/>保存图片</a>
-        <button className="soft" aria-disabled={!ready} onClick={()=>{if(ready)turn(!reverse)}}><Rotate3d/>{reverse?'看起点':'看背面'}</button>
+        <button className="soft" aria-disabled={!ready} onClick={()=>{if(ready)turn(!reverse)}}><Rotate3d/>{reverse?'起点视角':'地球另一面'}</button>
         <button className="soft" onClick={copyLink}>{copied==='ok'?<Check/>:<Copy/>}
           <span aria-live="polite">{copied==='ok'?'已复制':'复制链接'}</span></button>
         <button className="soft card-csv" onClick={p.download}><FileArchive/>逐站 CSV · ZIP</button>
       </div>
       {copied==='manual'&&<input ref={input} value={url} aria-label="手动复制完整路线链接" readOnly onClick={e=>e.currentTarget.select()}/>}
-      <p className="fine">1200 × 1500 PNG · 图片在本机生成<br/>按球面估算，门店有缺漏，不作导航。</p>
+      {version==='fieldcheck'&&!custom&&
+        <a className="print-sheet" href="./one-way-feast-tickets.pdf" download>
+          <Printer/>三张双面路线票 PDF<span>A4 横向 · 短边翻转</span>
+        </a>}
+      <p className="fine">保存图片为 1200 × 1500 PNG · 本机生成<br/>按球面估算，门店有缺漏，不作导航。</p>
     </div>
   </section>;
 }

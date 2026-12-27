@@ -1,0 +1,19 @@
+file,item,line,place,marker_to_stop_m,marker_to_raw_m,class,compare,note,evidence
+gujarat.html,30,463,Empress Mall · Vapi,4337.032,0.445,priority,254 425,旧活动表分列 Empress 40 号铺与 Gunjan C7/67/1，餐饮目录也指 G40。州页第 31 项与已收录的 Gunjan 相符。254 指 Gunjan，425 仅标 Valsad 公路，均不能确认 G40 仍营业。,https://mcdonaldsindia.com/tac.html|https://www.district.in/dining/vapi/mcdonalds-2-vapi-locality
+karnataka.html,7,281,Bagmane · The Escape,1602.840,1171.643,unanchored,,州页指科技园内餐饮区。附近无旧输入支撑，园区准入和餐厅现状待核。,
+karnataka.html,31,453,Whitefield · Inorbit,1131.270,0.000,other,534 248 250,534 同名商场在 Hubli。248 是 Ascendas，250 是 Nexus，不能用这些店号确认原 Inorbit 柜台。,
+karnataka.html,33,463,Ramamurthy · KVS Pinnacle,2265.990,20.659,conflict,,与本页第 45 项同列 IM-703 和 IM-701。此点较接近待核组，仍需确认是哪处入口。,
+karnataka.html,37,491,R T Nagar · Shobha Arcade,2471.968,0.000,priority,416,州页的楼名与门牌和原始记录一致。416 的路径写 RTN Square，需要先查是否同址更名或迁店。,
+karnataka.html,38,498,Arakere · Bannerghatta,1739.465,18.596,other,103 364 467,州页为 148/1/2 号，拼作 Mantra，旧输入拼作 Mantri。三个候选分别写 Meenakshi、Vega 和 Lakshmipura，不能只看路名。,
+karnataka.html,45,547,Ramamurthy · Banaswadi,1884.217,1559.127,conflict,,与本页第 33 项两处编号相同，标记却相隔超过 1.5 公里。不能当两家新增。,
+kerala.html,5,272,Palakkad · Zeden Arcade,3558.928,3554.728,unanchored,482,州页指 Chandra Nagar。482 写 Calicut Bypass 与 Shekharaipuram。距离不足以证明为同店或另有分店。,
+kerala.html,6,282,Nadathara · NH-47,9257.219,16.157,other,335,335 路径中的 Sobha City Mall 与已收录商场同名。旧输入只写绕城公路，州页另有路口，仍需可追踪的分店证据。,
+mh.html,23,399,Vashi · Palm Beach Galleria,1675.399,0.124,other,8 584,8 的街区和 584 的商场均与本条不同。待核点置信度低，尚无新柜台证据。,
+mh.html,30,448,Malad · Evershine,690.399,0.716,other,106 551,106 是 Vasai 的 Evershine City，551 写 Mith Chowky。原始点没有地址，不能用相同片区或商场字样确认。,
+mh.html,32,461,Chembur · K Star,1856.385,0.000,conflict,104 495,第 59 项重复本项的路名、街区和邮编，坐标却在 N C Kelkar Marg 已收录点旁。104 写 Dadar 和该路名，495 写 KK Pavilion。K Star 仍待核。,
+mh.html,37,497,Kandivali · Growel 101,890.609,0.000,other,54,原始点与州页铺号相符。54 指 Om Sai Plaza，尚缺同柜台近期证据。,
+mh.html,53,602,Ulhasnagar · Bansuri,3060.378,0.000,priority,135,州页与旧输入同时列出 Greenland 楼和 235 至 238 号。135 在 Kalyan 的 Shelar，不能据邻近认作同店。应查当地店号。,
+mh.html,58,637,Thakur Polytechnic,985.995,0.000,other,101 66,州页指学院。101 路径写 Thakur Cinema，与已收录影院同名，66 指 Dahisar，不能用 Thakur 一词归并。,
+mh.html,79,788,Goregaon · Nesco,533.757,440.710,unanchored,14 58,州页指会展场馆 2 号厅。14 指 Nirlon，58 指 Oberoi。未确认厅内是否有固定、对公众开放的门店。,
+ts.html,9,297,Himayat Nagar,628.621,0.000,conflict,82,州页有 3-6-562 号，82 只写地区名。附近已有同名站，须辨别地址变化或旧坐标偏移。,
+ts.html,10,304,Banjara Hills · RK Cineplex,2182.546,0.000,other,41,旧审查将 41 的地址对应到已收录的 City Centre Mall（州页第 3 项）。路径仅写片区，不能借用该号确认影院店。,https://drivethruindex.com/restaurants/in/ts/hyderabad/mcdonalds-41

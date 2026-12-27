@@ -1,0 +1,117 @@
+{
+  "edition": "fieldcheck",
+  "simulation": true,
+  "radius_km": 6371.0088,
+  "candidate": {
+    "id": "m-82cc9a5714214",
+    "brand": "mcd",
+    "lon": 120.29838,
+    "lat": 30.42537,
+    "reason": "low_confidence",
+    "sources": {
+      "fsq": "57df62a4498e56d52c95f520",
+      "overture": "72186812-df4e-4c19-9aea-ab2c272998ca"
+    },
+    "meta_id": "248587719169462",
+    "nearest_other_input": {
+      "source_id": "node/9335017025",
+      "km": 11.726961952
+    }
+  },
+  "nearest_mcd": {
+    "id": "m-d59d1597a229e",
+    "lon": 120.3821673,
+    "lat": 30.3485688,
+    "both_seq": 14105,
+    "single_seq": 9235,
+    "km": 11.726961952
+  },
+  "routes": {
+    "both": {
+      "stops": 66503,
+      "positions": 66504,
+      "before": {
+        "id": "k-9a0c224b5b37c",
+        "brand": "kfc",
+        "seq": 13882,
+        "lon": 120.301441,
+        "lat": 30.446217
+      },
+      "after": {
+        "id": "k-88f6edbfbb127",
+        "brand": "kfc",
+        "seq": 13883,
+        "lon": 120.3614359,
+        "lat": 30.4262652
+      },
+      "insert_seq": 13883,
+      "old_km": 6.164840405,
+      "in_km": 2.336585992,
+      "out_km": 6.046739578,
+      "delta_km": 2.218485165,
+      "total_km": 666600.860472519,
+      "new_total_km": 666603.078957685,
+      "geometry": {
+        "nonzero_legs": 66495,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10,
+        "zero_legs": 8
+      }
+    },
+    "mcd": {
+      "stops": 41935,
+      "positions": 41936,
+      "before": {
+        "id": "m-4cc9eca67b698",
+        "brand": "mcd",
+        "seq": 9237,
+        "lon": 120.4462058,
+        "lat": 30.4426745
+      },
+      "after": {
+        "id": "m-9139fa26c82f5",
+        "brand": "mcd",
+        "seq": 9238,
+        "lon": 120.1175845,
+        "lat": 30.8685521
+      },
+      "insert_seq": 9238,
+      "old_km": 56.838826208,
+      "in_km": 14.302650421,
+      "out_km": 52.226623918,
+      "delta_km": 9.690448132,
+      "total_km": 551585.245682873,
+      "new_total_km": 551594.936131005,
+      "geometry": {
+        "nonzero_legs": 41935,
+        "crossing_pairs": 0,
+        "overlap_pairs": 0,
+        "crossings_first": [],
+        "overlaps_first": [],
+        "tolerance_rad": 2e-10,
+        "zero_legs": 0
+      }
+    },
+    "kfc": {
+      "delta_km": 0,
+      "unchanged": true
+    }
+  },
+  "evidence": {
+    "parcel": "way/1184598372",
+    "district": "r3221184@50",
+    "gap_m": 7.354,
+    "center_m": 56.017,
+    "rejected": "way/331855225",
+    "rejected_district": "r4591409@20",
+    "notice_url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%9D%AD%E5%B7%9E%E5%B8%82",
+    "notice_row": 3,
+    "gift_row": 4401,
+    "campaign_row": 3745,
+    "geometry_sha256": "0b5b5dd60f455be988b3c3d1576e901398ae34a9a50a11314d941aa366b45c9d"
+  },
+  "stops_sha256": "be6cb54051a8fc2107a6bb8007c3e43f0d8bf9801301908953fb4f88ed718155"
+}

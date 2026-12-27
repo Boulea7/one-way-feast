@@ -1,4 +1,4 @@
-"""Build v1.6.0 after staging research inputs and rebuilding docs. No uploads.
+"""Build the v1.6.1 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -21,6 +22,7 @@ from tools import export_fieldcheck as routes, package_release as release
 from tools.verify import expect
 
 SUMS = "SHA256SUMS"
+TICKETS = "one-way-feast-tickets.pdf"
 DATA = "data/fieldcheck/"
 REQUIRED = {
     *routes.trips.LICENSES, "requirements.txt", "data/revised/stops.csv",
@@ -101,6 +103,13 @@ def compare(path, files):
 
 
 def package(folder, files, check):
+    source = files["feast-offline.zip"][TICKETS]
+    ticket = folder / TICKETS
+    if check:
+        expect(ticket.is_file() and not ticket.is_symlink(), f"Missing regular file: {TICKETS}")
+        expect(release.digest(ticket) == release.digest(source), f"Stale file: {TICKETS}")
+    else:
+        shutil.copyfile(source, ticket)
     routes.build(folder, check=check)
     for name, entries in files.items():
         if check:
@@ -108,7 +117,7 @@ def package(folder, files, check):
         else:
             release.bundle(folder / name, entries)
     lines = []
-    for name in sorted([routes.NAME, *files]):
+    for name in sorted([routes.NAME, *files, TICKETS]):
         release.audit(folder / name)
         lines.append(f"{release.digest(folder / name)}  {name}\n")
     expected = "".join(lines).encode()
@@ -127,7 +136,7 @@ def build(output, check=False):
     with TemporaryDirectory(dir=output) as temp:
         stage = Path(temp)
         package(stage, files, False)
-        for name in (routes.NAME, *files, SUMS):
+        for name in (routes.NAME, *files, TICKETS, SUMS):
             (stage / name).replace(output / name)
 
 

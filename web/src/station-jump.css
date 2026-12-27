@@ -15,9 +15,6 @@
   .reading .station-cue svg{display:none}
   .reading .station-cue strong{text-decoration-color:var(--dim)}
 }
-@container trip-track (max-width:144px){
-  .reading .station-cue .track-current{display:none}
-}
 
 .station-anchor{z-index:40;max-width:var(--available-width)}
 .station-jump{

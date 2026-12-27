@@ -202,7 +202,11 @@ export function Globe({seq,start,at,dark:dim,orbit,onSelect,onLocate,onDrag,acti
           const [x,y]=project(view,seq[at-1+i].xyz);
           return {x,y,width:tag.offsetWidth,height:tag.offsetHeight};
         });
-        legLabelLayout(size,ends,baseRadius*size*destination.zoom).forEach(({left,top},i)=>{
+        const path=points.current.map(q=>{
+          const [x,y]=project(view,q);
+          return {x,y};
+        });
+        legLabelLayout(size,ends,baseRadius*size*destination.zoom,path).forEach(({left,top},i)=>{
           tags[i].style.transform='translate('+(left-ends[i].x)+'px,'+(top-ends[i].y)+'px)';
         });
       });

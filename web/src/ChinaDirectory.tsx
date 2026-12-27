@@ -9,7 +9,10 @@ import {
   readDirectory, reasons, type Directory, type DirectoryRows, type Dot, type Filter,
   type Gap, type Group, type Match, type Place, type Result,
 } from './china-directory';
+import permits from '../../sources/field/dec_cq/lookup.json';
 import './china-directory.css';
+
+const register=new Map(Object.entries(permits));
 
 type Open=(group:Group)=>void;
 const pageSize=5;
@@ -157,6 +160,18 @@ function Matches({filter,result,page,turn,choose,open,reset}:{
   </div>;
 }
 
+function Permit({id}:{id:string}){
+  const filing=register.get(id);
+  if(!filing)return null;
+  return <div className="cnk-permit">
+    <a href={filing.url} target="_blank" rel="noreferrer">
+      重庆市监公示 · {filing.day} · 序号 {filing.row}<ArrowUpRight/>
+    </a>
+    <div>{filing.basis==='exact_name'?'餐厅同名，入口待核':'同址线索 · '+filing.branch} · {filing.permit}</div>
+    {filing.warning==='inverted_dates'&&<strong>原表有效期早于发证日，日期待核。</strong>}
+  </div>;
+}
+
 function Cards({group,focus,match}:{group:Group;focus:Place;match:Match}){
   const {stop,seq,km}=match;
   const site=[locationName(stop),stop.address||stop.name].join(' · ');
@@ -167,16 +182,17 @@ function Cards({group,focus,match}:{group:Group;focus:Place;match:Match}){
       <span>补漏版 · 肯德基第 {fmt(seq)} 站 · {stop.id}</span>
       <span dir="auto">{site}</span>
       <a href={'./index.html?edition=fieldcheck&route=kfc&view=stop&stop='+stop.id}
-        target="_blank" rel="noreferrer">在路线中查看第 {fmt(seq)} 站<ArrowUpRight/></a>
+        target="_blank" rel="noreferrer">查看附近已收录站<ArrowUpRight/></a>
     </div>
     <div className="cnk-title">此格全部 <strong>{group.items.length}</strong> 个编号</div>
     <div className="cnk-cards" tabIndex={0} aria-label="同一坐标下的全部编号" key={group.cell}>
       {sorted.map(p=><div key={p.id} className={'cnk-type-'+p.category}>
         <div><b>{p.name}</b><small>{locality(p)}　{p.id}</small></div>
         <span>{categories[p.category]}<small>{reasons[p.reason]}</small></span>
+        <Permit id={p.id}/>
       </div>)}
     </div>
-    <div className="cnk-remark">同一格里可能有附近的不同餐厅、附属柜台或重复记录。已展开全部类别，不受上一步筛选影响。</div>
+    <div className="cnk-remark">目录坐标只到 0.01°。距离近不代表同店，同格也可能有多家餐厅。此处列出该格全部类别。</div>
   </div>;
 }
 
@@ -206,19 +222,22 @@ function Credits({scope,index,back}:{scope:string;index:Directory;back:()=>void}
 }
 
 
-export function ChinaDirectory({rows,data,back}:{rows:DirectoryRows;data:Data;back:()=>void}){
+export function ChinaDirectory({rows,data,back,selection,change,backToReport}:{
+  backToReport?:()=>void;
+  rows:DirectoryRows;data:Data;back:()=>void;selection:string;change:(id:string)=>void;
+}){
   const index=useMemo(()=>readDirectory(rows,routeFor(data,'kfc','fieldcheck')),[rows,data]);
   const [gap,setGap]=useState<Gap>(0);
-  const [query,setQuery]=useState('');
+  const [query,setQuery]=useState(selection);
   const [region,setRegion]=useState('');
   const [filter,setFilter]=useState<Filter>('all');
   const [page,turn]=useState(1);
-  const [focus,select]=useState<Place>();
+  const focus=selection?index.all.find(p=>p.id===selection):undefined;
   const root=useRef<HTMLDivElement>(null);
   const result=useMemo(()=>findPlaces(index,region,query,filter,gap),[index,region,query,filter,gap]);
   const group=focus?index.cells.get(focus.cell):undefined;
   const previous=useRef(!!group);
-  const bookmark=useRef({top:0,cell:0});
+  const bookmark=useRef({top:0,cell:focus?.cell??0});
   useLayoutEffect(()=>{
     if(previous.current===!!group)return;
     previous.current=!!group;
@@ -231,12 +250,12 @@ export function ChinaDirectory({rows,data,back}:{rows:DirectoryRows;data:Data;ba
   function choose(f:Filter){setFilter(f);turn(1)}
   function open(g:Group){
     if(!group)bookmark.current={top:root.current?.closest('.inside')?.scrollTop??0,cell:g.cell};
-    select(g.items[0]);
+    change(g.items[0].id);
   }
   function reset(){setQuery('');setRegion('');setGap(0);choose('all')}
   return <div className="cnk" ref={root} tabIndex={-1}>
     {focus&&group?<div className="cnk-detail">
-      <button className="cnk-return" onClick={()=>select(undefined)}><ArrowLeft/>返回查询</button>
+      <button className="cnk-return" onClick={backToReport??(()=>change(''))}><ArrowLeft/>{backToReport?'返回重庆复核':'返回查询'}</button>
       <span>{focus.region} · {focus.city}</span>
     </div>:<div className="cnk-tools">
       <label className="cnk-region">

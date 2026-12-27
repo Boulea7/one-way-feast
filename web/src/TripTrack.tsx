@@ -102,7 +102,7 @@ export function TripTrack({acc,seq,at,seek,onOpen}:Props){
   return <div className="odometer">
     <div className="reading">
       <StationJump acc={acc} seq={seq} at={at} seek={seek} onOpen={()=>{setPreview(null);onOpen?.()}}/>
-      <span><span className="track-prefix">累计 </span>{km} km</span>
+      <span><span className="track-prefix">累计 </span>{km}<span className="track-unit"> km</span></span>
     </div>
     <div className="terrain" ref={track}>
       <Bars heights={heights} done={Math.ceil(at/last*heights.length)}/>

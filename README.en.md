@@ -4,7 +4,7 @@
 
 [![Watch Postmarked Moon, a three-minute journey through the reviewed register](docs/moon-en.jpg)](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)
 
-**[Watch with English captions](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)** · [Explore the globe](https://boulea7.github.io/one-way-feast/) · [4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k.mp4) · [Blender studio kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-moon.zip) · [All nine films](https://boulea7.github.io/one-way-feast/?view=watch) · [Offline atlas and films](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-offline.zip) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
+**[Watch with English captions](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)** · [Explore the globe](https://boulea7.github.io/one-way-feast/) · [4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k.mp4) · [Blender studio kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-moon.zip) · [All nine films](https://boulea7.github.io/one-way-feast/?view=watch) · [Offline atlas and films](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-offline.zip) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
 
 [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Sources and data licences](NOTICE.txt)
 
@@ -30,7 +30,11 @@ The combined route saves **376,413 km** (36.09%) compared with the two separate 
   <a href="https://boulea7.github.io/one-way-feast/?edition=fieldcheck&amp;route=kfc&amp;view=postcard"><img src="report/cards/kfc.png" width="32%" alt="KFC"></a>
 </p>
 
-[All routes in CSV, KML and GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-routes.zip) · [Database and certificates](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-data.zip) · [Compare six editions](https://boulea7.github.io/one-way-feast/?view=editions) · [Export guide](report/exports.md)
+[Print all three tickets on one A4 sheet](https://boulea7.github.io/one-way-feast/one-way-feast-tickets.pdf) in landscape at actual size. Flip on the short edge. Scan the front to open the route, or tap the map on the reverse for the longest leg. [Map sources and checks](studio/tickets/)
+
+[All routes in CSV, KML and GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-routes.zip) · [Database and certificates](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-data.zip) · [Compare six editions](https://boulea7.github.io/one-way-feast/?view=editions) · [Export guide](report/exports.md)
+
+**[How far out of the way is one more McDonald’s?](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=sources)** In v1.6.1, try a pending site in Linping. Between two KFC stops it adds **2.22 km** to the combined route. The best insertion on the McDonald’s route adds **9.69 km**. Both simulations preserve the existing order. The published routes stay unchanged. [Chongqing permits](sources/field/dec_cq/) · [Chinese mall locations](sources/field/dec_leads/) · [Indian state pages](sources/field/dec_india_followup/) · [Download v1.6.1](https://github.com/Boulea7/one-way-feast/releases/tag/v1.6.1)
 
 The [three-minute film](https://boulea7.github.io/one-way-feast/?view=moon&lang=en) uses the 66,415-stop [reviewed register](data/revised/). The [84-second original](https://boulea7.github.io/one-way-feast/?view=film), three tracking shots and [print atlas](https://boulea7.github.io/one-way-feast/?view=plates) retain the 65,843-stop December 19 snapshot.
 
@@ -87,7 +91,7 @@ The [Iceland street experiment](solver/iceland/) allows one-way streets and mode
 
 In São José do Rio Preto, adding one KFC takes the KFC tour 161.68 km out of its way. The combined tour already stops at a McDonald’s in the same mall. The same KFC adds just 8.62 metres. These are increases in spherical distance with the original stops in order. Walking distances inside the mall are unknown.
 
-Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all nine films](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-offline.zip).
+Jump from the [film](https://boulea7.github.io/one-way-feast/?view=brazil) to the stop at 0:11 and 0:18 to compare the two routes. At 0:38 [try the coordinate experiment](https://boulea7.github.io/one-way-feast/?view=rio). The [4K film](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/one-way-feast-brazil-4k.mp4) includes both subtitle tracks, synthetic Mandarin narration and an alternate music and effects mix. The [Blender kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.1.0/feast-brazil.zip) includes five scenes, a [bilingual edit](studio/riovse/) and the audio stems. [Offline atlas with all nine films](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-offline.zip).
 
 ## Reproduce the work
 

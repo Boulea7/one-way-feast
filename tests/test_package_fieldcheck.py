@@ -1,4 +1,4 @@
-"""Small synthetic three-archive release. No Git checkout or movie files needed."""
+"""Synthetic archives and ticket PDF. No Git checkout or movie files needed."""
 import base64
 import gzip
 import json
@@ -15,8 +15,10 @@ def release(inputs, monkeypatch):
     dest, work, previous = inputs
     exporter = pack.routes.build
     monkeypatch.setattr(pack.routes, "build", lambda folder, check: exporter(folder, work, previous, check))
+    ticket = work / pack.TICKETS
+    ticket.write_bytes(b"%PDF-1.4\nexample ticket")
     files = {"feast-data.zip": {"NOTICE.txt": pack.release.NOTICE, "extra.csv": work / "extra.csv"},
-             "feast-offline.zip": {"NOTICE.txt": pack.release.NOTICE}}
+             "feast-offline.zip": {"NOTICE.txt": pack.release.NOTICE, pack.TICKETS: ticket}}
     monkeypatch.setattr(pack, "manifests", lambda: files)
     return dest, work
 
@@ -25,11 +27,16 @@ def test_release(release):
     dest, work = release
     pack.build(dest)
     pack.build(dest, check=True)
-    expected = ["feast-data.zip", "feast-offline.zip", "feast-routes.zip"]
+    archives = ["feast-data.zip", "feast-offline.zip", "feast-routes.zip"]
+    expected = [*archives, "one-way-feast-tickets.pdf"]
     assert sorted(p.name for p in dest.iterdir()) == [pack.SUMS, *expected]
-    for name in expected:
+    ticket = (dest / pack.TICKETS).read_bytes()
+    assert ticket == (work / pack.TICKETS).read_bytes()
+    for name in archives:
         with ZipFile(dest / name) as z:
             assert z.read("NOTICE.txt") == pack.release.NOTICE.read_bytes()
+            if name == "feast-offline.zip":
+                assert z.read(pack.TICKETS) == ticket
     hashes = dest / pack.SUMS
     assert hashes.read_text().splitlines() == [f"{pack.release.digest(dest / n)}  {n}" for n in expected]
     hashes.write_bytes(b"")
@@ -45,6 +52,20 @@ def test_release(release):
     with pytest.raises(ValueError, match="Stale file"):
         pack.build(dest)
     assert before == {p.name: p.read_bytes() for p in dest.iterdir()}
+
+
+def test_standalone_ticket_check(release):
+    dest, work = release
+    pack.build(dest)
+    ticket = dest / pack.TICKETS
+    ticket.rename(work / "saved.pdf")
+    with pytest.raises(ValueError, match="Missing regular file: one-way-feast-tickets.pdf"):
+        pack.build(dest, check=True)
+    assert not ticket.exists()
+    ticket.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Stale file: one-way-feast-tickets.pdf"):
+        pack.build(dest, check=True)
+    assert ticket.read_bytes() == b"changed"
 
 
 def test_web_version(tmp_path):

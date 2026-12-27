@@ -1,17 +1,20 @@
 .odometer{container:trip-track / inline-size}
 
-/* Collapse the total before removing the qualifier. */
+/* Keep the cumulative reading distinct from the highlighted leg. */
 .reading .track-current{display:none}
 @container trip-track (max-width:248px){
   .reading .track-total{display:none}
   .reading .track-current{display:inline}
 }
 @container trip-track (max-width:188px){
-  .reading .track-prefix{display:none}
-  .odometer .reading{font-size:clamp(10.5px,7.4cqi,11.5px);gap:3px;letter-spacing:-.02em}
+  .reading .station-cue .track-current{display:none}
+  .odometer .reading{font-size:clamp(10.5px,7.15cqi,11.5px);gap:3px;letter-spacing:-.02em}
+}
+@container trip-track (max-width:144px){
+  .reading .track-unit{display:none}
 }
 @media(max-width:820px){
-  .odometer .reading{font-size:clamp(10.5px,7.4cqi,11.5px)}
+  .odometer .reading{font-size:clamp(10.5px,7.15cqi,11.5px)}
   .odometer .terrain{margin-inline:5px}
 }
 

@@ -1020,6 +1020,27 @@ test('longest leg labels stay inside small circular outlines without covering a 
     }
   }
 });
+test('mobile crossing labels clear the actual arc on all three latest presets',()=>{
+  for(const brand of ['mcd','kfc','both']){
+    const route=api.routeFor(data,brand,'fieldcheck');
+    const {seq}=data.editions.stats.fieldcheck.routes[brand].top_legs[0];
+    const [a,b]=route.slice(seq-2,seq),cam=api.legFrame(a,b);
+    for(const size of [210,241,270,300,320,343,360,390,410,456,545,812]){
+      const line=api.arcPoints(a,b).map(p=>{
+        const [x,y]=api.projectGlobe({...cam,size},p);
+        return {x,y};
+      });
+      const ends=[line[0],line.at(-1)].map((p,i)=>({
+        ...p,width:brand==='mcd'?60:i?(brand==='kfc'?79:67):54,height:42
+      }));
+      const boxes=api.legLabelLayout(size,ends,baseRadius*cam.zoom*size,line);
+      for(const [i,{left,top}] of boxes.entries()){
+        for(const {x,y} of line)assert.ok(x<=left-3||x>=left+ends[i].width+3||
+          y<=top-3||y>=top+ends[i].height+3,brand+' '+size+' endpoint '+i);
+      }
+    }
+  }
+});
 test('independent verification links stay clickable, including both source files and supplementary citations',()=>{
   const {list}=api.reviewCases(data);
   assert.equal(list.filter(q=>q.entry.second_url).length,163);
@@ -1128,4 +1149,51 @@ test('exact station jumps preserve pasted group separators and select only visit
   assert.equal(pair[0].lat,pair[1].lat);
   assert.equal(pair[0].lon,pair[1].lon);
   assert.notEqual(pair[0].id,pair[1].id);
+});
+
+test('Linping trials match the shipped tour and leave all three routes unchanged',()=>{
+  const dir='../sources/field/dec_linping/';
+  const trial=JSON.parse(read(dir+'result.json')), maps=JSON.parse(read(dir+'map/plates.json'));
+  assert.equal(trial.simulation,true);
+  const p=trial.candidate;
+  for(const mode of ['both','mcd','kfc']){
+    const row=trial.routes[mode],tour=api.routeFor(data,mode,'fieldcheck');
+    assert.ok(!tour.some(v=>v.id===p.id));
+    if(mode==='kfc'){assert.deepEqual(row,{delta_km:0,unchanged:true});continue}
+    assert.equal(tour.length+1,row.positions);
+    let gain=Infinity,at=-1;
+    for(let i=0;i<=tour.length;i++){
+      const a=tour[i-1],b=tour[i];
+      const delta=(a?distance(a,p):0)+(b?distance(p,b):0)-(a&&b?distance(a,b):0);
+      if(delta<gain){gain=delta;at=i}
+    }
+    assert.equal(row.insert_seq,at+1);
+    close(row.delta_km,gain);
+    const {center:[lon,lat],widthKm,layers}=maps[mode];
+    assert.ok(layers.trunk.startsWith('M')&&layers.river.startsWith('M'));
+    const scale=trial.radius_km*Math.PI/180*480/widthKm;
+    for(const point of [row.before,p,row.after]){
+      if(point.id!==p.id){
+        const stop=tour[point.seq-1];
+        assert.equal(stop.id,point.id);assert.equal(stop.brand,point.brand);
+        close(stop.lon,point.lon);close(stop.lat,point.lat);
+      }
+      assert.ok(Math.abs(point.lon-lon)*scale*Math.cos(lat*Math.PI/180)<225);
+      assert.ok(Math.abs(point.lat-lat)*scale<117);
+    }
+  }
+});
+
+test('Chongqing permit citations reference unique directory rows and public notices',()=>{
+  const citations=JSON.parse(read('../sources/field/dec_cq/lookup.json'));
+  assert.equal(Object.keys(citations).length,4);
+  for(const [id,source] of Object.entries(citations)){
+    const found=data.directory.places.filter(row=>row[0]===id);
+    assert.equal(found.length,1);assert.equal(found[0][1],'重庆');
+    assert.equal(found[0][5],'restaurant_name');
+    if(source.basis==='exact_name')assert.equal(found[0][4],source.branch);
+    assert.ok(source.url.startsWith('https://scjgj.cq.gov.cn/zz/'));
+    assert.ok(source.row>=1);assert.match(source.permit,/^JY2\d{13}$/);
+  }
+  assert.equal(citations.CHQ370.warning,'inverted_dates');
 });

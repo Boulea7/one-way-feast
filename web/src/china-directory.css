@@ -206,3 +206,8 @@
 .cnk-nearest a{display:flex;align-items:center;width:fit-content;gap:4px;min-height:35px;font-weight:600;color:var(--accent)}
 .cnk-nearest a:hover{text-decoration:underline;text-underline-offset:.2em}
 .cnk-nearest a svg{height:15px;width:15px}
+.cnk-permit{grid-column:1/-1;font-size:12px;line-height:1.6;color:var(--dim);overflow-wrap:anywhere}
+.cnk-permit a{display:inline-flex;min-height:36px;align-items:center;gap:4px;color:var(--accent);font-size:13px;font-weight:600}
+.cnk-permit a:hover{text-decoration:underline;text-underline-offset:3px}
+.cnk-permit svg{width:15px;height:15px}
+.cnk-permit strong{font-weight:600;color:var(--ink)}

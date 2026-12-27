@@ -5,6 +5,7 @@
 *.jpg binary
 *.png binary
 *.mp4 binary
+*.pdf binary
 *.gz binary
 docs/atlas.js -diff linguist-generated
 docs/atlas.css -diff linguist-generated

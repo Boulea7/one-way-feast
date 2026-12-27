@@ -1,17 +1,20 @@
 # 随身行程与地图
 
-## v1.6.0 补漏版
+## v1.6.1 补漏版
+
+沿用 [v1.6.0 点表和三条预设路线](../data/fieldcheck/)，更新互动地球、门店查证资料和双面路线票。
 
 只想看地图和影片，下载离线网页即可。需要逐站表和轨迹，下载三线行程包。要独立复核门店来源和距离下界，下载研究数据包。**每个 ZIP 解压到单独的目录**，避免说明和许可文件互相覆盖。
 
 | 下载 | 解压后从这里开始 |
 | --- | --- |
-| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和九部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
-| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
-| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
-| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/SHA256SUMS) | 核对上述三个 ZIP 的 SHA-256 校验值。 |
+| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和九部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
+| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
+| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
+| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
+| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/SHA256SUMS) | 核对上述三个 ZIP 和独立 PDF 的 SHA-256 校验值。 |
 
-把发布页的 `SHA256SUMS` 与三个 ZIP 放在同一目录，在该目录运行 `shasum -a 256 -c SHA256SUMS`。如只下载了行程包，可用 `shasum -a 256 feast-routes.zip` 比对对应行。行程包内部另有一份同名清单，解压后在包内根目录执行同一校验命令可逐个核对文件。
+把发布页的 `SHA256SUMS`、三个 ZIP 和 PDF 放在同一目录，在该目录运行 `shasum -a 256 -c SHA256SUMS`。如只下载了行程包，可用 `shasum -a 256 feast-routes.zip` 比对对应行。行程包内部另有一份同名清单，解压后在包内根目录执行同一校验命令可逐个核对文件。
 
 ### 三线行程包怎么用
 
@@ -38,12 +41,12 @@
 .venv/bin/python tools/export_fieldcheck.py --output .local/trips --check
 ```
 
-完整构建需要 v1.6.0 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会生成三个 ZIP 和外部校验清单，再按源文件逐项核对。
+完整构建需要 v1.6.1 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
 
 ```sh
 make fieldcheck PYTHON=.venv/bin/python
 make web PYTHON=.venv/bin/python
-make field-export PYTHON=.venv/bin/python OUT=.local/v1.6.0
+make field-export PYTHON=.venv/bin/python OUT=.local/v1.6.1
 ```
 
 ## v1.4.0 历史行程包与 KMZ 地图

@@ -32,7 +32,11 @@
   <a href="https://boulea7.github.io/one-way-feast/?edition=fieldcheck&amp;route=kfc&amp;view=postcard"><img src="report/cards/kfc.png" width="32%" alt="只吃肯德基"></a>
 </p>
 
-[下载三条路线 · CSV、KML、GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-routes.zip)　·　[数据和证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-data.zip)　·　[比较六版行程](https://boulea7.github.io/one-way-feast/?view=editions)　·　[解压说明](report/exports.md)
+[打印三张双面路线票](https://boulea7.github.io/one-way-feast/one-way-feast-tickets.pdf)　正面扫码打开路线，背面点地图查看最长跨海段。选 A4 横向、实际大小、双面短边翻转，沿角标裁切。[制图与核验](studio/tickets/)
+
+[下载三条路线 · CSV、KML、GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-routes.zip)　·　[数据和证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-data.zip)　·　[比较六版行程](https://boulea7.github.io/one-way-feast/?view=editions)　·　[解压说明](report/exports.md)
+
+**[多加一家麦当劳，会多走多少？](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=sources)** v1.6.1 用临平的一个待核点做了插站实验。把它排在两家肯德基之间，联合线只多走 **2.22 公里**。单走麦当劳则多 **9.69 公里**。保留原站序，模拟结果不计入正式路线。[重庆两区公示](sources/field/dec_cq/) · [内地旧址](sources/field/dec_leads/) · [印度州页](sources/field/dec_india_followup/) · [下载 v1.6.1](https://github.com/Boulea7/one-way-feast/releases/tag/v1.6.1)
 
 三分钟正片沿用 [66,415 站复核版](data/revised/)。[84 秒原版](https://boulea7.github.io/one-way-feast/?view=film)、三条长镜头和[印刷地图](https://boulea7.github.io/one-way-feast/?view=plates)保留 12 月 19 日的 65,843 站。[原起终点核对](report/endpoints.md) · [原版里程拆解](report/journey.md)
 
@@ -126,7 +130,7 @@
 | 换线篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [五个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) |
 | 冰岛篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k.mp4) · [四个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-ice.zip) |
 | 桌上的地球 | [自包含 Blender 地球仪与三张 4K 封面](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip) · [建模过程与图钉](studio/dispatch/) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.0/feast-data.zip) · [行程说明](report/exports.md) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 

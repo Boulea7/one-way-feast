@@ -94,7 +94,7 @@ export function legFrame(a:Stop,b:Stop){
 // The two crossing labels must fit inside the disk together. Keep the usual
 // outward-facing labels where possible, then try the sides of each marker.
 type LegEnd=Screen & {width:number;height:number};
-export function legLabelLayout(size:number,ends:LegEnd[],radius=size/2){
+export function legLabelLayout(size:number,ends:LegEnd[],radius=size/2,path:Screen[]=[]){
   if(ends.length!==2)return [];
   const r=size/2,edge=radius-3,gap=17;
   const choices=ends.map(({x,y,width:w,height:h})=>{
@@ -119,13 +119,22 @@ export function legLabelLayout(size:number,ends:LegEnd[],radius=size/2){
         p.x<=left-13||p.x>=right+13||p.y<=top-13||p.y>=bottom+13);
     });
   });
+  // A narrow screen can fit a label on the pin's inner side yet hide
+  // the route. Test the projected, lifted arc (not just the chord).
+  const coversPath=({left,top}:{left:number;top:number},i:number)=>path.some(({x,y})=>
+    x>left-4&&x<left+ends[i].width+4&&y>top-4&&y<top+ends[i].height+4);
+  let fallback;
   for(const a of choices[0])for(const b of choices[1]){
     if(a.left+ends[0].width+4<=b.left||b.left+ends[1].width+4<=a.left||
-       a.top+ends[0].height+4<=b.top||b.top+ends[1].height+4<=a.top)return [a,b];
+       a.top+ends[0].height+4<=b.top||b.top+ends[1].height+4<=a.top){
+      if(!coversPath(a,0)&&!coversPath(b,1))return [a,b];
+      fallback??=[a,b];
+    }
   }
   // In an exceptionally tight layout prefer a small overhang over hiding a
   // restaurant. The true geographic disk sits inside the circular canvas.
-  if(radius<r)return legLabelLayout(size,ends,Math.min(r,radius+4));
+  if(radius<r)return legLabelLayout(size,ends,Math.min(r,radius+4),path);
+  if(fallback)return fallback;
   // Very large accessibility fonts can exceed the space around either pin.
   return ends.map(({width,height},i)=>choices[i][0]??{left:r-width/2,top:i?r+4:r-height-4});
 }
