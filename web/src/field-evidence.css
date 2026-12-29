@@ -70,3 +70,34 @@
 }
 @keyframes inset-seek{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes inset-fade{from{opacity:0}to{opacity:1}}
+
+.pair-study{margin-block:26px 22px}
+.pair-study .ev-scope button{flex:1 1 0;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:44px}
+.pair-study .ev-scope span{font-size:.86em}
+.ev-page .pair-study figure{margin:12px 0;padding:14px 18px}
+.pair-study figcaption strong{font-size:20px;font-variant-numeric:tabular-nums}
+.pair-near{margin-top:12px;font-size:14px;color:var(--body)}
+.pair-near b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.pair-brace{margin-top:6px;height:7px;border:1px solid var(--dim);border-bottom:0;border-radius:4px 4px 0 0;transition:width .32s ease}
+.pair-track{display:flex;margin:4px 0 10px;height:19px;border-radius:5px;overflow:hidden}
+.pair-track i{transition:width .32s ease}
+.pair-track i+i{box-shadow:inset 2px 0 var(--chip)}
+.pair-study dl{display:grid;grid-template-columns:1fr 1.34fr 1.16fr;gap:6px;margin:0;border:0;padding-block:2px}
+.pair-study dt{font-size:13px;color:var(--body);line-height:1.6}
+.pair-study dt:before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.pair-study dd{font:700 22px/1.35 var(--font);font-variant-numeric:tabular-nums;margin:0}
+.pair-track i:first-child,.pair-study dl div:first-child dt:before{background:var(--kfc)}
+.pair-track i:nth-child(2),.pair-study dl div:nth-child(2) dt:before{
+  background:repeating-linear-gradient(-45deg,#e4002b38 0 4px,#e4002baa 4px 6px)
+}
+.pair-track i:last-child,.pair-study dl div:last-child dt:before{background:color-mix(in srgb,var(--ink) 28%,var(--chip))}
+@container(max-width:432px){
+  .ev-page .pair-study figure{padding:12px 14px}
+  .pair-study dl{display:grid;grid-template-columns:1fr;gap:4px}
+  .pair-study dl div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pair-study dd{font-size:17px}
+  .pair-study figcaption{font-size:14px}
+  .pair-study figcaption strong{font-size:17px}
+  .pair-study .ev-scope button{padding-inline:1px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.pair-brace,.pair-track i{transition:none}}

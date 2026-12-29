@@ -1,0 +1,6 @@
+item,city,anchor,osm,version,precision,lat,lon,radius_m,nearest_id,distance_m,support
+10,天津市,南京路 · 吉利大厦,way/891163369,2,building,39.1176047,117.1896205,51,m-ac9e30e3b4f49,442.973,https://www.tjscim.com/news/id/403
+15,上海市,西藏中路336号 · 华旭国际大厦,way/1156317673,2,building,31.2356363,121.4713952,42,m-aded6c61822f7,210.487,https://m.thepaper.cn/newsDetail_forward_32463653
+32,成都市,双成二路98号 · 万象城C馆B118,way/903393920,7,building,30.6496188,104.1129607,85,m-62c5426e3cd47,1015.613,https://www.mcdonalds.com.cn/page/20250723-McDonaldLand
+39,杭州市,星耀中心 · 598号5号楼,way/606110914,2,block,30.2037794,120.2176576,172,m-aef559d677ecb,1194.503,https://www.mcdonalds.com.cn/news/20230629-LBS-Store/
+43,南京市,建康路1号 · 水游城B1,way/155905068,12,building,32.0257227,118.7808250,65,m-eef851e1025cb,289.867,https://www.mcdonalds.com.cn/news/20261008-McCrispy/

@@ -1,0 +1,40 @@
+{
+  "both_pages": 23,
+  "links": 421,
+  "matched_rows": 444,
+  "pages": {
+    "ct": {
+      "sha256": "2966e6d24421a745009c771069697cf0fb6ac4a2479b9e30e1f581ae0195748f",
+      "url": "https://ccc.spdb.com.cn/miniSite/1153/ct.shtml"
+    },
+    "shops": {
+      "sha256": "4bc777752ef975599d77418fbae42749a22ad6b70715b7ca0482722429d7bc35",
+      "url": "https://ccc.spdb.com.cn/miniSite/2248/358d22a/list.shtml"
+    }
+  },
+  "regional_rows": 1126,
+  "regional_sha256": "004e507902c34ce7b546ef73988cebaa16c96281a6050ed4c15b71bc86d5aa8b",
+  "route_additions": 0,
+  "screen_sha256": "3e625605b4c9e4f3573dbbe4acb4a0f91e9c3a8dc6a58ddaab75834cf13f4ee1",
+  "street_ids": 353,
+  "street_rows": 372,
+  "totals": {
+    "ct_Guangzhou": {
+      "code_conflict": 21,
+      "code_differs": 5,
+      "code_name": 53,
+      "unmatched": 67
+    },
+    "ct_Shanghai": {
+      "code_conflict": 20,
+      "code_name": 138,
+      "unmatched": 139
+    },
+    "shops_Shanghai": {
+      "ambiguous": 10,
+      "name": 253,
+      "short": 139,
+      "unmatched": 108
+    }
+  }
+}

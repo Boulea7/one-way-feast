@@ -1,4 +1,4 @@
-"""Build both sides of the v1.6.0 tickets from atlas exports and the stop table.
+"""Build both sides of the v1.7.0 tickets from atlas exports and the stop table.
 
 Run from the repository root. See studio/tickets/README.md for dependencies.
 """
@@ -62,11 +62,12 @@ coastline = verified(
 src = Path("data/fieldcheck")
 summary = json.loads((src / "summary.json").read_text())
 stats = summary["routes"]
-assert [stats[key]["stops"] for key in ("both", "mcd", "kfc")] == [66503, 41935, 24568]
+assert [stats[key]["stops"] for key in ("both", "mcd", "kfc")] == [66623, 41986, 24637]
 separate = stats["mcd"]["distance_km"] + stats["kfc"]["distance_km"]
 together = stats["both"]["distance_km"]
 saving = separate - together
-longest = max(b["top_legs"][0]["km"] for b in stats.values())
+longest_key = max(stats, key=lambda key: stats[key]["top_legs"][0]["km"])
+longest = stats[longest_key]["top_legs"][0]
 wfont = Path("web/node_modules")
 chars = "".join(
     sorted(set(Path(__file__).read_text() + "".join(chr(i) for i in range(32, 128)) + "āĀʻ©"))
@@ -139,7 +140,7 @@ c = Canvas(str(out), pagesize=(W, H), invariant=1, pageCompression=1, lang="zh-H
 c.setTitle("单程食旅 · 三张环球路线票 / One Way Feast")
 c.setAuthor("One Way Feast · Boulea7")
 c.setSubject("麦当劳与肯德基的三条单程路线。A4 横向，双面短边翻转。")
-c.setCreator("One Way Feast · Field Check 1.6.0")
+c.setCreator("One Way Feast · Field Check 1.7.0")
 
 
 def tx(x, y, s, font="cn", size=10, color=ink, align="left", maxw=None):
@@ -203,7 +204,7 @@ def head(front):
     tx(
         W - left,
         37.5,
-        "V1.6.0    /    2026.12.27     +     " + ("01   FRONT" if front else "02   REVERSE"),
+        "V1.7.0    /    2026.12.29     +     " + ("01   FRONT" if front else "02   REVERSE"),
         "mono",
         9,
         ink,
@@ -234,8 +235,17 @@ def head(front):
             10.5,
             muted,
         )
-        tx(W - left, 88, f"{longest:,.0f} km", "bold", 36, ink, "right")
-        tx(W - left, 112, "麦当劳第 41,470 站到下一站，从巴西到南非。", "cn", 10.8, muted, "right")
+        tx(W - left, 88, f"{longest['km']:,.0f} km", "bold", 36, ink, "right")
+        label, _, _, _, origin, destination, *_ = meta[longest_key]
+        tx(
+            W - left,
+            112,
+            f"{label}第 {longest['seq'] - 1:,} 站到下一站，从{origin}到{destination}。",
+            "cn",
+            10.8,
+            muted,
+            "right",
+        )
 
 
 def footer(front):
@@ -264,8 +274,8 @@ def footer(front):
         muted,
         "right",
     )
-    link(W - left - 302, 541, 302, 14, repo + "blob/v1.6.0/NOTICE.txt", "数据与署名")
-    link(left, 538, 384, 20, repo + "tree/v1.6.0/data/fieldcheck", "公开数据与里程证明")
+    link(W - left - 302, 541, 302, 14, repo + "blob/v1.7.0/NOTICE.txt", "数据与署名")
+    link(left, 538, 384, 20, repo + "tree/v1.7.0/data/fieldcheck", "公开数据与里程证明")
 
 
 head(True)

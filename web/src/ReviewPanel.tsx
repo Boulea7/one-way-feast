@@ -1,10 +1,11 @@
-import {useMemo,useState,useEffect} from 'react';
+import {useMemo,useState,useEffect,useRef} from 'react';
 import {ArrowLeft,ChevronDown,ChevronLeft,ChevronRight,MapPin,Search,X} from 'lucide-react';
 import {type Data,type Edition,type EditKind,type Route,type Stop,countryName,fmt,locationName,names,normalize} from './data';
 import {actionLabel,neighborhood,reviewCases,type ReviewCase} from './review';
 import {SiteMap} from './SiteMap';
 import {EvidenceLinks} from './EvidenceLinks';
 import {shopLabel} from './nearby';
+import {IslandLink} from './Boracay';
 import {single} from './additions';
 import {RouteSymbol,routeOrder} from './RoutePicker';
 import './review.css';
@@ -74,12 +75,13 @@ function LocalMap({active,item,near}:{active:Stop[];item:ReviewCase;near?:{point
 }
 
 type Props={
-  field:boolean;returnText?:string;swap:()=>void;data:Data;chosen:string;select:(id:string)=>void;back:()=>void;
+  field:boolean;island:()=>void;returnText?:string;swap:()=>void;data:Data;chosen:string;select:(id:string)=>void;back:()=>void;
   apply:(b:Route,v:Edition,i:number)=>void;
 };
 const kinds=Object.keys(actionLabel) as EditKind[];
 
-export function Review({field,returnText,swap,data,chosen,select,back,apply}:Props){
+export function Review({field,island,returnText,swap,data,chosen,select,back,apply}:Props){
+  const searchBox=useRef<HTMLInputElement>(null);
   const reviewTitle=field?'查漏':'复核';
   const {list,active,register}=useMemo(()=>reviewCases(data,field),[data,field]);
   const [route,choose]=useState<Route>('both');
@@ -98,21 +100,22 @@ export function Review({field,returnText,swap,data,chosen,select,back,apply}:Pro
     const {near,nearest,extra}=single(register,item.point);
     return {point:register[nearest],km:near,extra,nearest};
   },[field,item,register]);
-  useEffect(()=>{if(selected&&selected!==chosen)select(selected)},[chosen,selected,select]);
+  useEffect(()=>{if(selected!==chosen)select(selected)},[chosen,selected,select]);
   const pick=(delta:number)=>select(results[(idx+delta+results.length)%results.length].entry.id);
   const menu=(['all',...kinds.filter(k=>list.some(q=>q.entry.action===k))] as const).map(k=>{
     const n=k==='all'?matches.length:matches.filter(q=>q.entry.action===k).length;
     return <button key={k} aria-pressed={filter===k} onClick={()=>show(k)}>{k==='all'?'全部':actionLabel[k]} <b>{n}</b></button>;
   });
-  const reset=()=>{show('all');setArea('');choose('both');search('');select(list[0].entry.id)};
+  const reset=()=>{searchBox.current?.focus();show('all');setArea('');choose('both');search('');select(list[0].entry.id)};
   return <div className="rv-page">
     <div className="rv-switch"><strong>{field?'补漏版':'复核版'} · {fmt(list.length)} 条变动</strong>
       <button onClick={swap}>{field?'上轮复核':'本轮查漏'}<ChevronRight/></button>
     </div>
+    {field&&<IslandLink open={island}/>}
     <div className="rv-filter">
-      <div className="searchbox"><Search/><input type="search" value={query} onChange={e=>search(e.target.value)}
+      <div className="searchbox"><Search/><input ref={searchBox} type="search" value={query} onChange={e=>search(e.target.value)}
           placeholder="门牌、店名、城市或编号" aria-label={'搜索'+reviewTitle+'手记'}/>
-        {query&&<button aria-label="清空手记搜索" onClick={()=>search('')}><X/></button>}
+        {query&&<button aria-label="清空手记搜索" onClick={()=>{search('');searchBox.current?.focus()}}><X/></button>}
       </div>
       <div className="rv-control">
         <select value={area} aria-label={reviewTitle+'区域'} onChange={e=>setArea(e.target.value)}>
@@ -172,7 +175,7 @@ export function Review({field,returnText,swap,data,chosen,select,back,apply}:Pro
         <span>{ed==='record'?'扩展版':ed==='fieldcheck'?'补漏版':'复核版'}{item.paired?(past?'移出点':'保留点'):''} #{fmt(i+1)}<small>{coords(point)}</small></span>
         <span>{title(point)}<small>{point.id}</small></span><MapPin/>
       </button>
-    })}</>:<div className="rv-empty">没有匹配的记录。<button className="rv-reset" onClick={reset}>重置筛选</button></div>}
+    })}</>:<div className="rv-empty" role="status">没有匹配的记录。<button className="rv-reset" onClick={reset}>重置筛选</button></div>}
     {comparison&&<button className="rv-stop" onClick={()=>apply('both','revised',comparison.nearest)}>
       <span>最近旧站 #{fmt(comparison.nearest+1)}<small>{coords(comparison.point)}</small></span>
       <span>{locationName(comparison.point)}<small>{title(comparison.point)}</small></span><MapPin/>

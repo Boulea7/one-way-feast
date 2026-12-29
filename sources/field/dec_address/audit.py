@@ -64,10 +64,16 @@ def check_milan(pair):
 def screen(stops):
     # Restore the register as it stood when the screening was carried out.
     # Later alias decisions both omit records and edit the spelling of addresses.
-    later = {p["id"] for p in read(HERE.parent / "dec_identity/remove.csv", REMOVE)}
+    identities = {p["id"] for p in read(HERE.parent / "dec_identity/remove.csv", REMOVE)}
+    # Replay the inventory used when the screen was published. The island
+    # review relocates existing IDs and also suspends a market wholesale.
+    retouched = {p["id"] for p in read(HERE.parent / "dec_stores/remove.csv", REMOVE)}
+    retouched.update(p["id"] for p in read(HERE.parent / "dec_venues/remove.csv", REMOVE))
+    expect(not retouched & identities, "Reconcile overlapping evidence before replay")
+    later = identities | retouched
     original = {p["id"]: p for p in read(DATA / "revised/stops.csv", FIELDS)
                 if p["id"] in later or p["id"] in ATP}
-    expect(len(later) == 61 and later <= original.keys() and not later & ATP.keys(),
+    expect(len(identities) == 61 and later <= original.keys() and not later & ATP.keys(),
            "Unmatched identity review")
     pair = {sid: original[sid] for sid in ATP}
     check_milan(pair)
@@ -81,6 +87,10 @@ def screen(stops):
     # The Mauritius additions arrived after this screen and were never in its denominator.
     subsequent = {p["id"] for p in rows(HERE.parent / "dec_mu/extra.csv")}
     expect(len(subsequent) == 13 and not subsequent & original.keys(), "Mauritius additions")
+    subsequent.update(p["id"] for p in rows(HERE.parent / "dec_stores/extra.csv")
+                      if p["action"] == "add")
+    subsequent.update(p["id"] for p in rows(HERE.parent / "dec_venues/extra.csv"))
+    expect(not subsequent & original.keys(), "Unrecognised change at an original site")
     seen = set()
     for point in read(stops, FIELDS):
         sid = point["id"]

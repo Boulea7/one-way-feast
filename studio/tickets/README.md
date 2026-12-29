@@ -9,7 +9,7 @@
 | 票 | 相邻两站 | 第几站到第几站 | 大圆距离 |
 | --- | --- | ---: | ---: |
 | 01 · 两家一起 | [Pāhoa 至 Arue](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=leg) | 87 → 88 | 4,159.88 公里 |
-| 02 · 麦当劳 | [Porto Seguro 至 Vredenburg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=leg) | 41,470 → 41,471 | 5,973.32 公里 |
+| 02 · 麦当劳 | [Porto Seguro 至 Vredenburg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=leg) | 41,521 → 41,522 | 5,973.32 公里 |
 | 03 · 肯德基 | [Hilo 至 Eureka](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=leg) | 15 → 16 | 3,747.08 公里 |
 
 ## 读图和复算
@@ -31,6 +31,6 @@ npm --prefix web ci
 pdftoppm -png -r 120 .local/tickets/output/pdf/one-way-feast-tickets.pdf .local/tickets/tmp/pdfs/proof
 ```
 
-生成器核验实际坐标间距、字体字形和页数。检查器读取成品，核对 A4 尺寸、票面点击范围、目标版本与双面位置，按 200、240、300 dpi 渲染三张票并解码二维码。以上是数字校样，打印机实际套准可能有偏差。
+生成器核验实际坐标间距、字体字形和页数。检查器读取成品，用三份行程表复算节省里程和最长段站号，核对 A4 尺寸、票面点击范围、目标版本与双面位置，按 200、240、300 dpi 渲染三张票并解码二维码。以上是数字校样，打印机实际套准可能有偏差。
 
 图表数据含 © OpenStreetMap contributors，数据库按 ODbL 1.0 共享，见[完整来源与许可](../../NOTICE.txt)。陆地来自 [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/)。嵌入字体为 Noto Sans SC、DM Sans、Barlow Condensed 与 IBM Plex Mono 的开放字体子集，[许可随网页提供](../../docs/web-licenses.txt)。

@@ -1,0 +1,95 @@
+{
+  "boracay": {
+    "legs_m": [
+      346.915501,
+      99.833782
+    ],
+    "stops": [
+      {
+        "id": "add-4d209a09d57f0",
+        "key": "mcd-PH353",
+        "lat": "11.9631000",
+        "lon": "121.9265000",
+        "name": "McDonald's Boracay Main Road",
+        "ref": "mcdph_535",
+        "seq": 3679,
+        "url": "https://www.mcdonalds.com.ph/store-locator"
+      },
+      {
+        "id": "add-7e6e774d8b608",
+        "key": "mcd-PH34",
+        "lat": "11.9601500",
+        "lon": "121.9254620",
+        "name": "McDonald's Boracay Beachfront Station 2",
+        "ref": "mcdph_1031",
+        "seq": 3680,
+        "url": "https://www.mcdonalds.com.ph/store-locator"
+      },
+      {
+        "id": "add-51572886af0c1",
+        "key": "PH316",
+        "lat": "11.9593778",
+        "lon": "121.9259302",
+        "name": "KFC BORACAY",
+        "ref": "ce55c5bc-818e-dbd0-5f55-48477b8484ca",
+        "seq": 3681,
+        "url": "https://www.kfc.com.ph/stores/kfc-boracay"
+      }
+    ],
+    "total_m": 446.749283
+  },
+  "brand": "kfc",
+  "difference": 162,
+  "disclosed": 475,
+  "exact_by_source": {
+    "atp": 364,
+    "locator": 2
+  },
+  "listed": 366,
+  "locator_date": "2026-12-27",
+  "market": "PH",
+  "min_residual_to_locator_m": 102.294,
+  "quarter": "2026-09-30",
+  "residual": 271,
+  "residual_check": 165,
+  "residual_sources": {
+    "fsq": 5,
+    "osm": 41,
+    "osm|fsq": 24,
+    "osm|overture": 12,
+    "osm|overture|fsq": 29,
+    "overture": 104,
+    "overture|fsq": 56
+  },
+  "route": 637,
+  "thresholds": [
+    {
+      "markers": 18,
+      "pairs": 19,
+      "radius_m": 150,
+      "residual": 19,
+      "unique_pairs": 17
+    },
+    {
+      "markers": 31,
+      "pairs": 35,
+      "radius_m": 250,
+      "residual": 34,
+      "unique_pairs": 26
+    },
+    {
+      "markers": 74,
+      "pairs": 84,
+      "radius_m": 500,
+      "residual": 63,
+      "unique_pairs": 37
+    },
+    {
+      "markers": 127,
+      "pairs": 175,
+      "radius_m": 1000,
+      "residual": 98,
+      "unique_pairs": 43
+    }
+  ]
+}

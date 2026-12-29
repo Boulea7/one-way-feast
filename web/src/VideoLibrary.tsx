@@ -9,6 +9,8 @@ type Props={
   memory:{top:number;selection:string};
   marks:Record<Movie,MovieMark>;
   tours:Record<Route,FlightMark>;
+  island:()=>void;
+  islandTime:number;
   play:(mode:Movie)=>void;
   tour:(cut:Route)=>void;
 };
@@ -50,7 +52,7 @@ function Reel({name,title,label,seconds,position,select}:{
   </button>
 }
 
-export function VideoLibrary({marks,tours,play,tour,memory}:Props){
+export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime}:Props){
   const t=marks.moon.t;
   const preview=useRef<HTMLVideoElement>(null);
   const chapter=useRef<HTMLDivElement>(null);
@@ -100,6 +102,8 @@ export function VideoLibrary({marks,tours,play,tour,memory}:Props){
         <button className="quick-flights" onClick={flightsSection}>三条全球路线<ArrowDown/></button>
       </div>
       <div className="reel-row shorts">
+        <Reel name="boracay" title="一座岛，漏了三家店" label="长滩岛篇" seconds={16}
+          position={islandTime} select={()=>{remember('boracay');island()}}/>
         {films.map(([k,title,label,len])=><Reel key={k} name={k} title={title} label={label}
           seconds={len} position={marks[k].t} select={()=>{remember(k);play(k)}}/>)}
       </div>

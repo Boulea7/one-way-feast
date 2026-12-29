@@ -1,0 +1,44 @@
+{
+  "rows": 10954,
+  "stops": 24637,
+  "mainland": 3307,
+  "radii": [
+    {
+      "km": 0.5,
+      "isolated": 9502,
+      "competing": 266,
+      "paired": 1186,
+      "mainland_only": 1186
+    },
+    {
+      "km": 1,
+      "isolated": 7263,
+      "competing": 1017,
+      "paired": 2674,
+      "mainland_only": 2673
+    },
+    {
+      "km": 2,
+      "isolated": 5549,
+      "competing": 2437,
+      "paired": 2968,
+      "mainland_only": 2966
+    },
+    {
+      "km": 5,
+      "isolated": 3121,
+      "competing": 4775,
+      "paired": 3058,
+      "mainland_only": 3053
+    },
+    {
+      "km": 20,
+      "isolated": 1193,
+      "competing": 6568,
+      "paired": 3193,
+      "mainland_only": 3157
+    }
+  ],
+  "directory_sha256": "8b90343c5a2c5ce8c1b629b4d651d13ed8e3cb23206cc4bd6546425e227dfe02",
+  "stops_sha256": "80f664bbe9490c490d87b30399f233fee498f51c71472295a4d3baefcf053354"
+}

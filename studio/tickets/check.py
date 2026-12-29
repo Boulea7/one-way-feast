@@ -1,5 +1,6 @@
 """Read the actual printed sheet, including the three raster codes."""
 
+import csv
 import math
 import subprocess
 import sys
@@ -37,6 +38,30 @@ for j, p in enumerate(doc.pages):
             for a, b in zip(urls[i]["/Rect"], [31.5 + i * (w + 16), tt, 31.5 + i * (w + 16) + w, tt + h])
         )
     print("page", j + 1, "links", len(urls), "register OK")
+# Check the rendered page independently of the generator and its summary.
+reverse = doc.pages[1].extract_text().replace(" ", "")
+front = doc.pages[0].extract_text().replace(" ", "")
+labels = {"both": "两家一起", "mcd": "麦当劳", "kfc": "肯德基"}
+distances, maxima = {}, {}
+for key in keys:
+    with Path(f"data/fieldcheck/{key}.csv").open() as stream:
+        rows = csv.DictReader(stream)
+        longest = max(rows, key=lambda row: float(row["leg_km"]))
+        distance = float(longest["leg_km"])
+        seq = int(longest["seq"])
+        maxima[key] = distance, seq
+        assert f"{distance:,.2f}km" in reverse
+        assert all(f"第{i:,}站" in reverse for i in (seq - 1, seq))
+        stream.seek(0)
+        distances[key] = sum(float(row["leg_km"]) for row in csv.DictReader(stream))
+winner = max(keys, key=lambda key: maxima[key][0])
+distance, seq = maxima[winner]
+assert f"{distance:,.0f}km" in reverse and f"{labels[winner]}第{seq - 1:,}站到下一站" in reverse
+separate = distances["kfc"] + distances["mcd"]
+saved = separate - distances["both"]
+assert f"{saved:,.0f}km" in front and f"{saved / separate:.2%}" in front
+assert f"{distances['both']:,.0f}公里" in front
+print("Legs and savings match the three itineraries")
 with tempfile.TemporaryDirectory() as cache:
     for dpi in [200, 240, 300]:
         prefix = Path(cache) / str(dpi)

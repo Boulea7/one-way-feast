@@ -62,7 +62,7 @@ def archived_files(kind, art):
                      "cover.jpg", "one-way-feast-tickets.pdf", "terrain/iceland.webp", "tabletop.jpg", "tabletop-en.jpg", "icon.svg", "film.mp4", "vertical.mp4", "vertical.jpg",
                      "film.vtt", "film.en.vtt", "brazil.mp4", "brazil.jpg",
                      "brazil.vtt", "brazil.en.vtt", "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt",
-                     "moon.mp4", "moon.jpg", "moon.vtt", "moon.en.vtt", "screen/moon-loop.mp4",
+                     "boracay.mp4", "boracay.jpg", "screen/boracay.webp", "moon.mp4", "moon.jpg", "moon.vtt", "moon.en.vtt", "screen/moon-loop.mp4",
                      "ice.mp4", "ice.jpg", "ice.vtt", "ice.en.vtt", "screen/aurora.mp4",
                      "screen/depart.mp4", *(f"screen/{key}.webp" for key in
                      ("moon", "film", "rail", "ice", "brazil", "vertical", *MODES))):

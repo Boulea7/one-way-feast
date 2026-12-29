@@ -18,6 +18,11 @@ export function frameAt(seconds:number,length:number,presented=false){
   return Math.min(length-1,Math.max(0,index));
 }
 
+// A station label is fully visible eight frames into its fade in finish.py.
+// Blender numbers frames from 1, the player's mediaTime starts at 0.
+export const islandFrames=16*fps;
+export const islandStopAt=(frame:number)=>frame>=239?2:frame>=191?1:0;
+
 export function atFrame(cut:Route,frame:number){
   const {markers,visits}=flights[cut];
   let chapter=0;

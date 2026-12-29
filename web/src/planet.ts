@@ -66,8 +66,8 @@ void main(){
   float bias=1.-.22*light;
   float h=textureGrad(relief,uv,dx*bias,dy*bias).g;
   float land=smoothstep(.109,.236,h);
-  vec3 sea=mix(vec3(19.,19.,20.),vec3(176.,192.,198.),light)/255.;
-  vec3 stone=mix(vec3(82.,80.,74.),vec3(255.,251.,239.),light)/255.;
+  vec3 sea=mix(vec3(16.,22.,28.),vec3(163.,208.,228.),light)/255.;
+  vec3 stone=mix(vec3(91.,93.,92.),vec3(255.,251.,239.),light)/255.;
   float nearView=smoothstep(4.,42.,scale);
   float reliefInk=mix(.46*clamp(h-.079,-.02,.042),.74*clamp(h-.355,-.11,.098),land);
   float side=dot(normalize(vec3(-.57,.73,1.)),n);
@@ -81,11 +81,11 @@ void main(){
     float coast=(land-smoothstep(.109,.236,slope))*smoothstep(.06,.38,z);
     float incident=dot(normalize(vec3(-.61,.75,1.22)),n);
     float diffuse=.49*(incident+sqrt(incident*incident+.09));
-    vec3 reflected=vec3(.063,.055,.039)*(1.-diffuse);
+    vec3 reflected=vec3(.035,.064,.084)*(1.-diffuse);
     vec3 clay=mix(sea,stone,land)+(reliefInk*1.48+coast*.085)*(1.-nearView);
-    c=clay*(.45+.55*diffuse)+reflected;
+    c=clay*(.59+.41*diffuse)+reflected;
     c+=vec3(.99,.99,.97)*shine*(.113-.107*land);
-    c+=vec3(.96,.96,.91)*edge*edge*edge*(.116-.084*diffuse);
+    c+=vec3(.88,.97,1.)*edge*edge*edge*(.116-.084*diffuse);
     c*=.93+.07*smoothstep(.0,.35,z);
   }else{
     vec3 base=mix(sea,stone,land)+reliefInk*(1.-.92*nearView);
@@ -123,7 +123,11 @@ out float alpha;
 out float distancePx;
 flat out float bucket;
 vec3 turn(vec3 p){
-  return basis*mix(normalize(p),p,lift*(1.-smoothstep(1.15,3.2,scale)));
+  // Taper the elevated great-circle arcs back onto the sphere before the
+  // horizon. A far-side leg must never leave a second line above the limb.
+  vec3 base=basis*normalize(p);
+  float rise=lift*(1.-smoothstep(1.15,3.2,scale))*smoothstep(.12,.36,base.z);
+  return mix(base,basis*p,rise);
 }
 void main(){
   vec3 rot=turn(xyz);
@@ -144,13 +148,12 @@ void main(){
   }
   gl_Position=vec4(rot.xy*scale+offset,0.,1.);
   gl_PointSize=width;
-  float limb=smoothstep(.0,.14,rot.z);
-  float visible=max(limb,smoothstep(1.,1.009,length(rot.xy))*.53);
+  float visible=smoothstep(.015,.155,rot.z);
   float head=1.-smoothstep(.0,4.,abs(current-at));
   float done=step(at,current);
   bucket=brand;
   vec3 gold=mix(vec3(255.,195.,49.),vec3(255.,188.,13.),light)/255.;
-  vec3 red=mix(vec3(255.,70.,92.),vec3(228.,0.,43.),light)/255.;
+  vec3 red=mix(vec3(255.,94.,111.),vec3(228.,0.,43.),light)/255.;
   tint=mix(gold,red,brand);
   if(pass<.5){
     alpha=visible*(current<0.?.95:.30+.65*done);
@@ -353,7 +356,7 @@ export function initPlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,
 }
 
 function lineWidth({zoom,dim}:View){
-  return (dim?1.07:1.10)+Math.min(1.05,Math.log2(zoom)*.15);
+  return (dim?1.16:1.10)+Math.min(1.05,Math.log2(zoom)*.15);
 }
 
 // Keep the altitude transition identical to the turn() shader.
@@ -389,9 +392,9 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onErr
       const t=view.lon*D,u=view.lat*D,st=Math.sin(t),ct=Math.cos(t),su=Math.sin(u),cu=Math.cos(u);
       if(!cache||key!==terrain){
         const raw=ctx.createImageData(n,n);
-        const sea=view.dim?[19,19,20]:[176,192,198];
-        const stone=view.dim?[82,80,74]:[255,251,239];
-        const shadow=view.dim?[5,5,5]:[16,14,10];
+        const sea=view.dim?[16,22,28]:[163,208,228];
+        const stone=view.dim?[91,93,92]:[255,251,239];
+        const shadow=view.dim?[5,5,5]:[9,16,21];
         const near=smooth((view.zoom*baseRadius*2-4)/38);
         // Precompute the plate response for each value of its green channel.
         const ink=new Float32Array(256*4);
@@ -422,7 +425,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onErr
             const diffuse=.49*(incident+Math.sqrt(incident*incident+.09));
             const bounce=edge*(28-20*diffuse),falloff=.93+.07*smooth(z/.35);
             for(let k=0;k<3;k++){
-              const lit=((ink[h+k]+coast)*(.45+.55*diffuse)+shadow[k]*(1-diffuse)+shine+bounce)*falloff;
+              const lit=((ink[h+k]+coast)*(.59+.41*diffuse)+shadow[k]*(1-diffuse)+shine+bounce)*falloff;
               raw.data[a+k]=lit+near*.78*(sea[k]*.56+stone[k]*.44-lit);
             }
             raw.data[a+3]=255*Math.min(1,z2*r*.5);
@@ -444,16 +447,19 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onErr
       };
       // Draw future legs first, then completed legs, then the current stop.
       const group=(seq:number)=>view.step<0||seq<=view.step?2:0;
-      const colours=view.dim?['#ffc331','#ff465c']:['#ffbc0d','#e4002b'];
+      const colours=view.dim?['#ffc331','#ff5e6f']:['#ffbc0d','#e4002b'];
       const headColor=view.dim?'#fff':'#212b38';
       if(view.lines){
         const f=1-(1-flattenFactor(view.zoom))*liftScale(view);
         const paths=Array.from({length:5},()=>new Path2D());
         let prev:number[]|undefined,last=-1;
         for(let i=0;i<trail.length;i+=6){
-          const k=f?1-f+f/Math.hypot(trail[i],trail[i+1],trail[i+2]):1;
-          const loc=projectFast(trail[i],trail[i+1],trail[i+2],k);
-          if(loc[2]<=0){prev=undefined;continue}
+          const inv=1/Math.hypot(trail[i],trail[i+1],trail[i+2]);
+          const loc=projectFast(trail[i],trail[i+1],trail[i+2],inv);
+          const depth=loc[2]*inv;
+          if(depth<=.055){prev=undefined;continue}
+          const rise=(1/inv-1)*(1-f)*smooth((depth-.12)/.24);
+          loc[0]+=(loc[0]-c)*rise;loc[1]+=(loc[1]-c)*rise;
           const [x,y]=loc;
           if(prev&&Math.max(prev[0],x)>=0&&Math.max(prev[1],y)>=0&&Math.min(prev[0],x)<n&&Math.min(prev[1],y)<n){
             const leg=Math.ceil(trail[i+4]);
@@ -486,7 +492,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onErr
       const marks=Array.from({length:5},()=>new Path2D());
       for(let i=0;i<seq.length;i++){
         const s=seq[i],[x,y,z]=projectFast(...s.xyz);
-        if(z<=0||x<0||y<0||x>=n||y>=n)continue;
+        if(z<=.055||x<0||y<0||x>=n||y>=n)continue;
         const square=s.brand==='kfc',head=view.step>=0&&Math.abs(i-view.step)<=1;
         const draw=marks[head?4:group(i)+Number(square)];
         if(square)draw.rect(x-radius,y-radius,2*radius,2*radius);

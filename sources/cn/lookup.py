@@ -90,6 +90,20 @@ def index_data():
             expect(positions.get(point) == r["notice_name_sha256"], "Notice changed for "+r['id'])
             expect(keys[point] not in refs and r['id'] in added, "Repeated or missing note")
             refs[keys[point]] = r['id']
+    # Anchor the five accepted shake-list venues, including the warning on
+    # Tianjin's ambiguous link. No link is inferred from a map distance.
+    by_item = {r["item"]: r for r in table(HERE.parent/"field/dec_shakes/screen.csv") if r["stage"] == "site"}
+    for p in table(HERE.parent/"field/dec_venues/extra.csv"):
+        if p["brand"] != "mcd":
+            continue
+        r = by_item.pop(p["review_id"].removeprefix("shake-"))
+        city = r["city"]
+        pos = city, int(r["page"]), int(r["row"])
+        digest = sha256(("麦当劳" + city[:-1] + r["branch"] + "餐厅").encode()).hexdigest()
+        expect(city == p["city"] and positions.get(pos) == digest and p["name"] == "麦当劳 · " + r["branch"]
+               and keys[pos] not in refs, "Unverified venue notice " + p["id"])
+        refs[keys[pos]] = p["id"]
+    expect(not by_item, "Missing shake venue")
     # Older batches used a common review.csv, and the two recent OSM
     # restaurants stored the notice page in the URL. Link by exact source
     # feature, then re-check the same official row in the current snapshot.
@@ -117,8 +131,8 @@ def index_data():
             anchors[keys[pos]] = next(iter(ids))
             if survey.startswith("field/dec_"):
                 refs[keys[pos]] = anchors[keys[pos]]
-    expect(len(set(refs.values()))==len(refs)==85, 'Missing note references')
-    expect(len(set(anchors.values()))==len(anchors)==182, 'Missing map references')
+    expect(len(set(refs.values()))==len(refs)==90, 'Missing note references')
+    expect(len(set(anchors.values()))==len(anchors)==187, 'Missing map references')
     return dict(digests=base64.b64encode(packed).decode('ascii'), multi=ambiguous,
                 notes=refs, stops=anchors)
 

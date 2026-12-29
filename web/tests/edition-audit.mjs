@@ -143,17 +143,30 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
         assert.ok(notes.delete(hit.note),hit.note);
       }
     }
-    assert.equal(used.size,182);
+    assert.equal(used.size,187);
     assert.equal(notes.size,0);
+    for(const [query,city,page,row,id] of [
+      ['天津吉利大厦','天津市',25,2,'add-611ec61a030a0'],
+      ['上海黄浦华旭国际大厦','上海市',61,1,'add-590b09aff7055'],
+      ['成都双成二路万象城','成都市',14,3,'add-b92ace760d71b'],
+      ['杭州星耀中心','杭州市',12,5,'add-6e2b59c868ad5'],
+      ['南京建康路','南京市',2,3,'add-1506c97100b7b']
+    ]){
+      const hits=await api.findNotice(index,query);
+      assert.ok(hits.some(h=>h.city===city&&h.page===page&&h.row===row&&h.note===id&&h.stop===id));
+    }
     assert.equal([...index.values()].filter(a=>a.length===2).length,1);
     assert.equal([...index.values()].flat().filter(h=>h.ambiguous).length,818);
     assert.equal([...index.values()].flat().length,8620);
     for(const [query,city,page,row] of [[' 三明新市北路 ','三明市',1,3],['麦当劳上海龙腾大道餐厅','上海市',29,6],
+      ['北京京东1号园区','北京市',49,1],
+      ['麦当劳北京京东1号园区餐厅（仅限内部员工）','北京市',49,1],
       ['昌都茶马广场','昌都市',1,1],['北京朝外','北京市',6,8],['宿州埇桥万达广场','宿州市',1,3]]){
       const matches=await api.findNotice(index,query);
       assert.equal(matches.length,1,query);
       const hit=matches[0];
       assert.deepEqual([hit.city,hit.page,hit.row],[city,page,row]);
+      if(query.includes('仅限内部员工'))assert.equal(hit.stop,undefined);
       if(query.includes('三明'))assert.equal(hit.note,'add-9504e7df7e9b1');
     }
     for(const input of ['','  ','麦当劳','餐厅','不是门店的单程食旅']){
@@ -273,9 +286,9 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       ['add-cb49ac0f78a85','m-65f6936448ba1','m-7e364e4442597']);
     assert.ok(abasto.example.reason.includes('三个铺号'));
     const local=preset.filter(p=>p.cc==='CN');
-    assert.equal(local.length,6359);
+    assert.equal(local.length,6381);
     assert.equal(new Set(local.map(p=>[p.lat,p.lon].join(','))).size,data.editions.fieldcheck.mainlandSites);
-    assert.equal(data.editions.fieldcheck.mainlandSites,6352);
+    assert.equal(data.editions.fieldcheck.mainlandSites,6373);
   });
 
   test('the radius experiment uses all accepted outlets and the actual nearest same-brand prior stop',()=>{
@@ -374,6 +387,76 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     }
     assert.equal(ledger.size+retired.size,0);
     for(const path of files)assert.ok(read('../'+path).trim(),path);
+  });
+
+  test('island artwork links to a continuous, scaled 447-metre segment in the current joint trip',()=>{
+    const trip=api.routeFor(data,'both','fieldcheck');
+    const {points,layers,island}=JSON.parse(read('../sources/field/dec_stores/map/boracay.json'));
+    assert.equal(api.islandFrames,384);
+    for(let frame=1;frame<=384;frame++){
+      const n=api.frameAt((frame-1)/24,api.islandFrames,true);
+      assert.equal(api.islandStopAt(n),frame>=240?2:frame>=192?1:0);
+    }
+    assert.equal(points.length,3);
+    assert.ok(island.outline&&island.frame.length===4&&layers.road&&layers.buildings&&layers.land);
+    const ranks=points.map(({id})=>trip.findIndex(p=>p.id===id));
+    assert.ok(ranks.every(i=>i!==-1));
+    const step=ranks[1]-ranks[0];
+    assert.ok(step===1&&ranks[2]===ranks[1]+step,'Movie follows Main Road, Beachfront, then Peninsula');
+    const legs=[];
+    for(const [i,idx] of ranks.entries()){
+      const p=trip[idx],site=points[i];
+      assert.equal(p.brand,i===2?'kfc':'mcd');
+      assert.equal(p.cc,'PH');
+      assert.ok(site.x>0&&site.x<1024&&site.y>0&&site.y<592);
+      const row=data.editions.fieldcheck.changes.find(r=>r.id===p.id);
+      assert.ok(row.url.includes(site.url)&&row.second_url.includes(site.source),p.id);
+      if(!i)continue;
+      const prior=points[i-1];
+      const m=1000*api.distance(p,trip[ranks[i-1]]);
+      close(Math.hypot(site.x-prior.x,site.y-prior.y),m,.08);
+      legs.push(m);
+    }
+    assert.deepEqual([...legs,legs[0]+legs[1]].map(Math.round),[347,100,447]);
+  });
+
+  test('the current edition keeps co-located brands and separate floors, suspends PR KFC and retires the correct Tianjin site',()=>{
+    const trip=api.routeFor(data,'both','fieldcheck');
+    const points=keyed(trip,p=>p.id);
+    const places=new Map();
+    for(const [i,s] of trip.entries()){
+      const key=[s.lat,s.lon].join(',');
+      if(!places.has(key))places.set(key,[]);
+      places.get(key).push(i);
+    }
+    assert.equal(points.size,66623);
+    assert.equal(places.size,66613);
+    const groups=[...places.values()].filter(g=>g.length>1);
+    assert.equal(groups.length,10);
+    const pairs=groups.map(g=>{
+      assert.equal(g.length,2);
+      assert.equal(g[1]-g[0],1);
+      return g.map(i=>trip[i]);
+    });
+    const same=pairs.filter(([a,b])=>a.brand===b.brand);
+    assert.equal(same.length,1);
+    assert.ok(same[0].some(s=>s.flags.includes('shared_pin')));
+    assert.deepEqual(trip.filter(p=>p.cc==='PR').map(p=>p.brand),Array(110).fill('mcd'));
+    assert.ok(!points.has('m-787d61bae5838'));
+    assert.equal(points.get('m-ac9e30e3b4f49').address,'270 Binjiang Rd');
+    assert.equal(points.get('m-a07ddceedc326').address,'127 Binjiang Rd.');
+    assert.ok(points.get('add-6e2b59c868ad5').flags.includes('block'));
+    const field=csv('sources/field/dec_venues/extra');
+    assert.equal(field.length,22);
+    assert.equal(field.filter(r=>r.precision==='building').length,21);
+    for(const row of field)assert.equal(points.get(row.id)?.cc,'CN');
+    const totals=JSON.parse(read('../sources/field/dec_assignment/assignment.json'));
+    assert.equal(totals.stops,trip.filter(s=>s.brand==='kfc').length);
+    assert.equal(totals.mainland,trip.filter(s=>s.brand==='kfc'&&s.cc==='CN').length);
+    for(const r of totals.radii){
+      assert.equal(r.competing+r.isolated+r.paired,totals.rows);
+      assert.ok(r.paired>=r.mainland_only&&r.mainland_only<=totals.mainland);
+    }
   });
 
   test('a brand-like address alone never earns an official source label',()=>{

@@ -11,6 +11,7 @@ type Props={
   showNote:(id:string)=>void;
   locate:(id:string)=>void;
 };
+const campus='北京京东1号园区';
 type Reply={term:string;hits:(NoticeHit&{name:string})[]|null};
 
 export function NoticeLookup({data,term,change,showNote,locate}:Props){
@@ -34,8 +35,8 @@ export function NoticeLookup({data,term,change,showNote,locate}:Props){
     </label>
     <div className="lookup-samples">
       <span>试一试</span>
-      {['三明新市北路','上海龙腾大道','昌都茶马广场'].map(v=>
-        <button key={v} className="soft" aria-pressed={v===value} onClick={()=>change(v)}>{v}</button>)}
+      {['三明新市北路','上海龙腾大道','昌都茶马广场',campus].map(v=>
+        <button key={v} className="soft" aria-pressed={v===value} onClick={()=>change(v)}>{v===campus?'员工餐厅':v}</button>)}
     </div>
     <div role="status" className="lookup-result" aria-atomic="true">
       {!value?<p>输入完整店名，可以省略开头的「麦当劳」和结尾的「餐厅」。</p>:
@@ -44,7 +45,8 @@ export function NoticeLookup({data,term,change,showNote,locate}:Props){
         hits.length===0?<p>这期公示没有匹配到完整店名。请核对城市、商场或道路的写法，也可以按地区查看官网原文。</p>:
         hits.map(h=><div key={h.url+'-'+h.row} className="lookup-row">
           <div className="lookup-title"><strong>{h.name}</strong><span>{h.city} · 第 {h.page} 页 · 第 {h.row} 行</span></div>
-          {!h.stop&&<small>已匹配官网公示。这行尚未关联地图点。</small>}
+          {h.name.endsWith('（仅限内部员工）')?<small>官网注明仅限内部员工，普通访客无法进店。</small>:
+            !h.stop&&<small>已匹配官网公示。这行尚未关联地图点。</small>}
           <div className="lookup-buttons">
             <a href={h.url} target="_blank" rel="noreferrer">官网原文<ArrowUpRight/></a>
             {h.note&&<button className="lookup-proof" onClick={()=>showNote(h.note!)}><NotebookPen/>本站核查</button>}

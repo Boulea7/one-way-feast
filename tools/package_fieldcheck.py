@@ -1,4 +1,4 @@
-"""Build the v1.6.1 archives and standalone ticket PDF. No uploads.
+"""Build the v1.7.0 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -30,6 +30,17 @@ REQUIRED = {
     "tools/package_fieldcheck.py", "tests/test_fieldcheck.py", "tests/test_export_fieldcheck.py",
     "tests/test_package_fieldcheck.py", "solver/followup/README.md", "solver/followup/run.py",
     "solver/followup/polish.py", "solver/followup/test_run.py", "solver/followup/island.py",
+    "tests/test_directory_reviews.py",
+    *(f"sources/field/dec_{batch}/{name}" for batch, files in {
+        "assignment": "README.md audit.py assignment.json",
+        "bank": "README.md audit.py screen.csv summary.json",
+        "ph": "README.md audit.py neighbors.csv summary.json",
+        "shakes": "README.md audit.py screen.csv candidates.csv footprints.geojson",
+        "stores": "README.md audit.py checks.csv coast.csv directories.csv extra.csv footprints.geojson "
+                  "locators.py markers.csv remove.csv review.csv screen.csv secondary.csv suspension.csv",
+        "stores/map": "README.md island.py boracay.json boracay.ql",
+        "venues": "README.md audit.py checks.csv extra.csv kfc.csv remove.csv sites.geojson",
+    }.items() for name in files.split()),
     *(f"sources/field/dec_mu/{name}" for name in (
         "README.md", "audit.py", "review.csv", "markers.csv", "atlas.json", "sites.geojson",
         "kfc-sites.csv", "additions.csv", "extra.csv")),

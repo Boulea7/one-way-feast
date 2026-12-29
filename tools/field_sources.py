@@ -155,7 +155,9 @@ def check_against_register(points):
                 expect(lo < distance(p, q) < hi, f"Reassess {p['id']} vs {q['id']}")
 
 
-def build(folder, write=False):
+def december_27():
+    """Rebuild the v1.6.1 delta before the next directory sweep."""
+
     points = reconcile(proposed())
     check_against_register(points)
     removed = list(read(FIELD / 'dec_duplicates/review.csv', REMOVE))
@@ -237,6 +239,31 @@ def build(folder, write=False):
         expect(all(p[k] == previous[p['id']][k] for k in ('brand', 'lat', 'lon')), p['id'])
     for p in points + removed:
         expect(all((ROOT / name).is_file() for name in p['review_file'].split('|')), p['review_file'])
+    return points, removed
+
+
+def build(folder, write=False):
+    points, removed = december_27()
+    review = FIELD / 'dec_stores'
+    later = list(read(review / 'extra.csv', EXTRA))
+    withdrawn = list(read(review / 'remove.csv', REMOVE))
+    later.extend(read(FIELD / 'dec_venues/extra.csv', EXTRA))
+    withdrawn.extend(read(FIELD / 'dec_venues/remove.csv', REMOVE))
+    # All batches are relative to the film register. An earlier change may
+    # not be silently superseded, even when the later row uses the same ID.
+    first = {p['id'] for p in points + removed}
+    expect(not first.intersection(p['id'] for p in later + withdrawn), 'Conflicting December reviews')
+    points = sorted(points + later, key=lambda p: p['id'])
+    removed = sorted(removed + withdrawn, key=lambda p: p['id'])
+    for rows in (points, removed):
+        expect(len({r['id'] for r in rows}) == len(rows), 'Repeated change')
+    expect({r['id'] for r in removed if r['action'] != 'omit'} ==
+           {r['id'] for r in points if r['action'] != 'add'}, 'Unpaired location correction')
+    retired = {p['id'] for p in removed if p['action'] == 'omit'}
+    expect(not retired.intersection(r['same_as'] for r in removed), 'Retired successor')
+    for p in later + withdrawn:
+        evidence(p)
+        expect(all((ROOT / f).is_file() for f in p['review_file'].split('|')), p['id'])
     deliver(folder / 'extra.csv', csv_bytes(EXTRA, points), write)
     deliver(folder / 'remove.csv', csv_bytes(REMOVE, removed), write)
     print('Changes:', dict(Counter(p['action'] for p in points + [r for r in removed if r['action'] == 'omit'])))

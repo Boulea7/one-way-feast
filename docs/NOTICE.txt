@@ -255,6 +255,29 @@ on 2026-12-27. It does not redistribute their pages, photography or logos.
 Building and site outlines are © OpenStreetMap contributors, ODbL 1.0.
 https://www.openstreetmap.org/copyright
 
+The December 2026 follow-up records selected outlet identifiers, place
+names and factual location checks from the public brand directories linked
+in sources/field/dec_stores/directories.csv. The directory snapshots, brand
+artwork and promotional copy remain with their respective publishers.
+The edited Boracay basemap, its source geography, the sites in dec_stores,
+dec_shakes and dec_venues, and selected Tianjin street segments derive from
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+The Boracay 3D model, short film and stills use simplified coast, roads
+and building outlines from the same source. Map data © OpenStreetMap
+contributors, ODbL 1.0, snapshot 2026-12-29. Heights, vegetation,
+boats, food and sound design are artistic interpretations. The short
+uses a new edit of the project's original score. Sources and methods:
+https://github.com/Boulea7/one-way-feast/tree/main/studio/boracay
+https://github.com/Boulea7/one-way-feast/tree/main/sources/field/dec_stores/map
+The Philippine proximity check (dec_ph) links the KFC Philippines store
+pages to the existing marker register. Shared upstream data can occur.
+Bank campaign and merchant comparisons in dec_bank and dec_venues include
+references to SPDB, CMPay, Drive Thru Index, regional directories and local
+authorities. The milkshake comparison cites McDonald's China. Individual
+references and retrieval procedures are documented alongside the tables.
+Additional directory positions come from the separately credited regional
+dataset below. They are used for screening and the capacity comparison only.
+
 Independent comparison data  |  sources/regional/
 ------------------------------------------------
 Location data © 2026 BizLocationDB, https://bizlocationdb.com/

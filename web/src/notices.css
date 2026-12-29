@@ -96,7 +96,7 @@
 }
 
 .lookup-row .lookup-title{display:grid;gap:4px;overflow-wrap:anywhere}
-.lookup-title strong{font-size:17px}
+.lookup-title strong{font-size:17px;text-wrap:balance}
 .lookup-buttons .lookup-proof{background:transparent;color:var(--ink);border:1px solid var(--stroke)}
 @media(max-width:460px){
   .lookup-buttons>*{font-size:13px;padding:0 8px}

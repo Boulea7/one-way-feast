@@ -22,77 +22,77 @@
     "id": "m-d59d1597a229e",
     "lon": 120.3821673,
     "lat": 30.3485688,
-    "both_seq": 14105,
-    "single_seq": 9235,
+    "both_seq": 14153,
+    "single_seq": 9269,
     "km": 11.726961952
   },
   "routes": {
     "both": {
-      "stops": 66503,
-      "positions": 66504,
+      "stops": 66623,
+      "positions": 66624,
       "before": {
         "id": "k-9a0c224b5b37c",
         "brand": "kfc",
-        "seq": 13882,
+        "seq": 12764,
         "lon": 120.301441,
         "lat": 30.446217
       },
       "after": {
         "id": "k-88f6edbfbb127",
         "brand": "kfc",
-        "seq": 13883,
+        "seq": 12765,
         "lon": 120.3614359,
         "lat": 30.4262652
       },
-      "insert_seq": 13883,
+      "insert_seq": 12765,
       "old_km": 6.164840405,
       "in_km": 2.336585992,
       "out_km": 6.046739578,
       "delta_km": 2.218485165,
-      "total_km": 666600.860472519,
-      "new_total_km": 666603.078957685,
+      "total_km": 667293.026771447,
+      "new_total_km": 667295.245256612,
       "geometry": {
-        "nonzero_legs": 66495,
+        "nonzero_legs": 66613,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
         "overlaps_first": [],
         "tolerance_rad": 2e-10,
-        "zero_legs": 8
+        "zero_legs": 10
       }
     },
     "mcd": {
-      "stops": 41935,
-      "positions": 41936,
+      "stops": 41986,
+      "positions": 41987,
       "before": {
         "id": "m-4cc9eca67b698",
         "brand": "mcd",
-        "seq": 9237,
+        "seq": 9271,
         "lon": 120.4462058,
         "lat": 30.4426745
       },
       "after": {
         "id": "m-9139fa26c82f5",
         "brand": "mcd",
-        "seq": 9238,
+        "seq": 9272,
         "lon": 120.1175845,
         "lat": 30.8685521
       },
-      "insert_seq": 9238,
+      "insert_seq": 9272,
       "old_km": 56.838826208,
       "in_km": 14.302650421,
       "out_km": 52.226623918,
       "delta_km": 9.690448132,
-      "total_km": 551585.245682873,
-      "new_total_km": 551594.936131005,
+      "total_km": 552946.777325369,
+      "new_total_km": 552956.467773501,
       "geometry": {
-        "nonzero_legs": 41935,
+        "nonzero_legs": 41985,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
         "overlaps_first": [],
         "tolerance_rad": 2e-10,
-        "zero_legs": 0
+        "zero_legs": 1
       }
     },
     "kfc": {
@@ -113,5 +113,5 @@
     "campaign_row": 3745,
     "geometry_sha256": "0b5b5dd60f455be988b3c3d1576e901398ae34a9a50a11314d941aa366b45c9d"
   },
-  "stops_sha256": "be6cb54051a8fc2107a6bb8007c3e43f0d8bf9801301908953fb4f88ed718155"
+  "stops_sha256": "d233d5c31396e9587dfdc4121eb69fba66280a229fe32a07b7e343fdeaa42f59"
 }

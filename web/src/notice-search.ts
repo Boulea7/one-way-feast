@@ -15,7 +15,8 @@ export function nameForms(value:string){
   if(!text)return [];
   const bare=text.replace(/\s+/gu,'').replace(/^麦当劳/,'').replace(/餐厅$/,'');
   if(!bare)return [];
-  return [...new Set([text,'麦当劳'+bare+'餐厅','麦当劳'+bare])];
+  const name='麦当劳'+bare;
+  return [...new Set([text,name+'餐厅',name,name+'餐厅（仅限内部员工）'])];
 }
 
 // This compact index contains only digests. Preserve duplicate names at different

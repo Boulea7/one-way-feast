@@ -127,7 +127,11 @@ export function Globe({seq,start,at,dark:dim,orbit,onSelect,onLocate,onDrag,acti
           }
           const eligible=(local?v.zoom>2.4&&skip:(!active||v.zoom<1.3)&&v.zoom<=2.4)
             &&z>.40&&x>15&&x<size-15&&y>40&&y<size-52&&occupied.length<(size<310?3:size<550?4:5)+Number(!!flag);
-          const width=(local?124:Math.ceil((btn.textContent?.length||0)*13.5)+21)+Math.min(48,.039*size+11);
+          // Match the CJK label and its thin leader in orbit.css. Reserving
+          // fixed 13.5 px glyphs on small globes moves Tokyo over the coast.
+          const em=clamp(.0167*size,11,13);
+          const label=local?Math.min(124,size*.31):Math.ceil(em*(1.025*(btn.textContent?.length||0)+.98))+2;
+          const width=label+Math.max(18,clamp(.023*size,10,26))+6;
           const underFlag=flag&&!flag.below&&size<550&&x>size*.55&&x+width<flag.x-16&&Math.abs(y-flag.y)<12;
           const isRight=eligible?placeLabel(x,y+(underFlag?18:0),size,width,occupied):null;
           btn.style.display=isRight===null?'none':'flex';

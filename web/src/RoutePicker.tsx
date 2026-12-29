@@ -2,8 +2,8 @@
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { type Route, names, fmt } from './data';
-import burger from './burger.webp';
-import bucket from './bucket.webp';
+import burger from './burger.svg';
+import bucket from './bucket.svg';
 
 export const routeOrder:Route[] = ['both','mcd','kfc'];
 

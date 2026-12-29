@@ -69,12 +69,13 @@ reviewed:
 	$(PYTHON) solver/refine_bound/test_refine.py
 	$(PYTHON) solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
 
-FIELD_BATCHES = address andes atp blank border china co duplicates east extra first global id identity india kcn locator mu mw north osm pairs small uk us west yellow
+FIELD_BATCHES = address andes assignment atp bank blank border china co duplicates east extra first global id identity india kcn locator mu mw north osm pairs ph shakes small stores uk us venues west yellow
 
 .PHONY: fieldcheck field-areas field-export
 fieldcheck:
 	@for f in $(FIELD_BATCHES); do \
 		echo "sources/field/dec_$$f"; $(PYTHON) sources/field/dec_$$f/audit.py || exit 1; done
+	$(PYTHON) sources/field/dec_stores/map/island.py
 	$(PYTHON) tools/field_sources.py
 	$(PYTHON) sources/cn/lookup.py
 	$(PYTHON) -m pytest -q solver/followup
@@ -96,6 +97,8 @@ field-areas:
 	$(PYTHON) sources/field/dec_city/audit.py --cache "$(FIELD_AREAS_CACHE)" --fetch
 	$(PYTHON) sources/field/dec_city/audit.py --cache "$(FIELD_AREAS_CACHE)" --stops data/fieldcheck/stops.csv
 	$(PYTHON) sources/field/dec_blank/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
+	$(PYTHON) sources/field/dec_shakes/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
+	$(PYTHON) sources/field/dec_venues/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	FEAST_DIRECTORY_ALL=1 node --test web/tests/directory-gap.test.mjs
 
 field-export:

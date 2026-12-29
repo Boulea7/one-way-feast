@@ -163,7 +163,7 @@ const cautions:Record<string,string>={
     'k-ac1d7fca82ca3':'与 k-5d3dc7e4f9805 同属 Santafé 商场，铺号相似，暂不能排除重复。',
     'k-5d3dc7e4f9805':'与 k-ac1d7fca82ca3 同属 Santafé 商场，铺号相似，暂不能排除重复。'
   };
-const flags:Record<string,string>={fieldcheck:'本轮查漏',revised:'复核版',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进入条件待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'位置或资料已校正'};
+const flags:Record<string,string>={hours_unclear:'品牌目录未注明当前是否营业',shared_pin:'商场不同楼层共用坐标，未计楼层间距离',fieldcheck:'本轮查漏',revised:'复核版',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进入条件待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'位置或资料已校正'};
 
 type InfoProps={
   address?:AddressRow;showAddress:()=>void;
@@ -177,12 +177,13 @@ export function StoreInfo({address,showAddress,seq,acc,at,setStart,go,links,extr
   const link=links[s.brand+'/'+s.cc],marker=branchRefs.get(s.id),warning=branchWarnings.get(s.id);
   const clue=doubts.get(s.id);
   const field=s.flags.startsWith('fieldcheck|');
+  const twin=useMemo(()=>seq.findIndex(p=>p.id!==s.id&&p.lat===s.lat&&p.lon===s.lon),[seq,s]);
   const correction=field||s.flags.startsWith('revised|')?changes.find(q=>q.id===s.id):undefined;
   const flagLabel=(k:string)=>k==='inferred'&&correction&&s.cc==='HK'&&s.brand==='kfc'
     ?'按同批坐标偏移估算位置':flags[k]||k;
   const added=!correction?extra.find(q=>q.id===s.id):undefined;
   const fresh=!correction&&(added||update.extra.find(q=>q.id===s.id));
-  const warnings=s.flags.split('|').filter(k=>['restricted','access_unknown','event','displaced'].includes(k)).map(k=>flags[k]);
+  const warnings=s.flags.split('|').filter(k=>['restricted','access_unknown','event','displaced','hours_unclear'].includes(k)||(k==='shared_pin'&&twin<0)).map(k=>flags[k]);
   const title=useRef<HTMLHeadingElement>(null);
   useLayoutEffect(()=>{
     const scroll=title.current?.closest('.inside');
@@ -200,6 +201,11 @@ export function StoreInfo({address,showAddress,seq,acc,at,setStart,go,links,extr
         {!generic(s)&&s.name!==item(s)&&<span dir="auto">{s.name}</span>}
       </div>
     </div>
+    {twin>=0&&<div className="sf-warning">
+      <strong><MapPinned aria-hidden="true"/>同一坐标，两家店</strong>
+      <p>{seq[twin].brand===s.brand?'同一商场的不同楼层各有一家店。':'两个品牌在地图上共用一个位置。'}这里按两站计，未计店内或楼层之间的距离。</p>
+      <button onClick={()=>go(twin)}>看第 {fmt(twin+1)} 站的{names[seq[twin].brand]}<ChevronRight aria-hidden="true"/></button>
+    </div>}
     {clue&&<div className="sf-warning">
       <strong><TriangleAlert aria-hidden="true"/>记录存疑 · {clue.tag}</strong><p>{clue.info}</p>
       <button onClick={review}>跳过这站，看看里程差多少<ChevronRight aria-hidden="true"/></button>

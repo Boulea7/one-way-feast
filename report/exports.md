@@ -1,18 +1,22 @@
 # 随身行程与地图
 
-## v1.6.1 补漏版
+## v1.7.0 补漏版
 
-沿用 [v1.6.0 点表和三条预设路线](../data/fieldcheck/)，更新互动地球、门店查证资料和双面路线票。
+这次更新了[点表和三条预设路线](../data/fieldcheck/)，附带长滩岛三站的微缩短片、地图、查店记录和三张双面路线票。
 
 只想看地图和影片，下载离线网页即可。需要逐站表和轨迹，下载三线行程包。要独立复核门店来源和距离下界，下载研究数据包。**每个 ZIP 解压到单独的目录**，避免说明和许可文件互相覆盖。
 
 | 下载 | 解压后从这里开始 |
 | --- | --- |
-| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和九部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
-| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
-| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
-| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
-| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.6.1/SHA256SUMS) | 核对上述三个 ZIP 和独立 PDF 的 SHA-256 校验值。 |
+| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和包括长滩岛短片在内的十部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
+| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
+| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
+| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
+| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/SHA256SUMS) | 核对上述三个 ZIP 和独立 PDF 的 SHA-256 校验值。 |
+| [长滩岛 4K 影片](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/one-way-feast-boracay-4k.mp4) | 3840 × 2160，24 fps，16 秒。双声道配乐和环境音，无对白。 |
+| [长滩岛 4K 无字画面](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/one-way-feast-boracay-4k.png) | 全景末帧。公开展示请标注 © OpenStreetMap contributors · ODbL 1.0 并附[底图链接](../sources/field/dec_stores/map/)。 |
+| [feast-boracay.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-boracay.zip) | 独立 Blender 场景、地图、站序、字体、原曲、混音和合成代码。[制作与复验](../studio/boracay/) |
+| [BORACAY_SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/BORACAY_SHA256SUMS) | 在包含短片、无字图与工程包的目录执行 `shasum -a 256 -c BORACAY_SHA256SUMS`。 |
 
 把发布页的 `SHA256SUMS`、三个 ZIP 和 PDF 放在同一目录，在该目录运行 `shasum -a 256 -c SHA256SUMS`。如只下载了行程包，可用 `shasum -a 256 feast-routes.zip` 比对对应行。行程包内部另有一份同名清单，解压后在包内根目录执行同一校验命令可逐个核对文件。
 
@@ -20,13 +24,13 @@
 
 | 路线 | 目录 | 站数 | KML 分册 |
 | --- | --- | ---: | ---: |
-| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 24,568 | 50 |
-| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 41,935 | 84 |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 66,503 | 133 |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 24,637 | 50 |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 41,986 | 84 |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 66,623 | 134 |
 
 1. 在所选目录打开 `itinerary.csv`，按 `seq` 排序。用 `leg_km` 看上一站到本站的距离，用 `total_km` 看累计里程。跨路线按 `id` 查找。导入电子表格时将 `id`、`ref` 和 `review_id` 设为文本。个人打卡请另存副本，填写 `visited_on` 和 `notes`。
 2. 按 `chapter` 打开每册最多 500 站的 KML。例如联合路线第 501 站在 `both/chapters/00501-01000.kml`。分册保留从上一册末站接来的线。请保留两个层级的 `dot.png`。底图、`atlas_url` 和外部资料链接可能需要联网。
-3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 66,495 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
+3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 66,613 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
 
 **与三分钟正片对照**时，查 `revised_seq` 和 `revised_action`。它们对应影片采用的 v1.4.0 复核版。本次新增站的旧站次留空。包内根目录的 `extra.csv` 和 `remove.csv` 可追查新增、变更和移出。`precision` 和 `radius_m` 说明定位依据，无法据此确定入口或柜台。
 
@@ -41,12 +45,12 @@
 .venv/bin/python tools/export_fieldcheck.py --output .local/trips --check
 ```
 
-完整构建需要 v1.6.1 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
+完整构建需要 v1.7.0 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
 
 ```sh
 make fieldcheck PYTHON=.venv/bin/python
 make web PYTHON=.venv/bin/python
-make field-export PYTHON=.venv/bin/python OUT=.local/v1.6.1
+make field-export PYTHON=.venv/bin/python OUT=.local/v1.7.0
 ```
 
 ## v1.4.0 历史行程包与 KMZ 地图

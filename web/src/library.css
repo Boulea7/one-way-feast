@@ -37,7 +37,7 @@
 .reel-play,.reel-crop em{position:absolute;bottom:10px;line-height:1;color:white}
 .reel-play{left:13px}
 .reel-play svg{width:15px;height:15px}
-.reel-crop em{right:12px;font:12px var(--mono)}
+.reel-crop em{right:9px;font:12px var(--mono);background:#000a;border-radius:4px;padding:2px 4px}
 .reel-line{position:absolute;bottom:0;left:0;height:3px;background:#ffbc0d}
 .reel strong,.reel small{display:block}
 .reel strong{font-size:16px;margin-top:10px}
@@ -92,13 +92,17 @@
 }
 
 @container(min-width:601px){
-  .reel-row.shorts{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.55cqw,16px);align-items:start}
-  .shorts .reel strong{font-size:clamp(13px,1.55cqw,16px);text-wrap:balance}
+  .reel-row.shorts{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.55cqw,16px);align-items:start}
+  .shorts .reel strong{font-size:clamp(13px,1.43cqw,15px);text-wrap:balance}
   .shorts .reel-crop{aspect-ratio:1.85}
   .shorts .reel{display:block}
   .shorts .reel small{margin-top:4px}
 }
 
+@container(min-width:601px) and (max-width:840px){
+  .reel-row.shorts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:17px}
+  .shorts .reel-crop{aspect-ratio:2.2}
+}
 .lead-copy strong em{color:#ffc833;display:block}
 .lead-locale,.quick-flights{display:none}
 @container(max-width:600px){

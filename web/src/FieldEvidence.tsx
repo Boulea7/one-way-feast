@@ -7,6 +7,8 @@ import {fmt, REPO} from './data';
 import {RouteSymbol} from './RoutePicker';
 import trial from '../../sources/field/dec_linping/result.json';
 import plates from '../../sources/field/dec_linping/map/plates.json';
+import philippines from '../../sources/field/dec_ph/summary.json';
+import assignment from '../../sources/field/dec_assignment/assignment.json';
 import './field-evidence.css';
 
 type Mode='both'|'mcd';
@@ -94,6 +96,15 @@ function Detour(){
 }
 
 const reports=[
+  {id:'ph',title:'菲律宾 · 为什么地图比季报多出 '+philippines.difference+' 家肯德基？',
+    text:'9 月末季报列出 '+philippines.disclosed+' 家，12 月品牌目录能定位 '+philippines.listed+' 家，地图上有 '+philippines.route+' 个编号。目录坐标都能在地图上找到，部分记录同源。余下 '+philippines.residual+' 个旧编号里，有 '+philippines.thresholds.find(r=>r.radius_m===250)!.residual+' 个距离目录标记不超过 250 米。同一商场可能有多家店，不能把差额当成重复数。',
+    source:'肯德基菲律宾',url:'https://www.kfc.com.ph/stores'},
+  {id:'venues',title:'中国内地 · 22 家新收录门店，21 家标到建筑',
+    text:'交叉核对店号、品牌公示、活动名单、商场和道路后，补入 17 家肯德基与 5 家麦当劳。杭州星耀中心只能标到地块。天津滨江一店已公告关店，按路口位置推定并撤下一个旧点，270 号二店和 127 号四店仍保留。',
+    source:'天津关店公告',url:'https://www.mcdonalds.com.cn/news/20251124-TianJin-CUBE-Restaurant'},
+  {id:'bank',title:'上海和广州 · 旧活动名单能核对多少店址？',
+    text:'两场银行活动列了 953 条肯德基记录。按城市、分店名和可用的店号交叉核对，有 421 个区域编号符合条件。其中 353 个能提取短门牌。两场活动都由同一家银行发布，旧址仍须另查营业证据。',
+    source:'浦发银行活动表',url:'https://ccc.spdb.com.cn/miniSite/2248/358d22a/list.shtml'},
   {id:'cq',title:'重庆两区 · 22 条许可记录，10 个餐厅线索',
     text:'南岸和渝中两区的 76 篇公示中，2 条属于总部或连锁管理，7 条是咖啡，2 条是轻食。解放碑协信餐厅两次公示用了同一证号。余下 10 个餐厅线索中，南坪上海城和民权路已有同址记录。其余 8 处仍缺定位或同店证据。',
     source:'八月许可公示',url:'https://scjgj.cq.gov.cn/zz/yzq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/202608/t20260810_15913148.html'},
@@ -117,7 +128,7 @@ export function FieldEvidence({directory,returnCq}:{directory:(id:string)=>void;
   },[returnCq]);
   return <>
     <Detour/>
-    <h3>哪些线索没加进路线？</h3>
+    <h3>这些线索，查到哪一步了？</h3>
     {reports.map(r=><Collapsible.Root className="ev-more field-report" key={r.id} defaultOpen={r.id==='cq'&&returnCq}>
       <Collapsible.Trigger ref={r.id==='cq'?back:undefined}>{r.title}<ChevronDown/></Collapsible.Trigger>
       <Collapsible.Panel>
@@ -130,4 +141,36 @@ export function FieldEvidence({directory,returnCq}:{directory:(id:string)=>void;
       </Collapsible.Panel>
     </Collapsible.Root>)}
   </>;
+}
+
+export function OneToOne(){
+  const {rows,radii}=assignment;
+  const [km,select]=useState(5);
+  const {isolated,competing,paired,mainland_only}=radii.find(r=>r.km===km)!;
+  const parts=[
+    {label:'最多可配对',count:paired},
+    {label:'有候选，至少剩余',count:competing},
+    {label:'范围内无地图点',count:isolated},
+  ];
+  return <section className="pair-study">
+    <h3>附近有肯德基，能算收录了吗？</h3>
+    <p>多条线索可能指向同一家店。选一个查找半径，看看每家店只认领一条线索时，还能配上多少对。</p>
+    <ToggleGroup className="ev-scope" aria-label="允许的配对距离" value={[String(km)]}
+      onValueChange={values=>{if(values[0])select(Number(values[0]))}}>
+      {radii.map(({km:r})=><Toggle key={r} value={String(r)} aria-label={r+' 公里以内'}>{r} <span>km</span></Toggle>)}
+    </ToggleGroup>
+    <figure aria-live="polite" aria-atomic="true">
+      <figcaption>内地肯德基线索 <strong>共 {fmt(rows)} 条</strong></figcaption>
+      <div className="pair-near">
+        <b>{fmt(rows-isolated)} 条</b>在 {km} 公里内有候选店
+      </div>
+      <div className="pair-brace" aria-hidden="true" style={{width:100*(rows-isolated)/rows+'%'}}/>
+      <div className="pair-track" aria-hidden="true">
+        {parts.map(({label,count})=><i key={label} style={{width:100*count/rows+'%'}}/>)}
+      </div>
+      <dl>{parts.map(({label,count})=><div key={label}><dt>{label}</dt><dd>{fmt(count)}</dd></div>)}</dl>
+    </figure>
+    <p>在全球已收录的肯德基中，最多配成 <b>{fmt(paired)} 对</b>。即使达到这个上限，仍有 {fmt(competing)} 条线索附近有店，但候选店都已配给其他线索。{mainland_only<paired?'只允许匹配内地门店时，上限是 '+fmt(mainland_only)+' 对。':''}</p>
+    <p className="fine">配对方案可能有多种。目录坐标只到两位小数，距离近也可能是两家店。未配上的线索可能重复或已经过期，不能直接算成漏店。<a href={field+'assignment'} target="_blank" rel="noreferrer">验算配对上限 ↗</a></p>
+  </section>;
 }
