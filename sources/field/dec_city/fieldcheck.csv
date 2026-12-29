@@ -17,7 +17,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 巴音郭楞蒙古自治州,2,0,-2,0,county,8182d34d-4fb6-4c27-be3e-d0de808db075,r2747242@78
 巴中市,3,1,-2,1,county,dae97d04-412a-4b88-b122-fa3b485d73a5,r2787658@31
 北海市,8,6,-2,8,county,db97f941-132b-4c7d-b079-ad6235339bfc,r2100680@52
-北京市,675,302,-373,237,region,d04cb4c0-5bd0-4ded-899f-39f3d1a6045c,r912940@141
+北京市,675,303,-372,237,region,d04cb4c0-5bd0-4ded-899f-39f3d1a6045c,r912940@141
 蚌埠市,8,5,-3,4,county,d632e4c8-2c1b-42e1-9c90-c21578fadb52,r3262334@36
 本溪市,3,2,-1,5,county,4562d24f-6b9a-4c98-9e75-5b97219d5a22,r2766193@35
 毕节市,1,0,-1,0,county,522bc890-0594-4e61-872c-240fead42134,r2780074@34
@@ -36,7 +36,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 朝阳市,1,1,0,0,county,6a3f68af-7360-4e41-94d8-6bc304f4fd77,r2769829@36
 潮州市,14,3,-11,3,county,81b5a398-f818-49d2-9ae0-3bea7528a9f3,r3244431@46
 承德市,7,3,-4,3,county,e3b794ff-25c1-4f72-b645-002a940cfc0d,r2989561@42
-成都市,216,67,-149,63,county,1400cb58-af4f-4dca-9ff0-51fcdc4cd2d6,r2110264@72
+成都市,216,68,-148,64,county,1400cb58-af4f-4dca-9ff0-51fcdc4cd2d6,r2110264@72
 澄迈县,2,0,-2,1,localadmin,0e29eca9-b666-491f-83b5-e9ff81b6ce2b,r2784609@19
 郴州市,7,7,0,2,county,587158f1-ac96-4d21-8818-2b141691f514,r3123920@49
 赤峰市,7,1,-6,0,county,da843b1a-5d4d-401b-88b9-2a4c277921e8,r2753364@49
@@ -81,7 +81,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 海口市,46,8,-38,9,county,088e3f3e-86e4-46d2-a76a-2663e8a3de1a,r2784613@35
 哈密市,2,0,-2,2,county,8bc38f3b-0eb0-4cdd-a822-45851cda43cc,r2747108@37
 邯郸市,9,1,-8,0,county,3bf4e602-94fd-48d0-8335-424f20473dd6,r3290701@38
-杭州市,273,73,-200,86,county,9d74d265-e02e-426e-955d-2c3858bc32df,r3221112@112
+杭州市,273,74,-199,86,county,9d74d265-e02e-426e-955d-2c3858bc32df,r3221112@112
 汉中市,2,1,-1,1,county,5e4c7d5a-c8c5-46e7-9542-d167b168e9dd,r2967716@30
 鹤壁市,1,1,0,1,county,8fb6e3d9-4b5e-45ef-b583-00973bf2dc70,r4433278@22
 河池市,1,1,0,1,county,a0eae59c-90bc-4e07-abfc-c670ceb969b4,r2774389@29
@@ -162,8 +162,8 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 内江市,3,0,-3,1,county,06e4ab08-488d-475a-bb62-ac3c0be99768,r2789481@33
 南昌市,35,13,-22,22,county,6f6f4f75-190b-4098-a7c1-f3df8f6026ff,r3169865@192
 南充市,9,1,-8,0,county,6f30371c-9d79-4a3a-8a3c-3f13d5f57429,r2787937@35
-南京市,211,70,-141,95,county,9b102f7e-ff64-45ef-89cb-8c1a61528adb,r2131524@123
-南宁市,49,22,-27,20,county,4fc75607-0923-40ca-ba13-fa8b857596b7,r2775778@55
+南京市,211,70,-141,97,county,9b102f7e-ff64-45ef-89cb-8c1a61528adb,r2131524@123
+南宁市,49,22,-27,23,county,4fc75607-0923-40ca-ba13-fa8b857596b7,r2775778@55
 南平市,10,1,-9,3,county,f280b39a-41ec-44ea-832e-bc9a2edf1f09,r3206301@52
 南通市,30,3,-27,20,county,9d8ace6c-5b9a-4dd3-9a3e-26cd25831eff,r4430899@67
 南阳市,3,1,-2,2,county,9b361c53-78a7-450f-8c7a-231d8561b106,r3206852@48
@@ -179,7 +179,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 潜江市,2,1,-1,1,localadmin,eec28aeb-928b-4c38-b65a-f39e65f56483,r3258831@19
 黔南布依族苗族自治州,2,0,-2,1,county,99f17579-7499-45e5-a91e-690cf5c30492,r2777425@31
 黔西南布依族苗族自治州,2,1,-1,2,county,cee8a6ca-6ec8-412d-9a83-cf55d84b49e8,r2781292@33
-青岛市,86,60,-26,80,county,e97db158-6a9f-48d9-9121-590595fb5031,r3469133@94
+青岛市,86,61,-25,80,county,e97db158-6a9f-48d9-9121-590595fb5031,r3469133@94
 庆阳市,1,1,0,2,county,5392c986-53eb-4ad5-86fa-6037e120a0b4,r165866@43
 清远市,28,8,-20,9,county,b89c1056-8262-4899-ab6e-7fcee888591c,r3124223@51
 秦皇岛市,13,5,-8,8,county,8275e1ec-d72a-48a8-97f0-1de5d343804d,r2989562@49
@@ -195,7 +195,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 三门峡市,1,1,0,0,county,af94efc9-216b-49b4-88bf-e49934357a94,r2992284@33
 三明市,13,2,-11,2,county,bfdd4be1-e8d5-4144-95f6-878f211d4ca0,r3181479@35
 三亚市,27,22,-5,23,county,f9b254b7-8825-4a74-8f65-565ce458d4ff,r2128284@61
-上海市,650,308,-342,265,region,1e02feb7-fdf2-48ec-9fd7-88ed5fc055cb,r913067@158
+上海市,650,309,-341,265,region,1e02feb7-fdf2-48ec-9fd7-88ed5fc055cb,r913067@158
 商洛市,1,1,0,1,county,cc1a7abb-8c0f-4d37-87ce-03b1000345e1,r2971129@41
 商丘市,3,2,-1,2,county,7e452e4b-1c8e-40f8-a310-7b11adf599d7,r3218285@36
 上饶市,7,5,-2,10,county,dcf057f6-460c-4eda-b8bb-376ca945cc59,r3046790@172
@@ -205,10 +205,10 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 韶关市,16,10,-6,12,county,b0f2b502-2c20-4952-9c8a-8cceabd865bc,r3203994@58
 绍兴市,39,7,-32,18,county,df84ce47-3bd1-46e3-af18-4508a717990b,r3316522@36
 邵阳市,9,9,0,0,county,00bf3eff-d52d-46c7-ab60-2a0a1c75503e,r3075378@28
-沈阳市,106,24,-82,21,county,4356ccdb-ba2d-4d38-8638-4c8751c4cb25,r2769604@45
+沈阳市,106,25,-81,21,county,4356ccdb-ba2d-4d38-8638-4c8751c4cb25,r2769604@45
 深圳市,529,288,-241,228,county,866887cf-8027-45c9-8252-523d531a3239,r3464353@152
 石河子市,2,1,-1,2,localadmin,02722c41-0681-4558-bfa4-54c7708c3c35,r3431881@43
-石家庄市,53,5,-48,7,county,5cb00ea3-d442-47a2-b18e-2ae2077a13df,r3009732@45
+石家庄市,53,6,-47,7,county,5cb00ea3-d442-47a2-b18e-2ae2077a13df,r3009732@45
 十堰市,8,2,-6,2,county,764622a5-7572-4e56-b058-be6d629d27f2,r3206796@30
 双鸭山市,1,1,0,0,county,38109813-cb2a-47ee-a57e-f158299d1f57,r203483@36
 朔州市,3,1,-2,0,county,4f0a96e4-634f-4ed6-89ec-6d0e98bcafcd,r3008553@70
@@ -223,7 +223,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 泰安市,15,2,-13,6,county,4070b82f-c969-4a1b-8d04-782aa50d1ebe,r3486494@44
 太原市,55,14,-41,20,county,62f014a2-5f34-4b77-9635-9cece9420547,r3296588@42
 泰州市,19,2,-17,13,county,bab48f5c-a8bb-413a-8cd8-9ff419051f64,r4430874@59
-台州市,34,6,-28,17,county,d2f248fc-c98e-4b16-83f1-9c78e05d24a6,r3477550@80
+台州市,34,7,-27,17,county,d2f248fc-c98e-4b16-83f1-9c78e05d24a6,r3477550@80
 唐山市,23,7,-16,34,county,b8fc1003-722e-41e5-a57e-fc052385677b,r2989001@96
 天津市,272,72,-200,52,region,4065f51a-0880-4d6e-9b48-cf4266f37134,r912999@115
 天门市,1,1,0,3,localadmin,bef48a7d-14ea-43ba-96f2-403195863c9f,r3258833@52
@@ -241,7 +241,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 文山壮族苗族自治州,2,0,-2,0,county,e8b55f46-3061-4202-81a4-c27eceff64db,r2718941@71
 温州市,63,7,-56,29,county,b5502bbd-189c-48f7-b00c-bcf863f350d4,r3289341@82
 乌海市,1,0,-1,0,county,eb57acd2-ee53-43ee-afb9-92207ffdd2b2,r2752805@25
-武汉市,245,61,-184,46,county,c36c7f07-60bd-4d8a-83d0-7422ca2fd923,r3076268@69
+武汉市,245,61,-184,47,county,c36c7f07-60bd-4d8a-83d0-7422ca2fd923,r3076268@69
 芜湖市,10,1,-9,4,county,150425f4-d21d-4ece-96be-95ccc0abcb8c,r3262036@70
 乌兰察布市,2,0,-2,1,county,737a02c4-4dc3-47ab-8333-5e2feb54317b,r2752977@54
 乌鲁木齐市,14,3,-11,5,county,a022973a-1699-424b-ab53-3be70798ba1b,r2752472@66
@@ -278,7 +278,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 阳泉市,2,1,-1,3,county,5bbeb645-8b5a-4f5b-adf4-e5084e1779f6,r3285005@51
 扬州市,28,5,-23,12,county,fe00c8ff-9d09-4abc-8999-f88af94ae1ac,r4430826@40
 烟台市,16,6,-10,18,county,bc468efa-6339-4ff1-b07c-4e262d309fb1,r3469843@88
-宜宾市,11,3,-8,2,county,16ac88a5-7267-436a-8b2b-3b195a6ceca3,r2791229@36
+宜宾市,11,4,-7,2,county,16ac88a5-7267-436a-8b2b-3b195a6ceca3,r2791229@36
 宜昌市,13,4,-9,2,county,392425bd-7ae8-4050-8994-e428305073c8,r2983923@27
 宜春市,5,0,-5,0,county,679a7067-0c26-46f6-b3da-d34c42787804,r3182923@163
 伊春市,1,1,0,1,county,bbb02b62-2149-48ed-b228-9d275401a4c7,r2755605@58
@@ -305,7 +305,7 @@ city,notice_rows,mcd,mcd_minus_notice,kfc,subtype,division_area_id,osm_version
 镇江市,26,9,-17,22,county,6b517cee-7a01-4831-af7e-809646014642,r3429680@71
 中山市,61,55,-6,8,county,a8bf9cc2-052d-49cf-8e2a-80aa6951ff24,r3464878@58
 周口市,4,1,-3,0,county,4df31764-7a3e-47fb-8904-5828e54fa253,r3284144@38
-舟山市,8,4,-4,7,county,c3cc6bf2-e534-4813-b33b-7ae9caf07d38,r3308121@36
+舟山市,8,5,-3,7,county,c3cc6bf2-e534-4813-b33b-7ae9caf07d38,r3308121@36
 珠海市,50,21,-29,14,county,c1e83043-e591-4d28-bf58-d5212d497373,r3464829@103
 驻马店市,2,0,-2,0,county,d4de3fd2-fedb-4467-ab1c-822da74fdd56,r3259366@30
 株洲市,17,16,-1,1,county,02e3fa93-09e5-4c4f-8686-07815983ef10,r2972720@50

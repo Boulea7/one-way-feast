@@ -1,0 +1,20 @@
+[out:json][timeout:60];(
+way(22.808901,108.392216,22.816545,108.400510)["building"];
+way(22.808901,108.392216,22.816545,108.400510)["highway"];
+way(22.809474,108.392838,22.816975,108.400823)["highway"~"^(trunk|primary|secondary|tertiary|motorway|unclassified|residential|living_street)(_link)?$"];
+way(22.809474,108.392838,22.816975,108.400823)["natural"="water"];
+way(22.808901,108.392216,22.816545,108.400510)["leisure"~"^(park|garden)$"];
+way(22.809474,108.392838,22.816975,108.400823)["waterway"~"river|canal"];
+way(38.038828,114.500370,38.044764,114.507907)["building"];
+way(38.038828,114.500370,38.044764,114.507907)["highway"];
+way(38.019558,114.500936,38.044319,114.543253)["highway"~"^(trunk|primary|secondary|tertiary|motorway|unclassified|residential|living_street)(_link)?$"];
+way(38.019558,114.500936,38.044319,114.543253)["natural"="water"];
+way(38.038828,114.500370,38.044764,114.507907)["leisure"~"^(park|garden)$"];
+way(38.019558,114.500936,38.044319,114.543253)["waterway"~"river|canal"];
+way(40.093731,116.276938,40.099667,116.284697)["building"];
+way(40.093731,116.276938,40.099667,116.284697)["highway"];
+way(40.094176,116.277519,40.106607,116.296450)["highway"~"^(trunk|primary|secondary|tertiary|motorway|unclassified|residential|living_street)(_link)?$"];
+way(40.094176,116.277519,40.106607,116.296450)["natural"="water"];
+way(40.093731,116.276938,40.099667,116.284697)["leisure"~"^(park|garden)$"];
+way(40.094176,116.277519,40.106607,116.296450)["waterway"~"river|canal"];
+);out body geom;

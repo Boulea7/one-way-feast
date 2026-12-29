@@ -1,5 +1,5 @@
 {
-  "stop_count": 66623,
+  "stop_count": 66640,
   "candidate_rows": 265246,
   "union": [
     "上海市",
@@ -8,7 +8,7 @@
     "武汉市"
   ],
   "sha256": {
-    "stops": "d233d5c31396e9587dfdc4121eb69fba66280a229fe32a07b7e343fdeaa42f59",
+    "stops": "813f43c3e9f4c0e44128f0c468b55372a8844dd41c960a99cabcc91cfbda8af9",
     "candidates": "f0070035bf5b025d2b86520a201cc0739fad221fb7da2133150bfc39960d8355",
     "notices": "481b254d9b1a1a6f6c08f336d4e857f13d2d088b5e4b6c6b8999d84aeea9c27c",
     "notice_meta": "77bbebb97acaf660f68f4ef93fdf3461f8bff44ad6a4b5f4db8b5698b0b03c3c",
@@ -17,5 +17,5 @@
   "disclosure_dates_utc": [
     "2026-12-26"
   ],
-  "csv_sha256": "f1f1e9afceb16058d4d346973f08d57d1bb60f438f6c2a99f7d608f823db19da"
+  "csv_sha256": "6961a374d586b85ab7d95fbebff3bc7233262fd9f72dd036bc10b89470a0b68f"
 }

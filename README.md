@@ -16,15 +16,15 @@
 
 地球上按下一家店的品牌给路线着色。麦当劳是金黄实线和圆点，肯德基是红色虚线和方点。点「起点」查看第一站。也可以搜索地址，选一家店重新出发。
 
-[补漏版 v1.7.0](data/fieldcheck/) 共收录 **66,623 个编号**。针对这些固定坐标，三条预设路线的长度都比各自的理论最短长度多不到 1%。点路线名称逐站查看，或点路线票保存带有二维码的地球图片。
+[补漏版 v1.7.1](data/fieldcheck/) 共收录 **66,640 个编号**。针对这些固定坐标，三条预设路线的长度都比各自的理论最短长度多不到 1%。点路线名称逐站查看，或点路线票保存带有二维码的地球图片。
 
 | 路线 | 起点 → 终点 | 站数 | 球面里程 | 与最短路的差距上限 | 保存 |
 |---|---|---:|---:|---:|---|
-| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,637 | 491,899.44 km | 0.58% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=postcard) |
-| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Port Louis | 41,986 | 552,946.78 km | 0.86% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=postcard) |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 66,623 | 667,293.03 km | 0.70% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 24,644 | 491,905.62 km | 0.58% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=postcard) |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Port Louis | 41,996 | 552,956.18 km | 0.86% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=postcard) |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 66,640 | 667,301.22 km | 0.70% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
 
-联合路线比两趟分开吃少走约 **377,553 公里**，缩短 36.13%。途中换了 30,118 次品牌。[最长一段](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg)从夏威夷到塔希提岛，约 4,160 公里。即使赶路不占时间，每天吃三家，也要 **60.8 年**。
+联合路线比两趟分开吃少走约 **377,561 公里**，缩短 36.13%。途中换了 30,128 次品牌。[最长一段](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg)从夏威夷到塔希提岛，约 4,160 公里。即使赶路不占时间，每天吃三家，也要 **60.8 年**。
 
 <p>
   <a href="https://boulea7.github.io/one-way-feast/?edition=fieldcheck&amp;route=both&amp;view=postcard"><img src="report/cards/both.png" width="32%" alt="两家一起吃"></a>
@@ -34,7 +34,13 @@
 
 [打印三张双面路线票](https://boulea7.github.io/one-way-feast/one-way-feast-tickets.pdf)　正面扫码打开路线，背面点地图查看最长跨海段。选 A4 横向、实际大小、双面短边翻转，沿角标裁切。[制图与核验](studio/tickets/)
 
-[下载三条路线 · CSV、KML、GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-routes.zip)　·　[数据和证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-data.zip)　·　[比较六版行程](https://boulea7.github.io/one-way-feast/?view=editions)　·　[解压说明](report/exports.md)
+[下载三条路线 · CSV、KML、GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.1/feast-routes.zip)　·　[数据和证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.1/feast-data.zip)　·　[比较六版行程](https://boulea7.github.io/one-way-feast/?view=editions)　·　[解压说明](report/exports.md)
+
+### 加了 17 站，为什么只多走 8.20 公里？
+
+这次从 63 条历史地址中补进了 7 处肯德基和 10 处麦当劳。和[上一版](https://github.com/Boulea7/one-way-feast/tree/v1.7.0/data/fieldcheck)相比，肯德基线长了 6.19 公里，麦当劳线长了 9.40 公里。联合线可以把新站接在另一品牌的站点旁，重排后只多了 **8.20 公里**。这三个增量比较的是两版求出的行程。
+
+[南宁 · 中越路](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-f6d6eaed83ce9)的旧图钉落在 7 号，商户资料和地块门牌指向 8 号。[石家庄 · 北国商城](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-04f96e4ae10a8)的两个旧图钉相距 2.53 公里，只对上一条公示。点地图上方的箭头，逐个核对 17 处新增点。8 处可定位到建筑，9 处到地块。[查阅取舍和来源](sources/field/dec_recheck/)
 
 ### 白沙滩上，447 米连起三家店
 
@@ -44,13 +50,13 @@
 
 [看 16 秒动画](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=boracay&clip=1) · [逐店查地图](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=boracay) · [下载 4K](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/one-way-feast-boracay-4k.mp4) · [Blender 工程](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-boracay.zip) · [制作与底图来源](studio/boracay/)
 
-**[多加一家麦当劳，会多走多少？](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=sources)** 在新版路线的 108,611 个位置试插临平的一家待核门店。把它排在两家肯德基之间，联合线只多走 **2.22 公里**。单走麦当劳则多 **9.69 公里**。保留原站序，模拟结果不计入正式路线。[重庆两区公示](sources/field/dec_cq/) · [内地旧址](sources/field/dec_leads/) · [印度州页](sources/field/dec_india_followup/) · [复算临平](sources/field/dec_linping/)
+**[多加一家麦当劳，会多走多少？](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=sources)** 在新版路线的 108,638 个位置试插临平的一家待核门店。把它排在两家肯德基之间，联合线只多走 **2.22 公里**。单走麦当劳则多 **9.69 公里**。保留原站序，模拟结果不计入正式路线。[重庆两区公示](sources/field/dec_cq/) · [内地旧址](sources/field/dec_leads/) · [印度州页](sources/field/dec_india_followup/) · [复算临平](sources/field/dec_linping/)
 
 三分钟正片沿用 [66,415 站复核版](data/revised/)。[84 秒原版](https://boulea7.github.io/one-way-feast/?view=film)、三条长镜头和[印刷地图](https://boulea7.github.io/one-way-feast/?view=plates)保留 12 月 19 日的 65,843 站。[原起终点核对](report/endpoints.md) · [原版里程拆解](report/journey.md)
 
 ### 可以自己试的几个问题
 
-- **两站之间能是零米吗？** 打开补漏版联合路线的[第 30,741 站](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=stop&stop=k-cbf7063415c64)，再前进一站。两家店都在波兰弗罗茨瓦夫的同一座商场，坐标重合。里程表没动，去两个柜台仍要走路。
+- **两站之间能是零米吗？** 打开补漏版联合路线的[第 30,758 站](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=stop&stop=k-cbf7063415c64)，再前进一站。两家店都在波兰弗罗茨瓦夫的同一座商场，坐标重合。里程表没动，去两个柜台仍要走路。
 - **同一门牌只能算一家吗？** [对比米兰、广州和株洲](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=addresses)。134 组同址线索里，有的只是记录重复，有的指向不同楼层，也有的门牌被贴到相隔十多公里的坐标上。
 
 - **从我家旁边那家出发呢？** 在[地球](https://boulea7.github.io/one-way-feast/)上按 `/` 搜城市、地址、编号或 `#站号`，点「从这家出发」。网页会重排行程并更新里程，可直接导出。自选起点的结果没有最短保证。
@@ -61,19 +67,19 @@
 
 ## 还有多少店没有上图？
 
-截至 2026 年 9 月 30 日，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm)披露 46,554 家，[百胜集团](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm)披露肯德基 35,421 家，合计 **81,975 家**。本次公开点表收录 66,623 个编号，少 15,352 条，数量相当于披露总数的 81.27%。两边统计时间、独立门店定义不同。漏店和重记会互相抵消，无法从总数推算逐店覆盖率。
+截至 2026 年 9 月 30 日，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm)披露 46,554 家，[百胜集团](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm)披露肯德基 35,421 家，合计 **81,975 家**。本次公开点表收录 66,640 个编号，少 15,335 条，数量相当于披露总数的 81.29%。两边统计时间、独立门店定义不同。漏店和重记会互相抵消，无法从总数推算逐店覆盖率。
 
-**缺口主要在中国内地。** 同一季度，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm)和[百胜中国](https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm)合计披露 22,702 家。地图上有 6,381 个编号，少 16,321 条。内地以外总计反而多 969 条。[内地披露原表](sources/brand/mainland.csv) · [逐市场对照](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=markets) · [覆盖与误差](report/coverage.md)
+**缺口主要在中国内地。** 同一季度，[麦当劳](https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm)和[百胜中国](https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm)合计披露 22,702 家。地图上有 6,398 个编号，少 16,304 条。内地以外总计反而多 969 条。[内地披露原表](sources/brand/mainland.csv) · [逐市场对照](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=markets) · [覆盖与误差](report/coverage.md)
 
 **查得到的店，能进去吃吗？** [麦当劳北京第 49 页首行](https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%8C%97%E4%BA%AC%E5%B8%82&page=49)在店名里注明京东 1 号园区餐厅仅限内部员工。点[公示查询](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=lookup)里的「员工餐厅」可核对。这行公示没有关联路线点。
 
-我们逐页核对了[麦当劳全部 314 个地区的 8,620 行公示](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=lookup)。187 行有能追溯到地图的关联，含 90 个补漏版新增编号。公示地区中，地图上找不到任何一家麦当劳的地区从 103 个降至 [52 个](sources/field/dec_city/)，涉及 117 行公示。[肯德基粗定位目录](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=directory)单独展示。无法可靠定位的记录不进路线。
+我们逐页核对了[麦当劳全部 314 个地区的 8,620 行公示](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=lookup)。197 行有能追溯到地图的关联，含 100 个补漏版新增编号。公示地区中，地图上找不到任何一家麦当劳的地区从 103 个降至 [52 个](sources/field/dec_city/)，涉及 117 行公示。[肯德基粗定位目录](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=directory)单独展示。无法可靠定位的记录不进路线。
 
 **相距 232 米的两家麦当劳，该不该合并？** 在[毛里求斯 Tribeca 商场](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-6832341395909)，一家在独栋餐厅，一家在美食广场。点「场地轮廓」看两栋建筑，再切到「周边示意」看它们怎么接入路线。对照[两家品牌的当地目录](sources/field/dec_mu/)，49 个标记中有 35 个与旧站对应，13 个有证据支持补入。Goodlands 肯德基的一个标记可能对应两个旧点，暂不添第三站。
 
 **v1.7.0 相比 v1.6.1 净增 120 个编号。** [26 份品牌目录](sources/field/dec_stores/)和[中国内地场地复核](sources/field/dec_venues/)共补入 205 个，校正 8 个位置，暂时移出 85 个。另查了[菲律宾肯德基](sources/field/dec_ph/)、[活动名单](sources/field/dec_bank/)与[内地目录的一对一配对](sources/field/dec_assignment/)。一个商场可以有多家店，一个历史旧点也可能同时靠近多条目录记录。
 
-**补漏版相对三分钟正片的复核版**累计新增 453 条，修订资料 30 条，校正位置 8 条，移出 245 条。移出的记录中有 132 条并入其他编号，余下 113 条因停业、业态或身份等原因暂不纳入。可逐条查阅 [736 项变更的证据](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes)，可[把自动归并半径调到 500 米](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=radius&metres=500)，看布宜诺斯艾利斯同一商场的第三家麦当劳怎样被误删。也能[试算地标误差](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=research&topic=distance)。
+**补漏版相对三分钟正片的复核版**累计新增 470 条，修订资料 30 条，校正位置 8 条，移出 245 条。移出的记录中有 132 条并入其他编号，余下 113 条因停业、业态或身份等原因暂不纳入。可逐条查阅 [753 项变更的证据](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes)，可[把自动归并半径调到 500 米](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=radius&metres=500)，看布宜诺斯艾利斯同一商场的第三家麦当劳怎样被误删。也能[试算地标误差](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=research&topic=distance)。
 
 <details>
 <summary>此前各版怎样增补门店？</summary>
@@ -92,7 +98,7 @@
 
 半径为 6,371.0088 公里的球面上，给定点集、首尾自由的最短哈密顿路径是一个开放旅行商问题。我们用[逐站插入与重排](solver/revised_path/)和[局部重排](solver/refine_path/)找出可行上界 `U`，另用[完整图下界证书](solver/followup/)给出 `L`。表中百分比将 `U / L − 1` 向上取整到 0.01 个百分点。即使把三条路线都优化到各自的最短长度，联合行程相比分开去两趟的节省比例也会落在 **35.67% 至 36.58%** 之间。我们尚未证明精确最短。
 
-[独立核验](data/fieldcheck/audit.jsonl)检查了编号无重复、无漏访、无重复无向边。按 2 × 10⁻¹⁰ 弧度容差检查，未发现球面短弧的正长度重叠、内部交叉或途中穿过第三个站点。三条路线都不能通过反转一段连续站序来缩短。联合线共 66,622 段，其中 10 段零距离。中国内地八处和波兰一处由两个品牌共用坐标。另一处在[曼谷暹罗百丽宫](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=stop&stop=add-711076f5dd1f0)，两家麦当劳分别位于首层和五楼。上述检验针对三条预设路线。自选起点会快速重排，未经同样的几何核验。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
+[独立核验](data/fieldcheck/audit.jsonl)检查了编号无重复、无漏访、无重复无向边。按 2 × 10⁻¹⁰ 弧度容差检查，未发现球面短弧的正长度重叠、内部交叉或途中穿过第三个站点。三条路线都不能通过反转一段连续站序来缩短。联合线共 66,639 段，其中 10 段零距离。中国内地八处和波兰一处由两个品牌共用坐标。另一处在[曼谷暹罗百丽宫](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=stop&stop=add-711076f5dd1f0)，两家麦当劳分别位于首层和五楼。上述检验针对三条预设路线。自选起点会快速重排，未经同样的几何核验。坐标精度有限，也没有核实通关、航班、道路、营业状态或公众准入。
 
 ## 从零米到月亮
 
@@ -142,7 +148,7 @@
 | 换线篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/one-way-feast-rail-4k.mp4) · [五个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.2.0/feast-rail.zip) |
 | 冰岛篇 | [4K 中文字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k-zh.mp4) · [4K 双音轨及中英字幕](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/one-way-feast-ice-4k.mp4) · [四个场景、双语剪辑时间线和原声](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-ice.zip) |
 | 桌上的地球 | [自包含 Blender 地球仪与三张 4K 封面](https://github.com/Boulea7/one-way-feast/releases/download/v1.3.0/feast-tabletop.zip) · [建模过程与图钉](studio/dispatch/) |
-| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-data.zip) · [行程说明](report/exports.md) |
+| 地图与资料 | [离线网页](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.1/feast-offline.zip) · [印刷地图](https://github.com/Boulea7/one-way-feast/releases/latest/download/feast-plates.zip) · [数据与证明](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.1/feast-data.zip) · [行程说明](report/exports.md) |
 
 ## 本地复核
 

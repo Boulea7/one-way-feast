@@ -1,0 +1,32 @@
+.door-site.kfc>[role=group] button[aria-pressed=true]{border-color:#ff4660}
+.rv-site .door-map figcaption{font-size:12px;letter-spacing:0;padding:6px 11px;gap:0 8px}
+.rv-site .door-map figcaption a{display:flex;align-items:center;color:#e6e2dc;min-height:30px}
+.rv-site .door-map figcaption a:hover{color:#ffbc0d}
+@media(prefers-reduced-motion:no-preference){
+  .door-map svg{animation:map-reveal .24s ease-out both}
+  @keyframes map-reveal{from{opacity:.76;transform:scale(1.04)}to{opacity:1;transform:none}}
+}
+@media(max-width:375px){
+  .rv-site .door-map figcaption{font-size:11px}
+  .door-site.rv-site>[role=group]{padding-inline:6px;gap:2px}
+  .door-site.rv-site>[role=group] button{font-size:13px}
+}
+.rv-site .door-map>svg{width:100%;height:auto;flex:none;aspect-ratio:352/232;background:#eae6df;overflow:hidden}
+.rv-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rv-features .island-link>span svg{display:block;width:100%;height:100%}
+.rv-series .rv-nav{margin-top:4px}
+.rv-series .rv-switch>strong{font-weight:650}
+.rv-series .rv-nav select{font-weight:620;color:var(--ink)}
+@media(max-width:520px){
+  .rv-features .island-link{gap:7px}
+  .rv-features .island-link>span{width:48px;height:37px}
+  .rv-features .island-link>svg{display:none}
+  .rv-features .island-link b{font-size:13px}
+  .rv-features .island-link b small{font-size:10.5px}
+}
+@media(max-width:375px){
+  .rv-features{gap:6px}
+  .rv-features .island-link>span{width:34px;height:34px}
+  .rv-features .island-link b small{font-size:10px}
+  .rv-features .island-link b svg{display:none}
+}

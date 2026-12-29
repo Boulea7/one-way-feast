@@ -17,7 +17,7 @@ from tools.verify import expect
 
 FILE = HERE / "notice-lookup.csv"
 FIELDS = "city page row name_sha256 link_codes".split()
-EVIDENCE = ("blank", "east", "extra", "first", "north", "west", "yellow")
+EVIDENCE = ("blank", "east", "extra", "first", "north", "recheck", "west", "yellow")
 
 
 def table(f):
@@ -131,8 +131,8 @@ def index_data():
             anchors[keys[pos]] = next(iter(ids))
             if survey.startswith("field/dec_"):
                 refs[keys[pos]] = anchors[keys[pos]]
-    expect(len(set(refs.values()))==len(refs)==90, 'Missing note references')
-    expect(len(set(anchors.values()))==len(anchors)==187, 'Missing map references')
+    expect(len(set(refs.values()))==len(refs)==100, 'Missing note references')
+    expect(len(set(anchors.values()))==len(anchors)==197, 'Missing map references')
     return dict(digests=base64.b64encode(packed).decode('ascii'), multi=ambiguous,
                 notes=refs, stops=anchors)
 

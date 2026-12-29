@@ -6,6 +6,8 @@ import {SiteMap} from './SiteMap';
 import {EvidenceLinks} from './EvidenceLinks';
 import {shopLabel} from './nearby';
 import {IslandLink} from './Boracay';
+import {doorIds,doors} from './door-maps';
+import {DoorLink} from './DoorMap';
 import {single} from './additions';
 import {RouteSymbol,routeOrder} from './RoutePicker';
 import './review.css';
@@ -70,7 +72,7 @@ function LocalMap({active,item,near}:{active:Stop[];item:ReviewCase;near?:{point
         {bearing!=null&&<text x="314" textAnchor="end" y="23">{fmt(bearing,1)}°</text>}
       </g>
     </svg>
-    <figcaption><span><i/>麦当劳</span><span><i/>肯德基</span><small>{near?'白点为最近同品牌旧站':'周边点位 · 密集处合并'}</small></figcaption>
+    <figcaption><span><i/>麦当劳</span><span><i/>肯德基</span><small>{near?'白点为复核版最近同品牌站':'周边点位 · 密集处合并'}</small></figcaption>
   </figure>;
 }
 
@@ -92,9 +94,12 @@ export function Review({field,island,returnText,swap,data,chosen,select,back,app
   const terms=normalize(query.trim()).split(/\s+/);
   const matches=list.filter(q=>(route==='both'||q.point.brand===route)&&(!area||q.point.cc===area)
     &&terms.every(t=>q.search.includes(t)));
-  const results=filter==='all'?matches:matches.filter(q=>q.entry.action===filter);
+  const [streetOnly,setStreet]=useState(()=>field&&doors.has(chosen));
+  const series=field&&streetOnly;
+  const results=series?list.filter(q=>doors.has(q.entry.id)):filter==='all'?matches:matches.filter(q=>q.entry.action===filter);
   const idx=Math.max(0,results.findIndex(q=>q.entry.id===chosen)),item=results[idx];
   const selected=item?.entry.id||'';
+
   const comparison=useMemo(()=>{
     if(!field||item?.entry.action!=='add')return;
     const {near,nearest,extra}=single(register,item.point);
@@ -107,11 +112,21 @@ export function Review({field,island,returnText,swap,data,chosen,select,back,app
     return <button key={k} aria-pressed={filter===k} onClick={()=>show(k)}>{k==='all'?'全部':actionLabel[k]} <b>{n}</b></button>;
   });
   const reset=()=>{searchBox.current?.focus();show('all');setArea('');choose('both');search('');select(list[0].entry.id)};
-  return <div className="rv-page">
+  const head=useRef<HTMLButtonElement>(null);
+  function scope(enabled:boolean){
+    show('all');setArea('');choose('both');search('');
+    if(enabled&&!doors.has(selected))select(doorIds[0]);
+    setStreet(enabled);
+    requestAnimationFrame(()=>head.current?.focus({preventScroll:true}));
+  }
+  return <div className={'rv-page'+(series?' rv-series':'')}>
+    {series?<div className="rv-switch"><strong>门牌核查 · {idx+1} / {results.length}</strong>
+      <button ref={head} onClick={()=>scope(false)}><Search aria-hidden="true"/>全部手记</button>
+    </div>:<>
     <div className="rv-switch"><strong>{field?'补漏版':'复核版'} · {fmt(list.length)} 条变动</strong>
       <button onClick={swap}>{field?'上轮复核':'本轮查漏'}<ChevronRight/></button>
     </div>
-    {field&&<IslandLink open={island}/>}
+    {field&&<div className="rv-features"><IslandLink open={island}/><DoorLink active={head} open={()=>scope(true)}/></div>}
     <div className="rv-filter">
       <div className="searchbox"><Search/><input ref={searchBox} type="search" value={query} onChange={e=>search(e.target.value)}
           placeholder="门牌、店名、城市或编号" aria-label={'搜索'+reviewTitle+'手记'}/>
@@ -132,13 +147,14 @@ export function Review({field,island,returnText,swap,data,chosen,select,back,app
       </div>
     </div>
     {menu.length>2&&<div className="rv-actions" role="group" aria-label="按变动筛选">{menu}</div>}
+    </>}
     {item?<>
     <div className="rv-nav">
       <button aria-label="上一条手记" disabled={results.length<=1} onClick={()=>pick(-1)}><ChevronLeft/></button>
       <div className="rv-control">
         <select value={selected} aria-label={'选择'+reviewTitle+'手记'} onChange={e=>select(e.target.value)}>
           {results.map((r,i)=><option key={r.entry.id} value={r.entry.id}>
-            {i+1}/{results.length} · {optionName(r.paired?r.before!.point:r.point,r.entry.action)}
+            {series?r.point.city.replace(/市$/,'')+' · '+shopLabel(r.point):(i+1)+'/'+results.length+' · '+optionName(r.paired?r.before!.point:r.point,r.entry.action)}
           </option>)}
         </select>
         <ChevronDown aria-hidden="true"/>
@@ -153,8 +169,8 @@ export function Review({field,island,returnText,swap,data,chosen,select,back,app
         <div><b><RouteSymbol brand={item.point.brand}/>{names[item.point.brand]}</b>{locationName(item.point)}</div>
         <h3 dir="auto">{shopLabel(item.point)}</h3>
         {comparison?<div className="rv-effect">
-          <span>距最近同品牌旧站<b>{fmt(comparison.km,2)} <small>公里</small></b></span>
-          <span>单独补入要多走<b>{comparison.extra<.01?(comparison.extra<.0001?'不足 0.1 米':'+'+metric(comparison.extra*1000)):<>+{fmt(comparison.extra,2)} <small>公里</small></>}</b></span>
+          <span>复核版最近同品牌站<b>{fmt(comparison.km,2)} <small>公里</small></b></span>
+          <span>按原序补入的球面增量<b>{comparison.extra<.01?(comparison.extra<.0001?'不足 0.1 米':'+'+metric(comparison.extra*1000)):<>+{fmt(comparison.extra,2)} <small>公里</small></>}</b></span>
         </div>:<strong>{item.paired?'两条记录，保留一站':
           {add:'新增一站',omit:'暂时移出路线',edit:'更新资料，坐标不变',move:'校正参考坐标'}[item.entry.action]}</strong>}
         {(item.paired||item.entry.action==='move')&&
@@ -180,7 +196,7 @@ export function Review({field,island,returnText,swap,data,chosen,select,back,app
       <span>最近旧站 #{fmt(comparison.nearest+1)}<small>{coords(comparison.point)}</small></span>
       <span>{locationName(comparison.point)}<small>{title(comparison.point)}</small></span><MapPin/>
     </button>}
-    <p className="fine">站号取自各版本「两家一起」的预设路线。{comparison?'单独补入按复核版的原顺序，比较所有相邻站之间和两端的插入成本，取最小值。各点的增量不能相加。图中连线只表示两处的距离与方向。':'图中连线只比较参考坐标，不能据此判断门店搬迁或行程节省的距离。旧版仍可查看移出的记录。'}</p>
+    <p className="fine">站号取自各版本「两家一起」的预设路线。{comparison?'按复核版的原顺序单独补入此站，比较所有相邻站之间和两端的插入成本，取最小值。各点的增量不能相加。增量按球面短弧计算，不代表街道上的实际绕行距离。':'图中连线只比较参考坐标，不能据此判断门店搬迁或行程节省的距离。旧版仍可查看移出的记录。'}</p>
     <button className="rv-back" onClick={back}><ArrowLeft/>{returnText||'比较六个版本'}</button>
   </div>;
 }

@@ -147,8 +147,8 @@ export async function paintCard(p:CardInput,reverse=false){
   fit(stationArea(first),66,true);fit(stationArea(last),493,true);
   line(65,1338,831,1338,'#0003');
   type(fmt(seq.length)+' 站   ·   '+fmt(areas)+' 个国家和地区',65,1401,42,ink,780,sans,798);
-  type('球面估算，门店有缺漏。',66,1462,24,'#525252',520);
-  type('© OpenStreetMap contributors · ODbL',401,1462,23,'#525252',550,sans,466);
+  type('球面估算 · 门店不全',65,1461,30,'#454545',560,sans,268);
+  type('© OpenStreetMap contributors · ODbL',352,1461,30,'#454545',570,sans,506);
   code(ctx,cardLink(p),880,1124,274);
   type('扫码打开路线',1017,1451,31,ink,750,sans,260,'center');
   return canvas;

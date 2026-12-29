@@ -20,7 +20,7 @@
 4. 首轮 45 个建议点均距复核版同品牌点超过 900 米。地址按 Unicode NFKC 规范化、忽略大小写和标点后，在同品牌、同国家或地区内未见已有完全相同的地址或非空编号。批内相距不足 900 米的同品牌对只有泰国 [89/3](https://www.kfc.co.th/restaurants/kfc-the-rest-village-ib/20110) 与 [89/2](https://www.kfc.co.th/restaurants/kfc-the-rest-village-ob/20110)，相隔约 437 米，服务区方向、铺号及取餐页均不同。距离筛查无法排除迁址、异名或地图误差。
 5. 其余 65 条已[逐项复查](../dec_locator/)，新增 28 站，23 条疑似对应旧点，14 条待核。后两类不另计站。例如，法国定位器中的意大利 Pavia 记录带有 PTOCODE2 编号，Curitiba 的 Linha Verde PUC 坐标远离所写城市，两条均待核。未入选不等于不营业。
 
-两轮共采纳 73 条。德国 Wiesbaden 的 Marktstraße 20 与 [OSM 增量](../dec_osm/)重合，[合并时](../../../tools/field_sources.py)采用定位器坐标，只计一站。法国 Saint-Romain-de-Colbosc 的 OSM 初查暂缓，后来由第二轮定位器复查补入。[补漏版](../../../data/fieldcheck/stops.csv)现有 66,623 个编号。[补点表](../../../data/fieldcheck/extra.csv)中仍可按两轮的复核文件找到 45 条和 28 条记录，含上述德国的这条共同记录。
+两轮共采纳 73 条。德国 Wiesbaden 的 Marktstraße 20 与 [OSM 增量](../dec_osm/)重合，[合并时](../../../tools/field_sources.py)采用定位器坐标，只计一站。法国 Saint-Romain-de-Colbosc 的 OSM 初查暂缓，后来由第二轮定位器复查补入。[补漏版](../../../data/fieldcheck/stops.csv)现有 66,640 个编号。[补点表](../../../data/fieldcheck/extra.csv)中仍可按两轮的复核文件找到 45 条和 28 条记录，含上述德国的这条共同记录。
 
 ## 数据与复验
 

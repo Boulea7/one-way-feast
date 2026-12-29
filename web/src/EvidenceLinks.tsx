@@ -13,16 +13,16 @@ function Link({href,title,site}:Source){
 export function EvidenceLinks({entry,withSheet=false}:{entry:Correction|Removal;withSheet?:boolean}){
   const [first,...more]=sourceLinks(entry,withSheet);
   const rest=more.filter(l=>!l.sheet),sheets=more.filter(l=>l.sheet);
-  const compact=rest.length>2;
+  const visible=[first,...rest.slice(0,1),...sheets.slice(0,1)];
+  const folded=more.filter(l=>!visible.includes(l));
+  const compact=folded.length>=2;
   return <section className="rv-evidence" aria-label="核查来源">
     <div className="rv-links">
-      <Link {...first}/>
-      {!compact&&rest.map(l=><Link key={l.href} {...l}/>)}
-      {sheets.map(l=><Link key={l.href} {...l}/>)}
+      {(compact?visible:[first,...more]).map(l=><Link key={l.href} {...l}/>)}
     </div>
     {compact&&<details key={entry.id}>
-      <summary>另有 {rest.length} 份资料<ChevronDown aria-hidden="true"/></summary>
-      <div className="rv-links">{rest.map(l=><Link key={l.href} {...l}/>)}</div>
+      <summary>另有 {folded.length} 份资料<ChevronDown aria-hidden="true"/></summary>
+      <div className="rv-links">{folded.map(l=><Link key={l.href} {...l}/>)}</div>
     </details>}
   </section>
 }

@@ -242,7 +242,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
     </div>
     <div className="film-info" ref={info}>
       <div className="film-tools">
-        <h3>{title}</h3>
+        <h3>{title}{moon&&<small>复核版 · 66,415 站</small>}</h3>
         {!error&&<>
           {!vertical&&<label><Subtitles/><select value={language} onChange={e=>choose(e.currentTarget.value)} aria-label="字幕语言">
             <option value="zh">简体中文</option><option value="en">English</option><option value="">关闭字幕</option>
@@ -279,8 +279,8 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
           <a className="soft" href={src} download="one-way-feast-moon-web.mp4">1080p<ArrowDownToLine/></a>
           <a className="soft" {...remote} href={moonRelease+'feast-moon.zip'}>Blender 工程与原声<ArrowDownToLine/></a>
         </div>
-        <p className="fine">原创配乐《月亮邮差》 · 合成普通话旁白　<a href="./moon.vtt" download="one-way-feast-moon-web.zh.vtt">中文字幕</a>　<a href="./moon.en.vtt" download="one-way-feast-moon-web.en.vtt">English subtitles</a>　{local?<span>下载 4K 和工程需联网</span>:<a href={REPO+'/releases/download/v1.7.0/feast-offline.zip'}>离线地图与十部影片</a>}</p>
-        <p className="fine">三条路线按复核版的公开坐标计算，门店清单仍有缺口。球面短弧用于估算距离，不能用作行车导航。</p>
+        <p className="fine">原创配乐《月亮邮差》 · 合成普通话旁白　<a href="./moon.vtt" download="one-way-feast-moon-web.zh.vtt">中文字幕</a>　<a href="./moon.en.vtt" download="one-way-feast-moon-web.en.vtt">English subtitles</a>　{local?<span>下载 4K 和工程需联网</span>:<a href={REPO+'/releases/download/v1.7.1/feast-offline.zip'}>离线地图与十部影片</a>}</p>
+        <p className="fine">本片沿用拍摄时的站序。首页的补漏版已重排路线。球面短弧只估算距离，行车请另查道路。</p>
       </div>:vertical?<><div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>
         <a className="soft" href={release+'feast-soundtrack.zip'}>原声与分轨<ArrowDownToLine/></a>

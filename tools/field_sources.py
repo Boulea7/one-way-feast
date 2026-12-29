@@ -249,6 +249,7 @@ def build(folder, write=False):
     withdrawn = list(read(review / 'remove.csv', REMOVE))
     later.extend(read(FIELD / 'dec_venues/extra.csv', EXTRA))
     withdrawn.extend(read(FIELD / 'dec_venues/remove.csv', REMOVE))
+    later.extend(read(FIELD / 'dec_recheck/extra.csv', EXTRA))
     # All batches are relative to the film register. An earlier change may
     # not be silently superseded, even when the later row uses the same ID.
     first = {p['id'] for p in points + removed}

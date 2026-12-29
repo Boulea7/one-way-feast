@@ -469,7 +469,7 @@ function App({data}:{data:Data}){
           items={[
             {label:'保存环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
             {label:'当前行程 · CSV 压缩包',icon:<FileArchive/>,click:()=>downloadRoute(seq,acc,which,version)},
-            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.7.0/feast-routes.zip'}
+            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.7.1/feast-routes.zip'}
           ]}/>
       </div>
     </section>

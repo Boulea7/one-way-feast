@@ -50,6 +50,7 @@ def readme(summary):
         "   extra.csv 和 remove.csv 分别记录本次写入和撤下的记录。move 和 edit 在两表中成对出现。",
         "   omit 仅表示撤下记录。same_as 为保留的同品牌编号。atlas_url、资料链接需联网。",
         "   url、second_url、review_file 同一格内的多条来源用 | 分隔。",
+        "   review_file 中的路径以同版 feast-data.zip 解压后的根目录或仓库根目录为准。",
         "", "毛里求斯的 mu-mcd- 前缀是本项目按官网店名生成的索引，不能当作品牌店号。",
         "Goodlands 的 k-5e4b044c7cb19、k-0cf4fc1ec51b5 对应关系未定，两处暂留。",
         "Highlands 附近的 m-4f7fe58172703 未找到相符的麦当劳官网标记，营业状态待查。",

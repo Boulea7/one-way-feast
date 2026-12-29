@@ -1,4 +1,4 @@
-"""Build the v1.7.0 archives and standalone ticket PDF. No uploads.
+"""Build the v1.7.1 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -35,6 +35,9 @@ REQUIRED = {
         "assignment": "README.md audit.py assignment.json",
         "bank": "README.md audit.py screen.csv summary.json",
         "ph": "README.md audit.py neighbors.csv summary.json",
+        "recheck": "README.md audit.py review.csv documents.csv sites.csv places.geojson "
+                   "checks.csv evidence.csv extra.csv",
+        "recheck/map": "districts.json atlas.py 0.ql 1.ql 2.ql 3.ql",
         "shakes": "README.md audit.py screen.csv candidates.csv footprints.geojson",
         "stores": "README.md audit.py checks.csv coast.csv directories.csv extra.csv footprints.geojson "
                   "locators.py markers.csv remove.csv review.csv screen.csv secondary.csv suspension.csv",

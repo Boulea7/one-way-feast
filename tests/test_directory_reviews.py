@@ -7,6 +7,7 @@ import pytest
 
 from sources.field.dec_assignment.audit import certify, count, scenarios
 from sources.field.dec_stores.map import island
+from sources.field.dec_recheck import audit as doors
 from sources.field.dec_venues import audit as venues
 
 
@@ -75,3 +76,38 @@ def test_map_rejects_a_displaced_or_misattributed_pin(field):
     pin[field] = data['points'][2][field]
     with pytest.raises(ValueError):
         island.verify(json.dumps(data).encode())
+
+
+def test_matching_normalises_punctuation_without_joining_distinct_numbers():
+    assert doors.address('龙泉路 ３５—３７ 号') == '龙泉路35-37号'
+    assert doors.address('横街路 193，195 号') == '横街路193、195号'
+    assert doors.address('常武中路18-38号') != '常武中路1838号'
+
+
+def test_wrong_side_of_the_street_is_not_a_credible_mall():
+    base = doors.HERE
+    def fetch(name):
+        return next(p for p in doors.rows(base/(name+'.csv')) if p['case'] == '5')
+    r, site, doc = map(fetch, ('review', 'sites', 'documents'))
+    tags, shapes = doors.load_map()
+    reg = next(p for p in doors.rows(doors.ROOT/'sources/regional/cn-kfc.csv') if p['id'] == r['code'])
+
+    def build(data):
+        return doors.addition(r, data, [doc], tags, shapes, {reg['id']: reg})[0]
+    assert build(site)['precision'] == 'block'
+    wrong = 'way/1551346368'
+    for field, value in [('place', tags[wrong]['name']), ('address', '中越路 7 号')]:
+        with pytest.raises(ValueError, match='Place and door'):
+            build({**site, field: value})
+    with pytest.raises(ValueError, match='Mapped house number'):
+        build(dict(site, site=wrong, place=tags[wrong]['name']))
+
+
+def test_door_review_does_not_reassign_existing_store_ids():
+    cases = {r['case']: r for r in doors.rows(doors.HERE/'review.csv')}
+    docs = doors.defaultdict(list)
+    for row in doors.rows(doors.HERE/'documents.csv'):
+        docs[row['case']].append(row)
+    cases['52']['existing'], cases['59']['existing'] = cases['59']['existing'], cases['52']['existing']
+    with pytest.raises(ValueError, match='Existing table'):
+        doors.check_review(cases, docs, {}, {})

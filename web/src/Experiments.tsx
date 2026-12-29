@@ -272,7 +272,7 @@ function CoverageSummary({data,version,compare,fieldNotes,chooseChapter}:Coverag
     {version==='fieldcheck'&&<Topic icon={MapPinPlus} title="临平多一站，要多走多远？" action={()=>chooseChapter('sources')}>切换两条路线，比较绕行距离</Topic>}
     <div className="actions">
       <a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
-      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.7.0'}><Download/>下载成品</a>
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.7.1'}><Download/>下载成品</a>
     </div>
     <p className="fine">数据库按 ODbL 1.0 共享。© OpenStreetMap contributors · Overture Maps Foundation · Foursquare · All The Places。地形来自 Natural Earth。<a href="./NOTICE.txt" target="_blank" rel="noreferrer">许可与署名 ↗</a></p>
   </>;
@@ -394,7 +394,12 @@ function Mainland({data,version,compare,directory,notices,showMerge}:CoveragePro
     {count<disclosed&&rest>restRef&&<p>内地少了 {fmt(disclosed-count)} 条记录，其他地区合计多了 {fmt(rest-restRef)} 条。相抵后，全球{compared(count+rest,data.official.both)} 条。</p>}
     {version==='fieldcheck'&&<>
       <h3>哪些新店经得起核对？</h3>
-      <p>这一轮在内地补入 17 家肯德基和 5 家麦当劳，另移出天津滨江一店。21 个新增点可定位到建筑，杭州星耀中心只能定位到地块。</p>
+      <p>旧坐标落在一座商场里，就能确认店址吗？我们把 63 条旧记录与品牌公示、商户名单和地图逐一对照，补入 7 家肯德基和 10 家麦当劳。8 处定位到建筑，9 处只标到地块。</p>
+      <Topic icon={MapPinPlus} action={()=>showMerge('add-f6d6eaed83ce9')} title="南宁 · 中越路 8 号">旧点落在对面的 7 号，放大地块看门牌</Topic>
+      <Topic icon={NotebookPen} action={()=>showMerge('add-04f96e4ae10a8')} title="石家庄 · 北国商城">两条旧记录相隔 2.53 公里，为什么只算一站？</Topic>
+      <p className="fine"><a href={REPO+'/tree/main/sources/field/dec_recheck'} target="_blank" rel="noreferrer">核对 63 条旧记录的取舍 ↗</a></p>
+      <h3>上次的商场复核</h3>
+      <p>补入 17 家肯德基和 5 家麦当劳，移出天津滨江一店。</p>
       <Topic icon={MapPinPlus} action={()=>showMerge('add-fe9018419210a')} title="如皋 · 西欧国际广场">查肯德基店号和当地食品经营许可</Topic>
       <Topic icon={NotebookPen} action={()=>showMerge('m-787d61bae5838')} title="天津 · 滨江道">为什么移出一店，保留二店和四店？</Topic>
       <p className="fine"><a href={REPO+'/tree/main/sources/field/dec_venues'} target="_blank" rel="noreferrer">逐店核对 23 条增减依据 ↗</a></p>

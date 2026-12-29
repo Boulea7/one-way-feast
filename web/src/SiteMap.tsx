@@ -3,6 +3,8 @@ import {Toggle} from '@base-ui/react/toggle';
 import {ToggleGroup} from '@base-ui/react/toggle-group';
 import {fmt,radians,type Stop} from './data';
 import {siteMaps,siteShapes} from './mauritius';
+import {doors} from './door-maps';
+import {DoorMap} from './DoorMap';
 
 type Props={point:Stop;near:{point:Stop;km:number};children:ReactNode};
 type Site=NonNullable<ReturnType<typeof siteMaps.get>>;
@@ -95,6 +97,7 @@ function Footprint({point,near,site}:{point:Stop;near:Props['near'];site:Site}){
 export function SiteMap({point,near,children}:Props){
   const site=siteMaps.get(point.id);
   const [view,choose]=useState<'site'|'local'>('site');
+  if(doors.has(point.id))return <DoorMap point={point}>{children}</DoorMap>;
   if(!site)return children;
   return <div className="rv-site">
     <ToggleGroup<'site'|'local'> value={[view]} aria-label="地图范围" onValueChange={values=>{if(values[0])choose(values[0])}}>

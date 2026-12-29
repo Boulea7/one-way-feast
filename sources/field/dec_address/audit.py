@@ -89,7 +89,8 @@ def screen(stops):
     expect(len(subsequent) == 13 and not subsequent & original.keys(), "Mauritius additions")
     subsequent.update(p["id"] for p in rows(HERE.parent / "dec_stores/extra.csv")
                       if p["action"] == "add")
-    subsequent.update(p["id"] for p in rows(HERE.parent / "dec_venues/extra.csv"))
+    for phase in ("dec_venues", "dec_recheck"):
+        subsequent.update(p["id"] for p in rows(HERE.parent / phase / "extra.csv"))
     expect(not subsequent & original.keys(), "Unrecognised change at an original site")
     seen = set()
     for point in read(stops, FIELDS):

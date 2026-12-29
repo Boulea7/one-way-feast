@@ -30,6 +30,41 @@ function keyed(rows,key){
 
 export function registerEditionAudits({api,data,read,captureZip,close}){
   const csv=path=>records(read('../'+path+'.csv'));
+  test('street maps pair all new doors with the right footprints, approach streets and historical pins',()=>{
+    const base='sources/field/dec_recheck/';
+    const sites=keyed(csv(base+'sites'),r=>r.case);
+    const checks=keyed(csv(base+'checks').filter(r=>r.shift_m),r=>r.id);
+    const additions=keyed(csv(base+'extra'),r=>r.id);
+    assert.equal(additions.size,17);
+    assert.deepEqual(new Set(api.doorIds),new Set(additions.keys()));
+    assert.equal(api.doorIds[0],'add-f6d6eaed83ce9');
+    const list=api.reviewCases(data,true).list.filter(r=>api.doors.has(r.entry.id));
+    assert.deepEqual(list.map(r=>r.entry.id),api.doorIds);
+    for(const {entry,point} of list){
+      const sheet=api.doors.get(point.id), row=additions.get(point.id);
+      const site=sites.get(sheet.case),check=checks.get(point.id);
+      assert.equal(row.review_id,'door-'+sheet.case);
+      assert.equal(sheet.case,check.case);
+      assert.equal(sheet.distance[0],Math.round(+check.shift_m));
+      assert.equal(sheet.compare.old.length,sheet.case==='31'?2:1);
+      assert.equal(sheet.detail.old.length,0);
+      const sources=api.sourceLinks(entry,true);
+      const title=row.precision==='building'?'建筑轮廓':'地块轮廓';
+      for(const [name,path] of [[title,site.site],['相邻道路',site.road]]){
+        assert.equal(sources.find(x=>x.title===name)?.href,'https://www.openstreetmap.org/'+path);
+      }
+      for(const map of [sheet.compare,sheet.detail]){
+        assert.ok(map.outline.length>6&&map.bar>0&&map.width>0);
+        const pins=[map.stop,...map.old];
+        for(const [i,pin] of pins.entries()){
+          assert.ok(pin[0]>=0&&pin[0]<=352&&pin[1]>=0&&pin[1]<=232);
+          const [x,y]=api.pinTag(pin,pins[1-i]??map.stop,105);
+          assert.ok(x>=52.5&&x<=299.5&&y>=15&&y<=217);
+        }
+      }
+    }
+  });
+
   test('Mauritius locator matches, open cases and building footprints agree with the pinned reviews',()=>{
     const checks=csv('sources/field/dec_mu/review');
     const current=new Map(api.routeFor(data,'both','fieldcheck').filter(s=>s.cc==='MU').map(s=>[s.id,s]));
@@ -143,9 +178,10 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
         assert.ok(notes.delete(hit.note),hit.note);
       }
     }
-    assert.equal(used.size,187);
+    assert.equal(used.size,197);
     assert.equal(notes.size,0);
     for(const [query,city,page,row,id] of [
+      ['石家庄中山东路北国','石家庄市',2,7,'add-04f96e4ae10a8'],
       ['天津吉利大厦','天津市',25,2,'add-611ec61a030a0'],
       ['上海黄浦华旭国际大厦','上海市',61,1,'add-590b09aff7055'],
       ['成都双成二路万象城','成都市',14,3,'add-b92ace760d71b'],
@@ -286,9 +322,9 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       ['add-cb49ac0f78a85','m-65f6936448ba1','m-7e364e4442597']);
     assert.ok(abasto.example.reason.includes('三个铺号'));
     const local=preset.filter(p=>p.cc==='CN');
-    assert.equal(local.length,6381);
+    assert.equal(local.length,6398);
     assert.equal(new Set(local.map(p=>[p.lat,p.lon].join(','))).size,data.editions.fieldcheck.mainlandSites);
-    assert.equal(data.editions.fieldcheck.mainlandSites,6373);
+    assert.equal(data.editions.fieldcheck.mainlandSites,6390);
   });
 
   test('the radius experiment uses all accepted outlets and the actual nearest same-brand prior stop',()=>{
@@ -429,8 +465,8 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       if(!places.has(key))places.set(key,[]);
       places.get(key).push(i);
     }
-    assert.equal(points.size,66623);
-    assert.equal(places.size,66613);
+    assert.equal(points.size,66640);
+    assert.equal(places.size,66630);
     const groups=[...places.values()].filter(g=>g.length>1);
     assert.equal(groups.length,10);
     const pairs=groups.map(g=>{

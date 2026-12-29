@@ -269,6 +269,16 @@ boats, food and sound design are artistic interpretations. The short
 uses a new edit of the project's original score. Sources and methods:
 https://github.com/Boulea7/one-way-feast/tree/main/studio/boracay
 https://github.com/Boulea7/one-way-feast/tree/main/sources/field/dec_stores/map
+The 17 mainland street maps, place and road shapes, and map extracts in
+sources/field/dec_recheck/ derive from © OpenStreetMap contributors,
+ODbL 1.0. https://www.openstreetmap.org/copyright
+The four Overpass queries use the 2026-12-29 snapshot. The archive includes
+simplified map paths, query specifications and provenance for the geometry.
+The address comparison records selected facts and references from public
+McDonald’s China notices, participating merchant lists and branch pages.
+It does not include copies of the source websites or account details.
+https://github.com/Boulea7/one-way-feast/tree/main/sources/field/dec_recheck
+
 The Philippine proximity check (dec_ph) links the KFC Philippines store
 pages to the existing marker register. Shared upstream data can occur.
 Bank campaign and merchant comparisons in dec_bank and dec_venues include

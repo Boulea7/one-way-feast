@@ -47,6 +47,7 @@ def test_open_all_maps(inputs):
     with ZipFile(target) as z:
         assert set(trips.LICENSES) <= set(z.namelist())
         assert export.WARNING in z.read("README.txt").decode()
+        assert "feast-data.zip" in z.read("README.txt").decode()
         assert records(z, "remove.csv")[1]["same_as"] == point(8)["id"]
         assert records(z, "extra.csv")[0]["address"] == "'=1+1"
         checks = z.read("SHA256SUMS").decode().splitlines()

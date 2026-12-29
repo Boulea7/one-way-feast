@@ -1,6 +1,6 @@
 # 菲律宾肯德基多出的 162 个编号从哪里来？
 
-[2026 年 9 月 30 日季度表](../../brand/quarter/fieldcheck.csv)列菲律宾肯德基 **475 家**。[12 月 27 日品牌目录快照](../dec_stores/directories.csv)列 **366 个标记**。[v1.7.0 补漏版](../../../data/fieldcheck/stops.csv)收录 **637 个编号**。三个数字的日期和统计口径不同。季报给出总量，[官网](https://www.kfc.com.ph/stores)展示可查询的分店，地图还保留历史来源中的地点。
+[2026 年 9 月 30 日季度表](../../brand/quarter/fieldcheck.csv)列菲律宾肯德基 **475 家**。[12 月 27 日品牌目录快照](../dec_stores/directories.csv)列 **366 个标记**。[v1.7.1 补漏版](../../../data/fieldcheck/stops.csv)收录 **637 个编号**。三个数字的日期和统计口径不同。季报给出总量，[官网](https://www.kfc.com.ph/stores)展示可查询的分店，地图还保留历史来源中的地点。
 
 - 366 个官网标记各有一个地图编号与其经纬度完全相同。364 个编号的来源含 AllThePlaces，另 2 个直接取自品牌目录。两边可能同源，坐标相同只能证明已有对应点，不能独立证实仍在营业。
 - 余下 271 个都是沿用的旧编号。其中 106 个含 OpenStreetMap 来源。另 165 个带 `check`，包括仅 Overture 的 104 个、Overture 和 Foursquare 共同收录的 56 个、仅 Foursquare 的 5 个。

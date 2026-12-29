@@ -1,5 +1,6 @@
 import {type Correction,type Data,type EditKind,type Removal,type Stop,normalize,locationName,names,distance,REPO} from './data';
 import {offsets,routeFor} from './additions';
+import {doorIds,doors} from './door-maps';
 
 export const actionLabel:Record<EditKind,string>={move:'校位',add:'新增',edit:'修订',omit:'移出'};
 export const showcase=['m-5d4eec72fb126','k-51c060dd6c3d0','k-93755ded99efa','add-9dabea6cb7ab7'];
@@ -28,7 +29,7 @@ export type ReviewCase={
   search:string;
 };
 
-const highlights=['add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99'];
+const highlights=['add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99',...doorIds];
 export function reviewCases(data:Data,field=false){
   const register=routeFor(data,'both',field?'revised':'record'), active=routeFor(data,'both',field?'fieldcheck':'revised');
   const {changes,removed}=field?data.editions.fieldcheck:data.editions;
@@ -44,7 +45,7 @@ export function reviewCases(data:Data,field=false){
     const point=(after||before)!.point;
     const meters=before&&after?1000*distance(before.point,after.point):0;
     const search=normalize([before?.point.search,after?.point.search,locationName(point),names[point.brand],
-      entry.id,entry.reason,entry.review_file,actionLabel[entry.action],'basis' in entry?entry.basis:''].join(' '));
+      entry.id,entry.reason,doors.has(entry.id)?'门牌核实':'',entry.review_file,actionLabel[entry.action],'basis' in entry?entry.basis:''].join(' '));
     return {point,before,after,entry,paired:!!peer,meters,search};
   });
   const rank=(r:ReviewCase)=>{const i=order.indexOf(r.entry.id);return i<0?100:i};
@@ -106,6 +107,8 @@ function sourceName(url:URL){
   if(host==='mcdonalds.com.cn'){
     if(url.pathname.includes('/deliveryinfo'))return '麦当劳公示';
     if(url.pathname.includes('giftcard-available-stores'))return '礼品卡餐厅';
+    if(url.pathname.endsWith('LBS-Store'))return '品牌活动名单';
+    if(url.pathname.endsWith('drive-thru-2020'))return '得来速名单';
     return '麦当劳中国';
   }
   if(host.endsWith('.gov.cn'))return '政府资料';
@@ -115,6 +118,9 @@ function sourceName(url:URL){
   if(host==='strapi-kfc-bucket.s3.eu-west-3.amazonaws.com')return '开业公告';
   if(host==='arcosdoradosdigital.com')return 'Arcos Dorados 公告';
   if(host==='drivethruindex.com')return '分店价目';
+  if(host==='api.jifenfu.net')return '商户名单';
+  if(host==='amap.com')return '高德地图';
+  if(host.endsWith('.trip.com')||host.endsWith('.ctrip.com'))return '携程餐厅页';
   if(host==='alltheplaces.xyz')return 'All The Places';
   if(host==='gasometer.at'||host==='mallcribbs.com'||host==='panorama.lt'||host==='ametzondoshopping.com'||host==='palaciodogelo.pt'||host==='marshopping.com'||host==='ubbo.pt'||host==='alegro.pt')return '商场目录';
   if(host==='centerparcs.be'||host==='photo.centerparcs.com')return '度假村资料';
@@ -132,12 +138,24 @@ function sourceName(url:URL){
 }
 
 export function sourceLinks(entry:Correction|Removal,withSheet=false){
-  const items=evidenceLinks(entry).map(({href})=>{
+  const street=doors.has(entry.id)&&'precision' in entry?entry:null;
+  const items=evidenceLinks(entry).map(({href},i)=>{
     const url=new URL(href);
-    return {href,site:url.hostname,title:sourceName(url),sheet:false};
+    const title=street&&url.hostname==='www.openstreetmap.org'?
+      url.pathname==='/'+street.source_id?(street.precision==='building'?'建筑轮廓':'地块轮廓'):
+      i===2?'相邻道路':sourceName(url):sourceName(url);
+    return {href,site:url.hostname,title,sheet:false};
   });
   if(withSheet)items.push(...reviewLinks(entry.review_file,'核对表','review_file')
-    .map(l=>({...l,site:'github.com',sheet:true})));
+    .map(l=>{
+      const labels:Record<string,string>={
+        'review.csv':'核查记录','sites.csv':'选址依据','documents.csv':'名单索引',
+        'places.geojson':'地图轮廓','notice-lookup.csv':'公示索引','cn-kfc.csv':'区域目录',
+        'evidence.csv':'证据表','extra.csv':'新增记录','remove.csv':'移出记录',
+        'checks.csv':'距离核算','footprints.geojson':'建筑轮廓','README.md':'核查说明'
+      };
+      return {...l,title:labels[l.href.split('/').at(-1)!]||l.title,site:'github.com',sheet:true};
+    }));
   const used=new Map<string,number>();
   return items.map(l=>{
     if(items.filter(o=>o.title===l.title).length===1)return l;

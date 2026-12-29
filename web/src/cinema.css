@@ -53,6 +53,17 @@
 .moon .movie-screen video{width:100%;max-height:none;aspect-ratio:16/9;border-radius:12px;background:#090b0c}
 .moon .film-tools{gap:0 12px;min-height:48px}
 .moon .film-tools h3{font:800 clamp(20px,2.23cqw,29px)/1.2 "Feast Headline",serif;color:var(--ink);letter-spacing:.025em}
+.moon .film-tools h3 small{
+  display:inline-block;margin-left:14px;vertical-align:middle;
+  font:560 13px/1.45 "DM Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums
+}
+@container(max-width:1080px){
+  .moon .film-tools h3 small{display:block;margin:3px 0 0;font-size:12px}
+}
+@media(max-height:634px) and (orientation:landscape){
+  .moon .film-tools h3 small{display:block;margin:3px 0 0;font-size:12px}
+}
 .moon .film-tools button{gap:5px;min-width:0;font-size:14px}
 .moon .film-tools button svg{width:15px}
 .film.moon .film-tools .moon-stop{min-width:11em;justify-content:flex-start}
