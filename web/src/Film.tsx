@@ -1,7 +1,8 @@
-import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {ArrowDownToLine, ArrowUpRight, ChevronRight, MapPin, Route as RouteIcon, Subtitles} from 'lucide-react';
 import {REPO, type Route} from './data';
 import {useMovieSound} from './useMovieSound';
+import {ActiveCaption,useCaptions} from './Captions';
 import {Buffering, useBuffering} from './Buffering';
 import {MoonStop} from './MoonStop';
 import {moonCaptionParams,moonMarks,moonTopic} from './moon';
@@ -90,29 +91,6 @@ const iceRelease=REPO+'/releases/download/v1.3.0/';
 const railRelease=REPO+'/releases/download/v1.2.0/';
 const brazilRelease=REPO+'/releases/download/v1.1.0/';
 
-// The paused mobile player moves two native lines over the film's counters.
-// Mirror the active track under the picture. Keep the native track in charge of
-// timing, accessibility, picture-in-picture and full-screen playback.
-function MoonCaption({movie,language}:{movie:RefObject<HTMLVideoElement|null>;language:string}){
-  const [caption,setCaption]=useState('');
-  useLayoutEffect(()=>{
-    const list=movie.current!.textTracks;
-    const tracks=Array.from(list);
-    function sync(){
-      const active=tracks.find(t=>t.mode==='showing'&&t.language===language);
-      setCaption(Array.from(active?.activeCues??[],cue=>(cue as VTTCue).text).join(' '));
-    }
-    for(const track of tracks)track.addEventListener('cuechange',sync);
-    list.addEventListener('change',sync);
-    sync();
-    return ()=>{
-      for(const track of tracks)track.removeEventListener('cuechange',sync);
-      list.removeEventListener('change',sync);
-    };
-  },[movie,language]);
-  return <div className="moon-caption" lang={language} aria-hidden="true">{caption}</div>
-}
-
 export type MovieMark={t:number;lang:string};
 export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,index?:number)=>void;mark:MovieMark}){
   const {marks,title,label,poster,subtitles}=cuts[cut];
@@ -132,7 +110,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
   const destination=locked??target;
   const [error,problem]=useState(false);
   const [tracks,setTracks]=useState<string[]>([]);
-  const [language,setLanguage]=useState(mark.lang);
+  const {language,choose}=useCaptions(movie,mark,tracks);
   useEffect(()=>{
     if(!subtitles.length)return;
     // Local blob URLs let the atlas load the captions from a file:// ZIP extract.
@@ -144,22 +122,6 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
     setTracks(urls);
     return ()=>urls.forEach(url=>URL.revokeObjectURL(url));
   },[subtitles]);
-  useEffect(()=>{
-    if(!tracks.length)return;
-    const list=movie.current!.textTracks;
-    const sync=()=>{
-      if(list.length===2&&movie.current?.isConnected){
-        const active=Array.from(list).filter(track=>track.mode==='showing');
-        // Browser language preferences can race the initial subtitle selection.
-        if(active.length>1){choose(mark.lang);return}
-        mark.lang=active[0]?.language||'';
-        setLanguage(mark.lang);
-      }
-    };
-    choose(mark.lang);
-    list.addEventListener('change',sync);
-    return ()=>list.removeEventListener('change',sync);
-  },[tracks,mark]);
   // Deep links point to a chapter; ordinary playback never churns the URL.
   useEffect(()=>{
     if(!moon||!/^https?:$/.test(location.protocol))return;
@@ -168,13 +130,6 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
     moonCaptionParams(u.searchParams,language);
     if(u.href!==location.href)history.replaceState(null,'',u);
   },[moon,language]);
-  function choose(value:string){
-    if(!movie.current)return;
-    for(const track of Array.from(movie.current.textTracks)){
-      track.mode=track.language===value?'showing':'disabled';
-    }
-    mark.lang=value;setLanguage(value);
-  }
   const info=useRef<HTMLDivElement>(null);
   // Only scroll an independently scrolling chapter rail, and only upon
   // opening or changing layout. Let people browse while the film plays.
@@ -237,7 +192,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
       {tracks[0]&&<track kind="subtitles" src={tracks[0]} srcLang="zh" label="简体中文" default={initialLang==='zh'}/>}
       {tracks[1]&&<track kind="subtitles" src={tracks[1]} srcLang="en" label="English" default={initialLang==='en'}/>}
     </video>
-    {moon&&!!tracks.length&&!!language&&!error&&<MoonCaption movie={movie} language={language}/>}
+    {moon&&!!tracks.length&&!!language&&!error&&<ActiveCaption movie={movie} language={language}/>}
     <Buffering pending={pending}/>
     </div>
     <div className="film-info" ref={info}>
@@ -279,7 +234,7 @@ export default function Film({cut,explore,mark}:{cut:Movie;explore:(to:Topic,ind
           <a className="soft" href={src} download="one-way-feast-moon-web.mp4">1080p<ArrowDownToLine/></a>
           <a className="soft" {...remote} href={moonRelease+'feast-moon.zip'}>Blender 工程与原声<ArrowDownToLine/></a>
         </div>
-        <p className="fine">原创配乐《月亮邮差》 · 合成普通话旁白　<a href="./moon.vtt" download="one-way-feast-moon-web.zh.vtt">中文字幕</a>　<a href="./moon.en.vtt" download="one-way-feast-moon-web.en.vtt">English subtitles</a>　{local?<span>下载 4K 和工程需联网</span>:<a href={REPO+'/releases/download/v1.7.1/feast-offline.zip'}>离线地图与十部影片</a>}</p>
+        <p className="fine">原创配乐《月亮邮差》 · 合成普通话旁白　<a href="./moon.vtt" download="one-way-feast-moon-web.zh.vtt">中文字幕</a>　<a href="./moon.en.vtt" download="one-way-feast-moon-web.en.vtt">English subtitles</a>　{local?<span>下载 4K 和工程需联网</span>:<a href={REPO+'/releases/download/v1.8.0/feast-offline.zip'}>离线地图与十一部影片</a>}</p>
         <p className="fine">本片沿用拍摄时的站序。首页的补漏版已重排路线。球面短弧只估算距离，行车请另查道路。</p>
       </div>:vertical?<><div className="actions">
         <a className="action" href={src} download="One-Way-Feast-Vertical.mp4"><ArrowDownToLine/>下载竖屏预告</a>

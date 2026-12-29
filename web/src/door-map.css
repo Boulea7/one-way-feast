@@ -12,7 +12,7 @@
   .door-site.rv-site>[role=group] button{font-size:13px}
 }
 .rv-site .door-map>svg{width:100%;height:auto;flex:none;aspect-ratio:352/232;background:#eae6df;overflow:hidden}
-.rv-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rv-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rv-features .island-link>span svg{display:block;width:100%;height:100%}
 .rv-series .rv-nav{margin-top:4px}
 .rv-series .rv-switch>strong{font-weight:650}
@@ -29,4 +29,19 @@
   .rv-features .island-link>span{width:34px;height:34px}
   .rv-features .island-link b small{font-size:10px}
   .rv-features .island-link b svg{display:none}
+}
+
+@media(max-width:720px){
+  .rv-features .island-link{
+    padding:5px 5px 8px;display:grid;grid-template-columns:1fr;
+    align-content:start;min-width:0;gap:6px
+  }
+  .rv-features .island-link>span{width:100%;height:49px;border-radius:8px}
+  .rv-features .island-link b{padding-inline:2px;gap:3px}
+  .rv-features .island-link>svg{display:none}
+}
+@media(max-width:375px){
+  .rv-features .island-link{padding:4px 4px 7px}
+  .rv-features .island-link b{font-size:12px}
+  .rv-features .island-link>span{height:40px}
 }

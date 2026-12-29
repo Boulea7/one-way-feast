@@ -19,7 +19,7 @@ import {unzipSync} from 'fflate';
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const {outputFiles} = await build({
   stdin: {
-    contents: 'export * from "./data"; export * from "./bookmarks"; export * from "./postcard"; export * from "./mauritius"; export * from "./door-maps"; export * from "./customRoute"; export * from "./review"; export * from "./addresses"; export * from "./nearby"; export * from "./landmarks"; export * from "./quarter"; export * from "./city"; export * from "./notice-search"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,initPlanet,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./moon"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
+    contents: 'export * from "./data"; export * from "./satara-plan"; export * from "./bookmarks"; export * from "./postcard"; export * from "./mauritius"; export * from "./door-maps"; export * from "./customRoute"; export * from "./review"; export * from "./addresses"; export * from "./nearby"; export * from "./landmarks"; export * from "./quarter"; export * from "./city"; export * from "./notice-search"; export * from "./storeSearch"; export * from "./viewport"; export * from "./histogram"; export {project as projectGlobe,initPlanet,pick,flattenFactor,buildData} from "./planet"; export * from "./geography"; export * from "./relief"; export * from "./flight"; export * from "./moon"; export * from "./changes"; export * from "./additions"; export * from "./iguatemi"; export * from "./china-directory";',
     resolveDir: fileURLToPath(new URL('./src/', import.meta.url))
   },
   loader: {'.txt': 'text','.webp':'dataurl','.svg':'dataurl'}, platform: 'browser', format: 'esm', bundle: true, write: false
@@ -410,6 +410,24 @@ test('explicit editions win over historical links and new visits open the field-
     assert.equal(select(q),'film');
     assert.equal(select('edition=invalid&'+q),'film');
     for(const edition of Object.keys(editions))assert.equal(select(q+'&edition='+edition),edition);
+  }
+});
+
+test('Satara bookmarks isolate time and language from other films',()=>{
+  const read=q=>api.sataraBookmark(new URLSearchParams(q));
+  const clip='view=satara&clip=1';
+  const empty={t:0,lang:'',autoplay:false};
+  assert.deepEqual(read('view=satara&t=2.5&lang=en'),empty);
+  assert.deepEqual(read('view=moon&clip=1&t=3&lang=en'),empty);
+  for(const t of ['','0','-3','20','Infinity','undefined']){
+    assert.deepEqual(read(clip+'&t='+t+'&lang=ja'),empty);
+  }
+  for(const lang of ['en','zh','']){
+    const q=new URLSearchParams(clip+'&t=17.25');
+    api.sataraCaptionParams(q,lang);
+    assert.deepEqual(api.sataraBookmark(q),{...empty,lang,t:17.25});
+    api.sataraCaptionParams(q,'');
+    assert.ok(!q.has('lang'));
   }
 });
 

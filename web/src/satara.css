@@ -1,0 +1,239 @@
+/* A two-stop story has the same controls on the globe and in the film library. */
+.satara-link>span{background:var(--mcd)}
+.sheet.satara{
+  container-type:inline-size;width:min(96vw,770px,max(538px,77dvh));max-height:min(95dvh,1000px);
+}
+.sheet.satara .inside{padding:0;min-height:0;display:flex;overflow:hidden}
+.sheet.satara .sheet-title{padding-block:12px}
+.satara-body{
+  min-height:0;display:flex;flex-direction:column;width:100%;
+  --pad:clamp(16px,4.3cqw,32px);color:var(--body);
+}
+.satara-scroll{overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-color:var(--stroke) transparent}
+.satara-body .bay-intro{padding-block:4px 12px}
+.satara-body .bay-intro b{color:var(--ink)}
+.satara-projector{display:contents}
+.satara-reel,.satara-map{position:relative;aspect-ratio:16/9;width:100%;margin:0;overflow:hidden}
+.satara-reel{background:#191817}
+.satara-reel video,.satara-map svg{display:block;width:100%;height:100%}
+.satara-error{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#181716;color:white;gap:16px
+}
+.satara-error :is(a,button){color:var(--mcd)}
+.satara-map{background:#fff8ec;color:#161615;isolation:isolate}
+.satara-map svg{fill:currentColor}
+.satara-map a{
+  position:absolute;bottom:2.25%;left:4.5%;background:#fff8ec;
+  color:#3d3731;padding:2px 4px;font-size:clamp(10px,2cqw,13px)
+}
+.satara-map a:hover{text-decoration:underline}
+@keyframes unroll-metres{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes read-metres{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .satara-tape,.satara-ticks{clip-path:inset(0);animation:unroll-metres 960ms cubic-bezier(.32,.05,.3,1) both}
+  .satara-ticks{animation-delay:70ms}
+  .satara-number{animation:read-metres 300ms 550ms both}
+}
+.satara-legs{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(3px,2cqw,14px);
+  border-bottom:1px solid var(--hair);padding:clamp(9px,2.3cqw,18px) var(--pad);
+}
+.satara-legs :is(button,div){display:flex;align-items:center;min-width:0;gap:clamp(5px,1.1cqw,9px)}
+.satara-legs button{justify-self:start;text-align:left;color:var(--ink);border-radius:8px;padding:4px 0}
+.satara-legs button:nth-child(2){grid-column:3;justify-self:end}
+.satara-legs button:hover,.satara-actions :is(a,button):hover,.satara-more:hover{color:var(--accent)}
+.satara-legs button>span:not(.route-symbol){display:grid;gap:2px;white-space:nowrap}
+.satara-legs button>b,.satara-legs button b{font-size:clamp(15px,3.1cqw,21px);font-weight:760}
+.satara-legs button small{color:var(--dim);font-size:clamp(11px,2.35cqw,14px);font-variant-numeric:tabular-nums}
+.satara-legs button>svg{width:17px;color:var(--dim)}
+.satara-legs>div{grid-area:1/2;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.satara-legs>div:before{content:"";width:clamp(0px,6cqw,50px);height:1px;background:var(--stroke)}
+.satara-legs>div>b{font-size:clamp(14px,3cqw,19px);letter-spacing:-.02em}
+.satara-legs>div>svg{width:20px}
+.satara-note{padding:clamp(12px,3cqw,22px) var(--pad) 9px}
+.inside .satara-note h3{margin:0 0 5px;color:var(--ink);font-weight:760;font-size:clamp(18px,3.8cqw,24px);letter-spacing:-.025em}
+.inside .satara-note p{margin:0 0 5px;font-size:clamp(14px,2.59cqw,16px);line-height:1.66;text-wrap:pretty}
+.satara-more,.satara-cites a,.satara-actions button,.satara-actions a{
+  display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-size:14px;font-weight:630;min-height:39px
+}
+.satara-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.satara-more svg,.satara-actions svg,.satara-cites svg{width:16px;height:16px}
+.satara-coords{margin:13px 0 10px;padding:11px 15px;background:var(--hover);border-radius:10px;font-size:14px}
+.satara-coords>div{display:grid;grid-template-columns:12px 3.1em 12ch 12ch;align-items:center;gap:10px;line-height:1.9;color:var(--body)}
+.satara-coords span:not(.route-symbol){font:500 clamp(11px,2.45cqw,14px) Plex,monospace;white-space:nowrap}
+.satara-cites{display:flex;align-items:center;gap:0 16px;flex-wrap:wrap}
+.satara-cites a{font-size:13px;color:var(--dim)}
+.satara-cites a:hover{color:var(--accent)}
+.satara-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  flex:none;padding:7px var(--pad) max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--hair)
+}
+.satara-actions a{color:var(--dim)}
+.satara-subtitles{
+  display:inline-flex;align-items:center;gap:4px;min-height:39px;
+  color:var(--ink);font-size:14px;cursor:pointer
+}
+.satara-subtitles>svg{height:17px;width:17px}
+.satara-subtitles select{
+  min-height:39px;border:0;font:inherit;font-weight:600;color:inherit;
+  background:none;cursor:pointer;padding:0;min-width:0
+}
+.satara-subtitles option{background:var(--base);color:var(--ink)}
+.satara-body .movie-caption{display:none}
+@supports selector(video::cue) and selector(:has(*)){
+  .satara-body .movie-caption{
+    display:grid;place-items:center;min-height:3.4em;padding:.3em 14px;
+    font-size:clamp(13px,3.8cqw,17px);line-height:1.4;text-align:center;
+    text-wrap:balance;background:#191817;color:#fffdf7;
+  }
+  .satara-reel:has(+.movie-caption:not(:empty)) video:not(:fullscreen)::cue{
+    background:transparent;color:transparent;text-shadow:none;opacity:0
+  }
+}
+@container(max-width:370px){
+  .satara-actions{padding-inline:12px;gap:4px}
+  .satara-actions :is(a,button),.satara-subtitles{font-size:13px;gap:2px}
+}
+@media(max-width:560px){
+  .sheet.satara{width:100%;max-height:97dvh}
+  .sheet.satara .sheet-title{padding-block:9px}
+}
+@container(max-width:505px){
+  .satara-legs>div:before{display:none}
+  .satara-legs button>svg{width:14px}
+  .satara-body .bay-intro small{display:none}
+}
+@container(max-width:400px){
+  .satara-legs{gap:6px;padding-inline:14px}
+  .satara-legs button>svg{width:13px}
+  .satara-legs div>svg{width:15px}
+  .satara-legs>div{gap:2px}
+  .satara-legs button{gap:3px;min-height:46px}
+  .satara-map a{font-size:10px;left:3%}
+  .satara-coords{padding:8px}
+  .satara-coords>div{grid-template-columns:11px 3em 1fr 1fr;gap:5px;font-size:12px}
+  .satara-legs button small{font-size:12px}
+  .satara-legs>div b{font-size:13px}
+}
+@media(max-height:545px) and (orientation:landscape){
+  .sheet.satara{width:min(100vw,594px)}
+  .sheet.satara .sheet-title{padding-block:6px}
+  .satara-body .bay-intro{padding-block:0 7px}
+  .satara-reel,.satara-map{margin:auto;width:min(100%,max(312px,calc((94dvh - 143px)*16/9)))}
+}
+/* The yellow transport stays outside the 16:9 frame. */
+.satara-body .satara-reel video{border-radius:0;max-height:none;object-fit:contain;background:#191817}
+.satara-body video:fullscreen{border-radius:0;background:#000;object-fit:contain;max-height:none}
+.short-screen{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%}
+.short-screen span{
+  width:clamp(45px,10cqw,66px);aspect-ratio:1;display:grid;place-items:center;
+  border-radius:50%;color:#15130d;background:var(--mcd);box-shadow:0 2px 16px #19181766
+}
+.short-screen svg{width:42%;height:42%;margin-left:4%}
+.short-controls{
+  display:flex;align-items:center;gap:6px;background:#191817;color:white;
+  padding:2px clamp(7px,2.8cqw,19px);font-variant-numeric:tabular-nums
+}
+.short-controls button{display:grid;place-items:center;flex:none;height:43px;width:38px;border-radius:8px}
+.short-controls button:first-child{color:var(--mcd)}
+.short-controls :is(input,button):focus-visible{outline:2px solid var(--mcd);outline-offset:-2px}
+.short-controls button:hover{color:var(--mcd);background:#ffffff0d}
+.short-controls button svg{width:18px;height:18px}
+.short-clock{font:500 13px var(--mono);white-space:nowrap}
+.short-clock span{color:#cecdca}
+.short-controls input{
+  display:block;appearance:none;cursor:pointer;height:38px;margin:0;padding:0;min-width:0;
+  background:linear-gradient(to right,var(--mcd) var(--progress),#676662 var(--progress)) center / 100% 4px no-repeat;
+}
+.short-controls input::-webkit-slider-thumb{appearance:none;border:0;width:12px;height:12px;border-radius:50%;background:var(--mcd)}
+.short-controls input::-moz-range-thumb{border:0;width:12px;height:12px;border-radius:50%;background:var(--mcd)}
+.short-controls .short-seek{flex:1;margin:0 4px}
+.short-controls .short-level{width:65px;margin-right:5px}
+@container(max-width:510px){
+  .short-controls{gap:2px}
+  .short-controls .short-level{display:none}
+  .short-clock{font-size:12px}
+}
+@container(max-width:356px){
+  .short-clock span{display:none}
+}
+@media(max-height:545px) and (orientation:landscape){
+  .satara-reel{margin:auto}
+  .short-controls{padding-block:0}
+  .short-controls button{height:38px}
+}
+
+/* Keep the picture, subtitles and transport together in a system or in-page theatre. */
+.sheet.satara[data-cinema=wide]{
+  --side:max(env(safe-area-inset-left),env(safe-area-inset-right));
+  width:100%;height:100dvh;max-height:none;border:0;border-radius:0;background:#101010;
+  padding:env(safe-area-inset-top) var(--side) env(safe-area-inset-bottom);color-scheme:dark
+}
+.sheet.satara[data-cinema=wide] :is(.sheet-title,.satara-legs,.satara-note,.bay-intro),
+.satara[data-cinema=wide] .satara-actions>:not(.satara-subtitles){display:none}
+.sheet.satara[data-cinema=wide] .inside{flex:1}
+.satara[data-cinema=wide] .satara-scroll{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;min-height:0;overflow:hidden
+}
+.sheet.satara[data-cinema=wide] .satara-reel{
+  flex:1 1 0;min-height:0;width:100%;background:#101010;margin:auto
+}
+.satara[data-cinema=wide] .movie-caption{
+  flex:none;width:100%;min-height:2.6em;background:#101010;font-size:clamp(14px,2.5dvh,25px)
+}
+.satara[data-cinema=wide] .short-controls{
+  flex:none;width:100%;padding-right:clamp(95px,15cqw,118px)
+}
+.satara[data-cinema=wide] .satara-actions{
+  position:absolute;right:calc(var(--side) + 8px);bottom:env(safe-area-inset-bottom);height:47px;
+  padding:0;border:0;gap:2px
+}
+.satara[data-cinema=wide] .satara-subtitles{color:white;font-size:14px}
+.satara[data-cinema=wide] .satara-subtitles select{min-height:36px}
+@container(max-width:510px){
+  .satara[data-cinema=wide] .short-clock span,.satara[data-cinema=wide] .satara-subtitles>svg{display:none}
+  .satara[data-cinema=wide] .short-controls{padding-right:84px}
+  .satara[data-cinema=wide] .satara-subtitles{font-size:13px}
+}
+@media(max-height:545px) and (orientation:landscape){
+  .satara[data-cinema=wide] .satara-actions{height:38px}
+}
+
+/* A landscape phone can keep the picture in view while reading the evidence. */
+@media(min-width:650px) and (max-height:545px) and (orientation:landscape){
+  .sheet.satara:not([data-cinema]){
+    width:min(97vw,960px);max-height:97dvh;--gap:18px
+  }
+  .sheet.satara:not([data-cinema]) .sheet-title{padding-block:5px}
+  .sheet.satara:not([data-cinema]) .sheet-title h2{font-size:18px}
+  .sheet.satara:not([data-cinema]) .satara-body{--pad:15px}
+  .sheet.satara:not([data-cinema]) .satara-scroll{
+    --picture:clamp(289px,calc((97dvh - 187px)*16/9),min(62%,100% - 326px));
+    --matte:#191817;
+    display:grid;grid-template-columns:var(--picture) 1fr;align-items:start;
+    background:linear-gradient(to right,var(--matte) var(--picture),transparent var(--picture))
+  }
+  .sheet.satara:not([data-cinema]) .satara-scroll:has(.satara-map){--matte:#fff8ec}
+  .sheet.satara:not([data-cinema]) .satara-projector{
+    position:sticky;top:0;display:block;grid-area:1/1/5/2;container-type:inline-size;
+    background:var(--matte)
+  }
+  .sheet.satara:not([data-cinema]) .satara-projector:has(.satara-map){
+    top:clamp(0px,calc(48dvh - 144px),36px)
+  }
+  .sheet.satara:not([data-cinema]) .satara-scroll>:not(.satara-projector){grid-column:2;min-width:0}
+  .sheet.satara:not([data-cinema]) .satara-scroll .bay-intro{padding-block:6px}
+  .sheet.satara:not([data-cinema]) .bay-intro small{display:none}
+  .sheet.satara:not([data-cinema]) .satara-legs{gap:4px;padding:8px 10px}
+  .sheet.satara:not([data-cinema]) .satara-legs button{gap:3px;font-size:14px}
+  .sheet.satara:not([data-cinema]) .satara-legs button b{font-size:15px}
+  .sheet.satara:not([data-cinema]) .satara-legs button small{font-size:12px}
+  .sheet.satara:not([data-cinema]) .satara-legs>div{gap:3px;font-size:13px}
+  .sheet.satara:not([data-cinema]) .satara-legs>div:before{display:none}
+  .sheet.satara:not([data-cinema]) .satara-legs svg{width:14px}
+  .sheet.satara:not([data-cinema]) .satara-note{container-type:inline-size;padding-block:10px;font-size:14px}
+  .sheet.satara:not([data-cinema]) .satara-note h3{font-size:17px}
+  .sheet.satara:not([data-cinema]) .satara-actions{padding-block:2px}
+}

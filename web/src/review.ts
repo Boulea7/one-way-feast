@@ -29,7 +29,13 @@ export type ReviewCase={
   search:string;
 };
 
-const highlights=['add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99',...doorIds];
+// Batches first published with v1.8.0. Corrections count once, with their existing IDs.
+export function latestNotes({entry}:ReviewCase){
+  return /^sources\/field\/dec_(satara|gallery_[km]|brazil|zhuhai)\//.test(entry.review_file);
+}
+
+const highlights=['add-596af33db984c','m-3828bbfff262b','add-dc7faa8cc4326','add-0bc7290c306be',
+  'add-ea4346bb7f30d','add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99',...doorIds];
 export function reviewCases(data:Data,field=false){
   const register=routeFor(data,'both',field?'revised':'record'), active=routeFor(data,'both',field?'fieldcheck':'revised');
   const {changes,removed}=field?data.editions.fieldcheck:data.editions;

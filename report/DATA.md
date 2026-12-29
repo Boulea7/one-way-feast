@@ -1,16 +1,18 @@
 # 单程食旅的数据与求解器
 
-**v1.7.1 门牌复查版**。这一版的 `feast-data.zip` 包含 24,644 个肯德基编号和 41,996 个麦当劳编号。联合路线共 66,640 站，分布在 66,630 个不同坐标。每个编号访问一次，起终点自由，末站不返程。相邻编号的坐标完全相同时记零千米。里程按球面短弧计算，跨海线段无法用于驾车导航。门店可能漏收、误收、重记或已经停业。
+**v1.8.0 萨塔拉版**。这一版的 `feast-data.zip` 包含 24,689 个肯德基编号和 42,032 个麦当劳编号。联合路线共 66,721 站，分布在 66,711 个不同坐标。每个编号访问一次，起终点自由，末站不返程。相邻编号的坐标完全相同时记零千米。里程按球面短弧计算，跨海线段无法用于驾车导航。门店可能漏收、误收、重记或已经停业。
 
 ## 从解压目录开始
 
 - 打开 `data/fieldcheck/stops.csv`，按 `both_seq` 排序查看联合行程。单品牌先按 `brand` 筛选，再按 `single_seq` 排序。也可从同目录的 `kfc.csv`、`mcd.csv`、`both.csv` 按 `id` 关联点表。读取示例见 `data/README.md`。
-- 对照 `data/revised/stops.csv` 可查三分钟影片所用站序。本次新增和修订见 `data/fieldcheck/extra.csv`，移出和被替换的记录见同目录的 `remove.csv`。两表里的 30 项文字订正和 8 项位置更正各有新旧两条记录，只计一次。连同 470 个新增、245 个撤下的编号，共 753 项变动。按 `review_file` 从解压根目录查找依据。早期底表可沿 `data/lineage.csv.gz` 追溯至 `data/inputs/`。收录缺口见 `report/coverage.md`。
+- 对照 `data/revised/stops.csv` 可查三分钟影片所用站序。本次新增和修订见 `data/fieldcheck/extra.csv`，移出和被替换的记录见同目录的 `remove.csv`。两表里的 32 项文字订正和 9 项位置更正各有新旧两条记录，只计一次。连同 551 个新增、245 个撤下的编号，共 837 项变动。按 `review_file` 从解压根目录查找依据。早期底表可沿 `data/lineage.csv.gz` 追溯至 `data/inputs/`。收录缺口见 `report/coverage.md`。
 - 在 `data/fieldcheck/summary.json` 的 `routes` 下选 `kfc`、`mcd` 或 `both`，查看里程 `distance_km`、下界 `lower_km` 和差距上限 `gap_ceiling_pct`。用路线长度上界除以下界，减一后转为百分比，再向上取整到 0.01 个百分点。该值只适用于本版点集和对应预设路线。尚未证明全局最短。
 
 ## 门店复查与插站实验
 
-这次从 v1.6.1 的 66,503 行出发，重查 26 份品牌目录、内地商场与历史门牌，增加 222 个编号，撤下 85 个，修正 8 个位置。三条路线和下界均已重算。最后一批的 17 个新增点见 `sources/field/dec_recheck/`，有 8 处能定位到建筑，9 处只能定位到地块。打开 `sources/field/dec_stores/` 可查海外目录、海岸线筛查与波多黎各暂缓记录。`dec_venues/` 逐项列出内地 22 个新增点和天津的撤点依据。`dec_assignment/` 测试同一收录点最多同时解释一条肯德基线索时的配对上限。
+以 v1.6.1 的 66,503 个编号为基准，共增加 303 个编号，移出 85 个，校正 9 个位置，另修正 2 个地名。三条路线和下界均已重算。`sources/field/` 下的 `dec_stores/`、`dec_venues/` 和 `dec_recheck/` 保存前两批复查的依据。`dec_assignment/` 计算一个肯德基编号至多解释一条区域目录线索时的匹配上限。
+
+与 v1.7.1 相比，新增的 81 家分布在巴西（`dec_brazil/`）、印度（`dec_satara/`）和中国内地（`dec_gallery_k/`、`dec_gallery_m/`）。另有 1 次跨区校位（`dec_gallery_m/`）和 2 次地名更正（`dec_zhuhai/`）。旧版的印度核查单独读 `dec_india_followup/stops-1.7.1.csv`。
 
 另有四组仍未确认的线索，保留作对照。详见 `sources/field/` 下的 `dec_cq/`、`dec_leads/`、`dec_india_followup/` 和 `dec_linping/`。临平的 `result.json` 单独记录固定旧站顺序的试算。
 
@@ -42,6 +44,11 @@ python3 -m venv .venv
 .venv/bin/python sources/field/dec_leads/audit.py
 .venv/bin/python sources/field/dec_linping/audit.py
 .venv/bin/python sources/field/dec_india_followup/audit.py
+.venv/bin/python sources/field/dec_brazil/audit.py
+.venv/bin/python sources/field/dec_satara/audit.py
+.venv/bin/python sources/field/dec_gallery_m/audit.py
+.venv/bin/python sources/field/dec_gallery_k/audit.py
+.venv/bin/python sources/field/dec_zhuhai/audit.py
 .venv/bin/python solver/followup/island.py --runner-up
 .venv/bin/python sources/brand/quarter/compare.py --edition fieldcheck
 ```
@@ -50,7 +57,7 @@ python3 -m venv .venv
 
 `island.py` 在岛外站序不动、岛上连续访问的条件下复算毛里求斯站序。`--runner-up` 排除当前站序后重求，显示与下一条可行解的距离差。详见 `solver/followup/README.md`。
 
-如需地图文件，另取 [v1.7.1 发布页](https://github.com/Boulea7/one-way-feast/releases/tag/v1.7.1) 的 `feast-routes.zip`，或按 `report/exports.md` 在本目录自行生成。离线网页和含长滩岛短片在内的十部影片在 `feast-offline.zip` 中。发布页的 `SHA256SUMS` 用于核对这三个压缩包和单独提供的双面路线票 PDF。完整网页构建需另取 Git 仓库。
+如需地图文件，另取 [v1.8.0 发布页](https://github.com/Boulea7/one-way-feast/releases/tag/v1.8.0) 的 `feast-routes.zip`，或按 `report/exports.md` 在本目录自行生成。离线网页和含萨塔拉和长滩岛短片在内的十一部影片在 `feast-offline.zip` 中。发布页的 `SHA256SUMS` 用于核对这三个压缩包、双面路线票 PDF、萨塔拉 4K 影片和 Blender 工程包。完整网页构建需另取 Git 仓库。
 
 ## 复核历史版本
 

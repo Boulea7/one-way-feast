@@ -1,7 +1,7 @@
 import {useId, useMemo, useRef, useState, useLayoutEffect} from 'react';
 import {ToggleGroup} from '@base-ui/react/toggle-group';
 import {Toggle} from '@base-ui/react/toggle';
-import {ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Play} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, MapPinned, Play} from 'lucide-react';
 import {useMovieSound} from './useMovieSound';
 import {distance, fmt, names, REPO, type Data} from './data';
 import {routeFor} from './additions';
@@ -28,8 +28,8 @@ function Shore(){
 }
 
 export function IslandLink({open,single=false}:{open:()=>void;single?:boolean}){
-  return <button className="island-link" onClick={open} aria-label={(single?'长滩岛 · 双品牌':'长滩岛三站')+'，播放 16 秒 3D 短片，可切换地图'} title="两家麦当劳和一家肯德基，共 447 米">
-    <span><img alt="" width="60" height="40" src="./screen/boracay.webp"/></span><b>{single?'长滩岛 · 双品牌':'长滩岛三站'}<small><Play aria-hidden fill="currentColor"/>3D 短片 · 00:16</small></b><ChevronRight/>
+  return <button className="island-link" onClick={open} aria-label={(single?'长滩岛 · 双品牌':'长滩岛三站')+'，打开三站地图，可切换至 16 秒短片'} title="两家麦当劳和一家肯德基，共 447 米">
+    <span><img alt="" width="60" height="40" src="./screen/boracay.webp"/></span><b>{single?'长滩岛 · 双品牌':'长滩岛三站'}<small><MapPinned aria-hidden/>三站地图 · 447 米</small></b><ChevronRight/>
   </button>;
 }
 

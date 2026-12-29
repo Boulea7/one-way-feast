@@ -48,7 +48,7 @@ def archived_files(kind, art):
         # Only include reviewed, versioned resources. A checkout may also contain local research.
         tracked = subprocess.check_output(
             ["git", "ls-files", "-z", "--", "data", "report", "sources", "solver", "tests",
-             "tools", "requirements.txt"], cwd=ROOT).decode("utf-8").split("\0")
+             "tools", "requirements.txt", "studio/satara/measure.py"], cwd=ROOT).decode("utf-8").split("\0")
         entries.update({s: ROOT / s for s in tracked if s})
         if not {"data/stores.csv", "data/README.md", "tools/verify.py",
                 "data/inputs/world.csv.gz", "data/lineage.csv.gz"}.issubset(entries):
@@ -62,6 +62,7 @@ def archived_files(kind, art):
                      "cover.jpg", "one-way-feast-tickets.pdf", "terrain/iceland.webp", "tabletop.jpg", "tabletop-en.jpg", "icon.svg", "film.mp4", "vertical.mp4", "vertical.jpg",
                      "film.vtt", "film.en.vtt", "brazil.mp4", "brazil.jpg",
                      "brazil.vtt", "brazil.en.vtt", "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt",
+                     "satara.mp4", "satara.jpg", "screen/satara.webp", "screen/satara-loop.mp4", "satara.vtt", "satara.en.vtt",
                      "boracay.mp4", "boracay.jpg", "screen/boracay.webp", "moon.mp4", "moon.jpg", "moon.vtt", "moon.en.vtt", "screen/moon-loop.mp4",
                      "ice.mp4", "ice.jpg", "ice.vtt", "ice.en.vtt", "screen/aurora.mp4",
                      "screen/depart.mp4", *(f"screen/{key}.webp" for key in

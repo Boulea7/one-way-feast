@@ -11,6 +11,8 @@ type Props={
   tours:Record<Route,FlightMark>;
   island:()=>void;
   islandTime:number;
+  satara:()=>void;
+  sataraTime:number;
   play:(mode:Movie)=>void;
   tour:(cut:Route)=>void;
 };
@@ -27,10 +29,11 @@ function Reel({name,title,label,seconds,position,select}:{
     name:string; title:string;label:string; seconds:number; position:number;select:()=>void;
   }){
   const hover=useRef<HTMLVideoElement>(null);
+  const preview=name==='ice'?'aurora':name==='satara'?'satara-loop':null;
   function playPreview(){
     const v=hover.current;
-    if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    if(!v.hasAttribute('src'))v.src='./screen/aurora.mp4';
+    if(!v||!preview||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!v.hasAttribute('src'))v.src='./screen/'+preview+'.mp4';
     void v.play().catch(()=>{});
   }
   const started=position>=1&&position<seconds-.125;
@@ -41,18 +44,18 @@ function Reel({name,title,label,seconds,position,select}:{
     onBlur={()=>hover.current?.pause()}
     aria-label={title+(/[？。！？]$/.test(title)?' ':'，')+label+'，'+(started?'从 '+time(position)+' 继续播放':'播放')}>
     <span className="reel-crop">
-      {name==='ice'?<video ref={hover} muted playsInline aria-hidden tabIndex={-1} preload="none" poster="./screen/ice.webp"/>:
+      {preview?<video ref={hover} muted playsInline aria-hidden tabIndex={-1} preload="none" poster={'./screen/'+name+'.webp'}/>:
         <img alt="" width={800} height={450} src={'./screen/'+name+'.webp'}/>}
       <span className="reel-play"><Play fill="currentColor" aria-hidden/></span>
       <em>{time(seconds)}</em>
       {started&&<span className="reel-line" style={{width:(position/seconds*100)+'%'}}/>}
     </span>
-    <strong>{title}</strong>
+    <strong>{name==='film'?<>吃遍全球<span className="full-question">，要走多远？</span></>:title}</strong>
     <small>{label}{started&&<span className="reel-return">从 {time(position)} 继续</span>}</small>
   </button>
 }
 
-export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime}:Props){
+export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,satara,sataraTime}:Props){
   const t=marks.moon.t;
   const preview=useRef<HTMLVideoElement>(null);
   const chapter=useRef<HTMLDivElement>(null);
@@ -102,6 +105,8 @@ export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime}:Pr
         <button className="quick-flights" onClick={flightsSection}>三条全球路线<ArrowDown/></button>
       </div>
       <div className="reel-row shorts">
+        <Reel name="satara" title="45 米外的下一站" label="萨塔拉篇" seconds={20}
+          position={sataraTime} select={()=>{remember('satara');satara()}}/>
         <Reel name="boracay" title="一座岛，漏了三家店" label="长滩岛篇" seconds={16}
           position={islandTime} select={()=>{remember('boracay');island()}}/>
         {films.map(([k,title,label,len])=><Reel key={k} name={k} title={title} label={label}

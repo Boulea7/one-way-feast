@@ -12,7 +12,7 @@
 .reading .station-cue[aria-expanded=true] svg{transform:rotate(180deg)}
 .odometer .terrain input[type=range]{height:min(44px,calc(100% + 11px))}
 @container trip-track (max-width:276px){
-  .reading .station-cue svg{display:none}
+  .reading .station-cue svg{color:var(--ink);flex:none}
   .reading .station-cue strong{text-decoration-color:var(--dim)}
 }
 

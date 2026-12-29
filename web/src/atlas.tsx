@@ -35,7 +35,9 @@ import {Questions} from './Questions';
 
 import {Interlocking} from './Interlocking';
 import {Review} from './ReviewPanel';
-import {Boracay, IslandLink, islandCase} from './Boracay';
+import {Boracay, islandCase} from './Boracay';
+import {Satara, SataraLink} from './Satara';
+import {sataraIds,sataraBookmark,sataraCaptionParams} from './satara-plan';
 import {Editions} from './Editions';
 import {type Edition, editionNames} from './data';
 import {routeFor} from './additions';
@@ -50,7 +52,7 @@ import {customRoute} from './customRoute';
 import './trip-track.css';
 import './cinema.css';
 
-const panels={boracay:'一座岛，漏了三家店',postcard:'我的环球路线票',absent:'未在当前路线找到这家店',moon:'从零米到月亮',review:'复核手记',fieldnotes:'查漏手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'六个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
+const panels={satara:'45 米外的下一站',boracay:'一座岛，漏了三家店',postcard:'我的环球路线票',absent:'未在当前路线找到这家店',moon:'从零米到月亮',review:'复核手记',fieldnotes:'查漏手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'六个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
 type Panel=keyof typeof panels;
 const isMovie=(p:Panel|null):p is Movie=>p==='moon'||p==='film'||p==='vertical'||p==='brazil'||p==='rail'||p==='ice';
 const isFilm=(p:Panel|null)=>isMovie(p)||p==='flight';
@@ -139,13 +141,15 @@ function App({data}:{data:Data}){
   const [islandId,setIslandId]=useState(()=>islandCase(entry.get('view')==='boracay'?entry.get('case'):null));
   const [islandFilm,setIslandFilm]=useState(()=>entry.get('view')==='boracay'&&entry.get('clip')==='1');
   const islandMark=useRef({t:0,autoplay:false});
+  const [sataraFilm,setSataraFilm]=useState(()=>entry.get('view')==='satara'&&entry.get('clip')==='1');
+  const sataraMark=useRef(sataraBookmark(entry));
   const heading=useRef<HTMLHeadingElement>(null);
   const previousTab=useRef(tab);
   useLayoutEffect(()=>{
     const previous=previousTab.current;
     previousTab.current=tab;
-    if((tab==='boracay'&&(previous==='watch'||previous==='fieldnotes'))||
-        (previous==='boracay'&&tab==='fieldnotes')){
+    if(((tab==='boracay'||tab==='satara')&&(previous==='watch'||previous==='fieldnotes'))||
+        ((previous==='boracay'||previous==='satara')&&tab==='fieldnotes')){
       heading.current?.focus({preventScroll:true});
     }
   },[tab]);
@@ -173,7 +177,7 @@ function App({data}:{data:Data}){
   useEffect(()=>{
     if(tab==='absent'||!/^https?:$/.test(location.protocol))return;
     const url=new URL(location.href);
-    const leavingMoon=url.searchParams.get('view')==='moon'&&tab!=='moon';
+    const leavingMovie=['moon','satara'].includes(url.searchParams.get('view')||'');
     const q=tab==='questions'?study:undefined;
     const values={
       metres:tab==='coverage'&&chapter==='radius'&&radius!==500?String(radius):'',
@@ -181,22 +185,26 @@ function App({data}:{data:Data}){
       studyRoute:q?.brand||'',studyEdition:q?.edition||'',skip:q?.omitted.join(',')||'',
       city:tab==='notices'&&!byName?cityQuery:'',scope:tab==='notices'?(byName?'lookup':cityMode==='all'?'':cityMode):'',
       route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version,
-      clip:tab==='boracay'&&islandFilm?'1':'',
+      clip:(tab==='boracay'&&islandFilm)||(tab==='satara'&&sataraFilm)?'1':'',
       case:tab==='boracay'?islandId:tab==='directory'?directoryId:tab==='coverage'&&chapter==='radius'?radiusId:tab==='coverage'&&chapter==='addresses'?addressId:
         tab==='review'||tab==='fieldnotes'?caseId:q?.id||'',
       rule:tab==='roads'?rule:''};
     for(const [key,value] of Object.entries(values)){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
     }
-    if(leavingMoon){
-      url.searchParams.delete('t');url.searchParams.delete('lang');
+    if(tab==='satara'&&sataraFilm){
+      const {t,lang}=sataraMark.current;
+      if(t>0&&t<20)url.searchParams.set('t',moonLinkTime(t));else url.searchParams.delete('t');
+      sataraCaptionParams(url.searchParams,lang);
     }else if(tab==='moon'){
       const {t,lang}=movies.current.moon;
       if(t>0)url.searchParams.set('t',moonLinkTime(t));else url.searchParams.delete('t');
       moonCaptionParams(url.searchParams,lang);
+    }else if(leavingMovie){
+      url.searchParams.delete('t');url.searchParams.delete('lang');
     }
     if(url.href!==location.href)history.replaceState(null,'',url);
-  },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId,islandId,islandFilm,addressId,directoryId,cityQuery,cityMode,byName,chapter,study,radius,radiusId]);
+  },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId,islandId,islandFilm,sataraFilm,addressId,directoryId,cityQuery,cityMode,byName,chapter,study,radius,radiusId]);
   const gap=custom?Math.ceil((total/stats.lower_km-1)*1e4)/100:stats.gap_ceiling_pct;
   useLayoutEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light';
@@ -210,14 +218,16 @@ function App({data}:{data:Data}){
     setChapter(target);
     goBackToCity(name==='fieldnotes'&&tab==='notices');
     if(name==='questions')setStudy(undefined);
-    if(name==='boracay'){
+    if(name==='boracay'||name==='satara'){
       // A Play invitation opens the movie. An evidence link opens the map.
       const play=tab==='watch'||tab===null;
-      islandMark.current.autoplay=play;
-      setIslandFilm(play);
+      const isSatara=name==='satara';
+      const bookmark=isSatara?sataraMark:islandMark;
+      bookmark.current.autoplay=play;
+      if(isSatara)setSataraFilm(play);else setIslandFilm(play);
       if(play)setResume(null);
     }
-    if(name==='watch'&&!isFilm(tab)&&tab!=='boracay')shelf.current={top:0,selection:''};
+    if(name==='watch'&&!isFilm(tab)&&tab!=='boracay'&&tab!=='satara')shelf.current={top:0,selection:''};
     setViaSearch(false);
     if(name==='search')search.current={term:'',origin:at,scroll:0,selected:null};
     if(isFilm(name)){
@@ -367,8 +377,9 @@ function App({data}:{data:Data}){
         <a href={REPO} className="repo-link" target="_blank" rel="noreferrer" aria-label="GitHub 项目" title="GitHub"><Git/></a>
         <NavMenu className="mobile-menu" label="更多功能" items={[
           {label:'我的环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
-          {label:'放映厅 · 十部影片',icon:<LayoutGrid/>,click:()=>panel('watch')},
+          {label:'放映厅 · 十一部影片',icon:<LayoutGrid/>,click:()=>panel('watch')},
           ...pages.map(p=>({...p,label:p.name==='研究'?'研究方法':p.name==='数据'?'数据与来源':p.label})),
+          {label:'45 米外的下一站 · 3D 短片',icon:<Play/>,click:()=>panel('satara')},
           {label:which==='both'?'长滩岛三站 · 3D 短片':'长滩岛 · 双品牌短片',icon:<Play/>,click:()=>panel('boracay')},
           {label:'冰岛八站挑战',icon:<PuzzleIcon/>,click:()=>panel('game')},
           themeAction,{label:'GitHub 项目',icon:<Git/>,href:REPO}
@@ -412,8 +423,8 @@ function App({data}:{data:Data}){
                 </button>
                 <HintButton className="method-link" onClick={()=>panel('research')}
                   hint={custom?'自选起点 · 快速重排，未保证最短':'按球面距离计算，最多比最短路线多 '+fmt(gap,2)+'%'}
-                  aria-label={custom?'距离怎么算？自选起点，按球面距离快速重排':'距离怎么算？球面距离，差距上限 '+fmt(gap,2)+'%'}>
-                  <CircleHelp/><span>{custom?'自选起点':<><b className="wide-gap">距最短</b><b className="short-gap">差距</b> ≤{fmt(gap,2)}%</>}</span>
+                  aria-label={custom?'距离怎么算？自选起点，按球面距离快速重排':'距离怎么算？球面距离，与最短路线的差距上限 '+fmt(gap,2)+'%'}>
+                  <CircleHelp/><span>{custom?'自选起点':<><b className="wide-gap">最优差距</b><b className="short-gap">差距</b> ≤{fmt(gap,2)}%</>}</span>
                 </HintButton>
               </>}
           </div>
@@ -438,7 +449,7 @@ function App({data}:{data:Data}){
       <Globe seq={seq} start={departure} at={at} dark={dark} orbit={orbit} leg={leg?crossings[which].places:undefined}
         onLocate={()=>seek(at,false,2.4)} onSelect={i=>seek(i,true,-1)}
         onDrag={()=>{setLeg(false);setPlaying(false);setActive(false)}} active={active}/>
-      {!leg&&!custom&&!active&&version==='fieldcheck'&&<IslandLink single={which!=='both'} open={()=>panel('boracay')}/>}
+      {!leg&&!custom&&!active&&version==='fieldcheck'&&<SataraLink open={()=>panel('satara')}/>}
       <div className="map-key" role="group" aria-label="路线按下一站的品牌标记">
         {which!=='kfc'&&<span><i/>麦当劳<span className="shape-note">，圆点实线</span></span>}
         {which!=='mcd'&&<span className="key-kfc"><i/>肯德基<span className="shape-note">，方点虚线</span></span>}
@@ -469,7 +480,7 @@ function App({data}:{data:Data}){
           items={[
             {label:'保存环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
             {label:'当前行程 · CSV 压缩包',icon:<FileArchive/>,click:()=>downloadRoute(seq,acc,which,version)},
-            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.7.1/feast-routes.zip'}
+            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.8.0/feast-routes.zip'}
           ]}/>
       </div>
     </section>
@@ -485,9 +496,9 @@ function App({data}:{data:Data}){
         {tab==='stop'&&cityBack&&!viaSearch&&<button className="finder-back" aria-label="返回公示查询" onClick={()=>panel('notices')}><ArrowLeft/><span>公示查询</span></button>}
         {tab==='stop'&&viaSearch&&<button className="finder-back" aria-label="返回搜索结果" onClick={()=>setTab('search')}><ArrowLeft/><span>搜索结果</span></button>}
         <Dialog.Title ref={heading} tabIndex={-1} className={isFilm(tab)?'movie-project':undefined}>{tab&&panels[tab]}</Dialog.Title>
-        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　10</span>}
+        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　11</span>}
         {resume&&<button className="resume-link" onClick={()=>panel(resume)}><CirclePlay/>{resumeLabel}</button>}
-        {(isFilm(tab)||(tab==='boracay'&&islandFilm))&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
+        {(isFilm(tab)||(tab==='boracay'&&islandFilm)||(tab==='satara'&&sataraFilm))&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
         {isFilm(tab)&&<>
           <div className="cut-select" role="group" aria-label="影片版本">
             {programme.map(([key,label,detail])=>
@@ -518,6 +529,9 @@ function App({data}:{data:Data}){
               </button>)}
             <button className="action" onClick={()=>panel('search')}><Search/>搜索门店</button>
           </section>}
+          {tab==='satara'&&<Satara data={data} mark={sataraMark.current} film={sataraFilm}
+            showFilm={setSataraFilm} go={i=>chooseVersion('both','fieldcheck',i)}
+            review={id=>{setCaseId(id);panel('fieldnotes')}}/>}
           {tab==='boracay'&&<Boracay data={data} current={islandId} choose={setIslandId}
             film={islandFilm} showFilm={setIslandFilm} mark={islandMark.current}
             review={id=>{setCaseId(id);panel('fieldnotes')}} go={i=>chooseVersion('both','fieldcheck',i)}/>}
@@ -526,7 +540,7 @@ function App({data}:{data:Data}){
           {tab==='questions'&&<Questions data={data} which={which} version={version} initial={current.id} link={study} onChange={setStudy} apply={chooseVersion}/>}
           {tab==='changes'&&<Changes data={data}/>}
           {tab==='interlocking'&&<Interlocking go={i=>edition('kfc',true,i)} watch={resume==='rail'?undefined:()=>panel('rail')}/>}
-          {(tab==='review'||tab==='fieldnotes')&&<Review field={tab==='fieldnotes'} island={()=>{setIslandId(islandCase(caseId));panel('boracay')}}
+          {(tab==='review'||tab==='fieldnotes')&&<Review field={tab==='fieldnotes'} satara={()=>panel('satara')} island={()=>{setIslandId(islandCase(caseId));panel('boracay')}}
             swap={()=>{setCaseId('');panel(tab==='fieldnotes'?'review':'fieldnotes')}} data={data} chosen={caseId} select={setCaseId} returnText={cityBack?'返回公示查询':returnChapter==='radius'?'返回距离实验':returnChapter==='addresses'?'返回同址核查':returnChapter==='mainland'?'返回内地核查':undefined}
             back={()=>returnChapter?panel('coverage',returnChapter):panel(cityBack?'notices':'editions')} apply={chooseVersion}/>}
           {tab==='editions'&&<Editions fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} which={which} version={version} apply={chooseVersion} interlocking={()=>panel('interlocking')}
@@ -552,10 +566,12 @@ function App({data}:{data:Data}){
           {tab==='roads'&&<Roads rule={rule} change={roadRule} watch={resume==='ice'?undefined:()=>panel('ice')} puzzle={()=>panel('game')}/>}
           {tab==='search'&&<StoreSearch memory={search.current} seq={seq} at={at} choose={i=>seek(i,true,2.4)} start={start}/>}
           {tab==='stop'&&<StoreInfo
+            measure={version==='fieldcheck'&&sataraIds.includes(current.id)?()=>panel('satara'):undefined}
             address={version==='fieldcheck'?data.editions.fieldcheck.addresses.find(r=>r[2].includes(current.id)):undefined}
             showAddress={()=>{setAddressId(current.id);panel('coverage','addresses')}}
             showCase={()=>{setCaseId(current.id);panel(current.flags.startsWith('fieldcheck|')?'fieldnotes':'review')}} changes={current.flags.startsWith('fieldcheck|')?data.editions.fieldcheck.changes:data.editions.changes} review={()=>panel('questions')} extra={data.editions.extra} links={data.links} seq={seq} at={at} acc={acc} setStart={()=>start(at)} go={i=>seek(i,true,2.4)}/>}
           {tab==='watch'&&<VideoLibrary memory={shelf.current} marks={movies.current} tours={flightMarks.current}
+            sataraTime={sataraMark.current.t} satara={()=>panel('satara')}
             islandTime={islandMark.current.t} island={()=>panel('boracay')} play={panel} tour={r=>{setCut(r);panel('flight')}}/>}
           {isMovie(tab)&&<Film cut={tab} mark={movies.current[tab]} explore={explore}/>}
           {tab==='flight'&&<RouteFilm cut={cut} choose={setCut} custom={custom||extended} mark={flightMarks.current[cut]} locate={locateFlight}/>}

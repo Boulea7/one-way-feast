@@ -7,9 +7,14 @@ from hashlib import sha256
 import math
 from pathlib import Path
 import re
+import sys
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[2] / 'data'
+sys.path.insert(0, str(DATA.parent))
+from sources.field.dec_recheck.audit import prior
+
+INDEX = 'b828d34840f30791e5f8bfa94646c699c321eec6674a5c3358f0cc61da9f19a0'
 MARKER = re.compile(r" lat='([^']*)' long='([^']*)'>([^<]+)</li>")
 PRIORITY = {
     ('gujarat.html', 30): ('empress', '40', 'vapi'),
@@ -49,6 +54,27 @@ def locations(file):
             if p['brand'] == 'mcd' and 'IN' in (p['country'], p.get('geo_country'))}
 
 
+def historical_stops():
+    """Rebuild the coordinates from v1.7.1 without reading a later trip order."""
+    register = prior()
+    for p in rows(HERE.parent / 'dec_recheck/extra.csv'):
+        require(p['id'] not in register, p['id'])
+        register[p['id']] = p
+    expected = {k for k, p in register.items() if p['country'] == 'IN' and p['brand'] == 'mcd'}
+    require(len(register) == 66640 and len(expected) == 666, 'v1.7.1 register')
+    result = {}
+    digest = sha256()
+    for r in rows(HERE / 'stops-1.7.1.csv'):
+        n, sid = int(r['stop_row']), r['stop_id']
+        require(sid in expected and n not in result, r)
+        expected.remove(sid)
+        p = register[sid]
+        result[n] = dict(p, row=n)
+        digest.update(f"{n},{sid},{p['lat']},{p['lon']}\n".encode())
+    require(not expected and digest.hexdigest() == INDEX, 'v1.7.1 India row or coordinate changed')
+    return result
+
+
 def closest(pt, locations):
     return min((metres(pt, point(r)), n) for n, r in locations.items())
 
@@ -79,7 +105,7 @@ def audit(cache=None):
             sum(int(r['with_coords']) for r in pages[:-1]) == 239, 'Page counts')
     for p in pages[:-1]:
         require(int(p['far']) == sum(f == p['file'] for f, _ in cases), p['file'])
-    stops = locations('fieldcheck/stops.csv')
+    stops = historical_stops()
     raw = locations('inputs/world.csv.gz')
     require(len(stops) == 666 and len(raw) == 2011, 'Input snapshot')
     selected = {int(r['lineage_row']) for r in links}
@@ -139,7 +165,7 @@ def audit(cache=None):
     require(tags == dict(submetre=11, near=3, remote=4), tags)
     require(Counter(close_groups.values()) ==
             dict(unconfirmed=9, low_confidence=3, stale_or_undated=2), 'Review reasons')
-    print('18 cross-references: 11 under 1 m, 3 within 16–21 m, 4 over 300 m. No route changes.')
+    print('India v1.7.1, 18 cross-references: 11 under 1 m, 3 within 16–21 m, 4 over 300 m.')
 
 
 def parse_pages(cache, pages, compare, stops):

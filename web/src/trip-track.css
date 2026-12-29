@@ -7,11 +7,17 @@
   .reading .track-current{display:inline}
 }
 @container trip-track (max-width:188px){
-  .reading .station-cue .track-current{display:none}
+  .reading .track-prefix{display:none}
   .odometer .reading{font-size:clamp(10.5px,7.15cqi,11.5px);gap:3px;letter-spacing:-.02em}
 }
-@container trip-track (max-width:144px){
-  .reading .track-unit{display:none}
+@container trip-track (max-width:155px){
+  .reading .station-cue .track-current{display:none}
+  .odometer .reading{font-family:var(--font);font-variant-numeric:tabular-nums}
+}
+@container trip-track (max-width:132px){
+  .deck .odometer .reading{font-size:10px;letter-spacing:-.035em;gap:2px}
+  .reading .station-cue{gap:1px}
+  .reading .station-cue svg{width:10px}
 }
 @media(max-width:820px){
   .odometer .reading{font-size:clamp(10.5px,7.15cqi,11.5px)}
@@ -46,7 +52,7 @@
 
 .hint-bubble.track-tip{
   padding:8px 12px;
-  max-width:min(260px,80vw);
+  max-width:min(300px,calc(100vw - 24px));
   text-wrap:nowrap;
   pointer-events:none;
 }
@@ -54,8 +60,10 @@
   display:flex;align-items:center;gap:6px;
   font-size:12px;font-weight:450;font-variant-numeric:tabular-nums;
 }
-.track-tip strong{
+.track-tip .track-station b{margin-left:auto;padding-left:6px;font-weight:650}
+.track-tip strong,.track-tip .track-from{
   display:block;
   margin-top:2px;font-size:14px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.track-tip .track-from{font-size:12px;opacity:.82}

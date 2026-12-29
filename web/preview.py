@@ -1,4 +1,4 @@
-"""Preview only the local atlas on loopback. Support seeking in all ten movies."""
+"""Preview only the local atlas on loopback. Support seeking in all eleven movies."""
 from argparse import ArgumentParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import mimetypes
@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 ROOT = HERE if (HERE / "tour.js").exists() else HERE.parent / "docs"
 FILES = {"index.html", "atlas.css", "atlas.js", "tour.js", "NOTICE.txt", "web-licenses.txt",
+         "satara.mp4", "satara.jpg", "screen/satara.webp", "screen/satara-loop.mp4", "satara.vtt", "satara.en.vtt",
          "boracay.mp4", "boracay.jpg", "screen/boracay.webp",
          "cover.jpg", "one-way-feast-tickets.pdf", "terrain/iceland.webp", "icon.svg", "film.mp4", "film.vtt", "film.en.vtt", "vertical.mp4",
          "rail.mp4", "rail.jpg", "rail.vtt", "rail.en.vtt", "screen/depart.mp4",

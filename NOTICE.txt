@@ -133,6 +133,31 @@ https://mcdonaldsindia.com/tac.html
 https://www.district.in/dining/vapi/mcdonalds-2-vapi-locality
 https://drivethruindex.com/restaurants/in/ts/hyderabad/mcdonalds-41
 
+The 29 December 2026 review in sources/field/dec_gallery_k,
+dec_gallery_m, dec_zhuhai, dec_brazil and dec_satara uses selected
+address facts from brand and mall directories, opening announcements
+and public listings. The review tables link to each source. No directory
+art, photographs or commercial maps have been copied. Coordinates draw
+on OpenStreetMap, Foursquare OS Places and Overture as recorded per row.
+BizLocationDB references in the review tables retain the CC BY 4.0
+attribution below. The archived 1.7.1 Indian comparison is a filtered
+subset of this project's ODbL database. See also the source notes at
+https://github.com/Boulea7/one-way-feast/tree/v1.8.0/sources/field
+
+The Satara map, 3D scene, film and poster use road centre lines from
+OpenStreetMap ways 211854787 and 211854786. The two-store excerpt and
+selected landmarks in the downloadable project retain their source terms.
+© OpenStreetMap contributors, ODbL 1.0, extracts via Overpass,
+2026-12-29 08:03:43 and 08:06:46 UTC. Road widths, buildings, vegetation,
+vehicles and food are illustrations. Measurement is between mapped points.
+Original soundtrack generated with Sound. Foley mixed for this film.
+Noto Sans SC, DM Sans, Barlow Condensed and IBM Plex Mono are distributed
+with their corresponding SIL Open Font Licenses in the scene archive.
+https://www.openstreetmap.org/copyright
+https://www.openstreetmap.org/way/211854787
+https://www.openstreetmap.org/way/211854786
+https://github.com/Boulea7/one-way-feast/tree/v1.8.0/sources/field/dec_satara
+
 The two-sided A4 tickets use the same fieldcheck register and atlas art.
 Made with Natural Earth, 1:10m land. Font subsets and source files are
 credited in studio/tickets/README.md and docs/web-licenses.txt.

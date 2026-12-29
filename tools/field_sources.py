@@ -250,6 +250,24 @@ def build(folder, write=False):
     later.extend(read(FIELD / 'dec_venues/extra.csv', EXTRA))
     withdrawn.extend(read(FIELD / 'dec_venues/remove.csv', REMOVE))
     later.extend(read(FIELD / 'dec_recheck/extra.csv', EXTRA))
+    gallery = list(read(FIELD / 'dec_gallery_m/extra.csv', EXTRA))
+    shifted = list(read(FIELD / 'dec_gallery_m/remove.csv', REMOVE))
+    expect([(p['id'], p['action']) for p in shifted] == [('m-3828bbfff262b', 'move')]
+           and len(gallery) == 24 and all(p['action'] == 'move' if p['id'] == shifted[0]['id']
+           else p['action'] == 'add' and p['id'] == addition_id(p) for p in gallery), 'Gongbei')
+    later.extend(gallery)
+    withdrawn.extend(shifted)
+    zhuhai = list(read(FIELD / 'dec_zhuhai/extra.csv', EXTRA))
+    labels = list(read(FIELD / 'dec_zhuhai/remove.csv', REMOVE))
+    expect(len(zhuhai) == len(labels) == 2 and all(r['action'] == 'edit' for r in labels + zhuhai)
+           and {p['id'] for p in zhuhai} == {p['id'] for p in labels}, 'Zhuhai market labels')
+    later.extend(zhuhai)
+    withdrawn.extend(labels)
+    for batch, expected in [('dec_gallery_k', 19), ('dec_satara', 13), ('dec_brazil', 26)]:
+        additions = list(read(FIELD / batch / 'extra.csv', EXTRA))
+        expect(len(additions) == expected and all(r['action'] == 'add' and
+               r['id'] == addition_id(r) for r in additions), batch)
+        later.extend(additions)
     # All batches are relative to the film register. An earlier change may
     # not be silently superseded, even when the later row uses the same ID.
     first = {p['id'] for p in points + removed}

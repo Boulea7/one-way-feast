@@ -69,6 +69,8 @@ def screen(stops):
     # review relocates existing IDs and also suspends a market wholesale.
     retouched = {p["id"] for p in read(HERE.parent / "dec_stores/remove.csv", REMOVE)}
     retouched.update(p["id"] for p in read(HERE.parent / "dec_venues/remove.csv", REMOVE))
+    retouched.update(p["id"] for p in read(HERE.parent / "dec_gallery_m/remove.csv", REMOVE))
+    retouched.update(p["id"] for p in read(HERE.parent / "dec_zhuhai/remove.csv", REMOVE))
     expect(not retouched & identities, "Reconcile overlapping evidence before replay")
     later = identities | retouched
     original = {p["id"]: p for p in read(DATA / "revised/stops.csv", FIELDS)
@@ -89,8 +91,8 @@ def screen(stops):
     expect(len(subsequent) == 13 and not subsequent & original.keys(), "Mauritius additions")
     subsequent.update(p["id"] for p in rows(HERE.parent / "dec_stores/extra.csv")
                       if p["action"] == "add")
-    for phase in ("dec_venues", "dec_recheck"):
-        subsequent.update(p["id"] for p in rows(HERE.parent / phase / "extra.csv"))
+    for phase in ("dec_venues", "dec_recheck", "dec_gallery_m", "dec_gallery_k", "dec_satara", "dec_brazil"):
+        subsequent.update(p["id"] for p in rows(HERE.parent / phase / "extra.csv") if p["action"] == "add")
     expect(not subsequent & original.keys(), "Unrecognised change at an original site")
     seen = set()
     for point in read(stops, FIELDS):

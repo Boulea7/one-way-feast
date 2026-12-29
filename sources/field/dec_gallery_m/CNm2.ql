@@ -1,0 +1,20 @@
+[out:json][timeout:70];(
+way(1160230435)->.s;
+way(736391998)->.j;
+way(1085038450)->.h;
+way(1165029286)->.z;
+way(1496859179)->.hu;
+way(675467472)->.ji;
+way(around.s:130)["building"];
+nw(around.s:210)["name"~"17|十七|文翠|文萃|雪堂|林泉"];
+nw(around.s:170)["addr:housenumber"];
+way(around.j:610)["highway"]["name"~"新建|龙湖"];
+nw(around.j:550)["name"~"肯德基|麦当劳|万达|McDon",i];
+way(around.h:680)["highway"]["name"~"杭新|320|国道|之江|杭富|留泗|转塘"];
+way(around.h:680)["highway"]["ref"~"320"];
+nw(around.z:360)["name"~"A|来魅力|口岸|珠海站|麦当劳|拱北|McDonald",i];
+way(around.z:235)["building"];
+nw(around.hu:880)["name"~"府前|世贸|世貿|世茂|新岸|麦当劳|麦地东|南坛|McDonald",i];
+nw(around.hu:15000)["name"~"府前路|世贸中心|世茂中心|世贸大厦|世贸广场|世貿廣場|世贸商场"];
+nw(around.ji:11500)["name"~"天虹|城南|尚义路|麦当劳|McDonald|天宏",i];
+);out meta geom;

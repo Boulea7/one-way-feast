@@ -1,4 +1,4 @@
-"""Build the v1.7.1 archives and standalone ticket PDF. No uploads.
+"""Build the v1.8.0 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -26,14 +26,23 @@ TICKETS = "one-way-feast-tickets.pdf"
 DATA = "data/fieldcheck/"
 REQUIRED = {
     *routes.trips.LICENSES, "requirements.txt", "data/revised/stops.csv",
+    "studio/satara/measure.py", "report/satara.jpg",
     "tools/fieldcheck.py", "tools/field_sources.py", "tools/export_fieldcheck.py",
     "tools/package_fieldcheck.py", "tests/test_fieldcheck.py", "tests/test_export_fieldcheck.py",
     "tests/test_package_fieldcheck.py", "solver/followup/README.md", "solver/followup/run.py",
     "solver/followup/polish.py", "solver/followup/test_run.py", "solver/followup/island.py",
-    "tests/test_directory_reviews.py",
+    "tests/test_directory_reviews.py", "sources/br/candidates.csv", "sources/br/malls.csv", "sources/br/review.csv",
     *(f"sources/field/dec_{batch}/{name}" for batch, files in {
         "assignment": "README.md audit.py assignment.json",
         "bank": "README.md audit.py screen.csv summary.json",
+        "gallery_k": "README.md audit.py review.csv places.geojson checks.csv citations.csv "
+                     "extra.csv CNk.ql CNk2.ql",
+        "gallery_m": "README.md audit.py review.csv places.geojson checks.csv documents.csv "
+                     "evidence.csv extra.csv remove.csv CNm0.ql CNm1.ql CNm2.ql CNk.ql CNk2.ql",
+        "india_followup": "README.md audit.py cases.csv compared.csv links.csv pages.csv stops-1.7.1.csv",
+        "brazil": "README.md audit.py review.csv places.ql places.geojson checks.csv extra.csv",
+        "zhuhai": "README.md audit.py review.csv area.geojson extra.csv remove.csv",
+        "satara": "README.md audit.py review.csv places.geojson places.ql highway.json checks.csv extra.csv",
         "ph": "README.md audit.py neighbors.csv summary.json",
         "recheck": "README.md audit.py review.csv documents.csv sites.csv places.geojson "
                    "checks.csv evidence.csv extra.csv",

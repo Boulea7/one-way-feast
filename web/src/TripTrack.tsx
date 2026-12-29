@@ -69,8 +69,23 @@ const Bars=memo(function Bars({heights,done}:{heights:number[];done:number}){
   </div>;
 });
 
+// A column can contain hundreds of stops. The tooltip describes only the
+// incoming leg of the selected stop, never the tallest leg in the column.
+export function legLabel(acc:Float64Array,index:number){
+  if(index===0)return '路线起点';
+  const km=acc[index]-acc[index-1];
+  if(km===0)return '同一坐标 · 0 米';
+  if(km<.001)return '本段不足 1 米';
+  return '本段 '+(km<1?fmt(km*1000)+' 米':fmt(km,km<10?2:1)+' 公里');
+}
+
 export function TripTrack({acc,seq,at,seek,onOpen}:Props){
   const track=useRef<HTMLDivElement>(null);
+  // In the two-row deck, keep the tooltip above the controls and current stop.
+  const clearance=useCallback(()=>{
+    const bar=track.current, deck=bar?.closest('.deck');
+    return bar&&deck?bar.getBoundingClientRect().top-deck.getBoundingClientRect().top+8:36;
+  },[]);
   const id=useId();
   const [width,setWidth]=useState(0);
   const [preview,setPreview]=useState<number|'current'|null>(null);
@@ -92,6 +107,7 @@ export function TripTrack({acc,seq,at,seek,onOpen}:Props){
   const km=fmt(acc[at],acc[at]>0&&acc[at]<10?2:0);
   const index=typeof preview==='number'?Math.min(preview,n-1):at;
   const stop=seq[index], current=seq[at];
+  const leg=legLabel(acc,at);
   const offset=(index/last-.5)*width;
   function hover(event:PointerEvent<HTMLInputElement>){
     if(event.pointerType==='touch'||event.buttons)return;
@@ -115,7 +131,7 @@ export function TripTrack({acc,seq,at,seek,onOpen}:Props){
         }}>
         <Tooltip.Trigger id={id} delay={0} closeOnClick={false} data-slot="tooltip-trigger"
           render={<input type="range" min="1" max={n} value={at+1} aria-label="选择路线站点"
-            aria-valuetext={'第 '+fmt(at+1)+' 站，共 '+fmt(n)+' 站，'+names[current.brand]+'，'+locationName(current)+'，累计 '+km+' 公里'}
+            aria-valuetext={'第 '+fmt(at+1)+' 站，共 '+fmt(n)+' 站，'+names[current.brand]+'，'+locationName(current)+'，'+leg+'，累计 '+km+' 公里'}
             onPointerEnter={hover} onPointerMove={hover}
             onPointerDown={()=>setPreview('current')}
             onPointerLeave={e=>{if(!e.buttons)setPreview(null)}}
@@ -125,12 +141,16 @@ export function TripTrack({acc,seq,at,seek,onOpen}:Props){
             onChange={e=>{setPreview('current');seek(e.currentTarget.valueAsNumber-1)}}
           />}/>
         <Tooltip.Portal>
-          <Tooltip.Positioner side="top" sideOffset={13} alignOffset={offset} collisionPadding={10}
+          <Tooltip.Positioner side="top" sideOffset={clearance} alignOffset={offset} collisionPadding={10}
             className="hint-anchor" data-slot="tooltip-positioner">
             <Tooltip.Popup className="hint-bubble track-tip" data-slot="tooltip-popup">
               <Tooltip.Viewport data-slot="tooltip-viewport">
-                <span className="track-station"><RouteSymbol brand={stop.brand}/>{names[stop.brand]} · 第 {fmt(index+1)} 站</span>
+                <span className="track-station">
+                  <RouteSymbol brand={stop.brand}/>{names[stop.brand]} · 第 {fmt(index+1)} 站
+                  <b>{index===at?leg:legLabel(acc,index)}</b>
+                </span>
                 <strong>{locationName(stop)}</strong>
+                {index>0&&<span className="track-from">上一站 · {locationName(seq[index-1])}</span>}
               </Tooltip.Viewport>
             </Tooltip.Popup>
           </Tooltip.Positioner>

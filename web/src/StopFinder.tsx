@@ -3,7 +3,7 @@ import {Input} from '@base-ui/react/input';
 import {Button} from '@base-ui/react/button';
 import {findStops,pageFor,pageSize} from './storeSearch';
 import {Collapsible} from '@base-ui/react/collapsible';
-import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Search, SearchX, TriangleAlert, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Ruler, Search, SearchX, TriangleAlert, X} from 'lucide-react';
 import {addressHint} from './addresses';
 import {type AddressRow, type Data, type Stop, doubts, fmt, cityLabel, locationName, names, normalize, sources, REPO} from './data';
 import {update} from './additions';
@@ -166,13 +166,14 @@ const cautions:Record<string,string>={
 const flags:Record<string,string>={hours_unclear:'品牌目录未注明当前是否营业',shared_pin:'商场不同楼层共用坐标，未计楼层间距离',fieldcheck:'本轮查漏',revised:'复核版',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进入条件待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'位置或资料已校正'};
 
 type InfoProps={
+  measure?:()=>void;
   address?:AddressRow;showAddress:()=>void;
   seq:Stop[];acc:Float64Array;at:number;links:Data['links'];
   extra:Data['editions']['extra'];changes:Data['editions']['changes'];
   setStart:()=>void;go:(i:number)=>void;review:()=>void;showCase:()=>void;
 };
 
-export function StoreInfo({address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
+export function StoreInfo({measure,address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
   const s=seq[at];
   const link=links[s.brand+'/'+s.cc],marker=branchRefs.get(s.id),warning=branchWarnings.get(s.id);
   const clue=doubts.get(s.id);
@@ -232,6 +233,11 @@ export function StoreInfo({address,showAddress,seq,acc,at,setStart,go,links,extr
     </div>
     <p className="fine sf-hint">{at!==0&&'更改起点会在本地重排所有站点。'}点位为历史快照，出发前请确认营业状态和准入要求。</p>
 
+    {measure&&<button className="sf-measure" onClick={measure}>
+      <Ruler aria-hidden="true"/>
+      <span>萨塔拉两站<span>查看测距图和 3D 短片</span></span>
+      <ChevronRight aria-hidden="true"/>
+    </button>}
     <div className="sf-neighbors" role="group" aria-label="相邻门店">
       {[at-1,at+1].map(i=>{
         const n=seq[i],forward=i>at;

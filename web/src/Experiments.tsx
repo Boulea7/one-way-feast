@@ -272,7 +272,7 @@ function CoverageSummary({data,version,compare,fieldNotes,chooseChapter}:Coverag
     {version==='fieldcheck'&&<Topic icon={MapPinPlus} title="临平多一站，要多走多远？" action={()=>chooseChapter('sources')}>切换两条路线，比较绕行距离</Topic>}
     <div className="actions">
       <a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
-      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.7.1'}><Download/>下载成品</a>
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.8.0'}><Download/>下载成品</a>
     </div>
     <p className="fine">数据库按 ODbL 1.0 共享。© OpenStreetMap contributors · Overture Maps Foundation · Foursquare · All The Places。地形来自 Natural Earth。<a href="./NOTICE.txt" target="_blank" rel="noreferrer">许可与署名 ↗</a></p>
   </>;
@@ -291,7 +291,8 @@ function SourceReview({data,version,review,updates,questions,fieldNotes,director
       <FieldEvidence directory={directory} returnCq={returnCq}/>
       <h3>补漏版增减了哪些门店？</h3>
       <p>把门店目录、开放地图与品牌公告按地址和店号交叉核对。相对复核版，累计新增 {fmt(additions)} 站，合并 {fmt(duplicate)} 条重复记录，另移出 {fmt(dropped.length-duplicate)} 条记录，修订 {fmt(changes.length-additions)} 站资料。部分坐标只代表商场位置。</p>
-      <p>最近一轮复查了 <a href={REPO+'/tree/main/sources/field/dec_stores'} target="_blank" rel="noreferrer">26 份品牌目录</a>、小岛上的疑点和内地商场地址。波多黎各出现整批关店，84 个肯德基旧点暂时移出，原编号仍可追溯。</p>
+      <p>v1.8.0 从中国内地、印度和巴西补入 81 站，校正 1 个位置和 2 个地名。选择「查漏手记」里的「本次」可逐条查看这 84 处变动。</p>
+      <p>v1.7.0 复查了 <a href={REPO+'/tree/main/sources/field/dec_stores'} target="_blank" rel="noreferrer">26 份品牌目录</a>、小岛上的疑点和内地商场地址。波多黎各出现整批关店，84 个肯德基旧点暂时移出，原编号仍可追溯。</p>
       <Topic icon={NotebookPen} title="查漏手记" action={fieldNotes}>查证据、坐标和新旧站号</Topic>
     </>}
     {version==='revised'&&<>
@@ -406,7 +407,7 @@ function Mainland({data,version,compare,directory,notices,showMerge}:CoveragePro
       <OneToOne/>
     </>}
     <Topic icon={BookOpen} action={()=>directory()} title="中国内地肯德基目录">{fmt(data.directory.places.length)} 个编号 · 按距离筛选</Topic>
-    <Topic icon={ListChecks} action={notices} title="中国内地麦当劳公示">{fmt(data.notices.length)} 个地区 · 查空白地区和本次补站</Topic>
+    <Topic icon={ListChecks} action={notices} title="中国内地麦当劳公示">{fmt(data.notices.length)} 个地区 · 查空白地区和累计补站</Topic>
     <p className="fine">路线只采用许可开放、可以定位的记录。独立的<a target="_blank" rel="noreferrer" href={REPO+'/tree/main/sources/regional'}>中国内地目录</a>坐标只到两位小数，未用于计算。公示条数也不能直接当作门店数。</p>
     <div className="ev-links">
       <a target="_blank" rel="noreferrer" href={REPO+'/blob/main/sources/cn/README.md'}>核查记录<ArrowUpRight/></a>

@@ -4,7 +4,7 @@
 
 **合并批次时要去重。** 德国 Wiesbaden 的 Marktstraße 20 也出现在[定位器更新](../dec_atp/review.csv)中，OSM 的 `node/2408025033` 与定位器的 `k-fe741890ab78d` 相隔约 89 米，品牌、城市和门牌相同。[合并时](../../../tools/field_sources.py)采用定位器坐标，只计一站。
 
-**法国 Saint-Romain-de-Colbosc 后来补入。** [初查表](review.csv)中 [OSM 节点 14513137211](https://www.openstreetmap.org/node/14513137211)因仅有招聘线索记为 `hold`，未列入上述 21 个点。[定位器第二轮复查](../dec_locator/)结合 12 月 22 日的开业消息、店号 1858 和门牌，采用约 32 米外的定位器点。[66,640 站的补漏版](../../../data/fieldcheck/stops.csv)仅计 `add-291b2b9887d85` 一站。
+**法国 Saint-Romain-de-Colbosc 后来补入。** [初查表](review.csv)中 [OSM 节点 14513137211](https://www.openstreetmap.org/node/14513137211)因仅有招聘线索记为 `hold`，未列入上述 21 个点。[定位器第二轮复查](../dec_locator/)结合 12 月 22 日的开业消息、店号 1858 和门牌，采用约 32 米外的定位器点。[66,721 站的补漏版](../../../data/fieldcheck/stops.csv)仅计 `add-291b2b9887d85` 一站。
 
 ## 能单独核实的例子
 

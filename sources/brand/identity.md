@@ -12,6 +12,6 @@
 
 ## 字体怎样交付
 
-品牌专用字体只列为本机候选。随包提供 [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) 和 [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) 供西文及数字使用。中文招牌标题采用 [Noto Sans SC 字形子集](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/web/src/type/README.md)。长地址和多语言地名回退到系统字体。编号和时间码用 IBM Plex Mono。授权随网页放在 [web-licenses.txt](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/docs/web-licenses.txt)。
+品牌专用字体只列为本机候选。随包提供 [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) 和 [Barlow Condensed](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) 供西文及数字使用。中文招牌标题采用 [Noto Sans SC 字形子集](https://github.com/Boulea7/one-way-feast/blob/v1.8.0/web/src/type/README.md)。长地址和多语言地名回退到系统字体。编号和时间码用 IBM Plex Mono。授权随网页放在 [web-licenses.txt](https://github.com/Boulea7/one-way-feast/blob/v1.8.0/docs/web-licenses.txt)。
 
-样式表地址随品牌站改版可能变化。核对时从主页的样式链接查找色值和 `font-family` 即可，无须提取或重新分发品牌字库。具体实现见[主题变量](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/web/src/style.css)、[首页排版](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/web/src/journey.css)和[路线票](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/web/src/postcard.ts)。
+样式表地址随品牌站改版可能变化。核对时从主页的样式链接查找色值和 `font-family` 即可，无须提取或重新分发品牌字库。具体实现见[主题变量](https://github.com/Boulea7/one-way-feast/blob/v1.8.0/web/src/style.css)、[首页排版](https://github.com/Boulea7/one-way-feast/blob/v1.8.0/web/src/journey.css)和[路线票](https://github.com/Boulea7/one-way-feast/blob/v1.8.0/web/src/postcard.ts)。

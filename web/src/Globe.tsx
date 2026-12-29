@@ -99,7 +99,10 @@ export function Globe({seq,start,at,dark:dim,orbit,onSelect,onLocate,onDrag,acti
       }
       const r=size/2;
       const occupied:[number,number,number,number][]=[[size-(size<310?12:23),r-116,size,r+122]];
-      if(active)occupied.push([r-25,r-25,r+25,r+25]);
+      if(active&&!leg&&seq[at]){
+        const [x,y,z]=project(v,seq[at].xyz);
+        if(z>.005&&x>=4&&x<size-4&&y>=4&&y<size-4)occupied.push([x-25,y-25,x+25,y+25]);
+      }
       if(locations.current&&!leg){
         const children=[...locations.current.children] as HTMLButtonElement[];
         let flag:{x:number;y:number;below:boolean}|undefined;

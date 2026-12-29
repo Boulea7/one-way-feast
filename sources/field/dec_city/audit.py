@@ -137,22 +137,24 @@ def audit(stops, cache, fetch=False):
     areas = divisions(cities, cache, fetch)
     # stops.csv also contains action=add inherited from older editions.
     inputs = [stops, DISCLOSURES, PARTS]
-    additions, withdrawals = set(), {}
+    additions, moved, withdrawals = set(), set(), {}
+    old_counts = None
     if stops.parent.name == "fieldcheck":
         inputs.append(stops.with_name("extra.csv"))
         additions = {r["id"] for r in rows(inputs[-1])
                      if r["brand"] == "mcd" and r["country"] == "CN" and r["action"] == "add"}
+        moved = {r["id"] for r in rows(inputs[-1]) if r["brand"] == "mcd" and r["action"] == "move"}
         # A closure or merge must not hide the additions made in the same city.
         previous = stops.parent.parent / "revised/stops.csv"
         inputs.append(stops.with_name("remove.csv"))
         omit = {r["id"] for r in rows(inputs[-1]) if r["action"] == "omit"}
         withdrawn = {r["id"] for r in rows(previous) if r["brand"] == "mcd"
                      and r["country"] == "CN" and r["id"] in omit}
-        classify(previous, areas, withdrawals, withdrawn)
-        require({k for v in withdrawals.values() for k in v} == withdrawn, "Unassigned removals")
+        old_counts, _ = classify(previous, areas, withdrawals, withdrawn | moved)
+        require({k for v in withdrawals.values() for k in v} - moved == withdrawn, "Unassigned removals")
     notes = {}
-    counts, quality = classify(stops, areas, notes, additions)
-    require({k for v in notes.values() for k in v} == additions, "Unassigned disclosure additions")
+    counts, quality = classify(stops, areas, notes, additions | moved)
+    require({k for v in notes.values() for k in v} - moved == additions, "Unassigned disclosure additions")
     web, zero = [], []
     table = io.StringIO(newline="")
     writer = csv.writer(table, lineterminator="\n")
@@ -169,8 +171,15 @@ def audit(stops, cache, fetch=False):
         writer.writerow([city, notices, m, gap, k, subtype, area_id, ref])
         row = dict(city=city, count=m, kfc=k)
         if stops.parent.name == "fieldcheck":
-            row["notes"] = sorted(notes.get(city, ()))
-            row["removed"] = sorted(withdrawals.get(city, ()))
+            # A position correction may cross a boundary without creating an ID.
+            after, before = set(notes.get(city, ())), set(withdrawals.get(city, ()))
+            row["notes"] = sorted(after - moved)
+            row["removed"] = sorted(before - moved)
+            if (after - before) & moved:
+                row["incoming"] = sorted((after - before) & moved)
+            if (before - after) & moved:
+                row["outgoing"] = sorted((before - after) & moved)
+            require(m - old_counts[city, "mcd"] == len(after) - len(before), "Unexplained change in " + city)
         web.append(row)
     quality.update(matched_cities=len(areas), missing_cities=sorted(set(cities) - set(areas)),
                    zero_cities=len(zero), zero_notice_rows=sum(zero),

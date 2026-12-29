@@ -100,7 +100,13 @@ export async function paintCard(p:CardInput,reverse=false){
     ctx.fillRect(1001+i*54,0,28,130);
   }
   line(64,169,1136,169,fg+'55');
-  type(fmt(total),48,365,kfc?227:211,fg,kfc?700:850,kfc?narrow:sans,852);
+  if(kfc){
+    // Give the condensed figures the same measure as the other tickets.
+    ctx.font='700 227px '+narrow;
+    const width=ctx.measureText(fmt(total)).width;
+    ctx.save();ctx.translate(48,365);ctx.scale(Math.min(1.33,840/Math.max(1,width)),1);
+    type(fmt(total),0,0,227,fg,700,narrow);ctx.restore();
+  }else type(fmt(total),48,365,211,fg,850,sans,852);
   type('公里',1134,359,80,label,850,caps,205,'right');
   type('KM',1132,256,36,label,400,mono,150,'right');
   const size=752,ex=438,ey=379;
@@ -111,7 +117,14 @@ export async function paintCard(p:CardInput,reverse=false){
   const [x,y,z]=project(view,first.xyz);
   if(z>.05){
     const X=ex+x*size/view.size,Y=ey+y*size/view.size;
-    disk(X,Y,18,white);disk(X,Y,13,ink);disk(X,Y,7,first.brand==='mcd'?yellow:red);
+    if(first.brand==='mcd'){
+      disk(X,Y,18,white);disk(X,Y,13,ink);disk(X,Y,7,yellow);
+    }else{
+      for(const [radius,color] of [[17,white],[12,ink],[7,red]] as const){
+        ctx.beginPath();ctx.roundRect(X-radius,Y-radius,2*radius,2*radius,radius*.24);
+        ctx.fillStyle=color;ctx.fill();
+      }
+    }
   }
   type(both?'两家':'只吃',64,544,97,fg,850,caps,354);
   type(both?'一起':kfc?'肯德基':'麦当劳',64,666,108,label,850,caps,350);

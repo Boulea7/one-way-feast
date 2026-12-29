@@ -57,6 +57,15 @@
 .sf-actions svg,.sf-note svg,.sf-warning svg,.sf-record svg{width:17px;height:17px}
 .sf-actions a svg:last-child{width:14px;height:14px}
 .sf-stop .sf-hint{line-height:1.65;margin:10px 0 20px}
+.sf-measure{
+  display:flex;width:100%;align-items:center;padding:10px 14px;gap:12px;
+  border:1px solid var(--hair);border-radius:14px;color:var(--ink);margin:10px 0;text-align:left
+}
+.sf-measure:hover{border-color:var(--stroke);background:var(--chip)}
+.sf-measure>span{font-size:14px;font-weight:700;flex:1;display:flex;flex-wrap:wrap;gap:3px 12px}
+.sf-measure span span{font-size:13px;color:var(--dim);font-weight:500}
+.sf-measure>svg:first-child{color:#141414;background:var(--mcd);padding:6px;width:32px;height:32px;border-radius:50%}
+.sf-measure>svg:last-child{width:17px;color:var(--dim)}
 .sf-neighbors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sf-neighbors button,.sf-neighbors>span{min-width:0;border-radius:14px;padding:15px;font-size:13px;color:var(--dim)}
 .sf-neighbors button{display:block;text-align:left;border:1px solid var(--hair);background:var(--chip)}

@@ -1,6 +1,7 @@
 """Read the actual printed sheet, including the three raster codes."""
 
 import csv
+import json
 import math
 import subprocess
 import sys
@@ -41,6 +42,9 @@ for j, p in enumerate(doc.pages):
 # Check the rendered page independently of the generator and its summary.
 reverse = doc.pages[1].extract_text().replace(" ", "")
 front = doc.pages[0].extract_text().replace(" ", "")
+assert all("V1.8.0" in page and "2026.12.29" in page for page in (front, reverse)), "Stale print edition"
+published = json.loads(Path("data/fieldcheck/summary.json").read_text())["routes"]
+assert all(f'{published[key]["gap_ceiling_pct"]:.2f}%' in reverse for key in keys), "Stale gap"
 labels = {"both": "两家一起", "mcd": "麦当劳", "kfc": "肯德基"}
 distances, maxima = {}, {}
 for key in keys:

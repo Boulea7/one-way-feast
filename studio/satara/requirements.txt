@@ -1,0 +1,8 @@
+# Compositing, original stereo mix and delivery tests. Python 3.13.
+pillow==13.0.0
+fonttools==4.69.1
+brotli==1.2.1
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+pyloudnorm==0.2.0

@@ -138,18 +138,18 @@
 }
 /* Reserve two lines between cues so the station button never jumps.
    Unknown cue styling or an unavailable active cue keeps native subtitles. */
-.moon-caption{display:none}
+.movie-caption{display:none}
 @supports selector(video::cue) and selector(:has(*)){
   @container(max-width:919px){
-    .moon .movie-screen:has(>.moon-caption) video{border-radius:12px 12px 0 0}
-    .moon .moon-caption{
+    .moon .movie-screen:has(>.movie-caption) video{border-radius:12px 12px 0 0}
+    .moon .movie-caption{
       display:grid;place-items:center;min-height:3.65em;padding:.4em 8px;
       background:#0b0d0e;color:#fffdf7;border-radius:0 0 12px 12px;
       font-size:clamp(13px,3.8cqw,17px);line-height:1.4;text-align:center;
       text-wrap:balance;font-variant-numeric:tabular-nums;
     }
-    .moon .moon-caption:lang(en){white-space:pre-line}
-    .moon .movie-screen:has(>.moon-caption:not(:empty)) video:not(:fullscreen)::cue{
+    .moon .movie-caption:lang(en){white-space:pre-line}
+    .moon .movie-screen:has(>.movie-caption:not(:empty)) video:not(:fullscreen)::cue{
       color:transparent;background:transparent;text-shadow:none;opacity:0;
     }
   }
@@ -184,7 +184,7 @@
   }
 }
 @media(min-height:810px){
-  @container(min-width:810px){
+  @container(min-width:810px) and (max-width:959.99px){
     .watch .screen-lead{aspect-ratio:2.82}
     .watch .screen-lead video{width:74%;object-position:78% 45%}
     .watch .shelf-name h3{margin:13px 0 8px}
@@ -192,6 +192,13 @@
     .watch .shelf-note{margin-top:14px;padding-top:12px}
     .watch .film-shelf{padding-bottom:13px}
   }
+}
+@container(min-width:960px){
+  .watch .screen-lead video{width:65%;object-position:78% 45%}
+  .watch .shelf-name h3{margin:14px 0 8px}
+  .watch .shelf-note{margin-top:13px;padding-top:10px}
+  .watch .film-shelf{padding-bottom:11px}
+  .shorts .reel strong{font-size:clamp(13px,1.31cqw,14.5px)}
 }
 
 /* Landscape phones keep the picture and captions visible while the viewer
@@ -207,7 +214,7 @@
     gap:var(--gap);padding:9px var(--gap);flex:1;min-height:0;overflow:hidden;
   }
   .film.moon .movie-screen{place-self:center;width:min(100%,calc((98dvh - 132px)*16/9))}
-  .film.moon .moon-caption{font-size:clamp(13px,3.55dvh,14px)}
+  .film.moon .movie-caption{font-size:clamp(13px,3.55dvh,14px)}
   .film.moon .film-info{overflow:auto;overscroll-behavior:contain;padding-inline:8px 3px;border-left:1px solid var(--hair)}
   .film.moon .film-tools{display:flex;gap:0 5px;margin:0;padding:0 4px 3px}
   .film.moon .film-tools h3{font-size:17px}
@@ -222,7 +229,7 @@
 @media(max-width:559px) and (max-height:520px) and (orientation:landscape){
   .film.moon .sheet-title{padding-block:5px}
   .film.moon .movie-screen{width:min(100%,calc((94dvh - 132px)*16/9));margin-inline:auto}
-  .film.moon .moon-caption{font-size:13px}
+  .film.moon .movie-caption{font-size:13px}
 }
 
 /* An in-page alternative to the video element's native fullscreen button. */
@@ -282,12 +289,12 @@
   background:var(--stage);border-radius:0;margin:0;
 }
 @supports selector(video::cue) and selector(:has(*)){
-  .film.moon[data-cinema=wide] .moon-caption{
+  .film.moon[data-cinema=wide] .movie-caption{
     display:grid;place-items:center;flex:none;min-height:3.4em;line-height:1.35;
     padding:.35em 6px;color:inherit;background:var(--stage);font-size:clamp(13px,min(4vw,3.6dvh),27px);
     text-align:center;text-wrap:balance;white-space:pre-line;
   }
-  .moon[data-cinema=wide] .movie-screen:has(>.moon-caption:not(:empty)) video:not(:fullscreen)::cue{
+  .moon[data-cinema=wide] .movie-screen:has(>.movie-caption:not(:empty)) video:not(:fullscreen)::cue{
     color:transparent;background:transparent;text-shadow:none;opacity:0;
   }
 }

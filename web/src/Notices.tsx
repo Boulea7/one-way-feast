@@ -4,7 +4,7 @@ import {ToggleGroup} from '@base-ui/react/toggle-group';
 import {Input} from '@base-ui/react/input';
 import {ArrowLeft,ArrowUpRight,FileText,Search,X,NotebookPen} from 'lucide-react';
 import {type Data,fmt,REPO} from './data';
-import {cityIndex,cityMatches,cityModes,cityNotes,cityRemoved,type CityMode} from './city';
+import {cityIndex,cityMatches,cityModes,cityNotes,cityRemoved,cityCorrections,type CityMode} from './city';
 import audit from '../../sources/cn/disclosures.json';
 import coverage from '../../sources/field/dec_city/fieldcheck-summary.json';
 import {NoticeLookup} from './NoticeLookup';
@@ -59,7 +59,12 @@ export function Notices({data,back,byName,toggleName,branchText,setBranchText,lo
           <b>{fmt(n)}</b><b className={!count?'is-zero':''}>{fmt(count)}</b>
           <span>{diff>0?'+':''}{fmt(diff)}</span><ArrowUpRight/>
         </a>
-        {(mode==='added'||!!cityRemoved.get(city)?.length)&&<div className="notice-stops">
+        {(mode==='added'||!!cityRemoved.get(city)?.length||!!cityCorrections.get(city)?.incoming.length||
+          !!cityCorrections.get(city)?.outgoing.length)&&<div className="notice-stops">
+          {(['incoming','outgoing'] as const).map(direction=>cityCorrections.get(city)?.[direction].map(id=>
+            <button key={id} onClick={()=>showNote(id)}>
+              <NotebookPen/>{direction==='incoming'?'校位移入':'校位移出'} · {notes.get(id)?.name.replace(/^麦当劳\s*·\s*/,'')}
+            </button>))}
           {mode==='added'&&cityNotes.get(city)?.map(id=>{
             const stop=notes.get(id);
             return stop&&<button key={id} aria-label={city+' · 查看'+stop.name+'的查漏手记'} onClick={()=>showNote(id)}>

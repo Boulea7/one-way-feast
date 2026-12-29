@@ -30,6 +30,35 @@ function keyed(rows,key){
 
 export function registerEditionAudits({api,data,read,captureZip,close}){
   const csv=path=>records(read('../'+path+'.csv'));
+  test('the December 29 review exposes 81 additions, two label fixes and one cross-border correction',()=>{
+    const {list}=api.reviewCases(data,true);
+    const latest=list.filter(api.latestNotes);
+    const expected=keyed(['satara','gallery_k','gallery_m','brazil','zhuhai']
+      .flatMap(dir=>csv('sources/field/dec_'+dir+'/extra')),r=>r.id);
+    assert.equal(list.length,837);
+    assert.equal(latest.length,84);
+    assert.deepEqual(new Set(latest.map(r=>r.entry.id)),new Set(expected.keys()));
+    const fresh=latest.filter(r=>r.entry.action==='add');
+    assert.equal(fresh.length,81);
+    assert.equal(fresh.filter(r=>r.point.flags.split('|').includes('check')).length,58);
+    for(const [cc,brand,n] of [['CN','mcd',23],['CN','kfc',19],['BR','kfc',26],['IN','mcd',13]]){
+      assert.equal(fresh.filter(r=>r.point.cc===cc&&r.point.brand===brand).length,n);
+    }
+    const edits=latest.filter(q=>q.entry.action==='edit');
+    assert.equal(edits.length,2);
+    for(const e of edits){
+      assert.equal(e.before.point.city,'Macau');
+      assert.equal(e.point.city,'珠海市');
+      assert.equal(e.meters,0);
+    }
+    const [moved]=latest.filter(q=>q.entry.action==='move');
+    assert.equal(moved.entry.id,'m-3828bbfff262b');
+    assert.deepEqual([moved.before.point.cc,moved.point.cc],['MO','CN']);
+    assert.ok(Math.abs(moved.meters-527.656664)<.00001);
+    assert.deepEqual(list.filter(q=>q.point.cc==='CN'&&q.point.address.includes('来魅力口岸城'))
+      .map(q=>q.entry.id),[moved.entry.id]);
+  });
+
   test('street maps pair all new doors with the right footprints, approach streets and historical pins',()=>{
     const base='sources/field/dec_recheck/';
     const sites=keyed(csv(base+'sites'),r=>r.case);
@@ -157,7 +186,8 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const details=csv('sources/cn/notice-lookup');
     const map=keyed(api.routeFor(data,'mcd','fieldcheck'),r=>r.id);
     const notes=new Set(data.editions.fieldcheck.changes.filter(p=>
-      p.country==='CN'&&p.brand==='mcd'&&p.action==='add').map(p=>p.id));
+      p.country==='CN'&&p.brand==='mcd'&&['add','move'].includes(p.action)).map(p=>p.id));
+    assert.equal(notes.size,124);
     assert.equal(index.size,8619);
     assert.equal(details.length,8620);
     const used=new Set();
@@ -178,7 +208,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
         assert.ok(notes.delete(hit.note),hit.note);
       }
     }
-    assert.equal(used.size,197);
+    assert.equal(used.size,221);
     assert.equal(notes.size,0);
     for(const [query,city,page,row,id] of [
       ['石家庄中山东路北国','石家庄市',2,7,'add-04f96e4ae10a8'],
@@ -230,7 +260,15 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
         count:+curr.mcd,before:+old.get(city).mcd,diff:+curr.mcd_minus_notice},city);
       const ids=api.cityNotes.get(city);
       const omitted=api.cityRemoved.get(city);
-      assert.equal(ids.length-omitted.length,row.count-row.before,city);
+      const {incoming,outgoing}=api.cityCorrections.get(city);
+      assert.equal(ids.length-omitted.length+incoming.length-outgoing.length,row.count-row.before,city);
+      if(city==='珠海市'){
+        assert.deepEqual(incoming,['m-3828bbfff262b']);
+        assert.ok(!ids.includes(incoming[0]));
+        assert.equal(row.count,22);
+        assert.equal(row.before,21);
+      }else assert.deepEqual(incoming,[]);
+      assert.deepEqual(outgoing,[]);
       for(const id of omitted)assert.ok(data.editions.fieldcheck.removed.some(
         entry=>entry.id===id&&entry.action==='omit'),id);
       for(const id of ids){
@@ -322,9 +360,9 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       ['add-cb49ac0f78a85','m-65f6936448ba1','m-7e364e4442597']);
     assert.ok(abasto.example.reason.includes('三个铺号'));
     const local=preset.filter(p=>p.cc==='CN');
-    assert.equal(local.length,6398);
+    assert.equal(local.length,6441);
     assert.equal(new Set(local.map(p=>[p.lat,p.lon].join(','))).size,data.editions.fieldcheck.mainlandSites);
-    assert.equal(data.editions.fieldcheck.mainlandSites,6390);
+    assert.equal(data.editions.fieldcheck.mainlandSites,6433);
   });
 
   test('the radius experiment uses all accepted outlets and the actual nearest same-brand prior stop',()=>{
@@ -425,6 +463,25 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     for(const path of files)assert.ok(read('../'+path).trim(),path);
   });
 
+  test('Satara uses the neighbouring stops and the georeferenced NH48 approaches',()=>{
+    const plan=api.sataraPlan(data);
+    const [k,m]=plan.stops;
+    assert.deepEqual(plan.stops.map(p=>p.stop.id),['k-f3ca6c8666228','add-596af33db984c']);
+    assert.equal(k.index+1,m.index);
+    assert.equal(k.index+1,20582);
+    assert.deepEqual(plan.stops.map(p=>p.stop.brand),['kfc','mcd']);
+    assert.equal(plan.next.id,'m-1044bc6267c28');
+    assert.ok(Math.abs(plan.afterKm-65.15323)<1e-6);
+    assert.ok(Math.abs(plan.offset-45.04815839)<1e-6);
+    assert.ok(Math.abs(plan.mapPoints[1][0]-plan.mapPoints[0][0]-plan.offset)<1e-6);
+    assert.ok(plan.mapPoints.every(([,y])=>Math.abs(y)<1e-6));
+    assert.ok(Math.abs(plan.north-103.459692)<.00001);
+    assert.deepEqual(plan.roads.map(w=>w.heading),[1,-1]);
+    assert.deepEqual(plan.roads.map(w=>Math.round(100*w.intercept)),[4233,5566]);
+    assert.ok(plan.refs.some(url=>url.includes('restaurants.kfc.co.in')&&url.includes('470979')));
+    assert.ok(plan.refs.some(url=>url.includes('mcdelivery.co.in')&&url.includes('/470/')));
+  });
+
   test('island artwork links to a continuous, scaled 447-metre segment in the current joint trip',()=>{
     const trip=api.routeFor(data,'both','fieldcheck');
     const {points,layers,island}=JSON.parse(read('../sources/field/dec_stores/map/boracay.json'));
@@ -465,8 +522,8 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       if(!places.has(key))places.set(key,[]);
       places.get(key).push(i);
     }
-    assert.equal(points.size,66640);
-    assert.equal(places.size,66630);
+    assert.equal(points.size,66721);
+    assert.equal(places.size,66711);
     const groups=[...places.values()].filter(g=>g.length>1);
     assert.equal(groups.length,10);
     const pairs=groups.map(g=>{

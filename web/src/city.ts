@@ -11,6 +11,10 @@ export function cityScope(v:string|null):CityMode{
 export const cityNotes=new Map(current.map(r=>[r.city,(r as {notes?:string[]}).notes??[]]));
 
 export const cityRemoved=new Map(current.map(r=>[r.city,(r as {removed?:string[]}).removed??[]]));
+export const cityCorrections=new Map(current.map(r=>{
+  const {incoming=[],outgoing=[]}=r as {incoming?:string[];outgoing?:string[]};
+  return [r.city,{incoming,outgoing}] as const;
+}));
 const added=(city:string)=>cityNotes.get(city)?.length??0;
 
 export function cityIndex(notices:Data['notices']){
