@@ -2,7 +2,9 @@
 
 2026 年 12 月 27 日 UTC，按门牌复查当时的 66,547 个编号。[134 组同址线索](groups.csv)共涉及 290 个编号，麦当劳 92 组、肯德基 42 组。米兰这组归并一条。随后[分店与铺号复核](../dec_identity/)又从两组中归并三条。法国奥布河畔巴尔的两条同指 1525 号店，印度马图拉的两条则都并入同一加油站旁的第三个编号。
 
-[现版点表](../../../data/fieldcheck/stops.csv)有 66,721 个编号。对现版直接应用下方分组规则，得到 **131 组、284 个编号**，其中麦当劳 90 组、肯德基 41 组。同一商场可有多个柜台，一条地址也可能被贴到相距十几公里的不同点上。
+[现版点表](../../../data/fieldcheck/stops.csv)有 66,718 个编号。对现版直接应用下方分组规则，得到 **129 组、280 个编号**，其中麦当劳 90 组、200 个编号，肯德基 39 组、80 个编号。同一商场可有多个柜台，一条地址也可能被贴到相距十几公里的不同点上。
+
+[墨西哥核查](../dec_mexico/)后，比 v1.8.0 少了两组。Cuernavaca 的 Emiliano Zapata 801 号[归并了一个重复编号](../dec_mexico/duplicates.csv)。另一组曾同写 Alfredo del Mazo 705 号，托卢卡的 `k-cb45644c169f3` [校位并补写商场和 30 号铺](../dec_mexico/review.csv)后，地址不再与 `k-17dc62d4997d9` 完全相同。这两个编号都保留。
 
 ## 米兰 Merlata Bloom
 
@@ -63,11 +65,31 @@ AB1、AB2 已在复核版中。[第二轮定位器复查](../dec_locator/)补入
 python3 -B sources/field/dec_address/audit.py
 ```
 
-脚本从[补漏版点表](../../../data/fieldcheck/stops.csv)读取记录，从复核版恢复米兰 906、后续分店复核的 56 条归并记录与 5 条订正前资料。另排除后续[毛里求斯](../dec_mu/)新增的 13 条、[品牌目录](../dec_stores/)新增的 183 条、[内地商场复核](../dec_venues/)新增的 22 条及[历史门牌复核](../dec_recheck/)新增的 17 条，恢复 84 个波多黎各旧编号、天津滨江一店旧编号及 8 条移位前记录。因此脚本核对的是原筛查的 134 组，现版的 131 组需直接对现版点表分组。脚本还比对两条 ATP 记录及其源编号、Foursquare 关联、同址参考点距离和归并方向。它不能自动核验网页或在营状态。用 `--stops` 指定另一路径，加 `--write` 只重建本目录的 `groups.csv`。
+脚本从[补漏版点表](../../../data/fieldcheck/stops.csv)读取记录，从复核版恢复米兰 906、后续分店复核的 56 条归并记录与 5 条订正前资料。另排除后续[毛里求斯](../dec_mu/)新增的 13 条、[品牌目录](../dec_stores/)新增的 183 条、[内地商场复核](../dec_venues/)新增的 22 条和[历史门牌复核](../dec_recheck/)新增的 17 条，恢复 84 个波多黎各旧编号、天津滨江一店旧编号及 8 条移位前记录。再排除 v1.8.0 新增的 81 条和 v1.8.1 新增的 16 条，恢复珠海校位或订正前的 3 条及墨西哥归并、移出或校位前的 21 条。脚本核对的是原筛查的 134 组，现版的 129 组需直接对现版点表分组。脚本还比对两条 ATP 记录及其源编号、Foursquare 关联、同址参考点距离和归并方向。它不能自动核验网页或在营状态。用 `--stops` 指定另一路径，加 `--write` 只重建本目录的 `groups.csv`。
 
 1. 对地址应用 Unicode NFKC、`casefold()`，仅保留 `isalnum()` 字符。结果至少八个字符且含至少一个十进制数字才纳入。短地址、缺门牌和拼写变体可能漏掉。
 2. 按品牌、国家或地区代码、处理后的地址分组，仅保存至少两个编号的组。不按城市细分，异地同名道路也可能成组。`ids` 按 ASCII 排序，用竖线分隔。
-3. 遍历组内所有点对，按半径 6,371.0088 公里的球面短弧计算。表中 `min_m`、`max_m` 以米保留两位小数。按未舍入距离，23 组至少一对在 300 米内，22 组全部点对在此范围内。差别来自泰国一个三点组，最近 151.39 米，最远 1,030.96 米。300 米只用于安排复查顺序。
+3. 遍历组内所有点对，按半径 6,371.0088 公里的球面短弧计算。表中 `min_m`、`max_m` 以米保留两位小数。按未舍入距离，原筛查的 23 组至少一对在 300 米内，22 组全部点对在此范围内。差别来自泰国一个三点组，最近 151.39 米，最远 1,030.96 米。现版按同样方法分别为 22 组和 21 组。300 米只用于安排复查顺序。
+
+在仓库根目录用同一个 `normalized` 函数复算现版，无需还原历史点表。输出依次为品牌、组数和编号数。
+
+```sh
+python3 -B - <<'PY'
+from collections import Counter
+import csv
+from sources.field.dec_address.audit import normalized
+
+groups = Counter()
+with open("data/fieldcheck/stops.csv", encoding="utf-8-sig", newline="") as f:
+    for row in csv.DictReader(f):
+        address = normalized(row["address"])
+        if len(address) >= 8 and any(c.isdecimal() for c in address):
+            groups[row["brand"], row["country"], address] += 1
+for brand in ("kfc", "mcd"):
+    counts = [n for (b, _, _), n in groups.items() if b == brand and n >= 2]
+    print(brand, len(counts), sum(counts))
+PY
+```
 
 ## 资料与许可
 

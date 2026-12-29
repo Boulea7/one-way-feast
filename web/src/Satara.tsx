@@ -1,13 +1,11 @@
-import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {useId,useMemo,useRef,useState} from 'react';
 import {Toggle} from '@base-ui/react/toggle';
 import {ToggleGroup} from '@base-ui/react/toggle-group';
-import {ArrowRight,ArrowUpRight,ChevronDown,ChevronRight,Play,Ruler,Subtitles} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,ChevronDown,ChevronRight,Play,Ruler} from 'lucide-react';
 import {fmt,names,REPO,type Data} from './data';
 import {RouteSymbol} from './RoutePicker';
-import {sataraPlan,sataraCaptionParams} from './satara-plan';
-import {ActiveCaption,useCaptions} from './Captions';
-import {useMovieSound} from './useMovieSound';
-import {ShortControls,ShortScreen} from './ShortControls';
+import {sataraPlan} from './satara-plan';
+import {useShortReel} from './useShortReel';
 import chinese from '../../docs/satara.vtt';
 import english from '../../docs/satara.en.vtt';
 import './satara.css';
@@ -90,11 +88,14 @@ type Props={
 };
 const asset=REPO+'/releases/download/v1.8.0/one-way-feast-satara-4k.mp4';
 
+const short={
+  view:'satara',file:'satara',seconds:20,title:'45 米外的下一站，20 秒 Blender 微缩短片',
+  captions:[{lang:'zh',label:'简体中文',text:chinese},{lang:'en',label:'English',text:english}]
+};
+
 export function Satara({data,mark,film,showFilm,go,review}:Props){
   const plan=useMemo(()=>sataraPlan(data),[data]);
-  const player=useRef<HTMLVideoElement>(null);
-  const [started,start]=useState(film);
-  const [failed,fail]=useState(false);
+  const {show,reel,subtitles}=useShortReel(short,mark,film,<Map plan={plan}/>);
   const [extra,expand]=useState(false);
   const scroll=useRef<HTMLDivElement>(null);
   const details=useId();
@@ -105,38 +106,8 @@ export function Satara({data,mark,film,showFilm,go,review}:Props){
     ['麦当劳地址 · Swiggy','swiggy.com'],
     ['公路旧编号','openstreetmap.org/way/211854787']
   ].map(([label,host])=>({label,url:plan.refs.find(s=>s.includes(host))}));
-  useMovieSound(player);
-  const [tracks,setTracks]=useState<string[]>([]);
-  const {language,choose}=useCaptions(player,mark,tracks);
-  useEffect(()=>{
-    if(!film||!/^https?:$/.test(location.protocol))return;
-    const u=new URL(location.href);
-    if(u.searchParams.get('view')!=='satara'||u.searchParams.get('clip')!=='1')return;
-    sataraCaptionParams(u.searchParams,language);
-    if(u.href!==location.href)history.replaceState(null,'',u);
-  },[film,language]);
-  useEffect(()=>{
-    if(!started)return;
-    // Blob URLs also work in the offline atlas opened from the file system.
-    const urls=[chinese,english].map(text=>URL.createObjectURL(new Blob([text],{type:'text/vtt;charset=utf-8'})));
-    setTracks(urls);
-    return ()=>urls.forEach(url=>URL.revokeObjectURL(url));
-  },[started]);
-  useLayoutEffect(()=>{
-    const el=player.current!;
-    if(film&&mark.autoplay){
-      mark.autoplay=false;
-      if(el.error)el.load();
-      void el.play().catch(()=>{/* The play button remains available. */});
-    }
-    return ()=>el.pause();
-  },[film,mark]);
   const toggle=(next:'film'|'map')=>{
-    if(next==='film'){
-      start(true);
-      fail(false);
-      mark.autoplay=true;
-    }else mark.autoplay=false;
+    show(next==='film');
     showFilm(next==='film');
   };
   const originalTop=useRef(0);
@@ -149,29 +120,7 @@ export function Satara({data,mark,film,showFilm,go,review}:Props){
           <Toggle value="map"><Ruler/>测距图</Toggle>
         </ToggleGroup>
       </div>
-      <div className="satara-projector">
-        <div className="satara-reel" hidden={!film}>
-          <video ref={player} aria-label="45 米外的下一站，20 秒 Blender 微缩短片" playsInline
-            poster={started?'./satara.jpg':undefined} src={started?'./satara.mp4':undefined} preload={started?'metadata':'none'}
-            onLoadedMetadata={e=>{
-              if(mark.t>0&&mark.t<20)e.currentTarget.currentTime=mark.t;
-              choose(mark.lang);
-            }}
-            onEnded={()=>{mark.t=0}}
-            onTimeUpdate={e=>{mark.t=e.currentTarget.ended?0:e.currentTarget.currentTime}}
-            onError={()=>fail(true)} onPlay={()=>fail(false)}>
-            {tracks[0]&&<track kind="captions" src={tracks[0]} srcLang="zh" label="简体中文"/>}
-            {tracks[1]&&<track kind="captions" src={tracks[1]} srcLang="en" label="English"/>}
-          </video>
-          {film&&!failed&&<ShortScreen player={player}/>}
-          {failed&&<div className="satara-error">未能读取短片
-            <button onClick={()=>{const v=player.current!;v.load();void v.play().catch(()=>{})}}>重试</button>
-            <a href="./satara.mp4" download>下载</a></div>}
-        </div>
-        {film&&!!tracks.length&&!!language&&!failed&&<ActiveCaption movie={player} language={language}/>}
-        {film&&!failed&&<ShortControls player={player} seconds={20}/>}
-        {!film&&<Map plan={plan}/>}
-      </div>
+      {reel}
       <div className="satara-legs" aria-label="两家一起 · 连续两站">
         {plan.stops.map(({index,stop:p})=><button key={p.id} onClick={()=>go(index)}
           aria-label={'去联合路线第 '+fmt(index+1)+' 站，'+names[p.brand]}>
@@ -210,11 +159,7 @@ export function Satara({data,mark,film,showFilm,go,review}:Props){
     </div>
     <footer className="satara-actions">
       <button onClick={()=>review(plan.stops[1].stop.id)}>查漏手记<ChevronRight/></button>
-      {film&&!failed&&<label className="satara-subtitles">
-        <Subtitles/><select aria-label="字幕语言" value={language} onChange={e=>choose(e.currentTarget.value)}>
-          <option value="">字幕关</option><option value="zh">中文</option><option value="en">English</option>
-        </select>
-      </label>}
+      {subtitles}
       <a href={asset}>下载 4K 短片<ArrowUpRight/></a>
     </footer>
   </article>;

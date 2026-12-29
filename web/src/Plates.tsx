@@ -49,6 +49,6 @@ export function Plates({data,which}:{data:Data;which:Route}){
       <a href={assets+'feast-plates.zip'}><Files/><span>三张印刷地图<small>PDF + PNG</small></span><Download/></a>
       <a href={REPO+'/releases/download/v1.4.0/feast-'+plate+'.zip'}><MapPinned/><span>{names[plate]}<small>五版 CSV + KMZ</small></span><Download/></a>
     </div>
-    <p className="fine"><a href={REPO+'/releases/download/v1.8.0/feast-routes.zip'}>下载补漏版三条路线 · CSV、KML 和 GPX</a>。图册与海报采用等面积投影。自选起点后，可在首页导出重排后的行程。</p>
+    <p className="fine"><a href={REPO+'/releases/download/v1.8.1/feast-routes.zip'}>下载补漏版三条路线 · CSV、KML 和 GPX</a>。图册与海报采用等面积投影。自选起点后，可在首页导出重排后的行程。</p>
   </>
 }

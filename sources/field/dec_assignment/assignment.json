@@ -1,6 +1,6 @@
 {
   "rows": 10954,
-  "stops": 24689,
+  "stops": 24685,
   "mainland": 3333,
   "radii": [
     {
@@ -40,5 +40,5 @@
     }
   ],
   "directory_sha256": "8b90343c5a2c5ce8c1b629b4d651d13ed8e3cb23206cc4bd6546425e227dfe02",
-  "stops_sha256": "3d5baeb40c25db450d976f1f60b1fd52eb4fe1a025a8aefbef8e6a8e1c7bba57"
+  "stops_sha256": "02a37bf687ea73630ba5f9333ba3e1da74644d91cca31c2f1af0fc2aa26e76ab"
 }

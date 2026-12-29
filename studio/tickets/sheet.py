@@ -1,4 +1,4 @@
-"""Build both sides of the v1.8.0 tickets from atlas exports and the stop table.
+"""Build both sides of the v1.8.1 tickets from atlas exports and the stop table.
 
 Run from the repository root. See studio/tickets/README.md for dependencies.
 """
@@ -62,7 +62,7 @@ coastline = verified(
 src = Path("data/fieldcheck")
 summary = json.loads((src / "summary.json").read_text())
 stats = summary["routes"]
-assert [stats[key]["stops"] for key in ("both", "mcd", "kfc")] == [66721, 42032, 24689]
+assert [stats[key]["stops"] for key in ("both", "mcd", "kfc")] == [66718, 42033, 24685]
 separate = stats["mcd"]["distance_km"] + stats["kfc"]["distance_km"]
 together = stats["both"]["distance_km"]
 saving = separate - together
@@ -204,7 +204,7 @@ def head(front):
     tx(
         W - left,
         37.5,
-        "V1.8.0    /    2026.12.29     +     " + ("01   FRONT" if front else "02   REVERSE"),
+        "V1.8.1    /    2026.12.29     +     " + ("01   FRONT" if front else "02   REVERSE"),
         "mono",
         9,
         ink,
@@ -274,8 +274,8 @@ def footer(front):
         muted,
         "right",
     )
-    link(W - left - 302, 541, 302, 14, repo + "blob/v1.8.0/NOTICE.txt", "数据与署名")
-    link(left, 538, 384, 20, repo + "tree/v1.8.0/data/fieldcheck", "公开数据与里程证明")
+    link(W - left - 302, 541, 302, 14, repo + "blob/v1.8.1/NOTICE.txt", "数据与署名")
+    link(left, 538, 384, 20, repo + "tree/v1.8.1/data/fieldcheck", "公开数据与里程证明")
 
 
 head(True)

@@ -80,7 +80,9 @@
   .reel{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;row-gap:2px}
   .reel strong{font-size:clamp(14px,1.65cqw,17px);margin-top:7px}
   .reel small{font-size:12px;margin-top:2px}
-  .screen-lead{aspect-ratio:2.61}
+  /* Let enlarged copy set the minimum height, even when the poster is wide. */
+  .screen-lead{aspect-ratio:auto;min-height:38.3cqw;flex-shrink:0}
+  .reel-row:not(.shorts){align-items:start}
   .shelf-name h3{font-size:17px;margin:16px 0 9px}
   .reel-crop{aspect-ratio:2.18}
 }
@@ -92,38 +94,47 @@
 }
 
 @container(min-width:601px){
-  .reel-row.shorts{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,1.55cqw,16px);align-items:start}
-  .shorts .reel strong{font-size:clamp(13px,1.326cqw,15px);text-wrap:pretty;letter-spacing:-.02em}
+  .reel-row.shorts{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.55cqw,16px);align-items:start}
+  .shorts .reel strong{font-size:clamp(14px,1.7cqw,17px);text-wrap:pretty;letter-spacing:-.02em}
   .shorts .reel-play{left:9px}
   .shorts .reel-crop em{right:7px}
   .shorts .reel-return{display:block;margin-top:3px}
   .shorts .reel-return::before{display:none}
-  .shorts .reel-crop{aspect-ratio:1.85}
+  .shorts .reel-crop{aspect-ratio:2.15}
   .shorts .reel{display:block}
   .shorts .reel small{margin-top:4px}
 }
 
 @container(min-width:960px){
-  .screen-lead{aspect-ratio:3.18}
-  .shorts .reel .full-question{display:none}
+  .screen-lead{min-height:31.45cqw}
   .lead-copy{gap:clamp(8px,1.1cqw,13px);margin-block:17px}
   .watch .inside .lead-copy strong{font-size:clamp(44px,5.1cqw,56px)}
   .reel-row:not(.shorts) .reel-crop{aspect-ratio:2.5}
   .reel-row.shorts{gap:1.25cqw}
 }
 @container(min-width:601px) and (max-width:959.99px){
-  .reel-row.shorts{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:17px}
-  .shorts .reel{grid-column:span 3}
+  .lead-copy{margin-block:18px;gap:clamp(8px,1.2cqw,11px)}
+  .reel-row.shorts{row-gap:17px}
   .shorts .reel strong{font-size:clamp(13px,1.9cqw,15px)}
-  .shorts .reel:nth-child(-n+3){grid-column:span 4}
+  .shorts .reel .full-question{display:none}
   .shorts .reel-crop{aspect-ratio:2.2}
 }
+@container(min-width:601px) and (max-width:739px){
+  .reel-row:not(.shorts) .reel small{flex-basis:100%;margin-top:1px}
+}
 .lead-copy strong em{color:#ffc833;display:block}
-.lead-locale,.quick-flights{display:none}
+.quick-flights{display:flex;align-self:center;color:var(--accent);margin-left:auto;gap:5px;font-size:14px;min-height:41px}
+.quick-flights:hover{text-decoration:underline;text-underline-offset:4px}
+.quick-flights svg{width:15px;height:15px}
+.lead-locale{font-size:14px;color:#fffaf0;letter-spacing:.055em;text-shadow:0 1px 5px #070706}
+@container(min-width:601px){
+  .lead-locale{order:-1}
+  .screen-flag{order:-2}
+  .screen-pitch{margin-top:0}
+}
 @container(max-width:600px){
-  .quick-flights{display:flex;color:var(--accent);margin-left:auto;gap:4px;font-size:13px;min-height:38px}
-  .quick-flights svg{width:14px;height:14px}
-  .lead-locale{display:block;font-size:13px;color:#f6efe2;letter-spacing:.07em;text-shadow:0 1px 5px #070706}
+  .quick-flights{font-size:13px}
+  .lead-locale{font-size:13px;letter-spacing:.07em}
   .lead-copy{margin-block:15px;gap:9px}
   .screen-start{margin-top:5px}
 }

@@ -9,7 +9,7 @@
 | 票 | 相邻两站 | 第几站到第几站 | 大圆距离 |
 | --- | --- | ---: | ---: |
 | 01 · 两家一起 | [Pāhoa 至 Arue](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=leg) | 87 → 88 | 4,159.88 公里 |
-| 02 · 麦当劳 | [Porto Seguro 至 Vredenburg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=leg) | 41,531 → 41,532 | 5,973.32 公里 |
+| 02 · 麦当劳 | [Porto Seguro 至 Vredenburg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=leg) | 41,568 → 41,569 | 5,973.32 公里 |
 | 03 · 肯德基 | [Hilo 至 Eureka](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=leg) | 15 → 16 | 3,747.08 公里 |
 
 ## 读图和复算

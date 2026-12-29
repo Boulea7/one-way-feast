@@ -19,7 +19,7 @@
 .ad-list button{width:100%;min-height:70px;text-align:left;gap:13px;padding:12px 2px;border-bottom:1px solid var(--hair);color:var(--ink);line-height:1.4;font-size:15px}
 .ad-pin{background:var(--mcd);color:#101111;display:grid;place-items:center;border-radius:50%;font-weight:700;width:24px;height:24px;font-size:13px;flex-shrink:0}
 .ad-pin.kfc{border-radius:4px;background:var(--kfc);color:#fff}
-.ad-pin.ad-retired{background:#555}
+.ad-pin.ad-retired{background:#424446;color:#fff}
 .ad-list button>span:nth-child(2){overflow-wrap:anywhere;flex:1;min-width:0}
 .ad-list b{font-weight:600}
 .ad-list small{display:block;font:12px/1.5 var(--mono);margin-top:3px;color:var(--dim)}
@@ -54,3 +54,10 @@
   .coverage .ev-index button:nth-of-type(4){flex:2.6}
 }
 @media(pointer:coarse){.ad-short button{min-height:44px}}
+.ad-explain .ad-correction{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--accent);font-weight:600;text-align:left;overflow-wrap:anywhere}
+.ad-correction svg{width:16px;height:16px;flex:none}
+.ad-correction:hover{text-decoration:underline}
+.ad-list button.ad-moved{display:grid;grid-template-columns:24px minmax(0,1fr) auto;row-gap:0}
+.ad-moved .ad-coords{grid-column:2/-1;grid-row:2}
+.ad-moved .ad-coords small:last-child{color:var(--ink)}
+.ad-list button.ad-moved>span:last-child{grid-column:3;grid-row:1}

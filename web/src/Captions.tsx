@@ -36,7 +36,7 @@ export function useCaptions(movie:RefObject<HTMLVideoElement|null>,mark:{lang:st
     if(!tracks.length)return;
     const list=movie.current!.textTracks;
     const sync=()=>{
-      if(list.length===2&&movie.current?.isConnected){
+      if(list.length===tracks.length&&movie.current?.isConnected){
         const active=Array.from(list).filter(track=>track.mode==='showing');
         // Browser language preferences can race the initial subtitle selection.
         if(active.length>1){choose(mark.lang);return}

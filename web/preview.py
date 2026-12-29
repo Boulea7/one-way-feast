@@ -1,4 +1,4 @@
-"""Preview only the local atlas on loopback. Support seeking in all eleven movies."""
+"""Preview only the local atlas on loopback. Support seeking in all twelve movies."""
 from argparse import ArgumentParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import mimetypes
@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 ROOT = HERE if (HERE / "tour.js").exists() else HERE.parent / "docs"
 FILES = {"index.html", "atlas.css", "atlas.js", "tour.js", "NOTICE.txt", "web-licenses.txt",
+         "mx.mp4", "mx.jpg", "screen/mx.webp", "screen/mx-loop.mp4", "mx.vtt", "mx.en.vtt", "mx.es.vtt",
          "satara.mp4", "satara.jpg", "screen/satara.webp", "screen/satara-loop.mp4", "satara.vtt", "satara.en.vtt",
          "boracay.mp4", "boracay.jpg", "screen/boracay.webp",
          "cover.jpg", "one-way-feast-tickets.pdf", "terrain/iceland.webp", "icon.svg", "film.mp4", "film.vtt", "film.en.vtt", "vertical.mp4",
@@ -65,7 +66,10 @@ class Atlas(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(count))
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Type", mimetypes.guess_type(key)[0] or "application/octet-stream")
+        media = mimetypes.guess_type(key)[0] or "application/octet-stream"
+        if media.startswith("text/") or media == "application/javascript":
+            media += "; charset=utf-8"
+        self.send_header("Content-Type", media)
         self.end_headers()
         if body:
             try:

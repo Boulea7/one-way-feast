@@ -16,11 +16,11 @@
   "zero_cities": 52,
   "zero_notice_rows": 117,
   "inputs": {
-    "stops.csv": "753412a6e198ed5c83f9d0ff987b289eee10b021054fe0c7ed26f8853544e342",
+    "stops.csv": "6d7935b4d5fae55533ff9c5fd1acf84d5a617e9213f9584e470ac4b358a015c6",
     "disclosures.csv": "481b254d9b1a1a6f6c08f336d4e857f13d2d088b5e4b6c6b8999d84aeea9c27c",
     "segments.json": "55da9d0dcff1d509be9795514570262f84b43023ce5631da7494fcb8ed3c8803",
-    "extra.csv": "f7b0709724230c86af7419e1e3e7628d188bb5135469cf4194d48ea5b3de8af6",
-    "remove.csv": "56beef288f9aba4d2b8a0399ead4408f9f488392d6eb6ed1171d934e31451bb8",
+    "extra.csv": "58d7e7065d01e12e6fbca148ba77d0ea4cd94eff48046b27434054fe73f41842",
+    "remove.csv": "4b7783ce9e7ef084fff86fb6e5fcdc14afcbb6c99c4e41ecedb6b33820e920ae",
     "revised/stops.csv": "04a003b0bf254f99eec6eb1d6f825271d13b8b8bda1bbff8ed88f9786bd8a586"
   }
 }

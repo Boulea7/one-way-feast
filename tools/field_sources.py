@@ -268,6 +268,22 @@ def build(folder, write=False):
         expect(len(additions) == expected and all(r['action'] == 'add' and
                r['id'] == addition_id(r) for r in additions), batch)
         later.extend(additions)
+    mexico = list(read(FIELD / 'dec_mexico/extra.csv', EXTRA))
+    former = list(read(FIELD / 'dec_mexico/remove.csv', REMOVE))
+    expect(Counter((r['brand'], r['action']) for r in mexico) == {
+        ('kfc', 'add'): 13, ('mcd', 'add'): 3, ('kfc', 'move'): 2}
+        and {(p['id'], p['action']) for p in former} == {
+            ('m-51f9b63209785', 'omit'), ('k-17f6a3085a1f7', 'move'), ('k-cb45644c169f3', 'move')}
+        and all(p['id'] == addition_id(p) for p in mexico if p['action'] == 'add')
+        and {p['id'] for p in mexico if p['action'] == 'move'} ==
+            {p['id'] for p in former if p['action'] == 'move'}, 'Mexico DENUE decisions')
+    aliases = list(read(FIELD / 'dec_mexico/retired.csv', REMOVE))
+    expect(len(aliases) == 18 and all(p['action'] == 'omit' for p in aliases)
+           and {r['id'] for r in aliases if not r['same_as']} == {'m-da1edbf320eba'}
+           and len({p['same_as'] for p in aliases if p['same_as']}) == 16, 'Mexico identities')
+    withdrawn.extend(aliases)
+    later.extend(mexico)
+    withdrawn.extend(former)
     # All batches are relative to the film register. An earlier change may
     # not be silently superseded, even when the later row uses the same ID.
     first = {p['id'] for p in points + removed}

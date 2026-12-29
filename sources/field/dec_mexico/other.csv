@@ -1,0 +1,36 @@
+denue,outcome,peer,reason,url
+2208636,hold,,Satélite 的 Circunvalación Poniente 7 号未找到可靠餐厅对照。,
+2874259,unrelated,,餐吧名称近似，活动分类及经营者不能证明是目标连锁。,
+3983954,unrelated,,同名墨西哥卷饼店不作为麦当劳。,
+4080441,dessert,,工会表第 314 条为 6-221 甜品点，餐厅另计。,https://situg.mx/domicilios-cct/
+4090746,dessert,,工会表第 391 条与 5-558 甜品点相符。,https://situg.mx/domicilios-cct/
+4095582,hold,,工会表第 289 条在 Hidalgo 与 Regiomontana 路口列 Plaza Crystal 的 6-561 甜品亭 K-6。未见对应的独立餐厅证据。,https://situg.mx/domicilios-cct/
+6281072,hold,k-abddc1c32759d,政府票据的 759 店列 Independencia 1703，订餐页同号店列 Montes Himalaya 717，后者已有站。没有可靠依据拆分。,https://kfc.com.mx/stores/kfc-aguacalientes-galerias|https://www.fiscalia-aguascalientes.gob.mx/docs/transparencia/Fraccion-9/PDF/25-922-testado.pdf#page=11|https://www.rappi.com.mx/aguascalientes/restaurantes/delivery/2096-kfc
+6290516,closed,,坎佩切州两店均有关闭报道。没有找到 Concordia 店恢复营业的证据。,https://www.lajornadamaya.mx/campeche/110788/mcdonalds-cierra-definitivamente-sus-puertas-en-campeche
+6292851,conflict,,699 San Pedro 的品牌目录和订餐页都指向 Chihuahua，名录却落在 Juárez，暂缓。,https://kfc.com.mx/stores/kfc-san-pedro-chihuahua|https://web.didiglobal.com/mx/food/chihuahua-chh/kfc-san-pedro-chihuahua-699/5764607772419948898/
+6303724,closed,,Zentralia 另址两铺有 2025 年停业报道。不与 397 店混为一站。,https://diarioavanzada.com.mx/?p=84886
+6305420,hold,,221 店列 T1 的 Sala B、NB19、8 号门。与 219 店及麦当劳 068 共用同一设施坐标。航站楼改造后能否进入该区及实际铺号待核。,https://www.aicm.com.mx/propuestacomprasyservicios|https://infoaviacion.com.mx/vuela/aeropuertos/nueva-vida-para-la-sala-b-en-la-t1-del-aicm/
+6305496,hold,,219 店列 NA-N7。机场表有两处 KFC，但未能把机场的铺位编号与名录逐一对应。与 221 同坐标，先保留两条线索。,https://www.aicm.com.mx/propuestacomprasyservicios
+6371761,hold,k-15eea9fb1180f,630 店另列 Colosio 901-A，已有站距品牌定位约 65 米，名录却写 Alfonso Reyes 1620。暂不追加一站。,https://web.didiglobal.com/mx/food/monterrey-nle/kfc-solidaridad-630/5764607612126232655/|https://www.ubereats.com/mx/store/kfc-solidaridad-630/UMYdSDVhQ1204XjhWCSe8g
+6393307,hold,,Cervantes Saavedra 275 号尚无第二份资料证明为现行餐厅。,
+6401356,conflict,m-4eb6df80a3ca5,243 店官方地址在 Reynosa，名录点在 Tabasco。保留编号，不把异州地理编码当分店。,https://www.mcdonalds.com.mx/restaurantes/reynosa/reynosa-243
+6752679,represented,add-4dbf8063e0751,Cancún Mall G10、G11 与既有站铺号吻合。名录点离商场较远，不能据此另加一家。,https://kfc.com.mx/stores/kfc-cancun-mall
+6794457,hold,,Insurgentes Sur 453 号有历史关闭记录。缺少恢复经营证据。,https://www.chilango.com/restaurantes/condesa/mcdonalds-insurgentes-bc
+6813284,hold,,Jiquilpan 112 号与 Los Mochis 既有站的关系未定。,
+6886307,represented,k-6ef17b8713724,Galerías Toluca 410 铺与既有 1260 店地址一致，最近的旧点并非该店。,https://web.didiglobal.com/mx/food/toluca-mex/kfc-galerias-toluca-fr-1260/5764607695437693186/
+7746941,represented,m-4fabbdb1cd627,机场 666 店号已收录，名录位置偏移，保留原记录。,https://www.mcdonalds.com.mx/restaurantes/cdmx/aeropuerto-nacional-sala-b-666
+7771626,hold,,Plaza de la Tecnología 244 铺缺现行餐厅资料。,
+8718175,hold,,行业 722515 为咖啡、冷饮等，未见餐厅铺位。,
+9269990,hold,,工会表第 573 条列 Mi Plaza Mirasierra 的 6-358 甜品亭 K-10。名录的 7546 与表中 7690 门牌不同，未确定另有餐厅。,https://situg.mx/domicilios-cct/
+9312419,hold,,715 店历史地址为 La Isla 的 R-02 铺。2026 年 4 月登记的记录无街道和店号，商场内餐厅复业情况未确认。,https://situg.mx/domicilios-cct/|https://cupones.mcdonalds.com.mx/restaurantes-participantes-mx|https://laislaacapulco.com.mx/directorio/
+9406820,hold,,工会表第 690 条列 739 店 24、25 铺，另有 Walmart 甜品亭。现行商场目录未列餐厅，另有顾客反馈年初闭店，尚未证实恢复。,https://situg.mx/domicilios-cct/|https://www.lacuspide.com.mx/directorio.php|https://es.restaurantguru.com/McDonalds-Naucalpan
+9459093,hold,k-de75bcb75e645,651 店订餐地址的 9500 号和 31313 邮编指向原有分店。品牌图钉和名录位置不一致，暂不加店。,https://kfc.com.mx/stores/kfc-el-leon-chihuahua|https://www.ubereats.com/mx/store/kfc-el-leon-chihuahua-651/T1OLeJ9jVJCtM_B9sENWnA
+9765591,same-site,9407491,名录拼作 KENTUKY，Zaragoza 610 号与 Henequén 商场 662 店共用坐标和门牌。未见第二个独立铺号。,https://kfc.com.mx/stores/kfc-plaza-henequen|https://web.didiglobal.com/mx/food/juarez-chih-cjs-chh/kfc-plaza-henequen-662/5764607748743102723/
+9969091,unrelated,,名称明确指向仓库，不是就餐点。,
+10290140,unrelated,,Diancheli Pollo KFC，只有名称含缩写，未见连锁关系。,
+10342107,hold,,工会表在 Riveras del Atoyac 与 Santa Anita 的 Bodega Aurrera 列有甜品亭。名录无门牌，邮编也未对齐，暂缓。,https://situg.mx/domicilios-cct/
+10723829,hold,,与同社区仓库所列经营者相同，缺可区分的餐厅门牌。,
+10781598,hold,,商场 D1 铺地址不完整，未确认是否为餐厅。,
+11762907,hold,k-80f2f353173b7,Las Américas 1436 店可能对应已有的 Paseo Central 站。没有第二个明确的分店号或独立铺号。,https://www.ubereats.com/mx/store/kfc-plaza-las-americas-playa-del-carmen/Xx0aId9ZXauc69PFnotH8g
+11786131,same-site,12296890,Plaza Kristal 与 12296890 同运营方、同普查街区，尚无第二家餐厅证据。仅采用列出铺号的后一条。,https://web.didiglobal.com/mx/food/veracruz-ver/kfc-plaza-crystal-1439/5764607669575618109/
+12297242,represented,m-9d1b5e48fa51a,0837 对应已收录的 San Juan del Río II 837。名录另有同号记录 6273251，距既有站仅 14 米。,

@@ -1,4 +1,4 @@
-"""Build the v1.8.0 archives and standalone ticket PDF. No uploads.
+"""Build the v1.8.1 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -26,7 +26,7 @@ TICKETS = "one-way-feast-tickets.pdf"
 DATA = "data/fieldcheck/"
 REQUIRED = {
     *routes.trips.LICENSES, "requirements.txt", "data/revised/stops.csv",
-    "studio/satara/measure.py", "report/satara.jpg",
+    "studio/satara/measure.py", "report/satara.jpg", "report/mx.jpg",
     "tools/fieldcheck.py", "tools/field_sources.py", "tools/export_fieldcheck.py",
     "tools/package_fieldcheck.py", "tests/test_fieldcheck.py", "tests/test_export_fieldcheck.py",
     "tests/test_package_fieldcheck.py", "solver/followup/README.md", "solver/followup/run.py",
@@ -41,6 +41,11 @@ REQUIRED = {
                      "evidence.csv extra.csv remove.csv CNm0.ql CNm1.ql CNm2.ql CNk.ql CNk2.ql",
         "india_followup": "README.md audit.py cases.csv compared.csv links.csv pages.csv stops-1.7.1.csv",
         "brazil": "README.md audit.py review.csv places.ql places.geojson checks.csv extra.csv",
+        "mexico": "README.md audit.py extract.py states.csv signals.csv observations.csv review.csv "
+                  "other.csv places.ql places.geojson screen.csv checks.csv extra.csv remove.csv "
+                  "duplicates.py duplicates.csv distances.csv conflicts.csv retired.csv "
+                  "map/atlas.py map/atlas.json map/0.ql map/1.ql map/2.ql map/3.ql map/4.ql "
+                  "map/5.ql map/6.ql map/7.ql map/8.ql map/9.ql map/10.ql map/coast.json map/coast.py",
         "zhuhai": "README.md audit.py review.csv area.geojson extra.csv remove.csv",
         "satara": "README.md audit.py review.csv places.geojson places.ql highway.json checks.csv extra.csv",
         "ph": "README.md audit.py neighbors.csv summary.json",

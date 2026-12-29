@@ -1,6 +1,6 @@
 import {type Correction,type Data,type EditKind,type Removal,type Stop,normalize,locationName,names,distance,REPO} from './data';
 import {offsets,routeFor} from './additions';
-import {doorIds,doors} from './door-maps';
+import {doorIds,doors,mexicoIds,mexicoSheets} from './door-maps';
 
 export const actionLabel:Record<EditKind,string>={move:'校位',add:'新增',edit:'修订',omit:'移出'};
 export const showcase=['m-5d4eec72fb126','k-51c060dd6c3d0','k-93755ded99efa','add-9dabea6cb7ab7'];
@@ -29,12 +29,16 @@ export type ReviewCase={
   search:string;
 };
 
-// Batches first published with v1.8.0. Corrections count once, with their existing IDs.
+// Keep the previous update separately replayable. Edits retain their IDs.
 export function latestNotes({entry}:ReviewCase){
+  return entry.review_file.startsWith('sources/field/dec_mexico/');
+}
+
+export function sataraNotes({entry}:ReviewCase){
   return /^sources\/field\/dec_(satara|gallery_[km]|brazil|zhuhai)\//.test(entry.review_file);
 }
 
-const highlights=['add-596af33db984c','m-3828bbfff262b','add-dc7faa8cc4326','add-0bc7290c306be',
+const highlights=[...mexicoIds,'add-596af33db984c','m-3828bbfff262b','add-dc7faa8cc4326','add-0bc7290c306be',
   'add-ea4346bb7f30d','add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99',...doorIds];
 export function reviewCases(data:Data,field=false){
   const register=routeFor(data,'both',field?'revised':'record'), active=routeFor(data,'both',field?'fieldcheck':'revised');
@@ -50,9 +54,14 @@ export function reviewCases(data:Data,field=false){
     if((!!before===(entry.action==='add'))|| (!!after!==(entry.action!=='omit'||!!peer)))throw Error('Unpaired field note');
     const point=(after||before)!.point;
     const meters=before&&after?1000*distance(before.point,after.point):0;
-    const search=normalize([before?.point.search,after?.point.search,locationName(point),names[point.brand],
+    const sheet=field?mexicoSheets.get(entry.id):undefined;
+    const search=normalize([sheet?.branch,sheet?.case,sheet?.match?.marker,sheet?.match?.denue,
+      sheet?.match?.street,sheet?.match?.house,peer?'重号 归并 合并 保留点':'',before?.point.search,after?.point.search,locationName(point),names[point.brand],
       entry.id,entry.reason,doors.has(entry.id)?'门牌核实':'',entry.review_file,actionLabel[entry.action],'basis' in entry?entry.basis:''].join(' '));
-    return {point,before,after,entry,paired:!!peer,meters,search};
+    // A negative statement in the evidence must not mark an unassigned
+    // retirement as a merge. The full reason stays visible in the note.
+    const index=peer?search:search.replace(/不指定归并对象/g,'不指定对象');
+    return {point,before,after,entry,paired:!!peer,meters,search:index};
   });
   const rank=(r:ReviewCase)=>{const i=order.indexOf(r.entry.id);return i<0?100:i};
   list.sort((a,b)=>rank(a)-rank(b)||a.point.cc.localeCompare(b.point.cc)||a.entry.id.localeCompare(b.entry.id));
@@ -97,7 +106,7 @@ const kfcSources=new Set([
   'restaurants.kfc.co.in','search.kfc.co.jp','locations.kfc.com','kfckorea.com','kfcturkiye.com',
 ]);
 const mcdSources=new Set([
-  'mcdonalds.com','mcdonalds.com.hk','mcdonalds.co.kr','mcdonalds.es','mcdonalds.fr',
+  'mcdonalds.com','mcdonalds.com.mx','mcdonalds.com.hk','mcdonalds.co.kr','mcdonalds.es','mcdonalds.fr',
   'mcdonalds.com.tr','mcdonalds.it','mcdonalds.co.id','mcdonalds.co.za','mcdonalds.be',
   'mcdonalds.at','mcd.lt','mcdonalds.com.my','mcdonaldsrestaurant.nl',
   'mcdonalds.mu','mcdonalds.pt','mcdonalds.ge','mcdonalds.com.sg','map.mcdonalds.co.jp',
@@ -136,6 +145,22 @@ function sourceName(url:URL){
   if(host==='annual-reports.kfcku.com')return '运营方年报';
   if(host==='epaper.ekantipur.com')return '报纸存档';
   if(host==='ubereats.com')return 'Uber Eats';
+  if(host==='afrpm.com.mx')return '加盟商协会';
+  if(host==='situg.mx')return '工会地址表';
+  if(host==='quecomer.com')return '当地餐厅目录';
+  if(host==='tuciudadhoy.com')return '当地商家目录';
+  if(host==='esferamonterrey.com')return '商场楼层目录';
+  if(host==='municipiodequeretaro.gob.mx')return '市府招牌许可';
+  if(host==='walmart.com.mx')return '沃尔玛门店';
+  if(host==='periodicocorreo.com.mx')return '当地报道';
+  if(host==='repositorio.veracruz.gob.mx')return '州政府公开票据';
+  if(host==='operadoracolima.com')return '运营商门店表';
+  if(host==='cupones.mcdonalds.com.mx')return '品牌餐厅名单';
+  if(host==='mcdonalds.com.mx'&&/gran-plaza-kap/.test(url.pathname))return 'KAP 店页';
+  if(host==='mcdonalds.com.mx'&&/papagayo-027/.test(url.pathname))return '027 店页';
+  if(host==='web.didiglobal.com')return 'DiDi Food';
+  if(host==='rappi.com.mx')return 'Rappi';
+  if(host==='diarioavanzada.com.mx'||host==='colimanoticias.com')return '当地报道';
   if(host==='new-food.bolt.eu')return 'Bolt Food';
   if(host==='github.com')return '仓库记录';
   if(kfcSources.has(host))return '肯德基官网';
@@ -158,7 +183,7 @@ export function sourceLinks(entry:Correction|Removal,withSheet=false){
         'review.csv':'核查记录','sites.csv':'选址依据','documents.csv':'名单索引',
         'places.geojson':'地图轮廓','notice-lookup.csv':'公示索引','cn-kfc.csv':'区域目录',
         'evidence.csv':'证据表','extra.csv':'新增记录','remove.csv':'移出记录',
-        'checks.csv':'距离核算','footprints.geojson':'建筑轮廓','README.md':'核查说明'
+        'duplicates.csv':'重号核查','conflicts.csv':'地址冲突','observations.csv':'名录摘录','checks.csv':'距离核算','footprints.geojson':'建筑轮廓','README.md':'核查说明'
       };
       return {...l,title:labels[l.href.split('/').at(-1)!]||l.title,site:'github.com',sheet:true};
     }));

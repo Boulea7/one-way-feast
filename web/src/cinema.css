@@ -185,7 +185,7 @@
 }
 @media(min-height:810px){
   @container(min-width:810px) and (max-width:959.99px){
-    .watch .screen-lead{aspect-ratio:2.82}
+    .watch .screen-lead{min-height:35.5cqw}
     .watch .screen-lead video{width:74%;object-position:78% 45%}
     .watch .shelf-name h3{margin:13px 0 8px}
     .watch .reel-row:not(.shorts) .reel-crop{aspect-ratio:2.34}

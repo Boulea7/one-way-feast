@@ -158,6 +158,35 @@ https://www.openstreetmap.org/way/211854787
 https://www.openstreetmap.org/way/211854786
 https://github.com/Boulea7/one-way-feast/tree/v1.8.0/sources/field/dec_satara
 
+Mexico field review, 29 December 2026 UTC. Data, street maps and
+the film "¿Una o dos?" in this edition use selected and modified records.
+Fuente: INEGI. Directorio Estadístico Nacional de Unidades Económicas (DENUE), mayo de 2026.
+Data selected from a Parquet conversion of 32 state files distributed
+by the independent mxcensus project. Branch classification, selected
+and joined fields, identity checks, map design, rounded coordinates and
+analysis are by this project. The source has been transformed. INEGI
+has not approved this project and is not responsible for its conclusions.
+https://www.inegi.org.mx/app/mapa/denue/
+https://www.inegi.org.mx/inegi/terminos.html
+https://github.com/CentroFuturoCiudades/mxcensus/tree/9fd5f5dc4b971e916bf9db2bd44a0469963d1024
+https://huggingface.co/buckets/gperaza/mxcensus
+https://github.com/Boulea7/one-way-feast/tree/v1.8.1/sources/field/dec_mexico
+
+Buildings, streets and site checks from Overpass, © OpenStreetMap
+contributors, ODbL 1.0. See the dated queries and geometries above.
+The film uses a street extract dated 2026-12-29 15:26:19 UTC.
+The two map scenes distinguish route points from directory positions.
+Model facades, scenery and the counter are illustrative. Selected branch
+facts and public links refer to the brands, delivery directories, mall
+operators, public records and local reporting cited in the review tables.
+The cross-state outline was made with Natural Earth. The soundtrack is an
+original Sound generation with custom foley and editing. The downloadable
+scene includes the SIL Open Font Licenses for Noto Sans SC, DM Sans,
+Barlow Condensed and IBM Plex Mono. No brand typeface is redistributed.
+https://www.openstreetmap.org/copyright
+https://www.naturalearthdata.com/
+https://github.com/Boulea7/one-way-feast/tree/v1.8.1/studio/mx
+
 The two-sided A4 tickets use the same fieldcheck register and atlas art.
 Made with Natural Earth, 1:10m land. Font subsets and source files are
 credited in studio/tickets/README.md and docs/web-licenses.txt.

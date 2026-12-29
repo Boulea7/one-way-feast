@@ -2,7 +2,7 @@
 
 [在地图上改变查找半径](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=mainland) · [可复算的数字](assignment.json)
 
-把[内地目录](../../regional/cn-kfc.csv)里标为 `restaurant_name` 的 10,954 条线索放在左边，把[补漏版](../../../data/fieldcheck/stops.csv)的 24,689 个肯德基编号放在右边。标记之间的球面距离小于或等于给定半径，就连一条边。每条线索和每个编号都只能用一次。另做一次仅限右侧 3,333 个内地编号的对照。
+把[内地目录](../../regional/cn-kfc.csv)里标为 `restaurant_name` 的 10,954 条线索放在左边，把[补漏版](../../../data/fieldcheck/stops.csv)的 24,685 个肯德基编号放在右边。标记之间的球面距离小于或等于给定半径，就连一条边。每条线索和每个编号都只能用一次。另做一次仅限右侧 3,333 个内地编号的对照。
 
 | 半径 | 有候选 | 最多同时配对 | 有候选仍至少剩余 | 无候选 | 只配内地编号的上限 |
 |---:|---:|---:|---:|---:|---:|

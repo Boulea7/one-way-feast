@@ -45,7 +45,7 @@ INPUT = ("id brand lat lon country city address name source source_id url "
          "precision reason basis action flags").split()
 EXTRA = INPUT + ["radius_m", "review_id", "review_file", "second_url"]
 REMOVE = "id reason url same_as action review_file second_url".split()
-SOURCES = {"osm", "fsq", "atp", "overture", "semas", "mlit"}
+SOURCES = {"osm", "fsq", "atp", "overture", "semas", "mlit", "denue"}
 DECISIONS = {"propose": "add", "mall_building": "add", "move": "move", "edit": "edit"}
 
 
@@ -205,6 +205,9 @@ def validate(p):
         radius = float(p["radius_m"])
         expect(math.isfinite(radius) and radius > 0, f"{key}: radius_m")
     expect(p["source"] in SOURCES and p["source_id"] == p["source_id"].strip(), f"{key}: source")
+    if p["source"] == "denue":
+        expect(p["country"] == "MX" and re.fullmatch(r"[1-9][0-9]+", p["source_id"])
+               and p["precision"] == "block", f"{key}: DENUE reference")
     if p["source"] == "osm":
         expect(re.fullmatch(r"(node|way|relation)/[1-9][0-9]*", p["source_id"]), f"{key}: OSM ID")
 

@@ -111,8 +111,8 @@ const reports=[
   {id:'leads',title:'内地麦当劳 · 15 处只查到地块',
     text:'核对 20 组旧址，2 组已经收录，3 组区县冲突。剩下 15 组还不能确定具体楼栋。比如昆明和谐广场有三栋商业楼，旧名单没有说明在哪一栋。',
     source:'和谐广场地块',url:'https://www.openstreetmap.org/way/301483749'},
-  {id:'india_followup',title:'印度麦当劳 · 上轮筛出 18 个较远标记',
-    text:'印度西南区州页的 239 个标记中，有 18 个距上版最近的麦当劳超过 500 米。此后又通过网站地图补入 13 家。Vapi、R T Nagar、Ulhasnagar 三处与旧址吻合，但对应的原始点更新于 2020 年，还需核实近期店号和营业情况。',
+  {id:'india_followup',title:'印度麦当劳 · v1.7.1 筛出 18 个较远标记',
+    text:'印度西南区州页的 239 个标记中，有 18 个距 v1.7.1 最近的麦当劳超过 500 米。此后又通过网站地图补入 13 家。Vapi、R T Nagar、Ulhasnagar 三处与旧址吻合，但对应的原始点更新于 2020 年，还需核实近期店号和营业情况。',
     source:'历史活动名单',url:'https://mcdonaldsindia.com/tac.html'},
 ];
 

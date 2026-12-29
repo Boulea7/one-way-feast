@@ -101,7 +101,7 @@ def supplements(folder, stores):
     active = {p["id"] for p in latest}
     prior = {p["id"] for p in updated}
     paired = {r["id"] for r in fieldcheck["removed"] if r["same_as"] in active}
-    if len(set(affected)) != len(affected) or len(set(affected) - active) != 4 \
+    if len(set(affected)) != len(affected) or len(set(affected) - active) != 5 \
             or not set(affected) - active <= prior & paired:
         raise ValueError("Address screen does not match the field-check register")
     nearby = csv_rows(ROOT / "sources/field/dec_locator/nearby.csv")

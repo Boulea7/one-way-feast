@@ -11,6 +11,8 @@ type Props={
   tours:Record<Route,FlightMark>;
   island:()=>void;
   islandTime:number;
+  mexico:()=>void;
+  mexicoTime:number;
   satara:()=>void;
   sataraTime:number;
   play:(mode:Movie)=>void;
@@ -29,7 +31,7 @@ function Reel({name,title,label,seconds,position,select}:{
     name:string; title:string;label:string; seconds:number; position:number;select:()=>void;
   }){
   const hover=useRef<HTMLVideoElement>(null);
-  const preview=name==='ice'?'aurora':name==='satara'?'satara-loop':null;
+  const preview=name==='ice'?'aurora':name==='satara'||name==='mx'?name+'-loop':null;
   function playPreview(){
     const v=hover.current;
     if(!v||!preview||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -55,7 +57,7 @@ function Reel({name,title,label,seconds,position,select}:{
   </button>
 }
 
-export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,satara,sataraTime}:Props){
+export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,mexico,mexicoTime,satara,sataraTime}:Props){
   const t=marks.moon.t;
   const preview=useRef<HTMLVideoElement>(null);
   const chapter=useRef<HTMLDivElement>(null);
@@ -93,9 +95,9 @@ export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,sat
       onBlur={()=>preview.current?.pause()}>
       <video ref={preview} muted playsInline aria-hidden tabIndex={-1} preload="none" poster="./screen/moon.webp"/>
       <span className="lead-copy">
-        <span className="screen-flag"><i/> 最新正片　/　03:00</span>
+        <span className="screen-flag"><i/> 正片 · 复核版　/　03:00</span>
         <strong>从零米<em>到月亮</em></strong>
-        <span className="lead-locale">66,415 家店 · 三条路线</span>
+        <span className="lead-locale">66,415 站 · 三条路线</span>
         <span className="screen-pitch">把肯德基和麦当劳串成一趟，<br/>省下的路够到月亮吗？</span>
         <span className="screen-start"><Play fill="currentColor"/>{t>=1?'继续看 · '+time(t):'播放正片'}</span>
       </span>
@@ -105,6 +107,8 @@ export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,sat
         <button className="quick-flights" onClick={flightsSection}>三条全球路线<ArrowDown/></button>
       </div>
       <div className="reel-row shorts">
+        <Reel name="mx" title="两家，还是一家？" label="墨西哥篇" seconds={24}
+          position={mexicoTime} select={()=>{remember('mx');mexico()}}/>
         <Reel name="satara" title="45 米外的下一站" label="萨塔拉篇" seconds={20}
           position={sataraTime} select={()=>{remember('satara');satara()}}/>
         <Reel name="boracay" title="一座岛，漏了三家店" label="长滩岛篇" seconds={16}

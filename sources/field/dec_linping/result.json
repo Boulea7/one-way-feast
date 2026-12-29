@@ -28,31 +28,31 @@
   },
   "routes": {
     "both": {
-      "stops": 66721,
-      "positions": 66722,
+      "stops": 66718,
+      "positions": 66719,
       "before": {
         "id": "k-9a0c224b5b37c",
         "brand": "kfc",
-        "seq": 12813,
+        "seq": 13987,
         "lon": 120.301441,
         "lat": 30.446217
       },
       "after": {
         "id": "k-88f6edbfbb127",
         "brand": "kfc",
-        "seq": 12814,
+        "seq": 13988,
         "lon": 120.3614359,
         "lat": 30.4262652
       },
-      "insert_seq": 12814,
+      "insert_seq": 13988,
       "old_km": 6.164840405,
       "in_km": 2.336585992,
       "out_km": 6.046739578,
       "delta_km": 2.218485165,
-      "total_km": 667367.110960067,
-      "new_total_km": 667369.329445232,
+      "total_km": 667403.67771407,
+      "new_total_km": 667405.896199235,
       "geometry": {
-        "nonzero_legs": 66711,
+        "nonzero_legs": 66708,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
@@ -62,8 +62,8 @@
       }
     },
     "mcd": {
-      "stops": 42032,
-      "positions": 42033,
+      "stops": 42033,
+      "positions": 42034,
       "before": {
         "id": "m-4cc9eca67b698",
         "brand": "mcd",
@@ -83,10 +83,10 @@
       "in_km": 14.302650421,
       "out_km": 52.226623918,
       "delta_km": 9.690448132,
-      "total_km": 553104.321603614,
-      "new_total_km": 553114.012051746,
+      "total_km": 553080.410632297,
+      "new_total_km": 553090.101080429,
       "geometry": {
-        "nonzero_legs": 42031,
+        "nonzero_legs": 42032,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
@@ -113,5 +113,5 @@
     "campaign_row": 3745,
     "geometry_sha256": "0b5b5dd60f455be988b3c3d1576e901398ae34a9a50a11314d941aa366b45c9d"
   },
-  "stops_sha256": "753412a6e198ed5c83f9d0ff987b289eee10b021054fe0c7ed26f8853544e342"
+  "stops_sha256": "6d7935b4d5fae55533ff9c5fd1acf84d5a617e9213f9584e470ac4b358a015c6"
 }

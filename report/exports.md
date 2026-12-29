@@ -1,20 +1,22 @@
 # 随身行程与地图
 
-## v1.8.0 补漏版
+## v1.8.1 补漏版
 
-本版[三条路线](../data/fieldcheck/)新增 81 站，已更新路线票与离线网页。萨塔拉篇提供[测距图](https://boulea7.github.io/one-way-feast/?view=satara)、[20 秒短片](https://boulea7.github.io/one-way-feast/?view=satara&clip=1)和可编辑的 Blender 场景。长滩岛篇的 4K 原片、静帧、工程和专用校验表保留在 [v1.7.0](https://github.com/Boulea7/one-way-feast/releases/tag/v1.7.0)。
+本版[三条路线](../data/fieldcheck/)在墨西哥新增 16 站，移出 19 站，另校正 2 处位置，已更新路线票与离线网页。[两家，还是一家？](https://boulea7.github.io/one-way-feast/?view=mexico)讲的是梅里达与韦拉克鲁斯的三站。[萨塔拉篇](https://github.com/Boulea7/one-way-feast/releases/tag/v1.8.0)提供[测距图](https://boulea7.github.io/one-way-feast/?view=satara)、[20 秒短片](https://boulea7.github.io/one-way-feast/?view=satara&clip=1)和可编辑的 Blender 场景。长滩岛篇的 4K 原片、静帧、工程和专用校验表保留在 [v1.7.0](https://github.com/Boulea7/one-way-feast/releases/tag/v1.7.0)。
 
 只想看地图和影片，下载离线网页即可。需要逐站表和轨迹，下载三线行程包。要独立复核门店来源和距离下界，下载研究数据包。**每个 ZIP 解压到单独的目录**，避免说明和许可文件互相覆盖。
 
 | 下载 | 解压后从这里开始 |
 | --- | --- |
-| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和包括萨塔拉、长滩岛短片在内的十一部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
-| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
-| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
-| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
+| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和包括墨西哥、萨塔拉、长滩岛短片在内的十二部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
+| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
+| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
+| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
+| [墨西哥 4K 影片](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/one-way-feast-mexico-4k.mp4) | 3840 × 2160，24 fps，24 秒。立体声，可切换中文、英文、西班牙文字幕。 |
+| [墨西哥 Blender 工程](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/one-way-feast-mexico-studio.zip) | 独立场景、街道记录、三条字幕、字体、原创配乐、混音和源码。[制作与复验](https://github.com/Boulea7/one-way-feast/tree/v1.8.1/studio/mx) |
+| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.1/SHA256SUMS) | 核对 v1.8.1 的四个 ZIP、4K MP4 和独立 PDF 的 SHA-256 校验值。 |
 | [萨塔拉 4K 影片](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/one-way-feast-satara-4k.mp4) | 3840 × 2160，24 fps，20 秒。立体声，可切换中英文字幕。 |
 | [萨塔拉 Blender 工程](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/one-way-feast-satara-studio.zip) | 独立场景、测距数据、两条字幕、字体、原创配乐、混音和源码。[制作与复验](https://github.com/Boulea7/one-way-feast/tree/v1.8.0/studio/satara) |
-| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.8.0/SHA256SUMS) | 核对v1.8.0 的四个 ZIP、4K MP4 和独立 PDF 的 SHA-256 校验值。 |
 | [长滩岛 4K 影片](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/one-way-feast-boracay-4k.mp4) | 3840 × 2160，24 fps，16 秒。双声道配乐和环境音，无对白。 |
 | [长滩岛 4K 无字画面](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/one-way-feast-boracay-4k.png) | 全景末帧。公开展示请标注 © OpenStreetMap contributors · ODbL 1.0 并附[底图链接](../sources/field/dec_stores/map/)。 |
 | [feast-boracay.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.7.0/feast-boracay.zip) | 独立 Blender 场景、地图、站序、字体、原曲、混音和合成代码。[制作与复验](https://github.com/Boulea7/one-way-feast/tree/v1.7.1/studio/boracay) |
@@ -26,13 +28,13 @@
 
 | 路线 | 目录 | 站数 | KML 分册 |
 | --- | --- | ---: | ---: |
-| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 24,689 | 50 |
-| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 42,032 | 84 |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 66,721 | 134 |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 24,685 | 50 |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 42,033 | 85 |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 66,718 | 134 |
 
 1. 在所选目录打开 `itinerary.csv`，按 `seq` 排序。用 `leg_km` 看上一站到本站的距离，用 `total_km` 看累计里程。跨路线按 `id` 查找。导入电子表格时将 `id`、`ref` 和 `review_id` 设为文本。个人打卡请另存副本，填写 `visited_on` 和 `notes`。
 2. 按 `chapter` 打开每册最多 500 站的 KML。例如联合路线第 501 站在 `both/chapters/00501-01000.kml`。分册保留从上一册末站接来的线。请保留两个层级的 `dot.png`。底图、`atlas_url` 和外部资料链接可能需要联网。
-3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 66,711 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
+3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 66,708 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
 
 **与三分钟正片对照**时，查 `revised_seq` 和 `revised_action`。它们对应影片采用的 v1.4.0 复核版。本次新增站的旧站次留空。包内根目录的 `extra.csv` 和 `remove.csv` 可追查新增、变更和移出。表中的 `review_file` 路径从同版 `feast-data.zip` 解压后的根目录或仓库根目录开始。`precision` 和 `radius_m` 说明定位依据，无法据此确定入口或柜台。
 
@@ -47,12 +49,12 @@
 .venv/bin/python tools/export_fieldcheck.py --output .local/trips --check
 ```
 
-完整构建需要 v1.8.0 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
+完整构建需要 v1.8.1 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
 
 ```sh
 make fieldcheck PYTHON=.venv/bin/python
 make web PYTHON=.venv/bin/python
-make field-export PYTHON=.venv/bin/python OUT=.local/v1.8.0
+make field-export PYTHON=.venv/bin/python OUT=.local/v1.8.1
 ```
 
 ## v1.4.0 历史行程包与 KMZ 地图

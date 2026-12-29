@@ -69,7 +69,7 @@ reviewed:
 	$(PYTHON) solver/refine_bound/test_refine.py
 	$(PYTHON) solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
 
-FIELD_BATCHES = address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
+FIELD_BATCHES = address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
 
 .PHONY: fieldcheck field-areas field-export
 fieldcheck:
@@ -77,6 +77,8 @@ fieldcheck:
 		echo "sources/field/dec_$$f"; $(PYTHON) sources/field/dec_$$f/audit.py || exit 1; done
 	$(PYTHON) sources/field/dec_stores/map/island.py
 	$(PYTHON) sources/field/dec_recheck/map/atlas.py
+	$(PYTHON) sources/field/dec_mexico/map/atlas.py
+	$(PYTHON) sources/field/dec_mexico/map/coast.py
 	$(PYTHON) tools/field_sources.py
 	$(PYTHON) sources/cn/lookup.py
 	$(PYTHON) -m pytest -q solver/followup

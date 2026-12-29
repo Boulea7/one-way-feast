@@ -30,12 +30,73 @@ function keyed(rows,key){
 
 export function registerEditionAudits({api,data,read,captureZip,close}){
   const csv=path=>records(read('../'+path+'.csv'));
-  test('the December 29 review exposes 81 additions, two label fixes and one cross-border correction',()=>{
+  test('the Mexico survey covers all 37 decisions, 16 additions, 2 corrections, 17 duplicate IDs and 2 exclusions',()=>{
     const {list}=api.reviewCases(data,true);
-    const latest=list.filter(api.latestNotes);
+    const batch=list.filter(api.latestNotes);
+    const checks=keyed(csv('sources/field/dec_mexico/checks'),q=>q.id);
+    const removed=csv('sources/field/dec_mexico/remove').filter(q=>q.action==='omit');
+    const retired=csv('sources/field/dec_mexico/retired');
+    const paired=keyed(csv('sources/field/dec_mexico/distances'),r=>r.drop);
+    assert.equal(removed.length,1);
+    assert.equal(retired.length,18);
+    assert.equal(paired.size,17);
+    assert.equal(list.length,874);
+    assert.equal(batch.length,37);
+    assert.equal(checks.size,18);
+    assert.deepEqual(batch.map(r=>r.entry.id),api.mexicoIds);
+    assert.deepEqual(new Set(api.mexicoIds),new Set([...checks.keys(),removed[0].id,...retired.map(p=>p.id)]));
+    assert.equal(list[0].entry.id,'add-a2fa8a247793f');
+    for(const [brand,count] of [['mcd',3],['kfc',13]]){
+      assert.equal(batch.filter(r=>r.entry.action==='add'&&r.point.brand===brand).length,count);
+    }
+    for(const {entry,point,meters,search} of batch){
+      const survey=api.mexicoSheets.get(entry.id);
+      assert.equal(point.cc,'MX');
+      assert.equal(entry.action,checks.get(entry.id)?.action??'omit');
+      const match=paired.get(entry.id);
+      const displaced=entry.id==='m-da1edbf320eba';
+      assert.equal(survey.case,match||displaced?entry.id:checks.get(entry.id)?.denue??'');
+      if(match){
+        assert.equal(point.id,match.keep);
+        assert.equal(survey.match.keep,match.keep);
+        assert.equal(entry.same_as,match.keep);
+        for(const name of ['keep_brand_m','drop_brand_m','keep_denue_m','drop_denue_m']){
+          assert.equal(survey.match[name],+match[name]);
+        }
+        assert.ok(search.includes(api.normalize(match.marker)));
+        close(meters,+match.between_m,.01);
+        close(survey.distance,meters,.02);
+      }
+      else assert.equal(survey.match,undefined);
+      if(displaced){
+        assert.equal(survey.branch,'7027');
+        assert.ok(survey.distance>93&&survey.distance<95);
+        assert.equal(entry.same_as,'');
+      }
+      if(survey.branch)assert.ok(search.includes(survey.branch));
+      assert.equal(survey.labels.filter(Boolean).length,6);
+      assert.equal(survey.compare.old.length,1);
+      assert.equal(survey.detail.old.length,0);
+      assert.ok(survey.distance>0);
+      if(entry.action==='move')assert.ok(Math.abs(survey.distance-meters)<.02);
+      for(const map of [survey.compare,survey.detail]){
+        assert.ok(map.width>0&&map.width<=64&&map.bar>0);
+        assert.ok(map.layers.street||map.layers.main);
+        const pins=[map.stop,...map.old];
+        const tags=pins.map((p,i)=>api.surveyTag(p,pins[1-i]??[p[0],p[1]+200],105));
+        for(const [x,y] of tags)assert.ok(x>=53&&x<=299&&y>=20&&y<=184);
+        if(tags.length===2)assert.ok(Math.abs(tags[0][1]-tags[1][1])>=30);
+      }
+    }
+    assert.equal(api.mexicoSheets.get('add-9a83db287d504').distance,99.04);
+  });
+
+  test('the v1.8.0 review exposes 81 additions, two label fixes and one cross-border correction',()=>{
+    const {list}=api.reviewCases(data,true);
+    const latest=list.filter(api.sataraNotes);
     const expected=keyed(['satara','gallery_k','gallery_m','brazil','zhuhai']
       .flatMap(dir=>csv('sources/field/dec_'+dir+'/extra')),r=>r.id);
-    assert.equal(list.length,837);
+    assert.equal(list.filter(x=>!api.latestNotes(x)).length,837);
     assert.equal(latest.length,84);
     assert.deepEqual(new Set(latest.map(r=>r.entry.id)),new Set(expected.keys()));
     const fresh=latest.filter(r=>r.entry.action==='add');
@@ -307,19 +368,26 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     }
   });
 
-  test('the address screen keeps every candidate, with four retired IDs, their successors and accurate plots',()=>{
+  test('the address screen keeps every candidate, with five retired IDs, their successors and accurate plots',()=>{
     const rows=csv('sources/field/dec_address/groups');
     const groups=api.addressBook(data);
     assert.equal(groups.length,134);
     assert.equal(groups.filter(g=>g.min<=300).length,23);
     assert.equal(groups.filter(g=>g.max<=300).length,22);
-    assert.equal(groups.filter(g=>g.merged).length,3);
+    assert.equal(groups.filter(g=>g.merged).length,4);
     const oldIDs=groups.flatMap(g=>g.members.filter(m=>m.index<0).map(m=>m.point.id)).sort();
-    assert.deepEqual(oldIDs,['k-6e24547387b91','m-1acf4e3ee9ee1','m-8bd915ec108fc','m-96fffaad48646']);
+    assert.deepEqual(oldIDs,['k-1b8d3083567a1','k-6e24547387b91','m-1acf4e3ee9ee1','m-8bd915ec108fc','m-96fffaad48646']);
     assert.equal(groups[0].merged.id,'k-6e24547387b91');
     assert.equal(groups[0].merged.same_as,groups[0].key);
     assert.equal(groups[1].key,'m-7f27d78e67364');
     const preset=api.routeFor(data,'both','fieldcheck');
+    const adjusted=groups.flatMap(g=>g.members.filter(m=>m.current));
+    assert.equal(adjusted.length,1);
+    const [{point:old705,current:today705,index:idx705}]=adjusted;
+    assert.equal(old705.id,'k-cb45644c169f3');
+    assert.deepEqual(today705,preset[idx705]);
+    assert.deepEqual(old705,api.routeFor(data,'both','revised').find(p=>p.id===old705.id));
+    close(api.distance(old705,today705)*1000,434.66,.02);
     const lookup=keyed(rows,r=>r.ids);
     const checked=new Set();
     for(const g of groups){
@@ -522,8 +590,8 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       if(!places.has(key))places.set(key,[]);
       places.get(key).push(i);
     }
-    assert.equal(points.size,66721);
-    assert.equal(places.size,66711);
+    assert.equal(points.size,66718);
+    assert.equal(places.size,66708);
     const groups=[...places.values()].filter(g=>g.length>1);
     assert.equal(groups.length,10);
     const pairs=groups.map(g=>{

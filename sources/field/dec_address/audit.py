@@ -71,6 +71,8 @@ def screen(stops):
     retouched.update(p["id"] for p in read(HERE.parent / "dec_venues/remove.csv", REMOVE))
     retouched.update(p["id"] for p in read(HERE.parent / "dec_gallery_m/remove.csv", REMOVE))
     retouched.update(p["id"] for p in read(HERE.parent / "dec_zhuhai/remove.csv", REMOVE))
+    retouched.update(p["id"] for p in read(HERE.parent / "dec_mexico/remove.csv", REMOVE))
+    retouched.update(p["id"] for p in read(HERE.parent / "dec_mexico/retired.csv", REMOVE))
     expect(not retouched & identities, "Reconcile overlapping evidence before replay")
     later = identities | retouched
     original = {p["id"]: p for p in read(DATA / "revised/stops.csv", FIELDS)
@@ -91,7 +93,8 @@ def screen(stops):
     expect(len(subsequent) == 13 and not subsequent & original.keys(), "Mauritius additions")
     subsequent.update(p["id"] for p in rows(HERE.parent / "dec_stores/extra.csv")
                       if p["action"] == "add")
-    for phase in ("dec_venues", "dec_recheck", "dec_gallery_m", "dec_gallery_k", "dec_satara", "dec_brazil"):
+    for phase in ("dec_venues", "dec_recheck", "dec_gallery_m", "dec_gallery_k", "dec_satara",
+                  "dec_brazil", "dec_mexico"):
         subsequent.update(p["id"] for p in rows(HERE.parent / phase / "extra.csv") if p["action"] == "add")
     expect(not subsequent & original.keys(), "Unrecognised change at an original site")
     seen = set()
@@ -136,4 +139,4 @@ if __name__ == "__main__":
     args = cli.parse_args()
     table = screen(args.stops)
     deliver(HERE / "groups.csv", csv_bytes(COLUMNS, table), args.write)
-    print(len(table), "same-address groups, 6 CN, 23 with a pair within 300 m, 3 groups with subsequent merges")
+    print(len(table), "same-address groups, 6 CN, 23 with a pair within 300 m, 4 groups with subsequent merges")

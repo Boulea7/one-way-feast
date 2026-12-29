@@ -59,7 +59,7 @@ export type Data = {
 };
 export const REPO='https://github.com/Boulea7/one-way-feast';
 export const names={both:'两家一起',mcd:'麦当劳',kfc:'肯德基'};
-export const sources: Record<string,string>={atp:'All The Places',osm:'OpenStreetMap',overture:'Overture',fsq:'Foursquare',semas:'韩国 SEMAS',mlit:'日本国土交通省 · 街区',locator:'品牌门店定位器',local:'自填坐标'};
+export const sources: Record<string,string>={atp:'All The Places',osm:'OpenStreetMap',overture:'Overture',fsq:'Foursquare',semas:'韩国 SEMAS',mlit:'日本国土交通省 · 街区',denue:'墨西哥 INEGI · DENUE',locator:'品牌门店定位器',local:'自填坐标'};
 const places = new Intl.DisplayNames(['zh-Hans'],{type:'region'});
 const labels:Record<string,string>={CN:'中国大陆',HK:'中国香港',MO:'中国澳门'};
 // Intl.DisplayNames is shared by tens of thousands of records in 164 markets.

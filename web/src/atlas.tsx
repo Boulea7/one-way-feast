@@ -36,7 +36,8 @@ import {Questions} from './Questions';
 import {Interlocking} from './Interlocking';
 import {Review} from './ReviewPanel';
 import {Boracay, islandCase} from './Boracay';
-import {Satara, SataraLink} from './Satara';
+import {Satara} from './Satara';
+import {Mexico,MexicoLink,mexicoBookmark} from './Mexico';
 import {sataraIds,sataraBookmark,sataraCaptionParams} from './satara-plan';
 import {Editions} from './Editions';
 import {type Edition, editionNames} from './data';
@@ -52,7 +53,7 @@ import {customRoute} from './customRoute';
 import './trip-track.css';
 import './cinema.css';
 
-const panels={satara:'45 米外的下一站',boracay:'一座岛，漏了三家店',postcard:'我的环球路线票',absent:'未在当前路线找到这家店',moon:'从零米到月亮',review:'复核手记',fieldnotes:'查漏手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'六个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
+const panels={mexico:'两家，还是一家？',satara:'45 米外的下一站',boracay:'一座岛，漏了三家店',postcard:'我的环球路线票',absent:'未在当前路线找到这家店',moon:'从零米到月亮',review:'复核手记',fieldnotes:'查漏手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'六个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
 type Panel=keyof typeof panels;
 const isMovie=(p:Panel|null):p is Movie=>p==='moon'||p==='film'||p==='vertical'||p==='brazil'||p==='rail'||p==='ice';
 const isFilm=(p:Panel|null)=>isMovie(p)||p==='flight';
@@ -143,12 +144,28 @@ function App({data}:{data:Data}){
   const islandMark=useRef({t:0,autoplay:false});
   const [sataraFilm,setSataraFilm]=useState(()=>entry.get('view')==='satara'&&entry.get('clip')==='1');
   const sataraMark=useRef(sataraBookmark(entry));
+  const mxMark=useRef(mexicoBookmark(entry));
+  const fieldScroll=useRef<HTMLDivElement>(null);
+  const fromNotes=useRef<{scroll:number;returning:boolean}|null>(null);
+  const beneath=tab==='mexico'&&!!fromNotes.current;
   const heading=useRef<HTMLHeadingElement>(null);
   const previousTab=useRef(tab);
   useLayoutEffect(()=>{
     const previous=previousTab.current;
     previousTab.current=tab;
-    if(((tab==='boracay'||tab==='satara')&&(previous==='watch'||previous==='fieldnotes'))||
+    if(previous==='mexico'&&tab==='fieldnotes'){
+      const saved=fromNotes.current;
+      fromNotes.current=null;
+      const panel=fieldScroll.current;
+      if(saved?.returning&&panel){
+        panel.scrollTop=saved.scroll;
+        panel.querySelector<HTMLButtonElement>('.rv-mexico .island-link')?.focus({preventScroll:true});
+      }else{
+        if(panel)panel.scrollTop=0;
+        heading.current?.focus({preventScroll:true});
+      }
+    }
+    if(((tab==='boracay'||tab==='satara'||tab==='mexico')&&(previous==='watch'||previous==='fieldnotes'))||
         ((previous==='boracay'||previous==='satara')&&tab==='fieldnotes')){
       heading.current?.focus({preventScroll:true});
     }
@@ -169,6 +186,7 @@ function App({data}:{data:Data}){
   const acc=useMemo(()=>seq===base?distances:totals(seq),[distances,base,seq]);
   const n=seq.length,total=acc[n-1],first=seq[0],last=seq[n-1];
   const current=seq[at];
+  const playLabel=playing?'暂停环游':!at?'开始环游':at===n-1?'再走一遍':'继续环游';
   const custom=!!offset;
   const departure=custom?friendly(first):region(first);
   const startRef=useRef(active&&!leg);
@@ -177,7 +195,7 @@ function App({data}:{data:Data}){
   useEffect(()=>{
     if(tab==='absent'||!/^https?:$/.test(location.protocol))return;
     const url=new URL(location.href);
-    const leavingMovie=['moon','satara'].includes(url.searchParams.get('view')||'');
+    const leavingMovie=['moon','satara','mexico'].includes(url.searchParams.get('view')||'');
     const q=tab==='questions'?study:undefined;
     const values={
       metres:tab==='coverage'&&chapter==='radius'&&radius!==500?String(radius):'',
@@ -192,7 +210,11 @@ function App({data}:{data:Data}){
     for(const [key,value] of Object.entries(values)){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
     }
-    if(tab==='satara'&&sataraFilm){
+    if(tab==='mexico'){
+      const {t,lang}=mxMark.current;
+      if(t>0&&t<24)url.searchParams.set('t',moonLinkTime(t));else url.searchParams.delete('t');
+      if(lang)url.searchParams.set('lang',lang);else url.searchParams.delete('lang');
+    }else if(tab==='satara'&&sataraFilm){
       const {t,lang}=sataraMark.current;
       if(t>0&&t<20)url.searchParams.set('t',moonLinkTime(t));else url.searchParams.delete('t');
       sataraCaptionParams(url.searchParams,lang);
@@ -212,6 +234,21 @@ function App({data}:{data:Data}){
     const base=getComputedStyle(document.documentElement).getPropertyValue('--base').trim();
     document.querySelector('meta[name=theme-color]')?.setAttribute('content',base);
   },[dark,which]);
+  function showMexico(){
+    fromNotes.current=tab==='fieldnotes'?{scroll:fieldScroll.current?.scrollTop||0,returning:true}:null;
+    if(tab!=='watch')shelf.current={top:0,selection:'mx'};
+    mxMark.current.autoplay=true;
+    setResume(null);
+    setPlaying(false);
+    setTab('mexico');
+  }
+  function reviewMexico(id:string){
+    setCaseId(id);
+    if(fromNotes.current){
+      fromNotes.current.returning=false;
+      setTab('fieldnotes');
+    }else panel('fieldnotes');
+  }
   function panel(name:Panel,target?:Chapter){
     setFromCq(tab==='directory'&&name==='coverage'&&target==='sources');
     returnTo(name==='fieldnotes'&&tab==='coverage'&&(chapter==='addresses'||chapter==='radius'||chapter==='mainland')?chapter:undefined);
@@ -227,7 +264,7 @@ function App({data}:{data:Data}){
       if(isSatara)setSataraFilm(play);else setIslandFilm(play);
       if(play)setResume(null);
     }
-    if(name==='watch'&&!isFilm(tab)&&tab!=='boracay'&&tab!=='satara')shelf.current={top:0,selection:''};
+    if(name==='watch'&&!isFilm(tab)&&tab!=='boracay'&&tab!=='satara'&&tab!=='mexico')shelf.current={top:0,selection:''};
     setViaSearch(false);
     if(name==='search')search.current={term:'',origin:at,scroll:0,selected:null};
     if(isFilm(name)){
@@ -370,6 +407,8 @@ function App({data}:{data:Data}){
         <button onClick={()=>panel(resume||'moon')} aria-label={resumeLabel||'看正片，三分钟'}
           title={resumeLabel||'《从零米到月亮》 · 03:00'}
           className={resume?'resume-link':'cinema-link'}><Clapperboard/><span>{resumeLabel||'看正片'}</span>{!resume&&<small>03:00</small>}</button>
+        <button className="full-link library-link" aria-label="放映厅，十二部影片"
+          onClick={()=>panel('watch')}><LayoutGrid/>放映厅</button>
         {pages.map(({label,name,icon,click})=>
           <button key={name} className="full-link" aria-label={label} onClick={click}>{icon}{name}</button>)}
         <button className="theme-link" aria-label={themeAction.label} title={themeAction.label} onClick={themeAction.click}>
@@ -377,8 +416,9 @@ function App({data}:{data:Data}){
         <a href={REPO} className="repo-link" target="_blank" rel="noreferrer" aria-label="GitHub 项目" title="GitHub"><Git/></a>
         <NavMenu className="mobile-menu" label="更多功能" items={[
           {label:'我的环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
-          {label:'放映厅 · 十一部影片',icon:<LayoutGrid/>,click:()=>panel('watch')},
+          {label:'放映厅 · 十二部影片',icon:<LayoutGrid/>,click:()=>panel('watch')},
           ...pages.map(p=>({...p,label:p.name==='研究'?'研究方法':p.name==='数据'?'数据与来源':p.label})),
+          {label:'两家，还是一家？ · 墨西哥',icon:<Play/>,click:showMexico},
           {label:'45 米外的下一站 · 3D 短片',icon:<Play/>,click:()=>panel('satara')},
           {label:which==='both'?'长滩岛三站 · 3D 短片':'长滩岛 · 双品牌短片',icon:<Play/>,click:()=>panel('boracay')},
           {label:'冰岛八站挑战',icon:<PuzzleIcon/>,click:()=>panel('game')},
@@ -442,14 +482,14 @@ function App({data}:{data:Data}){
               <small>终<b>点</b></small><span>{custom?friendly(last):region(last)}</span>
             </button>
             {custom?<button className="detour" onClick={()=>switchTo(which)}><RotateCcw/>还原</button>:
-              <button className="detour" aria-label="查看最长一段" onClick={()=>crossing(which)}>看最长一段<ChevronRight/></button>}
+              <button className="detour" onClick={()=>crossing(which)}>看最长一段<ChevronRight/></button>}
             </>}
         </div>
       </section>
       <Globe seq={seq} start={departure} at={at} dark={dark} orbit={orbit} leg={leg?crossings[which].places:undefined}
         onLocate={()=>seek(at,false,2.4)} onSelect={i=>seek(i,true,-1)}
         onDrag={()=>{setLeg(false);setPlaying(false);setActive(false)}} active={active}/>
-      {!leg&&!custom&&!active&&version==='fieldcheck'&&<SataraLink open={()=>panel('satara')}/>}
+      {!leg&&!custom&&!active&&version==='fieldcheck'&&<MexicoLink open={showMexico}/>}
       <div className="map-key" role="group" aria-label="路线按下一站的品牌标记">
         {which!=='kfc'&&<span><i/>麦当劳<span className="shape-note">，圆点实线</span></span>}
         {which!=='mcd'&&<span className="key-kfc"><i/>肯德基<span className="shape-note">，方点虚线</span></span>}
@@ -458,9 +498,9 @@ function App({data}:{data:Data}){
     <section className="deck" aria-label="路线播放器">
       <div className="transport">
         <button aria-label="上一站" title="上一站" onClick={()=>seek(at-1)} disabled={at===0}><SkipBack/></button>
-        <button className="play" aria-label={playing?'暂停路线':'播放路线'} aria-keyshortcuts="Space" onClick={play}>
+        <button className="play" aria-label={!playing&&at===n-1?'重播，'+playLabel:playLabel} aria-keyshortcuts="Space" onClick={play}>
           {playing?<Pause/>:<Play/>}<b>{playing?'暂停':at===n-1?'重播':'环游'}</b>
-          <span>{playing?'暂停环游':!at?'开始环游':at===n-1?'再走一遍':'继续环游'}</span>
+          <span>{playLabel}</span>
         </button>
         <button aria-label="下一站" title="下一站" onClick={()=>seek(at+1)} disabled={at===n-1}><SkipForward/></button>
       </div>
@@ -480,7 +520,7 @@ function App({data}:{data:Data}){
           items={[
             {label:'保存环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
             {label:'当前行程 · CSV 压缩包',icon:<FileArchive/>,click:()=>downloadRoute(seq,acc,which,version)},
-            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.8.0/feast-routes.zip'}
+            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.8.1/feast-routes.zip'}
           ]}/>
       </div>
     </section>
@@ -490,15 +530,15 @@ function App({data}:{data:Data}){
       <span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap<span className="wide-note"> contributors</span></a>
         <span aria-hidden="true"> · </span><a href="./NOTICE.txt" target="_blank" rel="noreferrer">ODbL 与来源</a></span>
     </footer>
-    <Dialog.Root open={!!tab} onOpenChange={v=>{if(!v)setTab(null)}}>
-      <Dialog.Portal><Dialog.Backdrop className="veil"/><Dialog.Popup className={'sheet '+(isFilm(tab)&&tab!=='film'?'film '+tab:tab??'')} aria-describedby={undefined}>
+    <Dialog.Root open={!!tab} onOpenChange={v=>{if(!v)setTab(beneath?'fieldnotes':null)}}>
+      <Dialog.Portal><Dialog.Backdrop className="veil"/><Dialog.Popup className={'sheet '+(tab==='mexico'?'satara mexico':isFilm(tab)&&tab!=='film'?'film '+tab:tab??'')} aria-describedby={undefined}>
         <div className="sheet-title">
         {tab==='stop'&&cityBack&&!viaSearch&&<button className="finder-back" aria-label="返回公示查询" onClick={()=>panel('notices')}><ArrowLeft/><span>公示查询</span></button>}
         {tab==='stop'&&viaSearch&&<button className="finder-back" aria-label="返回搜索结果" onClick={()=>setTab('search')}><ArrowLeft/><span>搜索结果</span></button>}
         <Dialog.Title ref={heading} tabIndex={-1} className={isFilm(tab)?'movie-project':undefined}>{tab&&panels[tab]}</Dialog.Title>
-        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　11</span>}
+        {tab==='watch'&&<span className="shelf-count">ONE WAY FEAST　/　12</span>}
         {resume&&<button className="resume-link" onClick={()=>panel(resume)}><CirclePlay/>{resumeLabel}</button>}
-        {(isFilm(tab)||(tab==='boracay'&&islandFilm)||(tab==='satara'&&sataraFilm))&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
+        {(isFilm(tab)||tab==='mexico'||(tab==='boracay'&&islandFilm)||(tab==='satara'&&sataraFilm))&&<button className="library-button" aria-label="回到放映厅" onClick={()=>panel('watch')}><LayoutGrid/><span>放映厅</span></button>}
         {isFilm(tab)&&<>
           <div className="cut-select" role="group" aria-label="影片版本">
             {programme.map(([key,label,detail])=>
@@ -514,8 +554,15 @@ function App({data}:{data:Data}){
           </label>
         </>}
         {tab==='moon'&&<ScreenSize/>}
-        <Dialog.Close className="sheet-close" aria-label="关闭"><X/></Dialog.Close></div>
-        <div className="inside" key={tab??'closed'}>
+        <Dialog.Close className="sheet-close" aria-label={beneath?"关闭短片，返回查漏手记":"关闭"}><X/></Dialog.Close></div>
+        {(tab==='fieldnotes'||tab==='review'||beneath)&&<div className="inside" ref={fieldScroll} key="notes" hidden={beneath}>
+          <Review field={tab!=='review'} onMexico={tab!=='review'?showMexico:undefined} satara={()=>panel('satara')} island={()=>{setIslandId(islandCase(caseId));panel('boracay')}}
+            swap={()=>{setCaseId('');panel(tab==='fieldnotes'?'review':'fieldnotes')}} data={data} chosen={caseId} select={setCaseId} returnText={cityBack?'返回公示查询':returnChapter==='radius'?'返回距离实验':returnChapter==='addresses'?'返回同址核查':returnChapter==='mainland'?'返回内地核查':undefined}
+            back={()=>returnChapter?panel('coverage',returnChapter):panel(cityBack?'notices':'editions')} apply={chooseVersion}/>
+        </div>}
+        {tab!=='review'&&tab!=='fieldnotes'&&<div className="inside" key={tab??'closed'}>
+          {tab==='mexico'&&<Mexico data={data} mark={mxMark.current} review={reviewMexico}
+            go={i=>chooseVersion('both','fieldcheck',i)}/>}
           {tab==='postcard'&&<RouteCard seq={seq} route={which} version={version} total={total} areas={stats.areas}
             custom={custom} download={()=>downloadRoute(seq,acc,which,version)}/>}
           {tab==='absent'&&unavailable&&<section className="missing-link">
@@ -540,9 +587,6 @@ function App({data}:{data:Data}){
           {tab==='questions'&&<Questions data={data} which={which} version={version} initial={current.id} link={study} onChange={setStudy} apply={chooseVersion}/>}
           {tab==='changes'&&<Changes data={data}/>}
           {tab==='interlocking'&&<Interlocking go={i=>edition('kfc',true,i)} watch={resume==='rail'?undefined:()=>panel('rail')}/>}
-          {(tab==='review'||tab==='fieldnotes')&&<Review field={tab==='fieldnotes'} satara={()=>panel('satara')} island={()=>{setIslandId(islandCase(caseId));panel('boracay')}}
-            swap={()=>{setCaseId('');panel(tab==='fieldnotes'?'review':'fieldnotes')}} data={data} chosen={caseId} select={setCaseId} returnText={cityBack?'返回公示查询':returnChapter==='radius'?'返回距离实验':returnChapter==='addresses'?'返回同址核查':returnChapter==='mainland'?'返回内地核查':undefined}
-            back={()=>returnChapter?panel('coverage',returnChapter):panel(cityBack?'notices':'editions')} apply={chooseVersion}/>}
           {tab==='editions'&&<Editions fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} which={which} version={version} apply={chooseVersion} interlocking={()=>panel('interlocking')}
             updates={()=>panel('updates')} research={()=>panel('research')}/>}
           {tab==='coverage'&&<Coverage returnCq={fromCq} chapter={chapter} chooseChapter={c=>{setFromCq(false);setChapter(c)}}
@@ -571,11 +615,12 @@ function App({data}:{data:Data}){
             showAddress={()=>{setAddressId(current.id);panel('coverage','addresses')}}
             showCase={()=>{setCaseId(current.id);panel(current.flags.startsWith('fieldcheck|')?'fieldnotes':'review')}} changes={current.flags.startsWith('fieldcheck|')?data.editions.fieldcheck.changes:data.editions.changes} review={()=>panel('questions')} extra={data.editions.extra} links={data.links} seq={seq} at={at} acc={acc} setStart={()=>start(at)} go={i=>seek(i,true,2.4)}/>}
           {tab==='watch'&&<VideoLibrary memory={shelf.current} marks={movies.current} tours={flightMarks.current}
+            mexicoTime={mxMark.current.t} mexico={showMexico}
             sataraTime={sataraMark.current.t} satara={()=>panel('satara')}
             islandTime={islandMark.current.t} island={()=>panel('boracay')} play={panel} tour={r=>{setCut(r);panel('flight')}}/>}
           {isMovie(tab)&&<Film cut={tab} mark={movies.current[tab]} explore={explore}/>}
           {tab==='flight'&&<RouteFilm cut={cut} choose={setCut} custom={custom||extended} mark={flightMarks.current[cut]} locate={locateFlight}/>}
-        </div>
+        </div>}
       </Dialog.Popup></Dialog.Portal>
     </Dialog.Root>
   </main>;

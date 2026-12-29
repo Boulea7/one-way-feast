@@ -3,6 +3,7 @@ import './interlocking.test.mjs';
 import './relief.test.mjs';
 import './roads.test.mjs';
 import './tests/fieldcheck.test.mjs';
+import './tests/mexico.test.mjs';
 import {registerLinkTests} from './tests/links.mjs';
 import {registerEditionAudits} from './tests/edition-audit.mjs';
 import './tests/directory-gap.test.mjs';
