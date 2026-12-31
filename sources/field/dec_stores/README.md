@@ -48,7 +48,9 @@
 
 这批编号与海岸复核的 84 条输入是两组独立数据。[波多黎各官网](https://www.kfcpuertorico.com/es/store-locator)仍列 81 行，其中 73 行有近邻，6 行远点均暂缓，`PR22` 和 `PR41` 共用坐标。网站上的记录和旧编号不能逐行等同。
 
-[当地报道](https://www.primerahora.com/noticias/consumo/notas/kfc-cierra-todos-sus-restaurantes-en-puerto-rico/)记载 2026 年 11 月 2 日全岛停业，[劳工部门公告](https://www.trabajo.pr.gov/docs/Prensa/2026-11-04%20Secretaria%20del%20Trabajo%20exhorta%20a%20empleados%20afectados%20por%20cierre%20de%20KFC%2C%20Taco%20Bell%20y%20Pizza%20Hut%20a%20reclamar%20sus%20derechos%20y%20solicitar%20beneficios%20disponibles.pdf#page=1)确认员工受影响。12 月 30 日，[法院批准了部分资产出售协议](https://www.elnuevodia.com/english/business/story/bankruptcy-court-approves-the-partial-sale-of-encanto-restaurants/)。截至 12 月 31 日，仍未找到逐店恢复营业的证据。[暂停规则](suspension.csv)仅针对旧表中地区为 `PR`、品牌为 `kfc` 的记录。保留编号供复业后逐店核查，未改动当地麦当劳。
+[百胜三季报工作簿](https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx)的 `Unit Summary Division & Market` 表第 125 行单列波多黎各。9 月 30 日，自营 0 家，特许经营及授权 83 家，合计 83 家（D125–F125）。12 月底地图与季报的差额为 −83，不能据此推定漏掉了 83 家门店。
+
+[当地报道](https://www.primerahora.com/noticias/consumo/notas/kfc-cierra-todos-sus-restaurantes-en-puerto-rico/)记载 2026 年 11 月 2 日全岛停业，[劳工部门公告](https://www.trabajo.pr.gov/docs/Prensa/2026-11-04%20Secretaria%20del%20Trabajo%20exhorta%20a%20empleados%20afectados%20por%20cierre%20de%20KFC%2C%20Taco%20Bell%20y%20Pizza%20Hut%20a%20reclamar%20sus%20derechos%20y%20solicitar%20beneficios%20disponibles.pdf#page=1)确认员工受影响。12 月 30 日，[法院批准了部分资产出售协议](https://www.elnuevodia.com/english/business/story/bankruptcy-court-approves-the-partial-sale-of-encanto-restaurants/)。[法院案卷索引](https://www.inforuptcy.com/browse-filings/puerto-rico-bankruptcy-court/3%3A26-bk-05345/bankruptcy-case-encanto-restaurants-inc)第 514 项记录了出售许可，未列出复业门店。截至 12 月 31 日，仍未找到逐店恢复营业的证据。[暂停规则](suspension.csv)仅针对旧表中地区为 `PR`、品牌为 `kfc` 的记录。保留编号供复业后逐店核查，未改动当地麦当劳。
 
 ## 离线复算
 

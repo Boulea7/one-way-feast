@@ -58,6 +58,10 @@ function Evidence({route,body,mark,go,initialPair,onPairChange}:Omit<Props,'data
   route:PairRoute;body:RefObject<HTMLElement|null>;
 }){
   const initial=initialPair||filmPair(mark.t);
+  const [scope,display]=useState({count:pairs.length,label:'组同坐标门店'});
+  function onFilter(count:number,added:boolean,searching:boolean){
+    display({count,label:searching?'组匹配结果':added?'组新增门店':'组同坐标门店'});
+  }
   const [start,reset]=useState(()=>({key:initial,turn:0}));
   const [selected,setSelected]=useState(()=>pairIndex(initial));
   // A supplied deep link or hands-on research always takes precedence
@@ -82,8 +86,10 @@ function Evidence({route,body,mark,go,initialPair,onPairChange}:Omit<Props,'data
       video.removeEventListener('seeked',update);
     };
   },[body]);
-  function selectPair(id:string){
+  function selectPair(id:string|null){
     follow.current=false;
+    // A search miss clears the scene highlight, but it is not a new deep link.
+    if(id===null){setSelected(-1);return}
     setSelected(pairIndex(id));
     onPairChange(id);
   }
@@ -96,6 +102,9 @@ function Evidence({route,body,mark,go,initialPair,onPairChange}:Omit<Props,'data
       mark.t=t;
       if(video.readyState)video.currentTime=t;
     }
+    const scroll=body.current?.querySelector('.satara-scroll');
+    if(scroll&&scroll.scrollTop>0)scroll.scrollTop=0;
+    onFilter(pairs.length,false,false);
     reset(old=>({key:pair.title,turn:old.turn+1}));
     selectPair(pair.stops[0].id);
   }
@@ -109,7 +118,7 @@ function Evidence({route,body,mark,go,initialPair,onPairChange}:Omit<Props,'data
   }
   return <div className="zero-notes">
     <div className="zero-heading">
-      <h3><b>{pairs.length}</b> 组同坐标门店</h3>
+      <h3><b>{scope.count}</b> {scope.label}</h3>
       <div role="group" aria-label="片中两地">
         {scenes.map(({city,t,label})=>
           <button key={city} aria-controls="pair-gallery" aria-current={selected===pairIndex(city)?true:undefined} onClick={()=>locate(city,t)}
@@ -119,7 +128,7 @@ function Evidence({route,body,mark,go,initialPair,onPairChange}:Omit<Props,'data
       </div>
     </div>
     <div onFocusCapture={()=>{follow.current=false}} onPointerDownCapture={()=>{follow.current=false}}>
-      <PairGallery key={start.turn} route={route} initialPair={start.key} onVisit={visit} onPairChange={selectPair}/>
+      <PairGallery onFilter={onFilter} key={start.turn} route={route} initialPair={start.key} onVisit={visit} onPairChange={selectPair}/>
     </div>
   </div>;
 }

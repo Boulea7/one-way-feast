@@ -10,6 +10,7 @@ import {
   type Gap, type Group, type Match, type Place, type Result,
 } from './china-directory';
 import permits from '../../sources/field/dec_cq/lookup.json';
+import PinComparison from './PinComparison';
 import './china-directory.css';
 
 const register=new Map(Object.entries(permits));
@@ -172,7 +173,7 @@ function Permit({id}:{id:string}){
   </div>;
 }
 
-function Cards({group,focus,match}:{group:Group;focus:Place;match:Match}){
+function Cards({group,focus,match,index,compare}:{group:Group;focus:Place;match:Match;index:Directory;compare:(id:string)=>void}){
   const {stop,seq,km}=match;
   const site=[locationName(stop),stop.address||stop.name].join(' · ');
   const sorted=[focus,...group.items.filter(p=>p.id!==focus.id)];
@@ -190,6 +191,9 @@ function Cards({group,focus,match}:{group:Group;focus:Place;match:Match}){
         <div><b>{p.name}</b><small>{locality(p)}　{p.id}</small></div>
         <span>{categories[p.category]}<small>{reasons[p.reason]}</small></span>
         <Permit id={p.id}/>
+        {index.evidence.has(p.id)&&<button className="cp-mark" onClick={()=>compare(p.id)}>
+          {p.id} · 查看编号引用站<ChevronRight/>
+        </button>}
       </div>)}
     </div>
     <div className="cnk-remark">目录坐标只到 0.01°。距离近不代表同店，同格也可能有多家餐厅。此处列出该格全部类别。</div>
@@ -222,11 +226,12 @@ function Credits({scope,index,back}:{scope:string;index:Directory;back:()=>void}
 }
 
 
-export function ChinaDirectory({rows,data,back,selection,change,backToReport}:{
-  backToReport?:()=>void;
+export function ChinaDirectory({rows,data,back,selection,change,backToReport,visit}:{
+  backToReport?:()=>void;visit:(i:number)=>void;
   rows:DirectoryRows;data:Data;back:()=>void;selection:string;change:(id:string)=>void;
 }){
   const index=useMemo(()=>readDirectory(rows,routeFor(data,'kfc','fieldcheck')),[rows,data]);
+  const [grid,viewGrid]=useState(false);
   const [gap,setGap]=useState<Gap>(0);
   const [query,setQuery]=useState(selection);
   const [region,setRegion]=useState('');
@@ -249,14 +254,26 @@ export function ChinaDirectory({rows,data,back,selection,change,backToReport}:{
   },[group]);
   function choose(f:Filter){setFilter(f);turn(1)}
   function open(g:Group){
+    if(!group)viewGrid(false);
     if(!group)bookmark.current={top:root.current?.closest('.inside')?.scrollTop??0,cell:g.cell};
     change(g.items[0].id);
+  }
+  const hasCitation=focus&&index.evidence.has(focus.id);
+  function seeProof(code:string){
+    viewGrid(false);
+    if(!group)bookmark.current={top:root.current?.closest('.inside')?.scrollTop??0,cell:0};
+    change(code);
+    const dialog=root.current?.closest('.inside');
+    if(dialog)dialog.scrollTop=0;
   }
   function reset(){setQuery('');setRegion('');setGap(0);choose('all')}
   return <div className="cnk" ref={root} tabIndex={-1}>
     {focus&&group?<div className="cnk-detail">
       <button className="cnk-return" onClick={backToReport??(()=>change(''))}><ArrowLeft/>{backToReport?'返回重庆复核':'返回查询'}</button>
-      <span>{focus.region} · {focus.city}</span>
+      {hasCitation?<div className="cp-mode" role="group" aria-label="对照方式">
+        <button aria-pressed={!grid} onClick={()=>viewGrid(false)}>编号与距离</button>
+        <button aria-pressed={grid} onClick={()=>viewGrid(true)}>同格编号</button>
+      </div>:<span>{focus.region} · {focus.city}</span>}
     </div>:<div className="cnk-tools">
       <label className="cnk-region">
         <select value={region} onChange={e=>{setRegion(e.currentTarget.value);turn(1)}} aria-label="筛选省级地区">
@@ -271,15 +288,21 @@ export function ChinaDirectory({rows,data,back,selection,change,backToReport}:{
       {(query||region||gap>0||filter!=='all')&&<button className="cnk-reset" title="重置筛选" aria-label="重置筛选" onClick={reset}><X/></button>}
     </div>}
     {!group&&<DistanceFilter gap={gap} choose={value=>{setGap(value);turn(1)}}/>}
+    {focus&&hasCitation&&!grid?<PinComparison focus={focus} index={index} select={change} visit={visit}/>:
     <div className="cnk-main">
       {focus&&group?<>
         <Cluster group={group} index={index} open={open}/>
-        <Cards group={group} focus={focus} match={index.matches.get(group.cell)!}/>
+        <Cards group={group} focus={focus} index={index} compare={seeProof} match={index.matches.get(group.cell)!}/>
       </>:<>
         <Chart result={result} open={open}/>
         <Matches filter={filter} result={result} page={page} turn={turn} choose={choose} open={open} reset={reset}/>
       </>}
-    </div>
+    </div>}
+    {!group&&index.exceptions.length>0&&<button className="cp-teaser" onClick={()=>seeProof(index.exceptions[0].id)}>
+      <strong>最近的就是同一家吗？</strong>
+      <span>{fmt(index.evidence.size)} 条编号引用中，{fmt(index.exceptions.length)} 条指向更远的站</span>
+      <ChevronRight/>
+    </button>}
     <Credits scope={focus?.region??region} index={index} back={back}/>
   </div>;
 }

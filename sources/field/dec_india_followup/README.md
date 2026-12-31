@@ -2,7 +2,7 @@
 
 2026 年 12 月 27 日（UTC），用[州页快照及网站地图](pages.csv)复查补漏版 v1.7.1 的 666 个印度麦当劳站。**18 个标记距最近同品牌站超过 500 米，当时未据此增站。** 本次接续[上一轮复核](../dec_india/)，范围限于这批页面，无法估算全国漏店数。
 
-下文的距离和行号以 [v1.7.1 站表](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/data/fieldcheck/stops.csv)为准。后续[萨塔拉等地的复核](../dec_satara/)另补入 13 个编号。[v1.9.0 的印度麦当劳](../../brand/quarter/fieldcheck.csv)共 679 个编号，未用于重算这份历史样本。
+下文的距离和行号以 [v1.7.1 站表](https://github.com/Boulea7/one-way-feast/blob/v1.7.1/data/fieldcheck/stops.csv)为准。后续[萨塔拉等地的复核](../dec_satara/)另补入 13 个编号。[v1.9.1 的印度麦当劳](../../brand/quarter/fieldcheck.csv)在[本轮复查](../dec_centres/india/)后共有 686 个编号，未用于重算这份历史样本。
 
 九个州参数中，`andhrapradesh` 和 `madhyapradesh` 返回相同的空列表，不能推断当地无店。其余七页共 240 项。卡纳塔克邦第 44 项缺坐标。239 个标记中有三对重合，共 236 个位置。按半径 6,371.0088 公里算球面短弧，500 米内有一个站的标记 207 个，有两个站的 14 个。距离只用于筛查，近点也可能是不同柜台。
 

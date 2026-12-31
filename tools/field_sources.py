@@ -265,6 +265,21 @@ def december_29():
     return updates, withdrawals
 
 
+def december_31():
+    """Read three independently audited batches relative to the immutable v1.9.0 roster."""
+    added = []
+    for name, expected in (('host', {'kfc': 224}), ('shvenues', {'kfc': 5, 'mcd': 12}),
+                           ('centres', {'kfc': 14, 'mcd': 7})):
+        records = list(read(FIELD / f'dec_{name}/extra.csv', EXTRA))
+        expect(Counter(p['brand'] for p in records) == expected and all(
+            p['action'] == 'add' and addition_id(p) == p['id'] for p in records), name)
+        added.extend(records)
+    held = list(read(FIELD / 'dec_centres/remove.csv', REMOVE))
+    expect([(p['id'], p['action'], p['same_as']) for p in held] ==
+           [('m-a6ed83b6d1f6f', 'omit', '')], 'Dalma Mall unresolved old point')
+    return added, held
+
+
 def build(folder, write=False):
     points, removed = december_27()
     review = FIELD / 'dec_stores'
@@ -308,6 +323,9 @@ def build(folder, write=False):
     later.extend(mexico)
     withdrawn.extend(former)
     updates, removals = december_29()
+    later.extend(updates)
+    withdrawn.extend(removals)
+    updates, removals = december_31()
     later.extend(updates)
     withdrawn.extend(removals)
     # All batches are relative to the film register. An earlier change may

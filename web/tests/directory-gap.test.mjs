@@ -9,7 +9,7 @@ const {outputFiles:[js]}=await build({
     resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
   loader:{'.txt':'text'},platform:'browser',format:'esm',bundle:true,write:false
 });
-const {closestStops,readDirectory,findPlaces,position,routeFor,unpack}=await import(
+const {closestStops,readDirectory,findPlaces,position,routeFor,unpack,evidencePlot,distance}=await import(
   'data:text/javascript;base64,'+Buffer.from(js.contents).toString('base64'));
 
 function bruteForce(cell,stops){
@@ -65,6 +65,7 @@ test('published directory filters use the full global KFC order, even near borde
   }
   const route=routeFor(data,'kfc','fieldcheck'), index=readDirectory(data.directory,route);
   assert.equal(index.matches.size,index.cells.size);
+  checkCitations(index,route);
   const cells=[...index.cells.values()];
   const border=cells.filter(g=>index.matches.get(g.cell).stop.cc!=='CN');
   // FEAST_DIRECTORY_ALL=1 node --test web/tests/directory-gap.test.mjs
@@ -87,3 +88,41 @@ test('published directory filters use the full global KFC order, even near borde
     });
   }
 });
+
+function checkCitations(index,route){
+  const [headers,...lines]=readFileSync(new URL('../../sources/regional/citations.csv',import.meta.url),'utf8').trim().split(/\r?\n/);
+  const names=headers.split(',');
+  const record=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[names[i],v])));
+  assert.equal(index.evidence.size,600);
+  assert.equal(index.references.size,600);
+  assert.equal(index.exceptions.length,55);
+  assert.equal(index.exceptions[0].id,'GZ3159');
+  assert.equal(record.length,index.evidence.size);
+  const byCode=new Map(index.all.map(p=>[p.id,p]));
+  for(const row of record){
+    const origin=byCode.get(row.code),link=index.evidence.get(row.code),nearest=index.matches.get(origin.cell);
+    assert.equal(link.stop.id,row.station_id);
+    assert.equal(link.seq,Number(row.kfc_seq));
+    assert.equal(link.stop,route[link.seq-1]);
+    assert.equal(index.references.get(link.stop.id),row.code);
+    assert.equal(nearest.stop.id,row.nearest_id);
+    assert.equal(nearest.seq,Number(row.nearest_kfc_seq));
+    assert.equal(index.exceptions.includes(origin),row.different==='1');
+    assert.ok(Math.abs(link.km*1000-Number(row.cited_m))<=.000501);
+    assert.ok(Math.abs(nearest.km*1000-Number(row.nearest_m))<=.000501);
+    assert.ok(Math.abs(distance(nearest.stop,link.stop)*1000-Number(row.between_m))<=.000501);
+    const {badges,scale,bar,pixels}=evidencePlot(origin,link,nearest);
+    assert.ok(Math.abs(bar*scale-pixels)<1e-7&&pixels<=70);
+    assert.equal(badges.length,2+Number(row.different));
+    const separation=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+    for(const [i,b] of badges.entries()){
+      assert.ok(b.label.x>=42&&b.label.x<=353&&b.label.y>=19&&b.label.y<=224);
+      for(const other of badges){
+        if(b!==other)assert.ok(separation(other.label,b.label)>=49);
+        assert.ok(separation(other.point,b.label)>29);
+      }
+      const expect=[0,link.km,nearest.km][i]*1000;
+      assert.ok(Math.abs(separation(b.point,badges[0].point)/scale-expect)<1e-6);
+    }
+  }
+}

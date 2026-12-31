@@ -109,7 +109,12 @@ https://www.openstreetmap.org/copyright
 https://qlever.dev/osm-planet
 Administrative-area comparisons use Overture Maps Foundation, Divisions
 2026-12-16.0, derived from © OpenStreetMap contributors, ODbL 1.0.
-314 administrative polygons were used to count markers by area.
+314 named boundaries support the original disclosure counts. The search
+index uses 2,867 administrative areas from the selected row groups.
+The 253 branch labels and Guangzhou South station diagram also derive
+from © OpenStreetMap contributors, Geofabrik China extract 2026-12-29,
+ODbL 1.0. Guangzhou station disclosure references credit McDonald’s China.
+https://github.com/Boulea7/one-way-feast/tree/v1.9.1/sources/field/dec_labels
 https://docs.overturemaps.org/attribution/
 https://github.com/Boulea7/one-way-feast/tree/main/sources/field/dec_city
 
@@ -206,6 +211,21 @@ The original score was generated with Sound for this film and mixed with
 original effects. The scene package includes the SIL Open Font Licenses
 for DM Sans, Barlow Condensed, IBM Plex Mono and Noto Sans SC.
 https://github.com/Boulea7/one-way-feast/tree/v1.9.0/studio/zero
+
+Field review and site outlines, v1.9.1
+New building and parcel diagrams use modified data © OpenStreetMap
+contributors, ODbL 1.0. The regional citation comparison uses codes and
+regions from BizLocationDB (CC BY 4.0), matched to the route register.
+Original directory references and transformations are listed below.
+https://www.openstreetmap.org/copyright
+https://bizlocationdb.com/locations/kfc
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/Boulea7/one-way-feast/tree/v1.9.1/sources/field/dec_models
+https://github.com/Boulea7/one-way-feast/tree/v1.9.1/sources/field/dec_host
+https://github.com/Boulea7/one-way-feast/tree/v1.9.1/sources/field/dec_shvenues
+https://github.com/Boulea7/one-way-feast/tree/v1.9.1/sources/field/dec_centres
+https://github.com/Boulea7/one-way-feast/blob/v1.9.1/sources/regional/citations.md
+https://github.com/Boulea7/one-way-feast/blob/v1.9.1/web/src/pair-supplement.json
 
 The two-sided A4 tickets use the same fieldcheck register and atlas art.
 Made with Natural Earth, 1:10m land. Font subsets and source files are

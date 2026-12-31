@@ -66,7 +66,7 @@ export function nearbyTags(c:Camera,size:number,seq:Stop[]){
     if(z0*cb+v*sb<0)continue;
     const x=r*(u*ca-w*sa),y=-r*(v*cb-z0*sb),d=x*x+y*y;
     if(d>(size*.38)**2||Math.abs(y)>size*.32)continue;
-    const name=p.nearby ? p.nearby[0]+'附近' : (p.city||p.region||p.country);
+    const name=p.area||(p.nearby ? p.nearby[0]+'附近' : (p.city||p.region||p.country));
     const key=p.cc+' '+name;
     if(name && d<(sorted.get(key)?.d??Infinity))sorted.set(key,{x,y,d,index:i,name});
   }

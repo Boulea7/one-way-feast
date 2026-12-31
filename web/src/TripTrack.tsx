@@ -4,6 +4,7 @@ import { Input } from '@base-ui/react/input';
 import { ArrowRight, ChevronDown, X } from 'lucide-react';
 import { memo, useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { type Stop, fmt, locationName, names } from './data';
+import { segment } from './segment';
 import { RouteSymbol } from './RoutePicker';
 import { columnsFor, histogram, stopAt, readStation, stationDigits } from './histogram';
 import './station-jump.css';
@@ -71,12 +72,10 @@ const Bars=memo(function Bars({heights,done}:{heights:number[];done:number}){
 
 // A column can contain hundreds of stops. The tooltip describes only the
 // incoming leg of the selected stop, never the tallest leg in the column.
-export function legLabel(acc:Float64Array,index:number){
+export function legLabel(seq:Stop[],index:number){
   if(index===0)return '路线起点';
-  const km=acc[index]-acc[index-1];
-  if(km===0)return '同一坐标 · 0 米';
-  if(km<.001)return '本段不足 1 米';
-  return '本段 '+(km<1?fmt(km*1000)+' 米':fmt(km,km<10?2:1)+' 公里');
+  const {shared,label}=segment(seq[index-1],seq[index]);
+  return shared?label:'本段'+(label.startsWith('不足')?'':' ')+label;
 }
 
 export function TripTrack({acc,seq,at,seek,onOpen}:Props){
@@ -107,7 +106,7 @@ export function TripTrack({acc,seq,at,seek,onOpen}:Props){
   const km=fmt(acc[at],acc[at]>0&&acc[at]<10?2:0);
   const index=typeof preview==='number'?Math.min(preview,n-1):at;
   const stop=seq[index], current=seq[at];
-  const leg=legLabel(acc,at);
+  const leg=legLabel(seq,at);
   const offset=(index/last-.5)*width;
   function hover(event:PointerEvent<HTMLInputElement>){
     if(event.pointerType==='touch'||event.buttons)return;
@@ -147,7 +146,7 @@ export function TripTrack({acc,seq,at,seek,onOpen}:Props){
               <Tooltip.Viewport data-slot="tooltip-viewport">
                 <span className="track-station">
                   <RouteSymbol brand={stop.brand}/>{names[stop.brand]} · 第 {fmt(index+1)} 站
-                  <b>{index===at?leg:legLabel(acc,index)}</b>
+                  <b>{index===at?leg:legLabel(seq,index)}</b>
                 </span>
                 <strong>{locationName(stop)}</strong>
                 {index>0&&<span className="track-from">上一站 · {locationName(seq[index-1])}</span>}

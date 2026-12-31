@@ -1,5 +1,5 @@
 brand,scope,country,market,snapshot,benchmark,difference,as_of,mapping,source
-kfc,market,AE,United Arab Emirates,196,238,-42,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,AE,United Arab Emirates,201,238,-37,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,AG,Antigua,4,3,1,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,AL,Albania,12,12,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,AM,Armenia,18,18,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
@@ -27,7 +27,7 @@ kfc,market,CA,Canada,702,681,21,2026-09-30,direct,https://s2.q4cdn.com/890585342
 kfc,market,CH,Switzerland,20,17,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,CI,Ivory Coast,6,7,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,CL,Chile,166,173,-7,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
-kfc,market,CN,China,3546,14307,-10761,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,CN,China,3775,14307,-10532,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,CO,Colombia,125,174,-49,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,CR,Costa Rica,81,70,11,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,CW,Curacao,6,6,0,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
@@ -146,7 +146,7 @@ kfc,market,UZ,Uzbekistan,29,40,-11,2026-09-30,direct,https://s2.q4cdn.com/890585
 kfc,market,VC,StVincent,3,2,1,2026-09-30,proxy,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,VE,Venezuela,22,34,-12,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,VI,USVI,4,5,-1,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
-kfc,market,VN,Vietnam,223,260,-37,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
+kfc,market,VN,Vietnam,232,260,-28,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,XK,Kosovo,19,16,3,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,ZA,South Africa,1268,1242,26,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
 kfc,market,ZM,Zambia,9,17,-8,2026-09-30,direct,https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx
@@ -158,12 +158,12 @@ kfc,unmatched,NO,Norway,5,,,2026-09-30,unmatched,https://s2.q4cdn.com/890585342/
 mcd,market,AU,Australia,1101,1082,19,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,BR,Brazil,1296,1272,24,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,CA,Canada,1546,1525,21,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
-mcd,market,CN,China,3348,8395,-5047,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,CN,China,3360,8395,-5035,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,DE,Germany,1406,1388,18,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,ES,Spain,702,676,26,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,FR,France,1678,1652,26,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,GB,United Kingdom,1502,1519,-17,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
-mcd,market,IN,India,679,810,-131,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,market,IN,India,686,810,-124,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,IT,Italy,855,834,21,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,JP,Japan,3083,3043,40,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,PH,Philippines,856,861,-5,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
@@ -171,13 +171,13 @@ mcd,market,PL,Poland,653,636,17,2026-09-30,direct,https://www.sec.gov/Archives/e
 mcd,market,SA,Saudi Arabia,459,477,-18,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,TW,Taiwan,444,440,4,2026-09-30,direct,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
 mcd,market,US,U.S.,14068,13821,247,2026-09-30,grouped,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
-mcd,other,,Other markets,8623,8123,500,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
-mcd,global,,Global,42299,46554,-4255,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm
-mcd,mainland,CN,Mainland China,3348,8395,-5047,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
-mcd,outside_mainland,,Outside mainland China,38951,38159,792,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
-kfc,global,,Global,24898,35421,-10523,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
-kfc,mainland,CN,Mainland China,3546,14307,-10761,2026-09-30,aggregate,https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
-kfc,outside_mainland,,Outside mainland China,21352,21114,238,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
-both,global,,Global,67197,81975,-14778,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
-both,mainland,CN,Mainland China,6894,22702,-15808,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
-both,outside_mainland,,Outside mainland China,60303,59273,1030,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm|https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+mcd,other,,Other markets,8622,8123,499,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,global,,Global,42317,46554,-4237,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm
+mcd,mainland,CN,Mainland China,3360,8395,-5035,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+mcd,outside_mainland,,Outside mainland China,38957,38159,798,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm
+kfc,global,,Global,25141,35421,-10280,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
+kfc,mainland,CN,Mainland China,3775,14307,-10532,2026-09-30,aggregate,https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+kfc,outside_mainland,,Outside mainland China,21366,21114,252,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+both,global,,Global,67458,81975,-14517,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm
+both,mainland,CN,Mainland China,7135,22702,-15567,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results
+both,outside_mainland,,Outside mainland China,60323,59273,1050,2026-09-30,aggregate,https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm|https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm|https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm|https://ir.yumchina.com/news-releases/news-release-details/yum-china-reports-third-quarter-2026-results

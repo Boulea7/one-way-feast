@@ -13,6 +13,8 @@ import {HintButton} from './HintButton';
 import {NavMenu} from './NavMenu';
 import {StoreSearch,StoreInfo,type SearchMemory} from './StopFinder';
 import mark from '../public/icon.svg';
+import burger from './burger.svg';
+import bucket from './bucket.svg';
 import {Globe,type Orbit} from './Globe';
 import Film, {type Movie,type Topic,time} from './Film';
 import {moonBookmark,moonCaptionParams,moonLinkTime} from './moon';
@@ -83,7 +85,7 @@ function stopLabel(s:Stop,fast:boolean,place?:string){
   const area=place||(s.cc==='US'&&['HI','Hawaii'].includes(s.region)?'夏威夷':'');
   if(fast)return area||s.country;
   if(!area)return locationName(s);
-  return [area,s.city!==area?cityLabel(s):null].filter(Boolean).join(' · ');
+  return [area,cityLabel(s)!==area?cityLabel(s):null].filter(Boolean).join(' · ');
 }
 function Git(){
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11.12 11.12 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.15v3.16c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>;
@@ -127,6 +129,7 @@ function App({data}:{data:Data}){
   const [study,setStudy]=useState<QuestionLink|undefined>(()=>firstQuestion(entry));
   const shelf=useRef({top:0,selection:''});
   const search=useRef<SearchMemory>({origin:at,term:'',scroll:0,selected:null});
+  const [fromDirectory,setFromDirectory]=useState(false);
   const [fromPair,setFromPair]=useState(false);
   const [viaSearch,setViaSearch]=useState(false);
   const [byName,toggleName]=useState(()=>entry.get('view')==='notices'&&entry.get('scope')==='lookup');
@@ -161,7 +164,7 @@ function App({data}:{data:Data}){
   useLayoutEffect(()=>{
     const previous=previousTab.current;
     previousTab.current=tab;
-    if(tab!=='stop')setFromPair(false);
+    if(tab!=='stop'){setFromPair(false);setFromDirectory(false)}
     if(tab==='zero'&&previous==='stop')heading.current?.focus({preventScroll:true});
     if(previous==='mexico'&&tab==='fieldnotes'){
       const saved=fromNotes.current;
@@ -551,6 +554,7 @@ function App({data}:{data:Data}){
       </div>
       <button className="ticket" onClick={()=>seek(at,true,2.4)} title={locationName(current)}
         aria-label={'查看第 '+fmt(at+1)+' 站详情，'+names[current.brand]+'，'+locationName(current)}>
+        <img className="ticket-meal" src={current.brand==='kfc'?bucket:burger} width="26" height="26" alt=""/>
         <span>
           <em><RouteSymbol brand={current.brand}/>{names[current.brand]}{at===0||at===n-1?<><i/>{at===0?'起点':'终点'}</>:
             <span className="ticket-number"><i/>第 {fmt(at+1)} 站</span>}</em>
@@ -565,12 +569,12 @@ function App({data}:{data:Data}){
           items={[
             {label:'保存环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
             {label:'当前行程 · CSV 压缩包',icon:<FileArchive/>,click:()=>downloadRoute(seq,acc,which,version)},
-            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.9.0/feast-routes.zip'}
+            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.9.1/feast-routes.zip'}
           ]}/>
       </div>
     </section>
     <footer className="colophon">
-      <span>球面估算 · 门店有缺漏<span className="wide-note"> · 仅供研究</span></span>
+      <span>球面估算 · <span className="route-limit">门店有缺漏</span><span className="route-once">每站一次</span><span className="wide-note"> · 仅供研究</span></span>
       <button onClick={()=>panel('game')}>冰岛八站挑战<ArrowUpRight/></button>
       <span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap<span className="wide-note"> contributors</span></a>
         <span aria-hidden="true"> · </span><a href="./NOTICE.txt" target="_blank" rel="noreferrer">ODbL 与来源</a></span>
@@ -578,6 +582,7 @@ function App({data}:{data:Data}){
     <Dialog.Root open={!!tab} onOpenChange={v=>{if(!v)setTab(beneath?'fieldnotes':null)}}>
       <Dialog.Portal><Dialog.Backdrop className="veil"/><Dialog.Popup className={'sheet '+(tab==='zero'?'satara zero':tab==='mexico'?'satara mexico':isFilm(tab)&&tab!=='film'?'film '+tab:tab??'')} aria-describedby={undefined}>
         <div className="sheet-title">
+        {tab==='stop'&&fromDirectory&&!viaSearch&&<button className="finder-back" aria-label="返回肯德基编号对照" onClick={()=>panel('directory')}><ArrowLeft/><span>编号对照</span></button>}
         {tab==='stop'&&fromPair&&<button className="finder-back" aria-label="返回同坐标门店" onClick={revisitPair}><ArrowLeft/><span>同坐标门店</span></button>}
         {tab==='stop'&&cityBack&&!viaSearch&&<button className="finder-back" aria-label="返回公示查询" onClick={()=>panel('notices')}><ArrowLeft/><span>公示查询</span></button>}
         {tab==='stop'&&viaSearch&&<button className="finder-back" aria-label="返回搜索结果" onClick={()=>setTab('search')}><ArrowLeft/><span>搜索结果</span></button>}
@@ -641,8 +646,9 @@ function App({data}:{data:Data}){
             scope={coverageRegion} chooseScope={setCoverageRegion}
             metres={radius} setMetres={setRadius} selectedId={radiusId} selectId={setRadiusId} selectedAddress={addressId} pickAddress={setAddressId}
             showAddressStop={i=>chooseVersion('both','fieldcheck',i)}
-            showMerge={id=>{setCaseId(id);panel('fieldnotes')}} fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} version={version} questions={()=>panel('questions')} compare={()=>panel('editions')} directory={(id='')=>{setDirectoryId(id);panel('directory');setFromCq(!!id)}} updates={()=>panel('updates')} notices={()=>panel('notices')}/>}
+            showMerge={id=>{setCaseId(id);panel('fieldnotes')}} fieldNotes={()=>panel('fieldnotes')} review={()=>panel('review')} data={data} version={version} questions={()=>panel('questions')} compare={()=>panel('editions')} directory={(id='')=>{setDirectoryId(id);panel('directory');setFromCq(id==='CHQ352')}} updates={()=>panel('updates')} notices={()=>panel('notices')}/>}
           {tab==='directory'&&<ChinaDirectory data={data} rows={data.directory} selection={directoryId} change={setDirectoryId}
+            visit={i=>{setFromDirectory(true);chooseVersion('kfc','fieldcheck',i)}}
             backToReport={fromCq?()=>panel('coverage','sources'):undefined} back={()=>panel('coverage','mainland')}/>}
           {tab==='notices'&&<Notices data={data} byName={byName} toggleName={toggleName} branchText={branchText} setBranchText={setBranchText}
             query={cityQuery} setQuery={searchCity} mode={cityMode} setMode={setCityMode}
@@ -658,7 +664,7 @@ function App({data}:{data:Data}){
           {tab==='game'&&<Puzzle data={data} roads={()=>panel('roads')}/>}
           {tab==='roads'&&<Roads rule={rule} change={roadRule} watch={resume==='ice'?undefined:()=>panel('ice')} puzzle={()=>panel('game')}/>}
           {tab==='search'&&<StoreSearch memory={search.current} seq={seq} at={at} choose={i=>seek(i,true,2.4)} start={start}/>}
-          {tab==='stop'&&<StoreInfo
+          {tab==='stop'&&<StoreInfo showVenue={version==='fieldcheck'}
             pair={pairScene&&{title:pairScene.title,open:openPairScene}}
             measure={version==='fieldcheck'&&sataraIds.includes(current.id)?()=>panel('satara'):undefined}
             address={version==='fieldcheck'?data.editions.fieldcheck.addresses.find(r=>r[2].includes(current.id)):undefined}

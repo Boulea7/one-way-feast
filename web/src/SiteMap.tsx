@@ -5,6 +5,8 @@ import {fmt,radians,type Stop} from './data';
 import {siteMaps,siteShapes} from './mauritius';
 import {doors} from './door-maps';
 import {DoorMap} from './DoorMap';
+import {models} from './venue';
+import {VenueModel} from './VenueModel';
 
 type Props={point:Stop;near:{point:Stop;km:number};children:ReactNode};
 type Site=NonNullable<ReturnType<typeof siteMaps.get>>;
@@ -98,12 +100,14 @@ export function SiteMap({point,near,children}:Props){
   const site=siteMaps.get(point.id);
   const [view,choose]=useState<'site'|'local'>('site');
   if(doors.has(point.id))return <DoorMap point={point}>{children}</DoorMap>;
-  if(!site)return children;
+  const model=models.get(point.id);
+  if(!site&&!model)return children;
   return <div className="rv-site">
     <ToggleGroup<'site'|'local'> value={[view]} aria-label="地图范围" onValueChange={values=>{if(values[0])choose(values[0])}}>
       <Toggle value="site">场地轮廓</Toggle>
       <Toggle value="local">周边示意</Toggle>
     </ToggleGroup>
-    {view==='site'?<Footprint point={point} near={near} site={site}/>:children}
+    {view==='local'?children:site?<Footprint point={point} near={near} site={site}/>:
+      <VenueModel model={model!} brand={point.brand}/>}
   </div>;
 }

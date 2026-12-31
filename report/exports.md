@@ -1,36 +1,36 @@
 # 随身行程与地图
 
-## v1.9.0 补漏版
+## v1.9.1 补漏版
 
-[三条路线](../data/fieldcheck/)共收录 **67,197 个编号、67,148 个坐标**。和 v1.8.1 相比，新增 506 站，归并 27 个编号，另校正 22 处位置、修订 6 条资料。路线票和离线网页同步更新。
+[三条路线](../data/fieldcheck/)共收录 **67,458 个编号、67,389 个坐标**。和 v1.9.0 相比，新增 262 站，暂移一个身份待核的旧编号。路线票和离线网页同步更新。
 
-[《零米，要走多久？》](https://boulea7.github.io/one-way-feast/?view=zero)从秦皇岛的三个铺号拍到曼谷的两层商场。片中一只按键代表两家共用坐标的店。打开[第 12 秒的曼谷场景](https://boulea7.github.io/one-way-feast/?view=zero&pair=TH261&t=12&lang=th)，对照首层和五楼的店号，或在影片旁按城市、商场和铺号查找全部 49 组。
+[《零米，要走多久？》](https://boulea7.github.io/one-way-feast/?view=zero)从秦皇岛的三个铺号拍到曼谷的两层商场。片中一只按键代表两家共用坐标的店。打开[第 12 秒的曼谷场景](https://boulea7.github.io/one-way-feast/?view=zero&pair=TH261&t=12&lang=th)，对照首层和五楼的店号，或在影片旁按城市、商场和铺号查找全部 69 组。新增的 20 组可单独筛选。
 
 只想看地图和影片，下载离线网页即可。需要逐站表和轨迹，下载三线行程包。要独立复核门店来源和距离下界，下载研究数据包。**每个 ZIP 解压到单独的目录**，避免说明和许可文件互相覆盖。
 
 | 下载 | 解压后从这里开始 |
 | --- | --- |
-| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和包括零米、墨西哥、萨塔拉、长滩岛短片在内的 13 部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
-| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
-| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
-| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
+| [feast-offline.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/feast-offline.zip) | 用桌面浏览器打开 `index.html`，查看六版行程和包括零米、墨西哥、萨塔拉、长滩岛短片在内的 13 部影片。浏览器限制本地脚本时，按包内 `README.txt` 运行 `python3 preview.py`。 |
+| [feast-routes.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/feast-routes.zip) | 只含补漏版。选一个路线目录，用 Google Earth 或 GIS 打开 `overview.kml` 看全程和起终点。 |
+| [feast-data.zip](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/feast-data.zip) | 从 `README.md` 开始。内含点表、历次变更、核查依据、路线、下界证书和复算代码。 |
+| [三张双面路线票](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/one-way-feast-tickets.pdf) | A4 横向，按实际大小双面打印，短边翻转。正面扫码打开路线，背面查看最长一段。 |
 | [零米篇 4K 影片](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/one-way-feast-zero-4k.mp4) | 3840 × 2160，24 fps，32 秒。立体声，可切换中文、英文、泰文字幕。 |
 | [零米篇 Blender 工程](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/one-way-feast-zero-studio.zip) | 打开 `Zero-metres.blend`。附脚本、字体、原创配乐、混音、字幕及 49 组门店引证。[重建与复验](https://github.com/Boulea7/one-way-feast/tree/v1.9.0/studio/zero) |
-| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/SHA256SUMS) | 列出 v1.9.0 的四个 ZIP、4K MP4 和路线票 PDF 的 SHA-256 校验值。 |
+| [SHA256SUMS](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/SHA256SUMS) | 列出 v1.9.1 的三个 ZIP 和路线票 PDF 的 SHA-256 校验值。 |
 
-把这七个文件放在同一目录，执行 `shasum -a 256 -c SHA256SUMS`。如只下载了行程包，可用 `shasum -a 256 feast-routes.zip` 比对对应行。行程包内部另有一份同名清单，解压后在包内根目录执行同一校验命令可逐个核对文件。零米篇工程解压后还可在其根目录运行 `python3 studio/zero/package.py --verify`。
+把本版三份 ZIP、PDF 和校验清单放在同一目录，执行 `shasum -a 256 -c SHA256SUMS`。如只下载了行程包，可用 `shasum -a 256 feast-routes.zip` 比对对应行。行程包内部另有一份同名清单，解压后在包内根目录执行同一校验命令可逐个核对文件。零米篇 4K 影片和工程沿用 [v1.9.0 的校验清单](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/SHA256SUMS)，请与本期清单分开保存。工程解压后还可在其根目录运行 `python3 studio/zero/package.py --verify`。
 
 ### 三线行程包怎么用
 
 | 路线 | 目录 | 站数 | KML 分册 |
 | --- | --- | ---: | ---: |
-| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 24,898 | 50 |
-| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 42,299 | 85 |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 67,197 | 135 |
+| [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | `kfc/` | 25,141 | 51 |
+| [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | `mcd/` | 42,317 | 85 |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | `both/` | 67,458 | 135 |
 
 1. 在所选目录打开 `itinerary.csv`，按 `seq` 排序。用 `leg_km` 看上一站到本站的距离，用 `total_km` 看累计里程。跨路线按 `id` 查找。导入电子表格时将 `id`、`ref` 和 `review_id` 设为文本。个人打卡请另存副本，填写 `visited_on` 和 `notes`。
 2. 按 `chapter` 打开每册最多 500 站的 KML。例如联合路线第 501 站在 `both/chapters/00501-01000.kml`。分册保留从上一册末站接来的线。请保留两个层级的 `dot.png`。底图、`atlas_url` 和外部资料链接可能需要联网。
-3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 67,148 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
+3. 在支持 GPX 的软件中打开 `route.gpx`，可看到逐站航点和一条分段轨迹。请按航点计站。轨迹沿球面短弧加密，在 ±180° 经线拆分，绘图顶点数与站数不同。联合路线有 67,389 个不同坐标，两个编号在同一坐标时仍会保留两个航点。跨海连线仅作示意，不能用于导航。
 
 **与三分钟正片对照**时，查 `revised_seq` 和 `revised_action`。它们对应影片采用的 v1.4.0 复核版。相对复核版新增的站，其旧站次留空。包内根目录的 `extra.csv` 和 `remove.csv` 可追查新增、变更和移出。表中的 `review_file` 路径从同版 `feast-data.zip` 解压后的根目录或仓库根目录开始。`precision` 和 `radius_m` 说明定位依据，无法据此确定入口或柜台。
 
@@ -45,15 +45,15 @@
 .venv/bin/python tools/export_fieldcheck.py --output .local/trips --check
 ```
 
-同时构建数据包、行程包和离线网页，需要 v1.9.0 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
+同时构建数据包、行程包和离线网页，需要 v1.9.1 的 Git 工作树、Python 3.13、C++17 编译器、Node.js 和 npm。先按[项目说明](../README.md)安装依赖。在仓库根目录执行以下命令。打包程序按 Git 跟踪清单收集研究文件，若有未跟踪的研究文件会停止。最后一步会输出三个 ZIP、独立的 PDF 和外部校验清单，再按源文件逐项核对。
 
 ```sh
 make fieldcheck PYTHON=.venv/bin/python
 make web PYTHON=.venv/bin/python
-make field-export PYTHON=.venv/bin/python OUT=.local/v1.9.0
+make field-export PYTHON=.venv/bin/python OUT=.local/v1.9.1
 ```
 
-以上 `make field-export` 的清单覆盖三份 ZIP 和 PDF。发布页还单独收录零米篇的 4K 成片和 Blender 工程，因此发布清单共含六个校验值。影片的重建需要[单独的工程包](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/one-way-feast-zero-studio.zip)。
+以上 `make field-export` 的清单覆盖三份 ZIP 和 PDF。请在对应版本的目录中核验。影片的重建需要[单独的工程包](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.0/one-way-feast-zero-studio.zip)。
 
 ## 早期短片与工程
 

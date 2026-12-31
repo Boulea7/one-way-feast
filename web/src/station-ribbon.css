@@ -1,0 +1,43 @@
+/* The same tickets as on the globe, spaced by sequence, not by kilometres. */
+.station-ribbon{container:station-ribbon / inline-size;margin-top:18px;color:var(--ink)}
+.sr-heading{display:flex;align-items:center;gap:7px}
+.sr-heading{justify-content:space-between;font-size:12px;color:var(--dim);line-height:1.5}
+.sr-heading b{font-size:14px;color:var(--ink);font-weight:600}
+.station-ribbon ol{
+  display:flex;list-style:none;padding:0;margin:8px 0 0;
+  font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;
+}
+.station-ribbon li{position:relative;flex:1;min-width:0;padding-top:21px}
+.sr-segment{
+  position:absolute;inset:0 50% auto auto;width:100%;height:35px;display:flex;
+  align-items:flex-start;justify-content:center;white-space:nowrap;pointer-events:none;
+  color:var(--dim);border-bottom:2px solid var(--mcd);
+}
+:root:not([data-theme=dark]) .sr-segment[data-brand=mcd]{border-bottom-color:#ad7500}
+.sr-segment[data-brand=kfc]{border-bottom:2px dashed var(--kfc)}
+.sr-segment span{padding:1px 3px;border-radius:4px}
+.sr-short span{color:var(--ink);font-weight:650;background:linear-gradient(transparent 68%,#ffbc0d6b 68%)}
+.sr-shared span{background:var(--ink);color:var(--base);font-weight:650;padding-inline:7px}
+.sr-stop{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:4px;width:100%;min-height:49px;border-radius:9px;color:var(--body);
+}
+button.sr-stop:focus-visible{outline-offset:0}
+.sr-stop .route-symbol{background:var(--sheet);border-radius:50%;width:26px;height:26px;font-size:16px}
+.sr-stop .route-symbol i{outline:1px solid #10111170;outline-offset:-1px}
+.sr-stop[aria-current] .route-symbol{box-shadow:inset 0 0 0 2px var(--ink)}
+.sr-number{text-align:center;min-width:2em;white-space:nowrap;padding:2px 4px;border-radius:5px;line-height:1.25}
+.sr-stop[aria-current] .sr-number{color:var(--base);background:var(--ink);font-weight:650}
+button.sr-stop .sr-number{text-decoration:underline dotted var(--dim);text-underline-offset:3px}
+button.sr-stop:is(:hover,:focus-visible) .sr-number{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+[data-theme=dark] .sr-stop .route-symbol i{outline-color:#ffffff75}
+@container station-ribbon (max-width:390px){
+  .station-ribbon ol{font-size:12px}
+}
+@container station-ribbon (max-width:313px){
+  .station-ribbon .sr-outer,.sr-outer+.sr-inner .sr-segment{display:none}
+}
+@media(forced-colors:active){
+  .sr-stop .route-symbol i{background:CanvasText}
+  .sr-stop[aria-current] .sr-number,.sr-shared span{outline:1px solid CanvasText}
+}

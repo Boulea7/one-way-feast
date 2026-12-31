@@ -2,6 +2,8 @@
 
 还可对照 [31 个地区的 Drive Thru Index 采价数量](dti.md)。同一省级地区，两份目录的差额既可能为正也可能为负。此处只对比规模，不能确定哪一家店被漏掉了。
 
+[600 个店号的对照表](citations.md)把两个问题分开。地图上的哪一站明确引用了这个编号？从取整后的格点出发，哪一站最近？两种查法有 55 次指向不同门店。[在广州试一例](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=directory&case=GZ3159)
+
 按省份查找内地肯德基，请打开 [逐条 CSV](cn-kfc.csv) 或 [分省汇总](cn-kfc-regions.csv)。逐条表可筛选 `region_zh`、`city`、`name` 和 `decision`。建议先看 `restaurant_name`，再看 `review`。编号按文本导入。目录独立于路线，所有点都保留原始两位小数，精度不适合导航。
 
 **15,725 个内地编号只对应 10,794 对坐标。** 8,568 条记录与其他记录共用坐标，最多 11 条重合。目录保留所有编号，包括同一网格内的多条记录。未将其计入路线门店数。

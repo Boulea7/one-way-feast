@@ -18,7 +18,7 @@ const places:Record<string,string>={
   'k-8e1b0398dc840':'罗因','k-417a616dd63f0':'汶干','k-1c99e2bb58610':'塔布克',
   'm-7270c226ff0fc':'西宁','k-d1b8af8650126':'西宁'
 };
-const label=(p:Stop)=>doubts.get(p.id)?.city||(places[p.id]??(p.nearby?.[0]||p.city||p.region||p.country));
+const label=(p:Stop)=>doubts.get(p.id)?.city||(places[p.id]??(p.area||p.nearby?.[0]||p.city||p.region||p.country));
 const editions:Edition[]=['record','control','plus','film'];
 const signpost=['上一站','待核点','下一站'];
 const stamp:Record<string,string>={'玉树':'YUSHU','达哈布':'DAHAB','山罗':'SƠN LA','青海':'QINGHAI'};

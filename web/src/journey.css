@@ -218,6 +218,7 @@
 .transport .play:hover,.action:hover{background:#ffce49}
 .transport .play:active{transform:translateY(1px)}
 .transport button:enabled:not(.play):hover{background:var(--hover)}
+.ticket-meal{display:none;flex:none;object-fit:contain}
 .ticket{min-width:0;text-align:left;justify-content:space-between;gap:7px;color:var(--body)}
 .ticket>span{min-width:0}
 .ticket>svg{color:var(--dim);width:16px;height:16px}
@@ -393,7 +394,7 @@
   }
   .sphere{width:min(104cqh,100cqw);margin:-5.5% 0 0 -9%}
   .map-tools{right:max(8px,calc(var(--gutter) * .52));gap:0;padding:2px;border-radius:14px}
-  .map-tools button{height:43px;width:36px;position:relative}
+  .map-tools button{height:44px;width:36px;position:relative}
   .map-tools button:after{content:"";position:absolute;inset:0 -4px}
   .map-tools button:nth-child(3){margin-top:6px}
   .map-tools button:nth-child(3)::before{top:-3px}
@@ -449,7 +450,12 @@
   .map-key i{width:18px}
   .map-caption svg{width:12px;height:12px}
   .deck{padding:11px 14px 12px;gap:8px 13px}
+  .deck .ticket{gap:6px;min-height:44px}
   .ticket{max-width:calc(100% - 146px)}
+  .ticket-meal{display:block}
+  .deck .ticket>span{flex:1}
+  .deck .ticket em .route-symbol{display:none}
+  .deck .ticket>svg{display:block;flex:none;width:14px;height:14px;color:var(--ink)}
   .ticket>span{display:block}
   .ticket strong{font-size:15px;margin-top:3px}
   .ticket em{font-size:12px}
@@ -461,7 +467,7 @@
   .deck-actions .save-zip span{display:none}
   .transport{margin-left:-9px}
   .transport .play{width:44px;height:44px}
-  .reading{font-size:10.5px}
+  .reading{font-size:12px}
   .colophon{padding:13px 0 max(14px,env(safe-area-inset-bottom));font-size:11px}
   .wide-note{display:none}
   .sheet-title .sheet-close{height:36px;width:36px}
@@ -490,10 +496,16 @@
   .deck{padding-inline:10px;column-gap:6px}
   .ticket>svg{display:none}
   .ticket{max-width:calc(100% - 142px)}
-  .reading{font-size:10px}
+  .ticket-meal{width:21px;height:21px}
+  .deck .ticket{gap:4px}
+  .reading{font-size:11px}
   .deck .hair{top:-1px}
   .deck .ticks{gap:0}
-  .sheet-title .finder-back span{display:none}
+  .sheet-title .finder-back{margin-right:6px;gap:3px;min-width:40px}
+  .sheet-title:has(.finder-back) h2:before{margin-right:6px}
+}
+@media(max-width:299px){
+  .sheet-title .finder-back span,.sheet-title:has(.finder-back) h2:before{display:none}
 }
 @media(max-width:350px){
   .wordmark small{display:none}
@@ -503,7 +515,7 @@
   .map-key i{width:12px}
   .map-key>span{gap:4px}
   .map-caption,.map-key{letter-spacing:-.04em}
-  .reading{font-size:9.5px}
+  .reading{font-size:10.5px}
 }
 
 /* The two trip colours carry through from the paper model to the map. */
@@ -565,8 +577,7 @@
   .coverage-line .edition-on-map::before{margin-right:4px}
 }
 @media(max-width:360px){
-  .route-total small{font-size:11.5px;letter-spacing:normal}
-  .route-total small span{display:none}
+  .route-total small{display:none}
 }
 .ticket{container:place-label / inline-size;width:100%}
 @container place-label (max-width:169px){
@@ -678,7 +689,7 @@
   .map-caption,.map-key{bottom:7px}
 }
 @media(max-width:600px) and (max-height:703px){
-  .map-tools button{height:40px}
+  .map-tools button{height:42px}
   .map-tools button:after{inset:-1px -4px}
   .colophon{font-size:10px}
   .world{min-height:clamp(212px,34svh,240px)}
@@ -694,7 +705,7 @@
   .answer{margin-top:7px}
   .mileage strong{font-size:31px}
   .terminals,.coverage-line{height:30px}
-  .map-tools button{height:37px}
+  .map-tools button{height:39px}
   .map-caption,.map-key{bottom:5px}
   .deck{padding-block:5px;row-gap:3px}
 }
@@ -829,7 +840,10 @@
 @media(max-width:600px) and (max-height:832px) and (min-height:704px) and (orientation:portrait){
   .world{min-height:min(80vw,36svh)}
 }
+.colophon .route-once{display:none}
 @media(max-width:600px) and (max-height:662px) and (orientation:portrait){
+  .colophon .route-limit{display:none}
+  .colophon .route-once{display:inline}
   .itinerary .route-intro{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .itinerary .route-picker{margin-top:7px}
   .colophon{padding-block:4px max(5px,env(safe-area-inset-bottom))}

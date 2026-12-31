@@ -1,0 +1,43 @@
+[data-theme=dark] .south{--south-active:#9e7a40}
+.south{--south-active:#433318;border:1px solid var(--hair);margin:12px 0 18px;border-radius:14px;overflow:hidden}
+.south header{display:flex;gap:8px;align-items:center;padding:12px 14px;background:var(--chip)}
+.south header svg{width:19px;height:19px;flex:none}
+.south header strong{font-size:16px;font-weight:650}
+.south header span{margin-left:auto;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.south .venue-model{border-radius:0}
+.south .venue-layer{position:relative;isolation:isolate;width:100%}
+.south .venue-drawing{aspect-ratio:320/202}
+.south .south-entry{font:650 11px var(--font);fill:var(--draw);stroke:var(--foam);stroke-width:3px;paint-order:stroke}
+.south .south-key{
+  position:absolute;transform:translate(-50%,-50%);min-height:32px;width:42px;justify-content:center;
+  padding:0;border-radius:20px;border:1.5px solid var(--foam);background:var(--mcd);color:#221608;
+  font:850 14px/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:.035em
+}
+.south .south-key[data-brand=kfc]{border-radius:6px;background:var(--kfc);color:white}
+.south .south-key[aria-current]{box-shadow:0 0 0 2.5px var(--draw);opacity:1;cursor:default}
+.south .south-key:disabled:not([aria-current]){background:#e6e3dc;color:#57534d;cursor:default;box-shadow:none;opacity:1}
+[data-theme=dark] .south .south-key:disabled:not([aria-current]){background:#45413d;color:#eeeae2}
+.south .south-key:enabled:hover{box-shadow:0 0 0 2px var(--draw)}
+.south .south-key:focus-visible{outline:3px solid var(--draw);outline-offset:2px}
+.south-notes{padding:10px 14px 0;font-size:14px;line-height:1.65;border-top:1px solid var(--hair);color:var(--body)}
+.south .south-notes p{font-size:inherit;line-height:inherit;color:inherit;margin:6px 0 10px}
+.south .south-notes .south-legend{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.south-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mcd);margin-right:6px;box-shadow:0 0 0 1px #6b4109}
+.south-legend span+span i{background:var(--kfc);border-radius:1px;box-shadow:none}
+.south details{border-top:1px solid var(--hair)}
+.south summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);list-style:none}
+.south summary::-webkit-details-marker{display:none}
+.south summary svg{width:17px;height:17px}
+.south details[open] summary svg{transform:rotate(180deg)}
+.south-gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.south-gates a{color:var(--accent);font-weight:650;font-size:13px;border-radius:7px;background:var(--chip);gap:2px;min-height:38px;justify-content:center}
+.south-gates a:nth-child(n+5){grid-column:span 2}
+.south-gates a:hover{text-decoration:underline;text-underline-offset:3px}
+.south-gates svg{width:13px;height:13px;flex:none}
+@media(max-width:360px){
+ .south .south-key{width:37px;font-size:13px;min-height:29px}
+ .south-notes{padding-inline:10px;font-size:13px}
+ .south-gates a{font-size:12px}
+ .south .venue-model figcaption strong{font-size:16px}
+ .south .venue-axes{display:none}
+}

@@ -66,7 +66,7 @@ void main(){
   float bias=1.-.22*light;
   float h=textureGrad(relief,uv,dx*bias,dy*bias).g;
   float land=smoothstep(.109,.236,h);
-  vec3 sea=mix(vec3(16.,22.,28.),vec3(163.,208.,228.),light)/255.;
+  vec3 sea=mix(vec3(16.,22.,28.),vec3(169.,207.,224.),light)/255.;
   vec3 stone=mix(vec3(91.,93.,92.),vec3(255.,251.,239.),light)/255.;
   float nearView=smoothstep(4.,42.,scale);
   float reliefInk=mix(.46*clamp(h-.079,-.02,.042),.74*clamp(h-.355,-.11,.098),land);
@@ -395,7 +395,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onErr
       const t=view.lon*D,u=view.lat*D,st=Math.sin(t),ct=Math.cos(t),su=Math.sin(u),cu=Math.cos(u);
       if(!cache||key!==terrain){
         const raw=ctx.createImageData(n,n);
-        const sea=view.dim?[16,22,28]:[163,208,228];
+        const sea=view.dim?[16,22,28]:[169,207,224];
         const stone=view.dim?[91,93,92]:[255,251,239];
         const shadow=view.dim?[5,5,5]:[9,16,21];
         const near=smooth((view.zoom*baseRadius*2-4)/38);

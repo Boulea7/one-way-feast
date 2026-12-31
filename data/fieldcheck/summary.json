@@ -1,16 +1,16 @@
 {
   "routes": {
     "kfc": {
-      "stops": 24898,
+      "stops": 25141,
       "areas": 155,
       "first": "k-418a5a6e0d056",
       "last": "k-88a153860b047",
-      "distance_km": 494677.74006852,
-      "lower_km": 492473.6425,
-      "route_ceiling_km": "494677.74006852313437",
-      "gap_ceiling_pct": 0.45,
+      "distance_km": 495725.52699607,
+      "lower_km": 493581.81084,
+      "route_ceiling_km": "495725.52699607536644",
+      "gap_ceiling_pct": 0.44,
       "co_located": 0,
-      "median_km": 3.80663193,
+      "median_km": 3.78660292,
       "over_1000_km": 22,
       "top_legs": [
         {
@@ -39,19 +39,19 @@
         }
       ],
       "geometry": {
-        "nonzero_legs": 24897,
+        "nonzero_legs": 25140,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
         "overlaps_first": [],
         "tolerance_rad": 2e-10,
-        "pass_through_candidates": 76026,
+        "pass_through_candidates": 76464,
         "pass_through_sites": 0
       },
-      "route_sha256": "d30f62935c0c81268bfee8c42ce7b67866251774bacf466d710ccd82649d427c",
+      "route_sha256": "a4f74145b95b18355c5894c5a384a92ecce22280ee945bb9fb1bcd43fce60c84",
       "additional_points": {
         "AD": 1,
-        "AE": 23,
+        "AE": 28,
         "AG": -1,
         "AM": 3,
         "AR": 1,
@@ -63,7 +63,7 @@
         "BR": 51,
         "CA": -5,
         "CL": -2,
-        "CN": 384,
+        "CN": 613,
         "CO": 13,
         "CR": -5,
         "CY": 8,
@@ -125,28 +125,28 @@
         "US": -1,
         "UY": 2,
         "VE": 3,
-        "VN": 30,
+        "VN": 39,
         "ZA": 6,
         "ZW": 8
       },
       "brand_changes": 0,
-      "sites": 24898
+      "sites": 25141
     },
     "mcd": {
-      "stops": 42299,
+      "stops": 42317,
       "areas": 110,
       "first": "m-6b724e518a276",
       "last": "m-19b137e06f6a1",
-      "distance_km": 554659.50870785,
-      "lower_km": 550009.32162,
-      "route_ceiling_km": "554659.50870785027024",
-      "gap_ceiling_pct": 0.85,
+      "distance_km": 554674.71841115,
+      "lower_km": 550056.0798,
+      "route_ceiling_km": "554674.71841115368718",
+      "gap_ceiling_pct": 0.84,
       "co_located": 1,
-      "median_km": 3.59112407,
+      "median_km": 3.58991873,
       "over_1000_km": 18,
       "top_legs": [
         {
-          "seq": 41835,
+          "seq": 41853,
           "origin": "m-e70e6fe06568d",
           "destination": "m-8f5a5a14c9101",
           "km": 5973.31594531
@@ -158,31 +158,30 @@
           "km": 4159.87557966
         },
         {
-          "seq": 42260,
+          "seq": 42278,
           "origin": "m-a8491a7ab316d",
           "destination": "m-90c305d28fac3",
           "km": 2460.17539142
         },
         {
-          "seq": 23365,
+          "seq": 23383,
           "origin": "m-d7b11e015f533",
           "destination": "m-1e2a38c2e7073",
           "km": 2282.87748745
         }
       ],
       "geometry": {
-        "nonzero_legs": 42297,
+        "nonzero_legs": 42315,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
         "overlaps_first": [],
         "tolerance_rad": 2e-10,
-        "pass_through_candidates": 114379,
+        "pass_through_candidates": 114444,
         "pass_through_sites": 0
       },
-      "route_sha256": "aea8e2372d06dad02fdb75c4b33dd3033021fe0a1d58838364b45bb3b76435d1",
+      "route_sha256": "7ec7e1e2eda8c2a5df7d762d52a1a8da628428ad351ec668b24dc7ef6258fe4b",
       "additional_points": {
-        "AE": 1,
         "AR": 2,
         "AT": -2,
         "BE": 1,
@@ -190,7 +189,7 @@
         "BR": 9,
         "CA": -1,
         "CH": 2,
-        "CN": 467,
+        "CN": 479,
         "CR": 1,
         "CY": 2,
         "DE": 7,
@@ -203,7 +202,7 @@
         "HK": 1,
         "ID": 32,
         "IL": 4,
-        "IN": 31,
+        "IN": 38,
         "IT": 6,
         "JO": 7,
         "JP": 5,
@@ -232,19 +231,19 @@
         "ZA": -3
       },
       "brand_changes": 0,
-      "sites": 42298
+      "sites": 42316
     },
     "both": {
-      "stops": 67197,
+      "stops": 67458,
       "areas": 164,
       "first": "m-6b724e518a276",
       "last": "add-ded8a2ae62be2",
-      "distance_km": 669195.3787905,
-      "lower_km": 665024.99679,
-      "route_ceiling_km": "669195.37879050861102",
+      "distance_km": 669900.90662161,
+      "lower_km": 665756.37474,
+      "route_ceiling_km": "669900.90662161819056",
       "gap_ceiling_pct": 0.63,
-      "co_located": 49,
-      "median_km": 2.22591813,
+      "co_located": 69,
+      "median_km": 2.21814239,
       "over_1000_km": 25,
       "top_legs": [
         {
@@ -254,7 +253,7 @@
           "km": 4159.87557966
         },
         {
-          "seq": 65161,
+          "seq": 65422,
           "origin": "m-2578e8bd9d62e",
           "destination": "k-83b40ae44024b",
           "km": 3001.729927
@@ -273,19 +272,19 @@
         }
       ],
       "geometry": {
-        "nonzero_legs": 67147,
+        "nonzero_legs": 67388,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
         "overlaps_first": [],
         "tolerance_rad": 2e-10,
-        "pass_through_candidates": 195812,
+        "pass_through_candidates": 196413,
         "pass_through_sites": 0
       },
-      "route_sha256": "20c437739d4f38741a217c700b87da70974501b1fa1fbf469d5e073ab3ba0552",
+      "route_sha256": "a98cb4c834cab470261a903f8fea0be4f0467f39c0c83bb2ddb04210d7fdfc9c",
       "additional_points": {
         "AD": 2,
-        "AE": 24,
+        "AE": 28,
         "AG": -1,
         "AM": 3,
         "AR": 3,
@@ -297,7 +296,7 @@
         "CA": -6,
         "CH": 2,
         "CL": -2,
-        "CN": 851,
+        "CN": 1092,
         "CO": 13,
         "CR": -4,
         "CY": 10,
@@ -317,7 +316,7 @@
         "HU": 1,
         "ID": 23,
         "IL": 4,
-        "IN": 53,
+        "IN": 60,
         "IT": 11,
         "JM": 5,
         "JO": 9,
@@ -368,40 +367,40 @@
         "US": -8,
         "UY": 2,
         "VE": 3,
-        "VN": 30,
+        "VN": 39,
         "ZA": 3,
         "ZW": 8
       },
-      "brand_changes": 30570,
-      "sites": 67148
+      "brand_changes": 30734,
+      "sites": 67389
     }
   },
   "optimal_saving_pct": [
-    "35.80",
-    "36.63"
+    "35.81",
+    "36.62"
   ],
-  "saving_km": 380141.869986,
-  "saving_pct": 36.226854,
+  "saving_km": 380499.338786,
+  "saving_pct": 36.224224,
   "revision": {
     "actions": {
-      "add": 1073,
+      "add": 1335,
       "edit": 38,
       "move": 33,
-      "omit": 291
+      "omit": 292
     },
     "same_as": 176,
     "precision": {
-      "block": 379,
-      "building": 355,
-      "poi": 410
+      "block": 544,
+      "building": 451,
+      "poi": 411
     },
     "sources": {
       "atp": 112,
       "denue": 9,
       "fsq": 32,
       "locator": 215,
-      "osm": 751,
-      "overture": 25
+      "osm": 1012,
+      "overture": 26
     },
     "median_shift_m": 2445.081,
     "max_shift_m": 484458.19

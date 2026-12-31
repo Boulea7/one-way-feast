@@ -69,7 +69,7 @@ reviewed:
 	$(PYTHON) solver/refine_bound/test_refine.py
 	$(PYTHON) solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
 
-FIELD_BATCHES = binjiang coast cross direct italia mexico_id near planet sites szm address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
+FIELD_BATCHES = host shanghai shvenues centres models binjiang coast cross direct italia mexico_id near planet sites szm address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
 
 .PHONY: fieldcheck field-areas field-export
 fieldcheck:
@@ -87,6 +87,8 @@ fieldcheck:
 	$(PYTHON) solver/followup/island.py
 	$(PYTHON) sources/brand/quarter/compare.py
 	$(PYTHON) sources/brand/quarter/compare.py --edition fieldcheck
+	$(PYTHON) sources/regional/citations.py
+	$(PYTHON) sources/field/dec_labels/audit.py
 	$(PYTHON) sources/field/dec_cnbox/audit.py
 	$(PYTHON) sources/field/dec_cnbox/audit.py --stops data/fieldcheck/stops.csv
 	$(PYTHON) sources/field/dec_cq/audit.py
@@ -99,13 +101,14 @@ FIELD_AREAS_CACHE ?= $(HOME)/.cache/one-way-feast/qa/proof16/city
 field-areas:
 	$(PYTHON) sources/field/dec_city/audit.py --cache "$(FIELD_AREAS_CACHE)" --fetch
 	$(PYTHON) sources/field/dec_city/audit.py --cache "$(FIELD_AREAS_CACHE)" --stops data/fieldcheck/stops.csv
+	$(PYTHON) sources/field/dec_labels/areas.py --cache "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_blank/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_shakes/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_venues/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_recheck/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_gallery_m/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_zhuhai/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
-	@for f in binjiang cross sites szm; do \
+	@for f in binjiang cross sites szm host shvenues; do \
 		$(PYTHON) sources/field/dec_$$f/audit.py --boundaries "$(FIELD_AREAS_CACHE)" || exit 1; done
 	FEAST_DIRECTORY_ALL=1 node --test web/tests/directory-gap.test.mjs
 

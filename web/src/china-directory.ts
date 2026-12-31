@@ -11,6 +11,7 @@ export type DirectoryRow=[
 ];
 export type DirectoryRows={
   places:DirectoryRow[];
+  citations?:Record<string,string>;
   comparisons:[region:string,menuCount:number,url:string][];
 };
 export const categories:Record<Filter,string>={
@@ -73,7 +74,7 @@ export function closestStops(cells:Iterable<Group>,route:readonly Stop[]){
   return matches;
 }
 
-export function readDirectory({places,comparisons}:DirectoryRows,route?:readonly Stop[]){
+export function readDirectory({places,comparisons,citations}:DirectoryRows,route?:readonly Stop[]){
   const regions=new Map<string,{total:number;menu:number;url:string}>();
   for(const [region,n,url] of comparisons)regions.set(region,{total:0,menu:n,url});
   const cells=new Map<number,Group>();
@@ -95,7 +96,31 @@ export function readDirectory({places,comparisons}:DirectoryRows,route?:readonly
     return item;
   });
   const matches=route?closestStops(cells.values(),route):new Map<number,Match>();
-  return {all,cells,regions,exact,matches,menu:comparisons.reduce((sum,[,n])=>sum+n,0)};
+  const evidence=new Map<string,Match>();
+  const references=new Map<string,string>();
+  const exceptions:Place[]=[];
+  if(route&&citations){
+    const byStop=new Map(route.map((stop,i)=>[stop.id,{stop,seq:i+1}]));
+    for(const origin of all){
+      const id=citations[origin.id];
+      if(!id)continue;
+      const entry=byStop.get(id);
+      if(!entry||entry.stop.cc!=='CN'||entry.stop.brand!=='kfc'||references.has(id))
+        throw Error('Check KFC station '+id);
+      const [x,y,z]=position(origin.lat/100,origin.lon/100);
+      const [u,v,w]=entry.stop.xyz;
+      const km=12742.0176*Math.asin(Math.min(1,.5*Math.hypot(x-u,y-v,z-w)));
+      evidence.set(origin.id,{...entry,km});
+      references.set(id,origin.id);
+      if(matches.get(origin.cell)!.stop.id!==id)exceptions.push(origin);
+    }
+    if(evidence.size!==Object.keys(citations).length)throw Error('Unknown directory numbers');
+    // Start with the two Guangzhou unit 101s. Keep a stable order for the rest.
+    const first=(code:string)=>['GZ3159','MAI007','HZ3195'].indexOf(code);
+    const score=(p:Place)=>first(p.id)===-1?3:first(p.id);
+    exceptions.sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id,'en'));
+  }
+  return {all,cells,regions,exact,matches,evidence,references,exceptions,menu:comparisons.reduce((sum,[,n])=>sum+n,0)};
 }
 
 
@@ -296,4 +321,56 @@ export function nearestDot(dots:Dot[],x:number,y:number){
     if(d<sq){sq=d;nearest=point}
   }
   return nearest;
+}
+
+export type PlotPoint={x:number;y:number};
+type StationMark={point:PlotPoint;label:PlotPoint;key:string};
+
+// A local azimuthal equidistant drawing. The origin is the unmodified grid
+// pair, not a POI or a restaurant. Distances from it are true spherical arcs.
+export function evidencePlot(focus:Place,cited:Match,closest:Match){
+  const both=cited.stop.id!==closest.stop.id;
+  const toRad=Math.PI/180;
+  const phi1=focus.lat/100*toRad;
+  function xy(hit:Match):PlotPoint{
+    const phi2=hit.stop.lat*toRad;
+    const lon=(hit.stop.lon-focus.lon/100)*toRad;
+    const east=Math.sin(lon)*Math.cos(phi2);
+    const north=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(lon);
+    const theta=Math.atan2(east,north);
+    return {x:hit.km*1000*Math.sin(theta),y:-hit.km*1000*Math.cos(theta)};
+  }
+  const raw=[{x:0,y:0},xy(cited)];
+  if(both)raw.push(xy(closest));
+  const xs=raw.map(p=>p.x),ys=raw.map(p=>p.y);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const scale=Math.min(232/Math.max(.001,maxX-minX),144/Math.max(.001,maxY-minY));
+  const coords=raw.map(({x,y})=>({x:198+(x-(minX+maxX)/2)*scale,y:126+(y-(minY+maxY)/2)*scale}));
+  const norm=(a:PlotPoint,b:PlotPoint)=>Math.hypot(b.x-a.x,b.y-a.y);
+  // Labels live outside the measured geometry. Choose measured offsets,
+  // never displace a real point to separate overlapping badges.
+  const badges:StationMark[]=[];
+  for(const [i,point] of coords.entries()){
+    let label:PlotPoint|undefined,score=-Infinity;
+    for(const r of [30,38,46,53])for(let s=0;s<16;s++){
+      const a=Math.PI*s/8;
+      const q={x:point.x+r*Math.cos(a),y:point.y-r*Math.sin(a)};
+      if(q.x<42||q.x>353||q.y<19||q.y>224)continue;
+      const near=Math.min(...coords.filter(p=>p!==point).map(p=>norm(p,q)));
+      const room=Math.min(80,...badges.map(p=>norm(p.label,q)));
+      if(room<49||near<32)continue;
+      let crossing=0;
+      for(const p of coords.slice(1)){
+        const start=coords[0],dx=p.x-start.x,dy=p.y-start.y;
+        const k=Math.max(0,Math.min(1,((q.x-start.x)*dx+(q.y-start.y)*dy)/(dx*dx+dy*dy||1)));
+        if(norm({x:start.x+dx*k,y:start.y+dy*k},q)<22)crossing++;
+      }
+      const quality=.4*Math.min(near,68)+.35*room-1.8*r-120*crossing-7*Math.abs(Math.sin(2*a));
+      if(quality>score){label=q;score=quality}
+    }
+    if(!label)throw Error('Cannot place grid badge '+focus.id);
+    badges.push({key:['格点','A','B'][i],point,label});
+  }
+  const bar=[500,250,200,100,50,25,20,10,5,2,1].find(m=>m*scale<=70)??1;
+  return {badges,bar,pixels:bar*scale,scale};
 }

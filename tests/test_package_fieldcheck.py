@@ -73,16 +73,23 @@ def test_web_version(tmp_path):
     web = {name: tmp_path / name for name in ("atlas.js", "tour.js", "atlas.css", "icon.svg")}
     for path in web.values():
         path.write_bytes(b"demo")
-    payload = {"editions": {"stats": {"fieldcheck": {"n": 1}},
+    payload = {"directory": {"citations": {"C23": "sample"}},
+               "editions": {"stats": {"fieldcheck": {"n": 1}},
                             "plans": {"fieldcheck": dict.fromkeys(pack.release.MODES)}}}
     body = base64.b64encode(gzip.compress(json.dumps(payload).encode()))
     web["tour.js"].write_bytes(b'window.FEAST="' + body + b'";')
     index.write_text(" ".join(f"./{n}?v={pack.release.digest(p)[:12]}" for n, p in web.items()))
     web["index.html"] = index
     summary = tmp_path / "summary.json"
-    data = {pack.DATA + summary.name: summary}
+    ledger = tmp_path / "citations.csv"
+    ledger.write_text("code,station_id\nC23,sample\n")
+    data = {pack.DATA + summary.name: summary, "sources/regional/citations.csv": ledger}
     summary.write_text('{"n":1}')
     pack.verify_web(web, data)
+    ledger.write_text("code,station_id\nC23,inconsistent\n")
+    with pytest.raises(ValueError, match="citations"):
+        pack.verify_web(web, data)
+    ledger.write_text("code,station_id\nC23,sample\n")
     summary.write_text('{"n":2}')
     with pytest.raises(ValueError, match="Rebuild docs"):
         pack.verify_web(web, data)
@@ -106,10 +113,13 @@ def test_zero_pairs_follow_the_link_in_the_data_guide(tmp_path):
     import json
 
     pairs = pack.ROOT / pack.PAIRS
-    records = json.loads(pairs.read_text())
+    supplement = pack.ROOT / pack.SUPPLEMENT
+    records = json.loads(pairs.read_text()) + json.loads(supplement.read_text())
     sources = {stop["file"]: pack.ROOT / stop["file"]
                for group in records for stop in group["stops"]}
-    data = {pack.PAIRS: pairs, **sources}
+    data = {pack.PAIRS: pairs, pack.SUPPLEMENT: supplement, **sources}
+    with pytest.raises(ValueError, match="Missing gallery or supplement"):
+        pack.verify_pairs({pack.PAIRS: pairs, **sources})
     pack.verify_pairs(data)
     ref = records[0]["stops"][0]["file"]
     with pytest.raises(ValueError, match="Missing pair source"):

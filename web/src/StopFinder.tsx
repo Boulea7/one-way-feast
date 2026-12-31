@@ -1,22 +1,30 @@
 import {useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {Input} from '@base-ui/react/input';
 import {Button} from '@base-ui/react/button';
-import {findStops,pageFor,pageSize} from './storeSearch';
+import {rankStops,pageFor,pageSize} from './storeSearch';
 import {Collapsible} from '@base-ui/react/collapsible';
 import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Film, Ruler, Search, SearchX, TriangleAlert, X} from 'lucide-react';
 import {addressHint} from './addresses';
 import {type AddressRow, type Data, type Stop, doubts, fmt, cityLabel, locationName, names, normalize, sources, REPO} from './data';
+import {VenueModel} from './VenueModel';
+import {models} from './venue';
+import {siteBrand} from './pair-gallery';
+import {StationRibbon} from './StationRibbon';
+import {SouthStation,railKey} from './SouthStation';
+import {samePin,segment,segmentLabel} from './segment';
+import './station-ribbon.css';
 import {update} from './additions';
 import {EvidenceLinks} from './EvidenceLinks';
-import burger from './burger.webp';
-import bucket from './bucket.webp';
+import burger from './burger.svg';
+import bucket from './bucket.svg';
 import {branchRefs,branchWarnings} from './mauritius';
 
 const generic=(s:Stop)=>!s.name||/^(?:kfc|mcdonald['’]?s|麦当劳|肯德基|mcd)$/i.test(s.name.trim());
-const item=(s:Stop)=>s.address||(!generic(s)?s.name:s.ref?'来源编号 '+s.ref:
+const item=(s:Stop)=>s.branch?.name||s.address||(!generic(s)?s.name:s.ref?'来源编号 '+s.ref:
   Math.abs(s.lat).toFixed(4)+'°'+(s.lat<0?'S':'N')+' · '+Math.abs(s.lon).toFixed(4)+'°'+(s.lon<0?'W':'E'));
-const nearbyName=(s:Stop)=>cityLabel(s)||branchRefs.get(s.id)?.label||s.region||s.country;
-const km=(d:number)=>d<1?fmt(d*1000)+' 米':fmt(d,d<10?2:1)+' 公里';
+const nearbyName=(s:Stop)=>s.district||s.area||cityLabel(s)||branchRefs.get(s.id)?.label||s.region;
+const pin=(s:Stop)=>s.lat.toFixed(4)+'°, '+s.lon.toFixed(4)+'°';
+const stationHeading=(s:Stop,key:string)=>(s.branch?.name||'广州南站')+' · '+key;
 const photo=(s:Stop)=>s.brand==='mcd'?burger:bucket;
 
 export type SearchMemory={term:string;scroll:number;selected:number|null;origin:number};
@@ -30,7 +38,8 @@ export function StoreSearch({seq,at,choose,start,memory}:SearchProps){
   const input=useRef<HTMLInputElement>(null);
   const results=useRef<HTMLUListElement>(null);
   const selected=useRef<HTMLButtonElement>(null);
-  const matches=useMemo(()=>findStops(seq,origin,query),[seq,origin,query]);
+  const {matches,full}=useMemo(()=>rankStops(seq,origin,query),[seq,origin,query]);
+  const mixed=full>0&&full<matches.length;
   const [page,setPage]=useState(()=>pageFor(matches,memory.selected));
   const [draft,setDraft]=useState<string|null>(null);
   const pages=Math.ceil(matches.length/pageSize);
@@ -110,11 +119,17 @@ export function StoreSearch({seq,at,choose,start,memory}:SearchProps){
     </div>
     <div className="sf-summary">
       <span role="status">{!query.trim()?'当前站、起终点和沿途门店':'找到 '+fmt(matches.length)+' 项'}{pages>1&&' · 第 '+page+' / '+pages+' 页'}</span>
-      <span>含 25 公里内的参考地名</span>
+      <span>{mixed?fmt(full)+' 项完整匹配 · '+fmt(matches.length-full)+' 项部分匹配':'含 25 公里内的参考地名'}</span>
     </div>
     <ul className="sf-results" aria-label="当前路线的门店" ref={results}>
       {visible.map((i,row)=>{
         const s=seq[i],chosen=memory.selected===i;
+        const key=s.divisions&&railKey.get(s.id);
+        const byArea=!key&&s.area&&generic(s)&&!s.ref&&!s.address&&!s.branch;
+        const heading=key?stationHeading(s,key):byArea?cityLabel(s):item(s);
+        const region=byArea?s.country:s.area?cityLabel(s):locationName(s);
+        const hint=key==='M2'?'地址含配送站，可能重复':key||byArea?pin(s):s.branch&&(s.address||pin(s));
+        const partial=mixed&&offset+row===Math.max(offset,full);
         return <li key={s.id} onKeyDown={e=>{
           if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
           const action=e.target instanceof HTMLElement&&e.target.classList.contains('sf-start');
@@ -128,14 +143,16 @@ export function StoreSearch({seq,at,choose,start,memory}:SearchProps){
             else focusRow(next,action);
           }
         }}>
-          <button className="sf-result" onClick={()=>open(i)} ref={chosen?selected:undefined} aria-current={i===at?'step':undefined}>
+          {partial&&<span className="sf-partial">部分匹配</span>}
+          <button className="sf-result" data-brand={s.brand} onClick={()=>open(i)} ref={chosen?selected:undefined} aria-current={i===at?'step':undefined}>
             <img src={photo(s)} alt=""/>
             <span>
-              <span className="sf-meta"><em>#{fmt(i+1)}</em> {names[s.brand]} · {locationName(s)}</span>
-              <strong dir="auto">{(branchWarnings.has(s.id)||doubts.has(s.id))&&'存疑 · '}{item(s)}</strong>
+              <span className="sf-meta"><em>#{fmt(i+1)}</em> {names[s.brand]} · {region}</span>
+              <strong dir="auto">{(branchWarnings.has(s.id)||doubts.has(s.id))&&'存疑 · '}{heading}</strong>
+              {hint&&<small className="sf-address" dir="auto">{hint}</small>}
             </span>
           </button>
-          <button className="sf-start" onClick={()=>start(i)} aria-label={'从这出发，第 '+(i+1)+' 站，'+item(s)}>
+          <button className="sf-start" onClick={()=>start(i)} aria-label={'从这出发，第 '+(i+1)+' 站，'+heading}>
             从这出发<ArrowRight aria-hidden="true"/>
           </button>
         </li>;
@@ -166,6 +183,7 @@ const cautions:Record<string,string>={
 const flags:Record<string,string>={hours_unclear:'品牌目录未注明当前是否营业',shared_pin:'商场不同楼层共用坐标，未计楼层间距离',fieldcheck:'本轮查漏',revised:'复核版',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进入条件待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'位置或资料已校正'};
 
 type InfoProps={
+  showVenue:boolean;
   pair?:{title:string;open:()=>void};
   measure?:()=>void;
   address?:AddressRow;showAddress:()=>void;
@@ -174,18 +192,27 @@ type InfoProps={
   setStart:()=>void;go:(i:number)=>void;review:()=>void;showCase:()=>void;
 };
 
-export function StoreInfo({measure,pair,address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
+export function StoreInfo({showVenue,measure,pair,address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
   const s=seq[at];
   const link=links[s.brand+'/'+s.cc],marker=branchRefs.get(s.id),warning=branchWarnings.get(s.id);
   const clue=doubts.get(s.id);
   const field=s.flags.startsWith('fieldcheck|');
-  const twin=useMemo(()=>seq.findIndex(p=>p.id!==s.id&&p.lat===s.lat&&p.lon===s.lon),[seq,s]);
+  const twin=useMemo(()=>seq.findIndex(p=>p.id!==s.id&&samePin(p,s)),[seq,s]);
+  const venue=showVenue?models.get(s.id):undefined;
+  const colour=venue?siteBrand(venue.ids,s.brand):s.brand;
+  const place=locationName(s);
+  const name=s.branch?.name||(generic(s)?'':s.name.trim().replace(/^(?:麦当劳|肯德基|McDonald['’]s|KFC)\s*·\s*/i,''));
+  const branch=name&&name.length<=48&&name!==place?name:'';
+  const stationKey=s.divisions&&railKey.get(s.id);
+  const heading=stationKey?stationHeading(s,stationKey):branch||place;
+  const addressText=stationKey?s.address||pin(s):branch?s.address||(s.branch?pin(s):''):item(s);
+  const subtitle=stationKey||branch?place:!generic(s)&&s.name!==addressText?s.name:'';
   const correction=field||s.flags.startsWith('revised|')?changes.find(q=>q.id===s.id):undefined;
   const flagLabel=(k:string)=>k==='inferred'&&correction&&s.cc==='HK'&&s.brand==='kfc'
     ?'按同批坐标偏移估算位置':flags[k]||k;
   const added=!correction?extra.find(q=>q.id===s.id):undefined;
   const fresh=!correction&&(added||update.extra.find(q=>q.id===s.id));
-  const warnings=s.flags.split('|').filter(k=>['restricted','access_unknown','event','displaced','hours_unclear'].includes(k)||(k==='shared_pin'&&twin<0)).map(k=>flags[k]);
+  const warnings=s.flags.split('|').filter(k=>['restricted','access_unknown','event','displaced','hours_unclear'].includes(k)||(k==='shared_pin'&&twin<0)).map(k=>k==='shared_pin'&&colour==='both'?'两个品牌共用一个地图坐标，当前路线仅列一个品牌':flags[k]);
   const title=useRef<HTMLHeadingElement>(null);
   useLayoutEffect(()=>{
     const scroll=title.current?.closest('.inside');
@@ -193,19 +220,28 @@ export function StoreInfo({measure,pair,address,showAddress,seq,acc,at,setStart,
     title.current?.focus({preventScroll:true});
   },[s.id]);
 
-  return <article className="sf-stop" key={s.id}>
+  return <article className="sf-stop" key={s.id} data-brand={s.brand}>
     <div className="sf-place">
       <img src={photo(s)} alt=""/>
       <div>
-        <div className="sf-meta"><em>#{fmt(at+1)}</em> {names[s.brand]} · 累计 {km(acc[at])}</div>
-        <h3 ref={title} tabIndex={-1} aria-label={'第 '+(at+1)+' 站，'+names[s.brand]+'，'+locationName(s)+'，'+item(s)}>{locationName(s)}</h3>
-        <strong dir="auto">{item(s)}</strong>
-        {!generic(s)&&s.name!==item(s)&&<span dir="auto">{s.name}</span>}
+        <div className="sf-meta"><em>{at===0?'起点 ':at===seq.length-1?'终点 ':''}#{fmt(at+1)}</em> {names[s.brand]} · 累计 {segmentLabel(acc[at])}</div>
+        <h3 ref={title} tabIndex={-1} dir="auto" aria-label={['第 '+(at+1)+' 站',names[s.brand],heading,subtitle,
+          addressText!==heading&&addressText].filter(Boolean).join('，')}>{heading}</h3>
+        {addressText&&addressText!==heading&&<strong dir="auto">{addressText}</strong>}
+        {subtitle&&subtitle!==addressText&&<span dir="auto">{subtitle}</span>}
+        {(s.area||s.branch)&&<small className="sf-label-source"><MapPinned aria-hidden="true"/>
+          {[s.branch&&'地图分店名',s.area&&'按坐标判断地区'].filter(Boolean).join(' · ')}
+        </small>}
       </div>
     </div>
+    <StationRibbon seq={seq} at={at} go={go}/>
+    {stationKey&&<SouthStation seq={seq} at={at} go={go}/>}
+    {venue&&<section className="sf-venue" aria-label="本站场地轮廓">
+      <VenueModel model={venue} brand={colour} compact/>
+    </section>}
     {twin>=0&&<div className="sf-warning">
       <strong><MapPinned aria-hidden="true"/>同一坐标，两家店</strong>
-      <p>{seq[twin].brand===s.brand?'同一商场的不同楼层各有一家店。':'两个品牌在地图上共用一个位置。'}这里按两站计，未计店内或楼层之间的距离。</p>
+      <p>{seq[twin].brand===s.brand?'两家店分处不同楼层。':'这里有两个品牌。'}按两站计，未计楼内距离。</p>
       <button onClick={()=>go(twin)}>看第 {fmt(twin+1)} 站的{names[seq[twin].brand]}<ChevronRight aria-hidden="true"/></button>
     </div>}
     {pair&&<button className="sf-measure" onClick={pair.open}>
@@ -246,11 +282,12 @@ export function StoreInfo({measure,pair,address,showAddress,seq,acc,at,setStart,
     <div className="sf-neighbors" role="group" aria-label="相邻门店">
       {[at-1,at+1].map(i=>{
         const n=seq[i],forward=i>at;
-        if(!n)return <span key={i}>{forward?'已到终点':'这是起点'}</span>;
+        if(!n)return null;
+        const leg=segment(s,n);
         return <button key={i} onClick={()=>go(i)}>
-          <span>{!forward&&<ArrowLeft aria-hidden="true"/>}{forward?'下一站':'上一站'} · {km(Math.abs(acc[at]-acc[i]))}{forward&&<ArrowRight aria-hidden="true"/>}</span>
-          <strong>{names[n.brand]} · {nearbyName(n)}</strong>
-          <small dir="auto">{item(n)}</small>
+          <span>{!forward&&<ArrowLeft aria-hidden="true"/>}{forward?'下一站':'上一站'} · {leg.shared?leg.text:leg.label}{forward&&<ArrowRight aria-hidden="true"/>}</span>
+          <strong dir="auto">{item(n)}</strong>
+          <small dir="auto">{names[n.brand]} · {nearbyName(n)||'#'+fmt(i+1)}</small>
         </button>;
       })}
     </div>
@@ -269,7 +306,12 @@ export function StoreInfo({measure,pair,address,showAddress,seq,acc,at,setStart,
       <Collapsible.Panel>
         <dl>
           <dt>纬度，经度</dt><dd>{s.lat.toFixed(6)}, {s.lon.toFixed(6)}</dd>
-          {!marker&&s.nearby&&<><dt>参考地名</dt><dd>距 {s.nearby[0]} 的地图标记约 {fmt(s.nearby[2],1)} 公里</dd></>}
+          {s.divisions&&<>
+            <dt>地区推定</dt><dd>{s.divisions.join(' · ')}<br/><a href={REPO+'/tree/v1.9.1/sources/field/dec_labels'} target="_blank" rel="noreferrer">查看行政区边界依据</a></dd>
+            <dt>原始城市</dt><dd>{s.city||'未填写'}</dd>
+          </>}
+          {s.branch&&<><dt>地图分店名</dt><dd><a href={'https://www.openstreetmap.org/node/'+s.branch.node+'/history/'+s.branch.version} target="_blank" rel="noreferrer">{s.branch.name}</a>（OpenStreetMap）。原记录为{s.name}。</dd></>}
+          {!s.area&&!marker&&s.nearby&&<><dt>参考地名</dt><dd>距 {s.nearby[0]} 的地图标记约 {fmt(s.nearby[2],1)} 公里</dd></>}
           <dt>门店 ID</dt><dd>{s.id}</dd>
           {s.ref&&<><dt>{s.ref.startsWith('mu-mcd-')?'项目索引':'来源编号'}</dt><dd>{s.ref}</dd></>}
           <dt>数据来源</dt><dd>{s.source.split('|').map(k=>sources[k]||k).join(' · ')}</dd>

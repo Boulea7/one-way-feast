@@ -10,6 +10,8 @@ export type Nearby = [string,string,number]|null;
 export type Links = Record<string,['locator'|'brand',string,string]>;
 export type Stop = {
   id: string; lat: number; lon: number; cc: string; city: string; address: string; name: string;
+  area?:string; divisions?:string[]; district?:string; aliases?:string[];
+  branch?:{name:string;node:number;version:number};
   nearby:Nearby; source: string; flags: string; region: string; ref: string; brand: Brand; country: string;
   xyz: [number,number,number]; search: string;
 };
@@ -46,7 +48,8 @@ export type Data = {
     extra:Additional[];
     plans:Record<'control'|'record'|'revised'|'fieldcheck',Record<Route,number[]>>;
     changes:Correction[];removed:Removal[];
-    fieldcheck:{changes:Correction[];removed:Removal[];retiredSlots:number[];addresses:AddressRow[];comparisons:NearbyRow[];mainlandSites:number};
+    fieldcheck:{changes:Correction[];removed:Removal[];retiredSlots:number[];addresses:AddressRow[];comparisons:NearbyRow[];mainlandSites:number;
+      areas:[string,string][];areaLabels:[string,number,number,number,number][];branchLabels:[string,string,number,number][]};
   };
   directory:import('./china-directory').DirectoryRows;
   notices:[string,number,number,number,string][];
@@ -79,6 +82,7 @@ export function cityLabel(p:Stop){
     if(p.city==='Eleele')return 'ʻEleʻele';
     if(p.city==='Lihue')return 'Līhuʻe';
   }
+  if(p.area)return [p.area,p.district].filter(Boolean).join(' · ');
   return p.city;
 }
 export function locationName(p:Stop){
@@ -101,6 +105,10 @@ export function normalize(s:string){
   return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u02bb]/g,'');
 }
 
+export function nearbyTerms(place:Nearby){
+  return place?normalize(' '+place[0]+' '+place[1]):'';
+}
+
 export function unpack():Data {
   const raw=atob(window.FEAST);
   window.FEAST='';
@@ -113,7 +121,7 @@ export function unpack():Data {
     const brand:Brand=id.startsWith('k-')?'kfc':'mcd', country=countryName(cc);
     const clue=doubts.get(id),warning=cc==='MU'?branchWarnings.get(id):undefined;
     if(clue)flags=[flags,'question'].filter(Boolean).join('|');
-    const search=normalize([cc,country,city,region,address,name,ref,id,names[brand],nearby?.[0],nearby?.[1],clue?.tag,clue?.city,warning,clue||warning?'存疑':''].join(' '));
+    const search=normalize([cc,country,city,region,address,name,ref,id,names[brand],clue?.tag,clue?.city,warning,clue||warning?'存疑':''].join(' '))+nearbyTerms(nearby);
     return {id,lat,lon,cc,city,address,name,source,flags,region,ref,brand,country,nearby,xyz:position(lat,lon),search};
   });
   // Only the newest order travels as rank deltas. Long retained segments,

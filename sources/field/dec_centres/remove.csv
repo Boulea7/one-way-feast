@@ -1,0 +1,2 @@
+id,reason,url,same_as,action,review_file,second_url
+m-a6ed83b6d1f6f,同名地址距商场轮廓超过 12 公里，缺品牌号。两条上游原始坐标重合，无法确定该点指向商场内哪家，建议隔离复核。,https://www.dalmamall.ae/stores/mcdonalds/,,omit,sources/field/dec_centres/ae/review.csv|sources/field/dec_centres/ae/places.geojson,https://www.dalmamall.ae/stores/mcdonalds-ff/|https://www.openstreetmap.org/way/102820609/history/9

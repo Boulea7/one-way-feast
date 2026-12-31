@@ -1,5 +1,6 @@
-import {type Data,type Correction,type Edition,type Market,type Brand,type Route,type Stop, sources,countryName, names, normalize, position, distance, radians} from './data';
+import {type Data,type Correction,type Edition,type Market,type Brand,type Route,type Stop, sources,countryName, names, normalize, nearbyTerms, position, distance, radians} from './data';
 import update from '../../data/updates/plan.json';
+import south from '../../sources/field/dec_labels/south.json';
 
 export {update};
 
@@ -79,6 +80,52 @@ function register(data:Data,edition:Edition){
       });
       all=kept.concat(corrected);
     }
+  }
+  if(edition==='fieldcheck'){
+    // Labels are specific to this release. Keep film and comparison stops immutable.
+    const {areas,areaLabels,branchLabels}=data.editions.fieldcheck;
+    const station=new Map(south.pins.map(r=>[r.id,r.key]));
+    const membership=new Map(areaLabels.map(([id,...indices])=>[id,indices]));
+    const branches=new Map(branchLabels.map(([id,name,node,version])=>[id,{name,node,version}]));
+    all=all.map(p=>{
+      const keys=membership.get(p.id);
+      if(!keys)return p;
+      const branch=branches.get(p.id);
+      const labels=keys.map(i=>areas[i]);
+      const [province,city,county]=labels.map(q=>q?.[0]);
+      const area=city||(province?.endsWith('市')?province:county);
+      const district=county!==area?county:undefined;
+      const usable=labels.filter(Boolean);
+      const divisions=[...new Set(usable.map(q=>q[0]))];
+      let search=p.search;
+      // Only the fallback suffix is disposable, never an address or store name.
+      if(area&&p.nearby){
+        const suffix=nearbyTerms(p.nearby);
+        if(search.endsWith(suffix))search=search.slice(0,-suffix.length);
+      }
+      // An exact Yanji match precedes longer names such as Yanjiao.
+      const aliases=usable.flatMap(([zh,en])=>[
+        normalize(zh),zh.length>2?normalize(zh.replace(/[市区县镇乡]$/,'')):'',
+        normalize(en),normalize(en).replace(/ (district|township|subdistrict|county|city|province|town)$/,'')
+      ]).filter(Boolean);
+      const terms=[divisions.join(''),...aliases];
+      const key=station.get(p.id);
+      if(key){
+        const labels=['广州南站','广州火车南站','Guangzhou South','广州南站 '+key,'广州南站'+key,
+          key,'图号 '+key,'广州南站 图号 '+key,'Guangzhou South '+key];
+        if(branch)labels.push(branch.name+' '+key,branch.name+' 图号 '+key);
+        aliases.push(...labels.map(v=>normalize(v)));
+        terms.push(...labels,'南站 站房 图号 '+key);
+      }
+      if(branch){
+        terms.push(branch.name);
+        for(const label of [area,district])if(label){
+          terms.push(label+branch.name,label.replace(/[市区县]$/,'')+branch.name);
+        }
+      }
+      search+=normalize(' '+terms.join(' '));
+      return {...p,area,district,divisions,aliases,branch,search};
+    });
   }
   return all;
 }

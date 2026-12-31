@@ -1,10 +1,11 @@
-"""Build the v1.9.0 archives and standalone ticket PDF. No uploads.
+"""Build the v1.9.1 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
 """
 import argparse
 import base64
+import csv
 import gzip
 import hashlib
 import json
@@ -25,6 +26,7 @@ SUMS = "SHA256SUMS"
 TICKETS = "one-way-feast-tickets.pdf"
 DATA = "data/fieldcheck/"
 PAIRS = "web/src/pair-records.json"
+SUPPLEMENT = "web/src/pair-supplement.json"
 REQUIRED = {
     *routes.trips.LICENSES, "requirements.txt", "data/revised/stops.csv",
     "studio/satara/measure.py", "report/satara.jpg", "report/mx.jpg",
@@ -33,8 +35,19 @@ REQUIRED = {
     "tests/test_package_fieldcheck.py", "solver/followup/README.md", "solver/followup/run.py",
     "solver/followup/polish.py", "solver/followup/test_run.py", "solver/followup/island.py",
     "tests/test_directory_reviews.py", "sources/br/candidates.csv", "sources/br/malls.csv", "sources/br/review.csv",
-    "sources/field/base181.py", PAIRS,
+    "sources/regional/citations.py", "sources/regional/citations.csv", "sources/regional/citations.md",
+    "sources/field/base181.py", "sources/field/base190.py", PAIRS, SUPPLEMENT,
+    *(f"sources/field/dec_centres/{country}/{name}" for country in ("india", "vn", "ae")
+      for name in ("README.md", "verify.py", "places.geojson", "review.csv")),
     *(f"sources/field/dec_{batch}/{name}" for batch, files in {
+        "host": "README.md audit.py checks.csv evidence.csv extra.csv neighbours.csv places.geojson review.csv",
+        "shanghai": "README.md audit.py index.csv",
+        "shvenues": "README.md audit.py checks.csv documents.csv evidence.csv extra.csv places.geojson review.csv",
+        "models": "README.md audit.py international.geojson outline.ql outlines.json",
+        "labels": "README.md audit.py branches.csv areas.py areas.csv membership.csv rail.py "
+                  "south.geojson south.json notices.json",
+        "city": "README.md audit.py fieldcheck-areas.csv fieldcheck.csv fieldcheck-summary.json fieldcheck.json",
+        "centres": "README.md audit.py extra.csv remove.csv",
         "coast": "README.md audit.py areas.csv india.csv inputs.csv places.ql places.geojson "
                  "regions.ql review.csv extra.csv remove.csv",
         "italia": "README.md audit.py inputs.csv places.ql places.geojson review.csv extra.csv remove.csv",
@@ -118,7 +131,11 @@ def verify_web(web, data):
     for name in ("atlas.js", "tour.js", "atlas.css", "icon.svg"):
         expect(f"./{name}?v={release.digest(web[name])[:12]}" in index, f"Rebuild index for {name}")
     payload = web["tour.js"].read_bytes().partition(b'window.FEAST="')[2].partition(b'"')[0]
-    editions = json.loads(gzip.decompress(base64.b64decode(payload, validate=True)))["editions"]
+    atlas = json.loads(gzip.decompress(base64.b64decode(payload, validate=True)))
+    editions = atlas["editions"]
+    with data["sources/regional/citations.csv"].open(encoding="utf-8", newline="") as stream:
+        citations = {r["code"]: r["station_id"] for r in csv.DictReader(stream)}
+    expect(citations and atlas["directory"].get("citations") == citations, "Rebuild docs/tour.js directory citations")
     expect(editions["stats"].get("fieldcheck") == json.loads(data[DATA + "summary.json"].read_bytes())
            and set(editions["plans"].get("fieldcheck", {})) == set(release.MODES),
            "Rebuild docs/tour.js for the current fieldcheck edition")
@@ -127,26 +144,53 @@ def verify_web(web, data):
 def verify_pairs(data):
     # A link from the data guide should resolve even without the film kit.
     groups = json.loads(data[PAIRS].read_bytes())
-    citations, seen = {}, set()
+    expect(len(groups) == 49 and SUPPLEMENT in data, "Missing gallery or supplement")
+    groups.extend(json.loads(data[SUPPLEMENT].read_bytes()))
+    citations, seen, coordinates = {}, set(), set()
     for group in groups:
         expect(len(group["stops"]) == 2, "Expected a pair of stores")
+        point = (float(group["lat"]), float(group["lon"]))
+        expect(point not in coordinates, "Duplicate coordinate in gallery")
+        coordinates.add(point)
+        expect(len({s["url"] for s in group["stops"]}) == 2, "Duplicate link in pair")
         for stop in group["stops"]:
             ref, number = stop["file"], stop["line"]
             expect(ref in data, f"Missing pair source in data archive: {ref}")
             if ref not in citations:
                 citations[ref] = data[ref].read_text(encoding="utf-8-sig").splitlines()
             lines = citations[ref]
-            expect(1 <= number <= len(lines) and any(key and key in lines[number - 1]
-                   for key in (stop["id"], stop.get("key"))), f"Stale pair citation: {ref} line {number}")
+            error = f"Stale pair citation: {ref} line {number}"
+            expect(1 <= number <= len(lines) and stop.get("key") and stop["key"] in lines[number - 1], error)
+            row = lines[number - 1]
+            if ref.endswith(".csv"):
+                record = next(csv.DictReader([lines[0], row]))
+                if "id" in record:
+                    expect(record["id"] == stop["id"], error)
+            link = stop["url"]
+            if link.startswith("https://github.com/"):
+                expect(any(link == f"https://github.com/Boulea7/one-way-feast/blob/{tag}/{ref}#L{number}"
+                           for tag in ("v1.9.0", "v1.9.1")), error)
+            else:
+                expect(link.startswith("https://") and link in row, error)
             expect(stop["id"] not in seen, f"Duplicate store in pair gallery: {stop['id']}")
             seen.add(stop["id"])
-    expect(len(groups) == 49 and len(seen) == 98, "Incomplete Zero Metres gallery")
+    expect(len(groups) == 69 and len(seen) == 138, "Incomplete Zero Metres gallery")
+
+
+def verify_survey():
+    # Recompute the current batch before building or accepting a bundle. A
+    # matching ID alone cannot establish that a radius or address is current.
+    for batch in ("host", "shanghai", "shvenues", "centres", "models", "labels"):
+        subprocess.run([sys.executable, "-B", ROOT / "sources/field" / ("dec_" + batch) / "audit.py"],
+                       cwd=ROOT, check=True)
+    for tool in ("tools/field_sources.py", "sources/cn/lookup.py", "sources/regional/citations.py"):
+        subprocess.run([sys.executable, "-B", ROOT / tool], cwd=ROOT, check=True)
 
 
 def manifests():
     untracked = subprocess.check_output(
         ["git", "ls-files", "-zo", "--exclude-standard", "--", "data", "report", "sources",
-         "solver", "tests", "tools", "requirements.txt"], cwd=ROOT).split(b"\0")
+         "solver", "tests", "tools", "requirements.txt", PAIRS, SUPPLEMENT], cwd=ROOT).split(b"\0")
     expect(not untracked[0], f"Review untracked research file before packaging: {untracked[0]!r}")
     data = release.archived_files("data", None)
     web = release.archived_files("offline", None)
@@ -156,6 +200,7 @@ def manifests():
         for row in routes.fieldcheck.read(data[DATA + name], ["review_file"]):
             for ref in row["review_file"].split("|"):
                 expect(ref in data, f"Missing evidence in data archive: {ref}")
+    verify_survey()
     verify_pairs(data)
     for files in (data, web):
         for name, path in files.items():

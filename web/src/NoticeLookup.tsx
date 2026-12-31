@@ -2,6 +2,8 @@ import {useEffect,useMemo,useState} from 'react';
 import {Input} from '@base-ui/react/input';
 import {ArrowUpRight,MapPin,NotebookPen,Search,X} from 'lucide-react';
 import {type Data} from './data';
+import gates from '../../sources/field/dec_labels/notices.json';
+import south from '../../sources/field/dec_labels/south.json';
 import {findNotice,nameIndex,type NoticeHit} from './notice-search';
 
 type Props={
@@ -50,6 +52,8 @@ export function NoticeLookup({data,term,change,showNote,locate}:Props){
           <div className="lookup-buttons">
             <a href={h.url} target="_blank" rel="noreferrer">官网原文<ArrowUpRight/></a>
             {h.note&&<button className="lookup-proof" onClick={()=>showNote(h.note!)}><NotebookPen/>本站核查</button>}
+            {h.city==='广州市'&&gates.some(c=>c.page===h.page&&c.row===h.row)&&
+              <button onClick={()=>locate(south.pins[1].id)}><MapPin/>查看南站点群</button>}
             {h.stop&&<button onClick={()=>locate(h.stop!)}><MapPin/>门店详情</button>}
           </div>
           {h.ambiguous&&<small>这行公示包含不同编号的证照链接，仍按一行统计。</small>}

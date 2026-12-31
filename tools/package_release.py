@@ -49,7 +49,7 @@ def archived_files(kind, art):
         tracked = subprocess.check_output(
             ["git", "ls-files", "-z", "--", "data", "report", "sources", "solver", "tests",
              "tools", "requirements.txt", "studio/satara/measure.py",
-             "web/src/pair-records.json"], cwd=ROOT).decode("utf-8").split("\0")
+             "web/src/pair-records.json", "web/src/pair-supplement.json"], cwd=ROOT).decode("utf-8").split("\0")
         entries.update({s: ROOT / s for s in tracked if s})
         if not {"data/stores.csv", "data/README.md", "tools/verify.py",
                 "data/inputs/world.csv.gz", "data/lineage.csv.gz"}.issubset(entries):

@@ -1,18 +1,30 @@
 # 单程食旅的数据与求解器
 
-**v1.9.0 收录 67,197 个门店编号，共 67,148 个坐标。** 在 `feast-data.zip` 中可以重查肯德基 24,898 站、麦当劳 42,299 站和两家一起走的联合路线。三条路线各自排序，每个入选编号访问一次，起终点自由，末站不返程。里程按球面短弧计算，跨海线段无法用于驾车导航。门店可能漏收、误收、重记或已经停业。
+**v1.9.1 收录 67,458 个门店编号，共 67,389 个坐标。** 在 `feast-data.zip` 中可以重查肯德基 25,141 站、麦当劳 42,317 站和两家一起走的联合路线。三条路线各自排序，每个入选编号访问一次，起终点自由，末站不返程。里程按球面短弧计算，跨海线段无法用于驾车导航。门店可能漏收、误收、重记或已经停业。
 
 ## 从解压目录开始
 
 - 打开 `data/fieldcheck/stops.csv`，按 `both_seq` 排序查看联合行程。单品牌先按 `brand` 筛选，再按 `single_seq` 排序。也可从同目录的 `kfc.csv`、`mcd.csv`、`both.csv` 按 `id` 关联点表。读取示例见 `data/README.md`。
 - 想找零米路段，筛出 `both_seq` 大于 1 且 `both_leg_km` 等于零的 49 行，再各看上一站。48 对跨品牌，曼谷的一对是同一商场不同楼层的麦当劳。商场参考点重合，室内步行距离未知。
-- 对照 `data/revised/stops.csv` 可查三分钟正片所用的 66,415 站。相对这份点表，`data/fieldcheck/extra.csv` 有 1,073 条新增、38 项资料订正和 33 项位置更正。`remove.csv` 记录 291 个移出编号以及上述 71 项修订对应的旧记录。修订各计一次，共 1,435 项变动，净增 782 站。
+- 对照 `data/revised/stops.csv` 可查三分钟正片所用的 66,415 站。相对这份点表，`data/fieldcheck/extra.csv` 有 1,335 条新增、38 项资料订正和 33 项位置更正。`remove.csv` 记录 292 个移出编号以及上述 71 项修订对应的旧记录。修订各计一次，共 1,698 项变动，净增 1,043 站。
 - `review_file` 给出从解压根目录起算的证据路径，多个文件用 `|` 分隔。可沿 `data/lineage.csv.gz` 追溯早期底表至 `data/inputs/`。收录缺口见 `report/coverage.md`。
 - 在 `data/fieldcheck/summary.json` 的 `routes` 下选 `kfc`、`mcd` 或 `both`，查看里程 `distance_km`、下界 `lower_km` 和差距上限 `gap_ceiling_pct`。用路线长度上界除以下界，减一后转为百分比，再向上取整到 0.01 个百分点。该值只适用于本版点集和对应预设路线。尚未证明全局最短。
 
 ## 门店复查与插站实验
 
+**从 v1.9.0 到 v1.9.1 净增 261 站。** 下列目录均位于 `sources/field/`。逐站证据记录在 `data/fieldcheck/extra.csv`，可用 `review_file` 追溯文件，按 `id` 与路线连接。
+
+| 核查范围 | 目录 | 新增 | 暂移 |
+| --- | --- | ---: | ---: |
+| 内地 83 城肯德基 | `dec_host/` | 224 | 0 |
+| 上海外卡表与地址 | `dec_shanghai/`、`dec_shvenues/` | 17 | 0 |
+| 印度、阿联酋和越南 | `dec_centres/` | 21 | 1 |
+
+`dec_models/` 记录 306 处场地轮廓和对应的 375 个编号。`sources/regional/citations.csv` 对照 600 个明确引用目录编号的肯德基站与各格点的最近站，有 55 个编号的两种查法指向不同站。
+
 **从 v1.8.1 到 v1.9.0 净增 479 站。** 从 66,718 个旧编号出发，十批核查合计新增 506 站、归并 27 个旧编号，另校正 22 处位置、修订 6 条资料。下表目录都在 `sources/field/` 下，各自的 `README.md` 和 `audit.py` 说明如何复查这批记录。
+
+[地区索引与广州南站](https://github.com/Boulea7/one-way-feast/tree/v1.9.1/sources/field/dec_labels)可用 `python sources/field/dec_labels/audit.py` 离线复查。内地检索使用边界推定的地区和 253 个地图分店名，原始点表不变。
 
 | 线索 | 目录 | 新增 | 校位 | 资料修订 | 归并 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -55,7 +67,7 @@ python3 -m venv .venv
 .venv/bin/python sources/cn/lookup.py
 .venv/bin/python solver/followup/run.py --changes data/fieldcheck --output data/fieldcheck --verify
 .venv/bin/python tools/fieldcheck.py --check
-for batch in planet szm mexico_id cross binjiang sites direct near coast italia
+for batch in planet szm mexico_id cross binjiang sites direct near coast italia shanghai host shvenues centres models
 do
   .venv/bin/python "sources/field/dec_${batch}/audit.py" || exit 1
 done
@@ -81,6 +93,7 @@ done
 .venv/bin/python sources/field/dec_zhuhai/audit.py
 .venv/bin/python solver/followup/island.py --runner-up
 .venv/bin/python sources/brand/quarter/compare.py --edition fieldcheck
+.venv/bin/python sources/regional/citations.py
 ```
 
 `--verify` 读取现有路线与 `bounds/` 中的证书，重新计算并比对 `audit.jsonl` 和 `bounds.json`，不会改写发布结果。检查涵盖编号、站序、逐段和累计里程、球面交叉、重叠和穿越第三站。想从复核版重新搜索时，按 `solver/followup/README.md` 使用新的输出目录。不同搜索参数和平台可能得到不同的站序。
@@ -89,7 +102,7 @@ done
 
 ## 另取地图、影片与工程
 
-从 [v1.9.0 发布页](https://github.com/Boulea7/one-way-feast/releases/tag/v1.9.0)下载 `feast-routes.zip`，或按 `report/exports.md` 在本目录自行生成。离线网页和 13 部影片在 `feast-offline.zip` 中。完整网页构建需另取 Git 仓库。
+从 [v1.9.1 发布页](https://github.com/Boulea7/one-way-feast/releases/tag/v1.9.1)下载 `feast-routes.zip`，或按 `report/exports.md` 在本目录自行生成。离线网页和 13 部影片在 `feast-offline.zip` 中。完整网页构建需另取 Git 仓库。
 
 [零米篇](https://boulea7.github.io/one-way-feast/?view=zero)的 4K 成片为 `one-way-feast-zero-4k.mp4`，独立 Blender 工程为 `one-way-feast-zero-studio.zip`。发布页的 `SHA256SUMS` 校验四个 ZIP、4K 影片和路线票 PDF。每个 ZIP 请解压到单独的目录。[墨西哥篇的 4K 影片和工程](https://github.com/Boulea7/one-way-feast/releases/tag/v1.8.1)保留在 v1.8.1。
 

@@ -30,13 +30,36 @@ function keyed(rows,key){
 
 export function registerEditionAudits({api,data,read,captureZip,close}){
   const csv=path=>records(read('../'+path+'.csv'));
-  test('the ten v1.9.0 audits account for all 561 decisions after Mexico',()=>{
+  test('the three v1.9.1 batches admit 262 locations and set aside one unassigned address',()=>{
     const {list}=api.reviewCases(data,true);
     const batch=list.filter(api.latestNotes);
+    const expected=['host','shvenues','centres'].flatMap(d=>csv('sources/field/dec_'+d+'/extra'))
+      .concat(csv('sources/field/dec_centres/remove'));
+    assert.equal(batch.length,263);
+    assert.equal(list[0].entry.id,'add-fd8490d142807');
+    assert.deepEqual(new Set(batch.map(r=>r.entry.id)),new Set(expected.map(r=>r.id)));
+    assert.ok(batch.every(r=>!api.zeroNotes(r)&&!api.mexicoNotes(r)));
+    const retired=batch.filter(r=>r.entry.action==='omit');
+    assert.equal(retired.length,1);
+    assert.equal(retired[0].entry.id,'m-a6ed83b6d1f6f');
+    assert.equal(retired[0].point.cc,'AE');
+    assert.ok(!retired[0].paired&&!retired[0].after);
+    const added=batch.filter(r=>r.entry.action==='add');
+    assert.equal(added.length,262);
+    assert.equal(added.filter(r=>r.point.brand==='kfc').length,243);
+    assert.equal(added.filter(r=>r.point.brand==='mcd').length,19);
+    for(const [cc,n] of Object.entries({CN:241,VN:9,IN:7,AE:5})){
+      assert.equal(added.filter(r=>r.point.cc===cc).length,n);
+    }
+  });
+
+  test('the ten v1.9.0 audits account for all 561 decisions after Mexico',()=>{
+    const {list}=api.reviewCases(data,true);
+    const batch=list.filter(api.zeroNotes);
     const expected=['sites','binjiang','direct','szm','cross','planet','near','coast','italia']
       .flatMap(dir=>csv('sources/field/dec_'+dir+'/extra')).concat(
         ...['mexico_id','near','italia'].map(dir=>csv('sources/field/dec_'+dir+'/remove').filter(q=>q.action==='omit')));
-    assert.equal(list[0].entry.id,'add-265c0e1b6ca4d');
+    assert.equal(batch[0].entry.id,'add-265c0e1b6ca4d');
     assert.equal(batch.length,561);
     assert.deepEqual(new Set(batch.map(r=>r.entry.id)),new Set(expected.map(r=>r.id)));
     assert.equal(batch.filter(r=>api.mexicoNotes(r)).length,0);
@@ -62,7 +85,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     assert.equal(removed.length,1);
     assert.equal(retired.length,18);
     assert.equal(paired.size,17);
-    assert.equal(list.length,1435);
+    assert.equal(list.length,1698);
     assert.equal(batch.length,37);
     assert.equal(checks.size,18);
     assert.deepEqual(batch.map(r=>r.entry.id),api.mexicoIds);
@@ -118,7 +141,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const latest=list.filter(api.sataraNotes);
     const expected=keyed(['satara','gallery_k','gallery_m','brazil','zhuhai']
       .flatMap(dir=>csv('sources/field/dec_'+dir+'/extra')),r=>r.id);
-    assert.equal(list.filter(x=>!api.latestNotes(x)&&!api.mexicoNotes(x)).length,837);
+    assert.equal(list.filter(x=>!api.latestNotes(x)&&!api.zeroNotes(x)&&!api.mexicoNotes(x)).length,837);
     assert.equal(latest.length,84);
     assert.deepEqual(new Set(latest.map(r=>r.entry.id)),new Set(expected.keys()));
     const fresh=latest.filter(r=>r.entry.action==='add');
@@ -273,7 +296,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const map=keyed(api.routeFor(data,'mcd','fieldcheck'),r=>r.id);
     const notes=new Set(data.editions.fieldcheck.changes.filter(p=>
       p.country==='CN'&&p.brand==='mcd'&&['add','move'].includes(p.action)).map(p=>p.id));
-    assert.equal(notes.size,362);
+    assert.equal(notes.size,374);
     const edits=[...csv('sources/field/dec_cross/evidence').map(r=>r.id).filter(id=>id.startsWith('m-')),
       'm-2584dbcaa1b97','m-70b27eb56697f'];
     for(const id of edits){
@@ -282,7 +305,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       assert.equal(change.country,'CN');
       notes.add(id);
     }
-    assert.equal(notes.size,367);
+    assert.equal(notes.size,379);
     assert.equal(index.size,8619);
     assert.equal(details.length,8620);
     const used=new Set();
@@ -303,12 +326,14 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
         assert.ok(notes.delete(hit.note),hit.note);
       }
     }
-    assert.equal(used.size,464);
+    assert.equal(used.size,476);
     assert.equal(notes.size,0);
     for(const [query,city,page,row,id] of [
       ['北京朝外','北京市',6,8,'m-70b27eb56697f'],
       ['上海龙腾大道','上海市',29,6,'m-2584dbcaa1b97'],
       ['秦皇岛万达','秦皇岛市',1,7,'add-265c0e1b6ca4d'],
+      ['上海松江印象城','上海市',30,7,'add-fd8490d142807'],
+      ['上海嘉定南翔印象城','上海市',23,1,'add-65b01b0d6bd3c'],
       ['潮州奎元广场','潮州市',1,8,'add-ccf67fa6c31ab'],
       ['石家庄中山东路北国','石家庄市',2,7,'add-04f96e4ae10a8'],
       ['天津吉利大厦','天津市',25,2,'add-611ec61a030a0'],
@@ -466,9 +491,111 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       ['add-cb49ac0f78a85','m-65f6936448ba1','m-7e364e4442597']);
     assert.ok(abasto.example.reason.includes('三个铺号'));
     const local=preset.filter(p=>p.cc==='CN');
-    assert.equal(local.length,6894);
+    assert.equal(local.length,7135);
     assert.equal(new Set(local.map(p=>[p.lat,p.lon].join(','))).size,data.editions.fieldcheck.mainlandSites);
-    assert.equal(data.editions.fieldcheck.mainlandSites,6847);
+    assert.equal(data.editions.fieldcheck.mainlandSites,7068);
+  });
+
+  test('Guangzhou South distinguishes transport-hub pins from restaurant and kiosk disclosures',async()=>{
+    const index=api.nameIndex(data);
+    const station=JSON.parse(read('../sources/field/dec_labels/south.json'));
+    const cues=JSON.parse(read('../sources/field/dec_labels/notices.json'));
+    const seq=api.routeFor(data,'both','fieldcheck');
+    const ids=station.pins.map(r=>r.id);
+    const nearby=api.findStops(seq,0,'广州南站').map(i=>seq[i].id);
+    assert.equal(new Set(ids).size,6);
+    for(const id of ids)assert.ok(nearby.includes(id));
+    for(const brand of ['kfc','mcd']){
+      const single=api.routeFor(data,brand,'fieldcheck');
+      const hits=api.findStops(single,0,'Guangzhou South').filter(i=>ids.includes(single[i].id));
+      assert.equal(hits.length,3);
+    }
+    assert.equal(cues.length,6);
+    for(const {page,row,key} of cues){
+      const title=key==='一层'?'广州南站一层快捷小站':key==='D出口'?'广州南站地铁D出口快捷小站':
+        '麦当劳广州南站三楼'+key+'检票口上方餐厅';
+      const matches=await api.findNotice(index,title);
+      const hit=matches.find(r=>r.city==='广州市'&&r.page===page&&r.row===row);
+      assert.ok(hit,title);
+      assert.equal(hit.stop,undefined);
+    }
+  });
+
+  test('map labels identify branches and districts without rewriting export fields or older editions',()=>{
+    const seq=api.routeFor(data,'both','fieldcheck');
+    const points=keyed(seq,p=>p.id);
+    const areas=csv('sources/field/dec_city/fieldcheck-areas');
+    const brands=csv('sources/field/dec_labels/branches');
+    assert.equal(areas.length,7116);
+    assert.equal(brands.length,253);
+    const divisions=keyed(csv('sources/field/dec_labels/areas'),r=>r.osm_version);
+    const members=csv('sources/field/dec_labels/membership');
+    assert.equal(members.length,7135);
+    assert.equal(divisions.size,2867);
+    for(const {id,division} of areas){
+      const s=points.get(id);
+      assert.equal(s.cc,'CN');
+      if(id!=='m-e04229c85bf7f')assert.equal(s.area,division);
+    }
+    for(const {id,region,county,localadmin,locality} of members){
+      const s=points.get(id);
+      const refs=[region,county,localadmin,locality].filter(Boolean).map(ref=>divisions.get(ref));
+      assert.deepEqual(s.divisions,[...new Set(refs.map(a=>a.zh))]);
+      for(const row of refs){
+        assert.ok(s.search.includes(api.normalize(row.zh)),id);
+        assert.ok(!row.en||s.search.includes(api.normalize(row.en)),id);
+      }
+      if(s.area)assert.ok(api.locationName(s).includes(s.area));
+    }
+    assert.equal(seq.filter(p=>p.cc==='CN'&&!p.city&&p.area).length,3981);
+    for(const {id,brand,source,version,branch} of brands){
+      const p=points.get(id);
+      assert.equal(p.brand,brand);
+      assert.equal(p.name,brand==='kfc'?'肯德基':'麦当劳');
+      assert.deepEqual(p.branch,{name:branch,node:Number(source.slice(5)),version:Number(version)});
+      assert.ok(p.search.includes(api.normalize(branch)));
+    }
+    const old=api.routeFor(data,'both','revised');
+    assert.ok(old.every(p=>!p.area&&!p.branch));
+    const before=old.find(p=>p.id==='k-0edbefad5cfbf');
+    assert.ok(before.search.includes('常平镇'));
+    const current=points.get(before.id);
+    assert.equal(current.area,'北京市');
+    assert.ok(!current.search.includes('常平镇'));
+    assert.equal(points.get('k-3375d1c492c42').area,undefined);
+    assert.equal(points.get('m-e04229c85bf7f').area,'平潭县');
+    assert.equal(points.get('k-bd563788442b6').area,'黑河市');
+    assert.equal(points.get('k-437a13f3c21e6').district,'浦东新区');
+    assert.equal(current.district,'昌平区');
+    const results=q=>api.findStops(seq,0,q).map(i=>seq[i]);
+    const yanji=seq.filter(p=>p.district==='延吉市');
+    assert.equal(yanji.length,9);
+    const ranked=api.rankStops(seq,0,'Yanji');
+    assert.equal(ranked.full,9);
+    assert.ok(ranked.matches.length>ranked.full);
+    assert.deepEqual(ranked.matches,api.findStops(seq,0,'Yanji'));
+    assert.equal(api.rankStops(seq,0,'常州市 泰富餐厅').full,1);
+    assert.equal(api.rankStops(seq,0,'广州南站').full,6);
+    for(const q of ['麦当劳清华大学店','KFC 松山湖中集智谷店','松山湖中集智谷店'])
+      assert.equal(api.rankStops(seq,0,q).full,1,q);
+    const named=api.rankStops(seq,0,'南站店');
+    assert.ok(named.matches.slice(0,named.full).some(i=>seq[i].id==='m-d009175640348'));
+    for(const [key,stop] of [['K1','k-c20a128cc2bca'],['K2','k-a7f8a9e400eaf'],['K3','k-9f6b2dd1caeb0'],
+      ['M1','m-899f6af2d94b3'],['M2','m-9cb00632c895a'],['M3','m-a033168d010d0']]){
+      for(const q of [key,'图号'+key,'广州南站 · '+key,'广州南站 · 图号 '+key])
+        assert.equal(results(q)[0].id,stop,q);
+    }
+    assert.equal(results('南站店 · Ｍ１')[0].id,'m-899f6af2d94b3');
+    for(const q of ['广州南站 M2','广州南站Ｍ２','Guangzhou South M2'])
+      assert.deepEqual(results(q).map(p=>p.id),['m-9cb00632c895a']);
+    for(const q of ['延吉','Yanji'])assert.deepEqual(results(q).slice(0,9).map(p=>p.id),yanji.map(p=>p.id));
+    assert.ok(!results('常平镇').some(p=>p.area==='北京市'));
+    for(const q of ['上海 浦东','Shanghai Pudong','上海市浦东新区'])
+      assert.ok(results(q).some(p=>p.id==='k-437a13f3c21e6'));
+    const kfc=api.routeFor(data,'kfc','fieldcheck');
+    for(const q of ['泰富餐厅','常州市 泰富餐厅','Changzhou 泰富餐厅','常州市泰富餐厅'])
+      assert.equal(kfc[api.findStops(kfc,0,q)[0]].id,'k-5c8129a00d767');
+    assert.equal(kfc[api.findStops(kfc,0,'常州市 关河东路')[0]].id,'k-edb5cde353b91');
   });
 
   test('the radius experiment uses all accepted outlets and the actual nearest same-brand prior stop',()=>{
@@ -574,7 +701,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const [k,m]=plan.stops;
     assert.deepEqual(plan.stops.map(p=>p.stop.id),['k-f3ca6c8666228','add-596af33db984c']);
     assert.equal(k.index+1,m.index);
-    assert.equal(k.index+1,19654);
+    assert.equal(k.index+1,19352);
     assert.deepEqual(plan.stops.map(p=>p.stop.brand),['kfc','mcd']);
     assert.equal(plan.next.id,'k-be9581f948d58');
     assert.equal(plan.next.city,'Khed Shivapur');
@@ -630,10 +757,10 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       if(!places.has(key))places.set(key,[]);
       places.get(key).push(i);
     }
-    assert.equal(points.size,67197);
-    assert.equal(places.size,67148);
+    assert.equal(points.size,67458);
+    assert.equal(places.size,67389);
     const groups=[...places.values()].filter(g=>g.length>1);
-    assert.equal(groups.length,49);
+    assert.equal(groups.length,69);
     const pairs=groups.map(g=>{
       assert.equal(g.length,2);
       assert.equal(g[1]-g[0],1);

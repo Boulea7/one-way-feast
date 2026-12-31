@@ -111,6 +111,22 @@ def supplements(folder, stores):
     fieldcheck["comparisons"] = [[r["id"], r["nearest_id"], float(r["nearest_km"])] for r in rows]
     mainland = [p for p in latest if p["country"] == "CN"]
     fieldcheck["mainlandSites"] = len({(float(p["lat"]), float(p["lon"])) for p in mainland})
+    # Geographic inferences and map labels must not replace the export fields.
+    keys = {s["id"] for s in mainland}
+    areas = csv_rows(ROOT / "sources/field/dec_labels/areas.csv")
+    members = csv_rows(ROOT / "sources/field/dec_labels/membership.csv")
+    indices = {a["osm_version"]: i for i,a in enumerate(areas)}
+    branches = csv_rows(ROOT / "sources/field/dec_labels/branches.csv")
+    if (len(areas) != len(indices) or len(members) != len(keys) or {r["id"] for r in members} != keys
+            or len(branches) != len({r["id"] for r in branches})
+            or not {r["id"] for r in branches} <= keys):
+        raise ValueError("District or branch labels disagree with the register")
+    fieldcheck["areas"] = [[a["zh"], a["en"]] for a in areas]
+    levels = ("region", "county", "localadmin", "locality")
+    fieldcheck["areaLabels"] = [[r["id"], *[indices[r[l]] if r[l] else -1 for l in levels]]
+                               for r in members]
+    fieldcheck["branchLabels"] = [[r["id"], r["branch"], int(r["source"].split("/")[1]),
+                                   int(r["version"])] for r in branches]
     # Keep the old rank of every retained point, even across a removal.
     # A moved point gets a new slot, like every other replacement.
     removed_ids = {r["id"] for r in fieldcheck["removed"]}

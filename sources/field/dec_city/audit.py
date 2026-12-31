@@ -79,26 +79,30 @@ def divisions(cities, cache, fetch):
                 if city not in cities:
                     continue
                 require(city not in found, f"Ambiguous boundary: {city}")
-                # Ignore translations in other languages. Assert provenance for all fields used.
+                english = dict(row["names"]["common"] or []).get("en")
+                require(english, "Missing English label for " + city)
+                # The website uses Chinese and English names only.
                 for src in row["sources"]:
                     prop = src["property"] or ""
-                    if not prop.startswith("/properties/names/") or prop == "/properties/names/common/zh":
+                    if not prop.startswith("/properties/names/") or prop in (
+                            "/properties/names/common/zh", "/properties/names/common/en"):
                         require((src["dataset"], src["license"]) == ("OpenStreetMap", "ODbL-1.0"), src)
                 primary, = [x for x in row["sources"] if not x["property"]]
                 poly = sh.from_wkb(row["geometry"])
                 require(poly.is_valid and not poly.is_empty and poly.area > 0, city)
-                found[city] = (poly, row["id"], row["subtype"], primary["record_id"])
+                found[city] = (poly, row["id"], row["subtype"], primary["record_id"], english)
             require(len(found) - before == expected, f"Changed city list in group {group}")
     return found
 
 
-def classify(stops, areas, notes, additions):
-    ids, records, added = set(), [], {}
+def classify(stops, areas, notes, additions, labels=None):
+    ids, records, added, keys = set(), [], {}, []
     for r in rows(stops):
         if r["country"] != "CN":
             continue
         require(r["brand"] in BRANDS and r["id"] and r["id"] not in ids, r["id"])
         ids.add(r["id"])
+        keys.append(r["id"])
         if r["id"] in additions:
             added[len(records)] = r["id"]
         records.append((r["brand"], float(r["lon"]), float(r["lat"])))
@@ -117,6 +121,8 @@ def classify(stops, areas, notes, additions):
     for p, a in zip(i[inside], j[inside]):
         if hits[p] == 1 and not edges[p]:
             counts[names[a], records[p][0]] += 1
+            if labels is not None:
+                labels[keys[p]] = names[a]
             if p in added:
                 notes.setdefault(names[a], []).append(added[p])
     quality = {}
@@ -155,7 +161,8 @@ def audit(stops, cache, fetch=False):
         old_counts, _ = classify(previous, areas, withdrawals, withdrawn | corrected)
         require({k for v in withdrawals.values() for k in v} - corrected == withdrawn, "Unassigned removals")
     notes = {}
-    counts, quality = classify(stops, areas, notes, additions | corrected)
+    labels = {} if stops.parent.name == "fieldcheck" else None
+    counts, quality = classify(stops, areas, notes, additions | corrected, labels)
     require({k for v in notes.values() for k in v} - corrected == additions, "Unassigned disclosure additions")
     web, zero = [], []
     table = io.StringIO(newline="")
@@ -165,7 +172,7 @@ def audit(stops, cache, fetch=False):
         m, k, gap = None, None, None
         area_id, subtype, ref = "", "", ""
         if city in areas:
-            _, area_id, subtype, ref = areas[city]
+            _, area_id, subtype, ref, _ = areas[city]
             m, k = counts[city, "mcd"], counts[city, "kfc"]
             gap = m - notices
             if m == 0 and notices > 0:
@@ -188,9 +195,16 @@ def audit(stops, cache, fetch=False):
                    inputs={p.name: sha256(p.read_bytes()).hexdigest() for p in inputs})
     if stops.parent.name == "fieldcheck":
         quality["inputs"]["revised/stops.csv"] = sha256(previous.read_bytes()).hexdigest()
-    return {".json": json.dumps(web, ensure_ascii=False, separators=(",", ":")) + "\n",
-            ".csv": table.getvalue(),
-            "-summary.json": json.dumps(quality, ensure_ascii=False, indent=2) + "\n"}
+    results = {".json": json.dumps(web, ensure_ascii=False, separators=(",", ":")) + "\n",
+               ".csv": table.getvalue(),
+               "-summary.json": json.dumps(quality, ensure_ascii=False, indent=2) + "\n"}
+    if labels is not None:
+        lines = io.StringIO(newline="")
+        output = csv.writer(lines, lineterminator="\n")
+        output.writerow(("id", "division", "english"))
+        output.writerows((key, area, areas[area][4]) for key, area in sorted(labels.items()))
+        results["-areas.csv"] = lines.getvalue()
+    return results
 
 
 def main():

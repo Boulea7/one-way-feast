@@ -1,0 +1,56 @@
+.venue-model{
+  --foam:#faf6eb;--draw:#312616;--type:#26231e;--quiet:#63584b;--rule:#48331926;
+  display:block;margin:0;background:var(--foam);color:var(--type);
+  overflow:hidden;border-radius:0 0 11px 11px;text-align:left;font:13px/1.38 var(--font)
+}
+[data-theme=dark] .venue-model{
+  --foam:#23211e;--draw:#f9f2e4;--type:#fff;--quiet:#d5d0c8;--rule:#ffffff28
+}
+.venue-model svg.venue-drawing{
+  display:block;width:100%;height:auto;overflow:hidden;color:var(--draw);flex:auto;
+  background:radial-gradient(ellipse at 50% 70%,#f6be5e18,transparent 70%)
+}
+.venue-model figcaption{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:11px 13px 8px;
+  border-top:1px solid var(--rule);font:12px/1.5 var(--font);color:var(--quiet)
+}
+.venue-model figcaption div{display:grid;align-content:start;gap:2px}
+.venue-model figcaption strong{
+  color:var(--type);font:760 19px/1.25 var(--font);letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.venue-model a,.venue-model button{gap:5px;white-space:nowrap;justify-self:start}
+.venue-model button{
+  background:var(--type);color:var(--foam);border-radius:99px;min-height:40px;
+  padding:0 14px;font:650 13px var(--font)
+}
+.venue-model button svg{height:16px;width:16px}
+.venue-model a{min-height:26px;grid-column:1/-1;font-size:12px;color:var(--quiet)}
+.venue-model a svg{height:13px;width:13px}
+.venue-model button:focus-visible,.venue-model a:focus-visible{outline:2px solid var(--type);outline-offset:1px}
+.venue-axes{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.venue-gap{color:var(--accent);font-weight:620}
+@media(hover:hover){
+  .venue-model button:hover{box-shadow:0 0 0 3px var(--mcd)}
+  .venue-model a:hover{text-decoration:underline}
+}
+.venue-model.venue-mini{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;border-radius:12px;
+  border:1px solid var(--rule);margin:10px 0 0;align-items:center
+}
+.venue-mini svg.venue-drawing{max-height:148px;min-height:118px}
+.venue-mini figcaption{grid-template-columns:auto;gap:2px 4px;padding:9px 11px 6px;border:0}
+.venue-mini figcaption div{gap:0}
+.venue-mini figcaption strong{font-size:18px}
+.venue-mini figcaption a{min-height:23px;gap:2px;font-size:11px}
+.venue-mini figcaption button{min-height:30px;padding:0 12px;gap:4px;font-size:12px;margin-top:2px}
+.venue-mini figcaption button svg{height:14px;width:14px}
+@container(max-width:355px){
+  .venue-mini figcaption{padding:9px 7px 6px 0;font-size:11px}
+  .venue-mini figcaption strong{font-size:16px}
+}
+@media(pointer:coarse){
+  .venue-model button{min-height:44px}
+  .venue-mini figcaption button{min-height:44px}
+  .venue-mini figcaption a{min-height:32px}
+}

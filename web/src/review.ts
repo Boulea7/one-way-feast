@@ -31,6 +31,10 @@ export type ReviewCase={
 
 // Keep the previous update separately replayable. Edits retain their IDs.
 export function latestNotes({entry}:ReviewCase){
+  return /^sources\/field\/dec_(host|shvenues|centres)\//.test(entry.review_file);
+}
+
+export function zeroNotes({entry}:ReviewCase){
   return /^sources\/field\/dec_(sites|szm|binjiang|planet|direct|cross|mexico_id|near|coast|italia)\//.test(entry.review_file);
 }
 
@@ -42,7 +46,11 @@ export function sataraNotes({entry}:ReviewCase){
   return /^sources\/field\/dec_(satara|gallery_[km]|brazil|zhuhai)\//.test(entry.review_file);
 }
 
-const highlights=['add-265c0e1b6ca4d','add-26779afcd061e','add-91fed24f36e20','add-ccf67fa6c31ab',
+const highlights=[
+  'add-fd8490d142807','add-0c4a10973e68e','add-65b01b0d6bd3c','add-9b8732757e3df',
+  'm-a6ed83b6d1f6f','add-ba721b1f138ed','add-6a4b356151d01','add-6321f871d6c26',
+  'add-2c031d6def40c','add-e7cf3a951a465',
+  'add-265c0e1b6ca4d','add-26779afcd061e','add-91fed24f36e20','add-ccf67fa6c31ab',
   'add-f505c391e9c4a','m-2fb0929f6edbd','add-3c5fc4ce2c0d8','add-0bdee7c10ec92',
   'add-73aeb010bc6bf','add-ec25c3770093e','add-4bcec87072720','m-ba8526a39c1db',...mexicoIds,'add-596af33db984c','m-3828bbfff262b','add-dc7faa8cc4326','add-0bc7290c306be',
   'add-ea4346bb7f30d','add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99',...doorIds];
@@ -69,7 +77,7 @@ export function reviewCases(data:Data,field=false){
     const index=peer?search:search.replace(/不指定归并对象/g,'不指定对象');
     return {point,before,after,entry,paired:!!peer,meters,search:index};
   });
-  const rank=(r:ReviewCase)=>{const i=order.indexOf(r.entry.id);return i<0?100:i};
+  const rank=(r:ReviewCase)=>{const i=order.indexOf(r.entry.id);return i<0?order.length:i};
   list.sort((a,b)=>rank(a)-rank(b)||a.point.cc.localeCompare(b.point.cc)||a.entry.id.localeCompare(b.entry.id));
   return {active,list,register};
 }

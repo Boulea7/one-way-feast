@@ -43,9 +43,18 @@ for(const file of ['atlas.js','tour.js','atlas.css','icon.svg']){
 await writeFile('../docs/index.html',html);
 await writeFile('../docs/.nojekyll','');
 await copyFile('../NOTICE.txt','../docs/NOTICE.txt');
-const deps=new Set(Object.keys(result.metafile.inputs).filter(x=>x.startsWith('node_modules/')).map(x=>{
-  const a=x.split('/');return a[1][0]==='@'?a.slice(1,3).join('/'):a[1];
-}));
+// esbuild resolves symlinks. A staged checkout may use the installed tree
+// of the main workspace, whose paths then start with ../, not node_modules.
+const deps=new Set();
+for(const file of Object.keys(result.metafile.inputs)){
+  const parts=file.split('/');
+  const i=parts.lastIndexOf('node_modules');
+  if(i<0)continue;
+  deps.add(parts.slice(i+1,i+(parts[i+1].startsWith('@')?3:2)).join('/'));
+}
+for(const dep of ['react','react-dom','lucide-react','@base-ui/react','@fontsource-variable/dm-sans']){
+  if(!deps.has(dep))throw new Error('Missing license input for '+dep);
+}
 let text='--- coss/ui (adapted components, see web/DESIGN.md) ---\n'+await readFile('licenses/coss.txt','utf8');
 text+='\n--- Noto Serif SC and Noto Sans SC (subsets) ---\n'+await readFile('src/type/OFL.txt','utf8');
 for(const dep of [...deps].sort()){

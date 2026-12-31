@@ -4,7 +4,7 @@
 
 | 版本 | 路线目录 | 肯德基 | 麦当劳 | 联合 | 所需点表 |
 |---|---|---:|---:|---:|---|
-| v1.9.0 补漏版 | [fieldcheck/](fieldcheck/) | 24,898 | 42,299 | 67,197 | [完整点表](fieldcheck/stops.csv) |
+| v1.9.1 补漏版 | [fieldcheck/](fieldcheck/) | 25,141 | 42,317 | 67,458 | [完整点表](fieldcheck/stops.csv) |
 | v1.4.0 复核版 | [revised/](revised/) | 24,548 | 41,867 | 66,415 | [完整点表](revised/stops.csv) |
 | v1.2.0 扩展版 | [records/](records/) | 24,375 | 41,828 | 66,203 | 底表 + 两批增补 |
 | 同站重排对照 | [records/control/](records/control/) | 24,159 | 41,719 | 65,878 | 底表 + 首批增补 |
@@ -29,12 +29,12 @@ for brand in ("kfc", "mcd", "both"):
 
 ### 哪些零米值得查？
 
-补漏版的 **67,197 个编号分布在 67,148 个坐标**。联合行程有 49 对相邻门店共用坐标，其中 48 对跨品牌，另 1 对都是麦当劳。把首站排除后，筛选 `both_leg_km` 等于零的记录，可以找到每对的后一站。室内通道和楼层间的步行距离未测。
+补漏版的 **67,458 个编号分布在 67,389 个坐标**。联合行程有 69 对相邻门店共用坐标，其中 68 对跨品牌，另 1 对都是麦当劳。把首站排除后，筛选 `both_leg_km` 等于零的记录，可以找到每对的后一站。室内通道和楼层间的步行距离未测。
 
-| v1.9.0 联合站次 | 编号与次序 | 证据 |
+| v1.9.1 联合站次 | 编号与次序 | 证据 |
 | --- | --- | --- |
-| 16,193 → 16,194 | `add-711076f5dd1f0` → `m-f1ba72b3d59c8` | 曼谷暹罗百丽宫，[五楼 TH261 与首层 TH231](../sources/field/dec_stores/secondary.csv)。[短片](https://boulea7.github.io/one-way-feast/?view=zero&pair=TH261&t=12)从首层拍到五楼，实际站序由求解器决定。 |
-| 23,828 → 23,829 | `add-265c0e1b6ca4d` → `add-26779afcd061e` | [秦皇岛万达](../sources/field/dec_sites/)的 1025、1026 铺合为一家麦当劳，1033 铺是一家肯德基。两站使用同一地块参考点。 |
+| 15,881 → 15,882 | `add-711076f5dd1f0` → `m-f1ba72b3d59c8` | 曼谷暹罗百丽宫，[五楼 TH261 与首层 TH231](../sources/field/dec_stores/secondary.csv)。[短片](https://boulea7.github.io/one-way-feast/?view=zero&pair=TH261&t=12)从首层拍到五楼，实际站序由求解器决定。 |
+| 24,083 → 24,084 | `add-265c0e1b6ca4d` → `add-26779afcd061e` | [秦皇岛万达](../sources/field/dec_sites/)的 1025、1026 铺合为一家麦当劳，1033 铺是一家肯德基。两站使用同一地块参考点。 |
 
 ### 对照不同版本的变动
 
@@ -42,13 +42,15 @@ for brand in ("kfc", "mcd", "both"):
 
 | 变动 | [新增和修订表](fieldcheck/extra.csv) | [撤换表](fieldcheck/remove.csv) |
 | --- | ---: | ---: |
-| `add` 新增 | 1,073 | 0 |
+| `add` 新增 | 1,335 | 0 |
 | `move` 校正位置 | 33 | 33 |
 | `edit` 修订资料 | 38 | 38 |
-| `omit` 移出 | 0 | 291 |
-| 合计 | 1,144 | 362 |
+| `omit` 移出 | 0 | 292 |
+| 合计 | 1,406 | 363 |
 
-合计 **1,435 项变动，净增 782 个编号**。移出的 291 条中，176 条用 `same_as` 指向保留编号，其余 115 条暂移。完整点表 `stops.csv` 的 `action` 会沿用旧版标记。统计变动请用这两张表，或按编号对照两个版本的点表。
+合计 **1,698 项变动，净增 1,043 个编号**。移出的 292 条中，176 条用 `same_as` 指向保留编号，其余 116 条暂移。完整点表 `stops.csv` 的 `action` 会沿用旧版标记。统计变动请用这两张表，或按编号对照两个版本的点表。
+
+从 [v1.9.0 的 67,197 站](https://github.com/Boulea7/one-way-feast/tree/v1.9.0/data/fieldcheck)到 v1.9.1，[三批核查](fieldcheck/)带来 262 站，另暂移 1 个编号，净增 261 站。商场、建筑或街区的参考点并不代表实际入口。[306 张平面轮廓](../sources/field/dec_models/)对应 375 个编号。可用[肯德基编号与距离对照](../sources/regional/citations.md)核查同名和同格的门店。
 
 从 [v1.8.1 的 66,718 站](https://github.com/Boulea7/one-way-feast/tree/v1.8.1/data/fieldcheck)到 v1.9.0，分十批新增 506 站、校位 22 站、修订资料 6 站、归并 27 个编号，净增 479 站。[分批复核说明](../report/DATA.md)列出每批来源。查一处变更时，按 `review_file` 中的相对路径找原表，多个文件用 `|` 分隔。
 

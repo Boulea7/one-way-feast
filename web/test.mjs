@@ -9,6 +9,7 @@ import {registerEditionAudits} from './tests/edition-audit.mjs';
 import './tests/directory-gap.test.mjs';
 import './tests/pair-gallery.test.mjs';
 import './tests/linping.test.mjs';
+import './tests/station-ribbon.test.mjs';
 import {inflateSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';

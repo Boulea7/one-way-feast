@@ -201,7 +201,13 @@ def directory():
     if (len(comparisons) != len(counts) or {v[0] for v in comparisons} != set(counts)
             or sum(v[1] for v in comparisons) != 14228):
         raise ValueError("The independent price listing totals changed")
-    return {"places": places, "comparisons": comparisons}
+    # No coordinates are copied in either direction. Keep an explicit ID pair.
+    with (REGIONAL / "citations.csv").open(encoding="utf-8", newline="") as stream:
+        citations = {r["code"]: r["station_id"] for r in csv.DictReader(stream)}
+    if (len(citations) != 600 or len(set(citations.values())) != len(citations)
+            or not citations.keys() <= {p[0] for p in places}):
+        raise ValueError("Check the KFC citation ledger")
+    return {"places": places, "comparisons": comparisons, "citations": citations}
 
 
 if __name__ == "__main__":
