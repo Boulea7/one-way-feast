@@ -242,6 +242,29 @@ def december_27():
     return points, removed
 
 
+def december_29():
+    """Read only the reviewed deltas to v1.8.1; a pointer in another audit is not an addition."""
+    updates, withdrawals = [], []
+    for name, adds, edits, moves, omitted in (
+        ('planet', 11, 0, 1, 0), ('szm', 6, 0, 1, 0), ('mexico_id', 0, 0, 0, 11),
+        ('cross', 2, 4, 0, 0), ('binjiang', 3, 0, 0, 0), ('sites', 431, 0, 0, 0),
+        ('direct', 6, 0, 0, 0), ('near', 1, 0, 20, 9),
+        ('coast', 33, 2, 0, 0), ('italia', 13, 0, 0, 7),
+    ):
+        folder = FIELD / ('dec_' + name)
+        incoming = list(read(folder / 'extra.csv', EXTRA)) if adds + edits + moves else []
+        outgoing = list(read(folder / 'remove.csv', REMOVE)) if edits + moves + omitted else []
+        expect(Counter(r['action'] for r in incoming) == Counter(add=adds, edit=edits, move=moves)
+               and Counter(r['action'] for r in outgoing) == Counter(omit=omitted, edit=edits, move=moves)
+               and all(p['id'] == addition_id(p) for p in incoming if p['action'] == 'add')
+               and {(r['id'], r['action']) for r in incoming if r['action'] != 'add'} ==
+                   {(r['id'], r['action']) for r in outgoing if r['action'] != 'omit'}, name)
+        expect(all(r['same_as'] for r in outgoing if r['action'] == 'omit'), name)
+        updates.extend(incoming)
+        withdrawals.extend(outgoing)
+    return updates, withdrawals
+
+
 def build(folder, write=False):
     points, removed = december_27()
     review = FIELD / 'dec_stores'
@@ -284,6 +307,9 @@ def build(folder, write=False):
     withdrawn.extend(aliases)
     later.extend(mexico)
     withdrawn.extend(former)
+    updates, removals = december_29()
+    later.extend(updates)
+    withdrawn.extend(removals)
     # All batches are relative to the film register. An earlier change may
     # not be silently superseded, even when the later row uses the same ID.
     first = {p['id'] for p in points + removed}

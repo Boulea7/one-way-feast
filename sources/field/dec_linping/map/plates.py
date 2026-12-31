@@ -10,12 +10,17 @@ from pathlib import Path
 from shapely import LineString, MultiLineString, box, get_parts, line_merge
 
 HERE = Path(__file__).resolve().parent
-VIEWS = {'both': (120.330, 30.4356, 10.8), 'mcd': (120.2819, 30.645, 140)}
+VIEWS = {
+    'both': (120.304, 30.43175, 7.8),
+    'mcd': (120.154, 30.6335, 130),
+    'detail': (120.313, 30.41195, 13),
+}
 FRAME = box(-2, -2, 482, 266)
 
 
 def plate(cache, key):
-    raw = (cache / (key + '.json')).read_bytes()
+    name = 'mcd' if key == 'detail' else key
+    raw = (cache / (name + '.json')).read_bytes()
     data = json.loads(raw)
     assert 'remark' not in data
     x, y, width = VIEWS[key]

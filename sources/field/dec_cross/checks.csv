@@ -1,0 +1,9 @@
+case,ref,market,id,boundary_m,node_offset_m,nearest,nearest_m
+1,m-2fb0929f6edbd,MO,m-2fb0929f6edbd,388.00,0.010,m-178fdd002bee3,239.65
+2,m-178fdd002bee3,MO,m-178fdd002bee3,299.53,0.010,m-2fb0929f6edbd,239.65
+3,k-1401e45d9dc23,MO,k-1401e45d9dc23,686.27,0.010,k-c7c348b7a7f63,3473.61
+4,m-08801277f42e4,MO,m-08801277f42e4,179.39,0.010,m-4e20c95e2dddb,1587.05
+5,k-0bdee7c10ec92,HK,add-0bdee7c10ec92,84.10,0.011,k-e4edcf744f35a,312.30
+6,m-3c5fc4ce2c0d8,HK,add-3c5fc4ce2c0d8,479.65,0.010,m-4e170a3b7d399,955.20
+7,k-f76effcfa8559,MO,,303.76,,k-da4e0eacee451,2433.78
+8,m-64a61762aca2d,MO,,219.76,,m-785f70035ab48,1057.97

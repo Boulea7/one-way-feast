@@ -1,0 +1,24 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?updated ?version ?coord ?key ?value WHERE {
+ VALUES ?place {
+  <https://www.openstreetmap.org/way/1471541871>
+  <https://www.openstreetmap.org/way/192769259>
+  <https://www.openstreetmap.org/way/29592343>
+  <https://www.openstreetmap.org/way/1335568505>
+  <https://www.openstreetmap.org/way/537171989>
+  <https://www.openstreetmap.org/way/272198215>
+  <https://www.openstreetmap.org/way/41204043>
+  <https://www.openstreetmap.org/way/59416294>
+  <https://www.openstreetmap.org/way/55335075>
+  <https://www.openstreetmap.org/way/325138349>
+  <https://www.openstreetmap.org/way/10568050>
+  <https://www.openstreetmap.org/way/317805743>
+  <https://www.openstreetmap.org/way/50266410>
+  <https://www.openstreetmap.org/way/32608981>
+  <https://www.openstreetmap.org/way/39424398>
+  <https://www.openstreetmap.org/node/8530735002>
+ }
+ ?place ?key ?value ; geo:hasGeometry/geo:asWKT ?coord ; <https://www.openstreetmap.org/meta/timestamp> ?updated ; <https://www.openstreetmap.org/meta/version> ?version .
+ VALUES ?key { osmkey:name osmkey:addr:housenumber osmkey:addr:street }
+}

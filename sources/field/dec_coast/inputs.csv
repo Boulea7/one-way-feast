@@ -1,0 +1,311 @@
+world,source,source_id,brand,lat,lon,country,region,city,address,name,confidence,updated,ref,geo_country,coastal,id,disposition
+588,atp,atp:-iIOn8ME5MN8IEnYEJvDG_Zh0Ww=,mcd,49.5472661,5.8052981,FR,,MONT-SAINT-MARTIN,"1, avenue de l'Europe",McDonald's · Mont St Martin Drive,,2026-12-07,1423,BE,,,country_conflict
+1692,atp,atp:1A8p2J8N4qhvSZk4PvTrRw6wddQ=,mcd,32.2605977,30.5770422,EG,Ismailia,Ismailia,"Temsah Lake, Located next Carrefour Ismailia",McDonald's,,2026-12-07,Chillout-Ismailia,,,,off_land
+1704,atp,atp:1B5WnkH9u_faXwlJyb7k1Jcmr5c=,mcd,29.5508428,34.9669548,IL,,,"שופרון 3, אילת",מקדונלד'ס · ג’מבו אילת,,2026-12-07,288,JO,1,,country_conflict
+2053,atp,atp:1fZZbQVZCSaQ_0-wYl-zFV_7_AM=,mcd,49.6207530,6.0697650,LU,,,,McDonald's · Strassen,,2026-12-07,,LU,,m-9335eef902af3,anchor
+2230,atp,atp:1u7HOoMRFzc-Mv8vbVBuQtQiTtk=,mcd,7.7387240,98.7709360,TH,,,58/9-10 Moo 7 Ao Nang Krabi 81000,McDonald's · Phi Phi Island,,2026-12-07,5bd8968facc28a700747a9e6,,,,off_land
+3439,atp,atp:3RkhIzx5UdgBkUP8AW0CqKYigV8=,mcd,49.6115800,6.1296090,LU,,,,McDonald's · Place d’Armes,,2026-12-07,,LU,,m-cc9b18214aeed,anchor
+3632,atp,atp:3gGuKJnLq9gG1YcXSEHwG-0DzGM=,mcd,49.5233750,6.0066130,LU,,,,McDonald's · Foetz,,2026-12-07,,LU,,m-cf8b492f8acfe,anchor
+3888,atp,atp:42eqky8aLj977RmA1KnfY316pi8=,mcd,45.2119900,-67.2748800,CA,,OLD RIDGE,9316 Route 3,McDonald's · St-Stephen,,2026-11-30,40759,CA,,m-e050a3720a784,anchor
+3969,atp,atp:49CsDJShf_SpEpVUwWgmQcXFuIg=,kfc,26.3266522,89.4541382,IN,,,"PRM Marketcity, NN road, Ward No 5, Khagrabari, Cooch Behar, 736101",KFC,,2026-12-06,78426,IN,,k-4bc7747a480b4,anchor
+4336,atp,atp:4codhsHcow4cq4X0JzqfAshquOw=,mcd,47.5481250,9.7270986,DE,Bayern,Lindau,"Lindau, Robert-Bosch-Str. 38","McDonald's · Lindau, Robert-Bosch-Str. 38",,2026-12-07,27600369,AT,,,country_conflict
+6241,atp,atp:7DW1gzwSW8mCNBqt0HZ7l9inx-k=,mcd,29.5501500,34.9541880,IL,,,"הפלמ""ח 1, אילת","מקדונלד'ס · קניון מול הים, אילת",,2026-12-07,38,IL,1,m-89b18ddfe6ba6,anchor
+7013,atp,atp:8Lg8XZSrc7FFGj9leFizKFSyX28=,mcd,46.2430578,6.0948344,FR,,FERNEY-VOLTAIRE,"ZA du bois Candice, Route de Meyrin",McDonald's · Ferney Voltaire,,2026-12-07,1290,CH,,,country_conflict
+7847,atp,atp:9Q2m8zks7gqJA1L-ZFmzPhlSuyc=,mcd,42.5426620,1.7327280,ES,Principado de Andorra,Andorra La Vella,"Plaça dels Coprínceps, 23",McDonald's · Andorra III,,2026-12-07,1083,FR,,,country_conflict
+8382,atp,atp:A8gU8INwFsHJClB4VLjJDH0RXYU=,mcd,47.5762973,7.7963530,DE,Baden-Württemberg,Rheinfelden,"Rheinfelden, Grossmattstr. 2","McDonald's · Rheinfelden, Grossmattstr. 2",,2026-12-07,27600411,DE,,m-d1b7da5113a39,anchor
+10031,atp,atp:CLu_Ig1JPUFWG2QAK9wph_xUuBk=,kfc,20.4434186,99.8811983,TH,Thailand,Chiang Rai Province,"44/1 Village No. 7, Mae Sai Subdistrict",KFC · MAESAI,,2026-12-06,,MM,,,country_conflict
+10618,atp,atp:D7rF-hGHh10O5SCc7b-nCroz-a8=,kfc,27.4737200,-99.4764230,US,TX,Laredo,2602 S. Zapata Hwy,KFC,,2026-12-06,,MX,,,country_conflict
+10816,atp,atp:DN9oSnxy58PfYsstqoOsK0P1JuI=,mcd,29.5664000,34.9596000,IL,,,"הסתת 20, אילת",מקדונלד'ס · ביג אילת (כשר),,2026-12-07,239,JO,,,country_conflict
+11171,atp,atp:DnYtdupl4ApBvd2C5iKQKYuZpw8=,mcd,27.4647810,-99.4609460,US,TX,Laredo,3320 Lomas Del Sur Boulevard,McDonald's,,2026-11-30,43969,US,,m-795d60e462324,anchor
+11475,atp,atp:EBSsKMRN3ss4gdjyQj_YGGh9-YI=,mcd,49.6235421,6.0490386,DE,,Bertrange,"Bertrange, 290 Route d'arlon, EKZ La Belle Etoile","McDonald's · Bertrange, 290 Route d'arlon, EKZ La Belle Etoile",,2026-12-07,44208009,LU,,,country_conflict
+11615,atp,atp:ENtlp99eCJNcVjIYO724nT0tasM=,kfc,6.6704480,100.3241170,TH,Thailand,Songkhla,"14/15 Siri Mongkhol Road, Padang Besar",KFC · PTTOR PADANG BESAR,,2026-12-06,,TH,,k-9b10581ecdc7c,anchor
+11805,atp,atp:Eb9g0pMzneyl-2whkDj2AUIeLn8=,mcd,47.6981842,8.6340367,CH,,Schaffhausen,Vorstadt 19,McDonald's · Schaffhausen,,2026-12-07,780025,CH,,m-71733d2e8dd5a,anchor
+12715,atp,atp:FpCVqhWnnCR9s9BDQofx1gMnvVk=,mcd,47.5542198,7.9306484,DE,Baden-Württemberg,Bad Säckingen,"Bad Säckingen, Tullastr. 1","McDonald's · Bad Säckingen, Tullastr. 1",,2026-12-07,27601115,CH,,,country_conflict
+12935,atp,atp:G6eLIIXr7YbN1rqJghGJWtOUg2w=,kfc,24.8641849,92.3696224,IN,,,"CR Palace, Karimganj Silchar Road, Karimganj, 788710",KFC,,2026-12-06,517128,BD,,,country_conflict
+13200,atp,atp:GSsMvUB-6biLWXQJ7oc39_U-ykU=,mcd,2.4350800,101.5607500,MY,,,"Lot 16933, Jalan Tuanku Munawir, Bandar Seremban, 70000 Seremban, Negeri Sembilan",McDonald's Seremban Town DT,,2026-12-07,,,,,off_land
+14501,atp,atp:I85GVw5a7xiCLLmgAexJm6WiWHI=,mcd,48.3949602,13.3118372,DE,Bayern,Pocking,"Pocking, Bgm.-Wenig-Str. 1","McDonald's · Pocking, Bgm.-Wenig-Str. 1",,2026-12-07,27600922,DE,,m-0b2ef2f653c26,anchor
+14773,atp,atp:IVzuiCI0iwbqQZchNZ_1rA_zTPw=,mcd,11.9601500,121.9254620,PH,Pampanga,San Fernando Pampanga,"Boracay Beachfront, Malay Aklan",McDonald's Boracay Beachfront Station 2,,2026-12-07,808,,,,off_land
+16087,atp,atp:KJZvPBCuxigoy_H9sBaAES1K8fg=,mcd,50.4003500,3.6591700,FR,,QUIEVRECHAIN,187 b Avenue Jean Jaures,McDonald's · Quievrechain,,2026-12-07,1347,BE,,,country_conflict
+16342,atp,atp:KeGFJQHaXN6qyXrEPfYVflZ_Zz4=,mcd,27.4532940,-99.4741780,US,TX,Laredo,4401 HIGHWAY 83 S (Walmart),McDonald's,,2026-11-30,31317,MX,,,country_conflict
+16633,atp,atp:L2YpZ4hYZeSKFClmNqiMOwlU9y4=,mcd,11.9631000,121.9265000,PH,Aklan,Malay,Barangay Road Brngy. Balabag Malay Aklan,McDonald's Boracay Main Road,,2026-12-07,333,,,,off_land
+18406,atp,atp:NGHB-nkSJ6wXMJHnAzp_dWdxLi0=,mcd,25.3584503,51.5691789,QA,,Doha,La Plage East Docteur,ماكدونالدز · 04 Mall,,2026-12-07,1820077,,,,off_land
+18849,atp,atp:NmRPKdstwXJoLYfWK1LSxhMrNuQ=,mcd,42.4492500,1.4818900,ES,Principado de Andorra,Sant Julià de Lòria,CFWJ+QM,McDonald's · Epizen,,2026-12-07,1231,AD,,,country_conflict
+19274,atp,atp:OM9mD8X_aYrlTmXkvB6DXIGEBmE=,mcd,48.4485490,13.4370810,AT,,,"Linzer Straße 70, A-4780 Schärding",McDonald's,,2026-12-07,,DE,,,country_conflict
+19703,atp,atp:Ov6qB_BrlVgumi4stZXD1KN1bZs=,mcd,29.5505711,34.9606213,IL,,,"אנטיב 8, אילת",מקדונלד'ס · קניון מלכת שבא,,2026-12-07,281,JO,1,,country_conflict
+19747,atp,atp:OyFKvLx6UJMbWiwFIjR530_jxcI=,kfc,49.6409683,6.0059088,FR,,Mamer,2-4 Parc d'Activites Capellen Mamer 8308,KFC · CAPELLEN LUX,,2026-11-24,79099006,LU,,,country_conflict
+20215,atp,atp:PVum5MBslonrg9RwexrHRHdA5Kw=,mcd,49.0290732,7.9610906,FR,,WISSEMBOURG,35 Allée des Peupliers,McDonald's · Wissembourg,,2026-12-07,954,DE,,,country_conflict
+20405,atp,atp:PjyGhCGFa3JGz3Cmuz2LkCeeuP0=,mcd,27.4330950,-99.4619220,US,TX,Laredo,5628 Cielito Lindo Blvd,McDonald's,,2026-11-30,45360,US,,m-a00a492bf585a,anchor
+20460,atp,atp:PnyZLStbW_iS_u7wHR7_st3aZKQ=,mcd,49.5180277,5.7538104,FR,,LONGWY,Avenue de l'Aviation,McDonald's · Longwy Pulventeux,,2026-12-07,601,FR,,m-051516037c49f,anchor
+20808,atp,atp:QCoGULpKYvNSOYrI5-Hv4rSYp4s=,mcd,45.1841320,-67.2831690,US,ME,Calais,191 North St,McDonald's,,2026-12-07,2517,CA,,,country_conflict
+21215,atp,atp:QlQeDcOgeo-cbmxa3xEqH5RpChc=,mcd,48.0240518,7.5851285,DE,Baden-Württemberg,Breisach am Rhein,"Breisach am Rhein, Zur Rheinbrücke 23","McDonald's · Breisach am Rhein, Zur Rheinbrücke 23",,2026-12-07,27600699,FR,,,country_conflict
+21363,atp,atp:QwvO44J0ix-20eqjsvvuTMhYB3Q=,kfc,49.5006237,5.9460088,FR,,Esch-Sur-Alzette,14 Av. du Rock'n'Roll Esch-Sur-Alzette 4361,KFC · Belval Plaza,,2026-11-24,79099004,LU,,,country_conflict
+21970,atp,atp:Rgjs-JtBnCs5ylV2aabKDq4dbLo=,kfc,26.8573607,89.3815000,IN,,,"Md Nizamuddin Alam HJ Complex, NS Road, Jaigaon, Alipurduar, 736182",KFC,,2026-12-06,369631,BT,,,country_conflict
+23056,atp,atp:T75kNgNmcZPV_tqExt705z3JIUk=,kfc,11.9593778,121.9259302,PH,,,"G/F Boracay Peninsula Hotel, Sitio Manggayad, Balabag, Malay, Aklan",KFC · BORACAY,,2026-12-06,,,,,off_land
+24051,atp,atp:UPZvWp5hhfvlt81OyIv-wuX2XzE=,mcd,49.8588655,6.1407860,DE,,INGELDORF,"INGELDORF, 1A, ROUTE D'ETTELBRUCK","McDonald's · INGELDORF, 1A, ROUTE D'ETTELBRUCK",,2026-12-07,44208005,LU,,,country_conflict
+24531,atp,atp:V2wDUWFVno9QJuamsPLK5OqIDo8=,mcd,47.5934410,12.1767000,AT,,,"Rosenheimer Straße 4, A-6332 Kufstein",McDonald's,,2026-12-07,,AT,,m-ebc00508d2deb,anchor
+24617,atp,atp:V85RuhwJ5NjA7njOIA6qEFqaTdQ=,mcd,42.5079970,1.5250610,ES,Principado de Andorra,Andorra La Vella,"Avinguda Meritxell, 32",McDonald's · Andorra Meritxell,,2026-12-07,1085,AD,,,country_conflict
+24665,atp,atp:VCSieleQALVRcla9oAPJUkE-ci0=,mcd,48.9935410,-122.7336790,US,WA,Blaine,747 Grant Ave,McDonald's,,2026-12-07,39664,CA,,,country_conflict
+24751,atp,atp:VK-JXOLnwINrsqp_bgInaVgqBJI=,mcd,49.6115919,6.1295362,DE,,Luxembourg,"Luxembourg, 2, RUE DE LA POSTE","McDonald's · Luxembourg, 2, RUE DE LA POSTE",,2026-12-07,44208002,LU,,,country_conflict
+25330,atp,atp:W8YKl7AF_gPDWnXdViPWmaaDiz4=,mcd,29.1678833,48.2283333,KW,,Fintas,Fintas (Gate Mall) - next to Bairaq Mall,ماكدونالدز · Gate Mall,,2026-12-07,1800080,,,,off_land
+25501,atp,atp:WLlYeqd25jcsuyInI3x_8JASpM8=,mcd,49.1024890,8.0108472,DE,Rheinland-Pfalz,Bad Bergzabern,"Bad Bergzabern, Klingweg 1 g","McDonald's · Bad Bergzabern, Klingweg 1 g",,2026-12-07,27600962,DE,,m-76f0efded6d09,anchor
+25767,atp,atp:Wfq4CeCG1j2IhK6mfGEazyDx9NE=,mcd,49.8588460,6.1404830,LU,,,,McDonald's · Ingeldorf,,2026-12-07,,LU,,m-2e71ca252c33c,anchor
+26412,atp,atp:XWIO8Lh_6roi9WUM_mZP7RzLMz8=,mcd,24.2220660,55.7818900,AE,,Al Ain,Al Ain Mall,ماكدونالدز · Al Ain Mall,,2026-12-07,1840102,OM,,,country_conflict
+26641,atp,atp:Xly2K5G-LY3FazHJ6rIiWejCiA0=,mcd,1.6504720,101.7007530,MY,,,"Lot 141335, Jalan Persiaran Indahpura 3, Mukim Kulai, Daerah Kulai, Johor",McDonald's Petron Indahpura DT,,2026-12-07,,ID,,,country_conflict
+26731,atp,atp:Xst0ogkiDJpGHZFtm7LkFxqIBxY=,kfc,24.8100062,92.7965142,IN,,,"Ground Floor, Ananta Plaza, NS Avenue, Rangirkhari, Silchar, 788005",KFC,,2026-12-06,300085,IN,,k-3f4c64ccdd2fc,anchor
+27132,atp,atp:YQpxL1155fAfIG0SzJ5lPGgeGSg=,mcd,47.6312080,8.5835846,DE,Baden-Württemberg,Lottstetten,"Lottstetten, Kreuzäcker 6","McDonald's · Restaurant - Lottstetten, Kreuzäcker 6",,2026-12-07,27601872,CH,,,country_conflict
+28585,atp,atp:_LtSpnqylVFU1UsGitV2IRgvY9U=,mcd,50.3978610,3.7659110,BE,,Dour,160 Rue de la Grande Veine,McDonald's · DOUR (drive),,2026-12-07,92,BE,,m-42a653447b085,anchor
+28848,atp,atp:_hvOyP9HDIzokA-b8Oi73Gm7fJ4=,mcd,49.0438800,-122.7808400,CA,BC,Surrey,(Wal-Mart) 2355 - 160th St.,McDonald's · WM Surrey South,,2026-11-30,40276,CA,,m-3d9bd8e378c63,anchor
+30180,atp,atp:bP9h7NJurbo9Hc_vyi5QO71ZpP4=,mcd,32.5719940,-116.6255970,MX,,TIJUANA,,TECATE,,2026-12-07,437,US,,,country_conflict
+30505,atp,atp:bpoK03cCcmvsvbQFVDeQDmfqTvk=,mcd,26.1868410,50.3193000,SA,,Khubar,King Fahad Causeway Betweent Saudi Arabia and Bahrain,ماكدونالدز · KF Causeway,,2026-12-07,1830051,,,,off_land
+30874,atp,atp:cJ2U_XkoL1b_X2MS4H8sOI8iy4E=,mcd,8.5385000,-82.8382800,PA,,Panamá,,Frontera,,2026-12-07,P69,CR,,,country_conflict
+31885,atp,atp:daNNuCZ6eTm_6pnwWbeI3UA520M=,kfc,13.6630360,102.5463050,TH,Thailand,Sa Kaeo,"45/15-18 Km.5 Fang Khwa Lae Khlong Luek Road, Aranyaprathet",KFC · STAR PLAZA ARANYAPRATHET,,2026-12-06,,KH,,,country_conflict
+32200,atp,atp:e-dWgMxVz2iNBVbLBokiYQHpGUk=,kfc,13.6772197,102.5542325,TH,Thailand,Srakaew,"189 Moo 7, Pa Rai",KFC · BIG C ARANYAPRATHET,,2026-12-06,,KH,,,country_conflict
+32308,atp,atp:eA16z006Mu6I-C04r2iioTTRd-0=,mcd,29.5541680,34.9656740,IL,,,"קאמפן 8, אילת",מקדונלד'ס · אייס מול - קומת הכניסה,,2026-12-07,212,JO,,,country_conflict
+32999,atp,atp:f2ewOBRoFQruw-_st406KqXx-sg=,mcd,31.7559990,-106.4864850,US,TX,El Paso,217 E Paisano,McDonald's,,2026-12-07,21749,MX,,,country_conflict
+33124,atp,atp:fDN7kI_f6b2Lp9uW-wQhvDxUm9g=,mcd,47.9711582,7.7226845,DE,Baden-Württemberg,Schallstadt,"Schallstadt, An der A5","McDonald's · Schallstadt, An der A5",,2026-12-07,27601759,DE,,m-92c5d87b527d2,anchor
+33391,atp,atp:faZzpaAKgov98FOvmihj6YWxRjo=,mcd,49.5466770,6.3635670,LU,,,,McDonald's · Remich,,2026-12-07,,DE,,,country_conflict
+33446,atp,atp:ffBTgvuE6UbsLHg8S32k_2moNqM=,mcd,42.5052140,1.5281420,ES,Principado de Andorra,Andorra La Vella,"Avinguda de Tarragona, 49",McDonald's · Andorra II,,2026-12-07,1082,AD,,,country_conflict
+33578,atp,atp:fsHUbvG8oabUOZ6RuM6UKAs6MeM=,mcd,46.2296680,6.1069030,CH,,Genève,Route de l'Aéroport 13,McDonald's · Genève Aéroport,,2026-12-07,780175,CH,,m-c33e4ab688ada,anchor
+34544,atp,atp:h4byuoTj6vTzXOFeUVl87ioc-Xs=,mcd,26.1822580,50.3302640,BH,,Causeway,King Fahd Causeway - Bahrain side near immigration,ماكدونالدز · Exhibition Road,,2026-12-07,1470001,,,,off_land
+35341,atp,atp:i6MjgoS8ew2WWnjY_urufJkUm9g=,mcd,47.4181210,9.6718330,AT,,,"Sägerstraße 102, A-6890 Lustenau",McDonald's,,2026-12-07,,AT,,m-9f10c898d1ed7,anchor
+35604,atp,atp:iRdPFeOvvTxRuu9N8S5InxI9vNQ=,mcd,27.4745800,-99.4761100,US,TX,Laredo,2502 Hwy 83,McDonald's,,2026-11-30,16157,MX,,,country_conflict
+36799,atp,atp:k1omq-c9wLdR8LDIEwGKmuc3vZw=,kfc,37.1102569,15.2283115,FR,,Città Giardino,Parco Commerciale Belvedere Città Giardino 96010,KFC,,2026-11-24,39KKFC176,IT,,,country_conflict
+36841,atp,atp:k53BKsN-V-0W8Nqc1pTsAm0D3Fw=,mcd,47.6196548,12.2003028,DE,Bayern,Kiefersfelden,"Kiefersfelden, A93 Ausfahrt Kiefersfelden","McDonald's · Kiefersfelden, A93 Ausfahrt Kiefersfelden",,2026-12-07,27601804,AT,,,country_conflict
+37363,atp,atp:knpPxWs7QFoSbgisF2Vhiks2NDk=,mcd,47.6595032,9.1768108,DE,Baden-Württemberg,Konstanz,"Konstanz, Bahnhofplatz 4","McDonald's · Konstanz, Bahnhofplatz 4",,2026-12-07,27600086,CH,,,country_conflict
+38086,atp,atp:lkybqZzqGeKSXKq4PDiuOpmu0-A=,kfc,49.5456941,5.8047493,FR,,Mont-Saint-Martin,ZAC des 3 Frontières Mont-Saint-Martin 54350,KFC · Mont Saint Martin,,2026-11-24,79054002,BE,,,country_conflict
+38720,atp,atp:mbsAfQ-diqBYAIkLtQluZ9ev-Ws=,kfc,20.4180643,99.8848952,TH,Thailand,Chiang Rai,"129 Moo 4, Wiang Phang Kham SubDistrict",KFC · PTT GAS STATION MAESAI CHIANGRAI,,2026-12-06,,TH,,k-6336ead16bbfc,anchor
+38791,atp,atp:mhxSByCdrriXN2IhPW-cINEex1M=,mcd,49.6388780,5.8870620,BE,,Arlon,97 Rue de Grass,McDonald's · ARLON,,2026-12-07,83,LU,,,country_conflict
+38805,atp,atp:miwcWTzQVInEUbSf1mBN3-FQGm8=,mcd,2.5210930,101.8000380,MY,,,"No. 27, Jalan Persiaran, PD Waterfront, 71010, Port Dickson, Negeri Sembilan, Malaysia",McDonald's PD Waterfront DT,,2026-12-07,,MY,1,m-1c2b223b90491,anchor
+38937,atp,atp:mvLZKY0kpLqGKfHporwGX7F5Flg=,kfc,45.5605964,9.1518711,FR,,Paderno Dugnano,Via Strada Statale 35 dei Giovi Paderno Dugnano 20037,KFC,,2026-11-24,PTOCODE1,IT,,,country_conflict
+39676,atp,atp:nrWCqxls-nHCQ89SNRC0LYlbt5c=,mcd,47.4908200,9.7053150,AT,,,"Rheinstraße 6, A-6971 Hard",McDonald's,,2026-12-07,,AT,,m-d50a8774322fa,anchor
+39939,atp,atp:oCsLKo7qofqVCR2bjeENqSvk-EY=,mcd,49.6208163,6.0696952,DE,,Strassen,"Strassen, 168, Rue d`Arlon","McDonald's · Strassen, 168, Rue d`Arlon",,2026-12-07,44208003,LU,,,country_conflict
+40056,atp,atp:oMyHcuC4ICpiRKwdLYg_-aiF6JM=,mcd,47.4472779,9.6531265,CH,,St. Margrethen,Neugrütstrasse 1,McDonald's · St. Margrethen,,2026-12-07,780067,AT,,,country_conflict
+40320,atp,atp:ojwA5sBXTTg-pp2XvWosAfXfE2Q=,kfc,6.6605640,100.3207620,MY,Perlis,,"No. 19, Ground Floor, Kedai PKENPS 02100 Padang Besar",KFC PADANG BESAR,,2026-12-06,759,TH,,,country_conflict
+42254,atp,atp:rEYHM5TgiT9DbSez8Zk2ovsUuRM=,mcd,8.5144600,-82.6222400,PA,,,,Bugaba,,2026-12-07,P97,PA,,m-ffbfe1039e92f,anchor
+43218,atp,atp:sU8icc-Al8FPe10tW_1zj5Z2CmA=,mcd,49.4762039,5.9556789,FR,,AUDUN LE TICHE,Rue du Luxembourg,McDonald's · Audun Le Tiche,,2026-12-07,925,LU,,,country_conflict
+43358,atp,atp:sfUGMZqQUry6nD15K6tnbmD2_7U=,kfc,27.5061671,-99.4723943,US,TX,Laredo,2319 Guadalupe,KFC,,2026-12-06,,US,,k-fc4f9283a403c,anchor
+44066,atp,atp:tcUMdSDRPevnWwCiuXQhMUNR0Eo=,mcd,35.1634910,33.3305160,CY,,,"Nikou Kranidioti 2 2411 Engomi, Nicosia",McDonald's · Engomi,,2026-12-07,12,,1,,off_land
+44182,atp,atp:tlkc8NEM8BKDbxLBDjDX0mGPytA=,mcd,24.2742349,55.7778347,AE,,Al Ain,"Level 2, Food Court Wahat Hili Mall, Baniyas St.","ماكدونالدز · Wahat Hilli, Al Ain",,2026-12-07,1840124,OM,,,country_conflict
+44484,atp,atp:uATu_JSkyDFn9coXUsWfZX_UeqA=,mcd,49.5234194,6.0066347,DE,,FOETZ,"FOETZ, 3, RUE DE BRILL","McDonald's · FOETZ, 3, RUE DE BRILL",,2026-12-07,44208004,LU,,,country_conflict
+44649,atp,atp:uNdRebaL2bqLz59Y4Hm7UkOlKcs=,mcd,49.6503356,6.1286379,DE,,BERELDANGE,"BERELDANGE, ROUTE DE LUXEMBOURG/RUE DU PONT","McDonald's · BERELDANGE, ROUTE DE LUXEMBOURG/RUE DU PONT",,2026-12-07,44208007,LU,,,country_conflict
+45729,atp,atp:vmEf96aDtjdjOHn_DEu00WRvr1A=,mcd,47.1517000,9.5118700,CH,,Vaduz,Landstrasse 110,McDonald's · Vaduz,,2026-12-07,780221,LI,,,country_conflict
+46212,atp,atp:wROV_dpzgVVuRkQocN5VFRu398w=,mcd,49.6235070,6.0488030,LU,,,,McDonald's · Bereldange,,2026-12-07,,LU,,m-b2f06235db250,anchor
+46563,atp,atp:wtw3eVg88-fs4gq3_evLIkQ6vqg=,mcd,47.6756447,9.1524033,DE,Baden-Württemberg,Konstanz,"Konstanz, Opelstr. 1","McDonald's · Konstanz, Opelstr. 1",,2026-12-07,27600402,DE,,m-2455fadc1c7b7,anchor
+46907,atp,atp:xKMlxta3OT9_IbXES7pD2U2jdFw=,mcd,27.4467760,-99.4773650,US,TX,Laredo,4719 S Us Hwy 83,McDonald's,,2026-11-30,34098,MX,,,country_conflict
+47435,atp,atp:y0ZlRLQqi3RDlubnk79fYnrkUn8=,mcd,35.1769713,33.3799335,CY,,,"Agiou Andreou 40-42, Pallouriotissa 1040 Nicosia",McDonald's · Pallouriotissa,,2026-12-07,7,,1,,off_land
+47925,atp,atp:yfJ-s855d8kUelNN8HWoHFv7YH4=,mcd,31.7749440,-106.5018490,US,TX,El Paso,2401 N Mesa St,McDonald's,,2026-12-07,27278,US,,m-35056f0835ce0,anchor
+48421,atp,atp:zL1YaBMIowaK7xmDr8lIHtjnmWA=,mcd,49.5467472,6.3636087,DE,,REMICH,"REMICH, 5, ROUTE DE L' EUROPE","McDonald's · REMICH, 5, ROUTE DE L' EUROPE",,2026-12-07,44208006,DE,,m-ba8526a39c1db,anchor
+50855,fsq,4b2b7173f964a52069b624e3,mcd,47.6595071,9.1767565,DE,Baden-Württemberg,Konstanz,Bahnhofplatz 4,McDonald's,,2026-07-31,,CH,,,country_conflict
+51360,fsq,4b44a10ef964a52029f825e3,mcd,49.5468036,6.3637196,LU,Remich,Remich,5 route de l’Europe,McDonald's,,2026-07-31,,DE,,,country_conflict
+51637,fsq,4b4b4614f964a5202b9626e3,mcd,49.5472622,5.8054291,FR,,,Boulevard de l'Europe,McDonald's,,2026-06-27,,BE,,,country_conflict
+55837,fsq,4b7d61c1f964a5205cbb2fe3,mcd,31.7749823,-106.5019427,US,TX,El Paso,2401 N Mesa St,McDonald's,,2026-07-31,,US,,m-35056f0835ce0,linked
+56484,fsq,4b851c8ef964a520764c31e3,mcd,47.6764494,9.1531629,DE,Baden-Württemberg,Konstanz,Opelstr. 1,McDonald's,,2026-07-31,,DE,,m-2455fadc1c7b7,linked
+58906,fsq,4ba145d2f964a5200da837e3,mcd,47.4904988,9.7051314,AT,Vorarlberg,Hard,Rheinstr. 6,McDonald's,,2026-07-08,,AT,,m-d50a8774322fa,linked
+59531,fsq,4ba71b27f964a520148139e3,mcd,49.6112997,6.1294414,LU,Luxembourg,Luxembourg,2 rue de la Poste,McDonald's,,2026-07-10,,LU,,m-cc9b18214aeed,linked
+59827,fsq,4baa6426f964a520c2653ae3,mcd,49.6206507,6.0700581,LU,Luxembourg,Strassen,168 route d'Arlon,McDonald's,,2026-07-31,,LU,,m-9335eef902af3,linked
+61275,fsq,4bb8b8f4cf2fc9b6a7c49f02,mcd,45.1841539,-67.2832558,US,ME,Calais,191 North St,McDonald's,,2026-08-08,,CA,,,country_conflict
+61593,fsq,4bbc6e643de8c9b6c5ea9aad,mcd,49.5233990,6.0067910,LU,,Foetz,Rue du Brill 3,McDonald's,,2026-07-31,,LU,,m-cf8b492f8acfe,linked
+63074,fsq,4bcb23c1511f9521bbcdb0c7,mcd,47.5482050,9.7273707,DE,Bayern,Bodolz,Robert-Bosch-Str. 38,McDonald's,,2026-08-06,,AT,,,country_conflict
+67891,fsq,4c04f37a30229521abd8de81,mcd,49.8587292,6.1404692,LU,Luxembourg,Ingeldorf,"1A bis, route d’Ettelbrück",McDonald's & McCafé,,2026-01-01,,LU,,m-2e71ca252c33c,linked
+68885,fsq,4c14bc8f82a3c9b610b1fdf8,mcd,49.1025303,8.0108414,DE,Rheinland-Pfalz,Bad Bergzabern,Kapeller Str. 1g,McDonald's,,2026-07-31,,DE,,m-76f0efded6d09,linked
+69638,fsq,4c23b54af7ced13a47a6216d,mcd,31.7559205,-106.4864521,US,TX,El Paso,217 E Paisano Dr,McDonald's,,2026-07-31,,MX,,,country_conflict
+71249,fsq,4c40adb9cc410f47af01aa61,mcd,42.5052777,1.5279529,AD,Andorra,Andorra la Vella,"Av. Tarragona, 49",McDonald's,,2026-08-01,,AD,,m-a41c363bdb036,linked
+74367,fsq,4c7fbe7ad51ea143da725b9f,mcd,48.0240650,7.5851240,FR,Baden-Württemberg,Breisach,Zur Rheinbrücke 23,McDonald's,,2026-07-31,,FR,,m-0d3c6c61fb862,outside_locator
+74435,fsq,4c81325ad34ca143c2052080,mcd,27.4746205,-99.4761311,US,TX,Laredo,2502 Hwy 83,McDonald's,,2026-07-31,,MX,,,country_conflict
+80616,fsq,4d681bfda88a6ea8bb99eb72,mcd,49.5180542,5.7538718,FR,Meurthe-et-Moselle,Longwy,Avenue de l'Aviation,McDonald's,,2026-07-31,,FR,,m-051516037c49f,linked
+82071,fsq,4da7163cfa8ca9942855692f,mcd,42.5435487,1.7322717,AD,Andorra,Pas de la Casa,"P. dels Coprínceps, 23",McDonald's,,2026-03-13,,FR,,,country_conflict
+82154,fsq,4da9e3755da3ba8a477d9c25,mcd,47.5762954,7.7962932,DE,Baden-Württemberg,Rheinfelden,Großmattstr. 2,McDonald's,,2026-07-31,,DE,,m-d1b7da5113a39,linked
+82453,fsq,4db704aa4159ca03c92460aa,mcd,32.5719606,-116.6256413,MX,Baja California,Tecate,Av. Pascual Ortiz Rubio No. 9,McDonald's,,2026-08-06,,US,,,country_conflict
+82825,fsq,4dc2941c7d8b686fa47f54be,mcd,49.4763573,5.9552650,FR,Nord Est,AUDUN LE TICHE,Rue du Luxembourg,McDonald's,,2026-07-18,,LU,,,country_conflict
+83497,fsq,4de29b1d52b1d38d2972719a,mcd,29.1733956,48.0985666,KW,Al Ahmadi,Egaila,Bairaq Mall,McDonald's,,2026-07-12,,KW,,m-6bf1c5251ee57,linked
+83914,fsq,4df684a9ae60f0da8836a93f,mcd,46.2430998,6.0955102,FR,Rhône-Alpes,Ferney-Voltaire,Route de Meyrin,McDonald's,,2026-07-10,,CH,,,country_conflict
+84104,fsq,4e008ac162e12fb0893779e6,mcd,27.4533681,-99.4742215,US,TX,Laredo,4401 Highway 83 S,McDonald's,,2026-07-31,,MX,,,country_conflict
+84112,fsq,4e01096cbd417cb04071f925,mcd,47.5933717,12.1766697,AT,Tirol,Kufstein,Rosenheimer Str. 4,McDonald's,,2026-08-09,,AT,,m-ebc00508d2deb,linked
+84864,fsq,4e24a007814d32181a6f4f5a,mcd,31.3108753,30.0669778,EG,Alexandria,Abū Qīr,Arab Academy For Science,McDonald's,,2026-02-26,,EG,,m-eff62de0b0fb6,anchor
+84935,fsq,4e2815fd636585a51e9be315,mcd,49.0294793,7.9617592,FR,Bas-Rhin,Wissembourg,35 All. des Peupliers Altenstadt,McDonald's,,2026-07-31,,DE,,,country_conflict
+85190,fsq,4e344929a8092599edf8418c,mcd,8.5378834,-82.8391927,CR,Chiriquí,Paso Canoas,City Mall,McDonald's,,2026-07-16,,CR,,m-59b58e66dd39f,outside_locator
+85448,fsq,4e410dd4b0fb1399f6e7d132,mcd,48.3949997,13.3117872,DE,Bayern,Pöcking,Bürgermeister-Wenig-Str. 1,McDonald's,,2026-07-31,,DE,,m-0b2ef2f653c26,linked
+85840,fsq,4e4e00b5bd4101d0d7a011ee,kfc,27.5062395,-99.4723528,US,TX,Laredo,2319 Guadalupe St,KFC,,2026-08-04,,US,,k-fc4f9283a403c,linked
+87326,fsq,4e6f5d75cc3fe5e36120a2a0,mcd,47.6982032,8.6339926,CH,SH,Schaffhausen,Vorstadt 19,McDonald's,,2026-08-06,,CH,,m-71733d2e8dd5a,linked
+87345,fsq,4e70b46789987b9ce5098cbc,mcd,27.4467921,-99.4772886,US,TX,Laredo,4719 S US Hwy 83,McDonald's,,2026-07-31,,MX,,,country_conflict
+87466,fsq,4e78607681305573459c5faa,mcd,47.4473618,9.6531776,CH,SG,St. Margrethen,Neugrütstrasse 1,McDonald's,,2026-06-18,,AT,,,country_conflict
+87848,fsq,4e90fd3c29c2117fa40ea432,mcd,2.5210404,101.7999818,MY,Negeri Sembilan,Port Dickson,"No. 27, Jalan Persiaran",McDonald's,,2026-06-17,,MY,1,m-1c2b223b90491,linked
+88864,fsq,4ed7784b0e0189600b2eeccb,kfc,49.5456709,5.8047913,FR,Grand Est,Longwy,Route De Longwy,KFC,,2025-08-03,,BE,,,country_conflict
+90175,fsq,4f3023a0e4b0d411bdd6842f,mcd,42.5084751,1.5334831,AD,,Andorra la Vella,"Av. Meritxell, 105",McDonald's,,2026-06-28,,AD,,m-cd3b365c75633,linked
+92356,fsq,4fa40219e4b0ed0280eb5a14,mcd,47.5542284,7.9308113,DE,Baden-Württemberg,Bad Säckingen,Tullastr.,McDonald's,,2026-08-03,,CH,,,country_conflict
+93395,fsq,5002a053e4b0382ba02feba0,mcd,42.5079036,1.5250390,AD,,Andorra la Vella,"Av. Meritxell, 32",McDonald's,,2026-07-28,,AD,,m-6d024f2a36258,linked
+97200,fsq,513cacdfe4b069100bacdc7c,mcd,50.4002825,3.6591379,FR,Nord,Quiévrechain,187 Av. Jean Jaurès B,McDonald's,,2026-08-03,,BE,,,country_conflict
+99824,fsq,52271cbd498e18ce89cd9439,mcd,29.1436310,48.1285669,KW,,AlHadiya,,McDonald's,,2024-10-11,,KW,,m-2995ab7033890,linked
+100737,fsq,527d12f111d24a9e0765e058,mcd,49.6236520,6.0511250,LU,,Bertrange,Shopping Center La Belle Etoile,McDonald's,,2026-07-18,,LU,,m-be978b3c079b4,possible_duplicate
+100794,fsq,5282091f498e69853155926a,mcd,29.5508050,34.9535420,IL,,,,מקדונלד קניון מול הים,,2025-02-21,,IL,1,m-89b18ddfe6ba6,linked
+101032,fsq,5298ca29498edd5b43cdc85a,mcd,49.0442589,-122.7809207,CA,BC,Surrey,24 Ave,McDonald's,,2026-07-14,,CA,,m-3d9bd8e378c63,linked
+102213,fsq,530f7443498ebafb4fc5c8ba,mcd,49.6503328,6.1286432,LU,District de Luxembourg,Béreldange,1a Rue du Pont,McDonald's,,2026-06-20,,LU,,m-05701e2f4bdef,linked
+104086,fsq,53fa40a6498e2a5451625103,mcd,29.1435016,48.1284457,KW,,,,McDonald's,,2023-10-05,,KW,,m-2995ab7033890,linked
+104629,fsq,54491383498e838645cd13b3,mcd,29.1434650,48.1289320,KW,,,,ماكدونالدز,,2025-04-24,,KW,,m-2995ab7033890,linked
+107502,fsq,5645e1ff498e7f7536544f30,mcd,29.1732660,48.0990852,KW,,,,McDonald's,,2023-12-29,,KW,,m-6bf1c5251ee57,linked
+107691,fsq,5661151c498e4dd40d17d7b0,kfc,13.6631760,102.5467414,TH,Changwat Sa Kaeo,Aranyaprathet,Star Plaza,KFC STAR PLAZA,,2025-10-04,,KH,,,country_conflict
+109139,fsq,57754c0e498e592d07b02956,mcd,46.2296432,6.1069041,CH,Genève,Genève,Route de l'Aéroport 13,McDonald's,,2026-07-12,,CH,,m-c33e4ab688ada,linked
+109205,fsq,57839375498e65d29577a970,kfc,6.6597710,100.3209100,MY,perlis,Padang Besar,Sebelah 7e,Kfc Padang Besar,,2025-11-05,,TH,,,country_conflict
+110170,fsq,5862de2118384c42bf73a3cc,mcd,47.4182331,9.6717905,AT,Vorarlberg,Lustenau,Sägerstraße 102,McDonald's,,2026-07-17,,AT,,m-9f10c898d1ed7,linked
+110188,fsq,5866bd4a7d0f6d0aa2d86495,mcd,49.6390317,5.8871911,BE,Luxembourg,Arlon,E25,McDonald's,,2026-08-05,,LU,,,country_conflict
+111630,fsq,5a1f22525c68381a1ac60ba8,kfc,27.4737215,-99.4764262,US,TX,Laredo,2602 S Zapata Hwy,KFC,,2026-08-04,,MX,,,country_conflict
+111805,fsq,5a4885eb9cadd968682067bb,mcd,7.7386837,98.7709154,TH,Changwat Krabi,Krabi,,McDonald's & McCafé (แมคโดนัลด์ & แมคคาเฟ่),,2026-07-17,,,,,off_land
+113513,fsq,5c557701598e64002c6fa011,kfc,49.5456587,5.8046971,FR,Grand Est,Mont-Saint-Martin,Avenue de l'Europe,KFC,,2026-07-09,,BE,,,country_conflict
+114256,fsq,5d24a63911549d002303e21d,mcd,50.3980960,3.7663470,BE,Henegouwen,Dour,Rue de la Grande Veine 160,McDonald's,,2026-07-18,,BE,,m-42a653447b085,linked
+114437,fsq,5d61bdb7caaaa80008c1b1ac,mcd,45.2121199,-67.2743350,CA,NB,St. Stephen,9316 Route 3,McDonald's,,2026-08-09,,CA,,m-e050a3720a784,linked
+117750,fsq,61127db65ff8286407c88fc7,mcd,47.9710940,7.7222340,DE,,,,McDonald's,,2026-07-30,,DE,,m-92c5d87b527d2,linked
+118349,fsq,61cbe7ac928b4c0f64b7250b,kfc,20.4181870,99.8849700,TH,Chiang Rai,Mae Sai,,KFC &PTT Maesai,,2025-07-22,,TH,,k-6336ead16bbfc,linked
+120244,fsq,641f04e8631a5a65a29731b5,mcd,47.1516190,9.5114870,LI,Vaduz Municipality,Vaduz,,McDonald's,,2026-08-07,,LI,,m-256d4a56a2afe,linked
+120512,fsq,6474c4385e205e6573ad309c,mcd,29.5505510,34.9606090,IL,מחוז הדרום,אילת,,McDonald's,,2025-11-27,,JO,1,,country_conflict
+120529,fsq,647b987d74c55f435e50f7b9,mcd,48.9936620,-122.7339620,US,WA,Blaine,747 Grant Ave,McDonald's,,2026-08-04,,CA,,,country_conflict
+120722,fsq,64bcb2d6815f7b24daa13973,kfc,6.6705970,100.3236380,TH,Songkhla,Sadao,14 Highway Number 1027,KFC (เคเอฟซี),,2026-03-06,,TH,,k-9b10581ecdc7c,linked
+121586,fsq,659d4a16cbb26610ab8ee556,mcd,1.2806840,101.1946190,ID,Riau,Bengkalis,Jalan Jenderal Sudirman,McDonald's,,2024-08-21,,ID,,m-ca0c4053aad9c,linked
+121646,fsq,65b236f4ec44413b9920e118,mcd,2.7307951,101.9354100,MY,Negeri Sembilan,Seremban,,McDonald's Seremban Town DT,,2026-08-10,,MY,,m-5ebb82a9895d5,outside_locator
+122763,fsq,6713c81651620c7580fad005,kfc,49.5011120,5.9456320,LU,District de Luxembourg,Belval,Avenue du Rock'N'Roll 7,KFC,,2026-07-30,,LU,,k-2caf03ca9011b,linked
+123408,fsq,67bfeda251ac2a5d70d722f6,mcd,1.6504453,103.5986560,MY,Johor Darul Ta'zim,Kulai,,Mcdonalds Petron Indahpura Dt,,2026-02-20,,MY,,m-04d512a13dc38,outside_locator
+124326,fsq,68a3b394ee6b6c3dfdce97ff,mcd,47.6187254,12.1998897,DE,Bayern,Kiefersfelden,A93,McDonald's,,2026-07-31,,AT,,,country_conflict
+124637,fsq,68f50019f90a894d5374fddc,mcd,47.6305681,8.5822811,DE,Baden-Württemberg,Lottstetten,Kreuzäcker 6,McDonald's,,2026-08-04,,CH,,,country_conflict
+124748,fsq,690d24ac82b4e87a6b90b8c1,kfc,49.6408800,6.0059130,LU,Luxemburg,Capellen,,KFC Capellen,,2026-07-15,,LU,,k-661064b16f46a,weak_address
+127122,fsq,6a273e76dd82301e8f0a47ff,mcd,27.4649150,-99.4609610,US,TX,Laredo,3320 Lomas Del Sur Blvd,Mcdonald's 3320 Lomas Del Sur,,2026-06-16,,US,,m-795d60e462324,linked
+127652,fsq,6af6621924df40e657ca859b,kfc,49.5456587,5.8046971,FR,Meurthe-et-Moselle,Mont Saint Martin,Pôle Europe Parc International des Trois Frontières,KFC,,2026-06-04,,BE,,,country_conflict
+128000,fsq,92e53bad1fcd4d79a0c4b12d,mcd,49.8588580,6.1404740,LU,Diekirch,Ingeldorf,1A Bis Route d'Ettelbruck,Mc Donald's,,2015-05-15,,LU,,m-2e71ca252c33c,linked
+129319,osm,node/10291788967,mcd,8.5146776,-82.6222632,,,,Calle 2a Oeste,McDonald's,,2026-09-10,,PA,,m-ffbfe1039e92f,linked
+130902,osm,node/11386889110,mcd,1.2809368,101.1945282,,,Bengkalis,Jalan Jenderal Sudirman,McDonald's,,2024-08-19,,ID,,m-ca0c4053aad9c,anchor
+131924,osm,node/11909657865,mcd,46.2297893,6.1070424,,,,,McDonald's,,2025-02-23,,CH,,m-c33e4ab688ada,linked
+132494,osm,node/12082870884,mcd,49.6115836,6.1296072,,,,,McDonald's,,2026-10-08,,LU,,m-cc9b18214aeed,linked
+132942,osm,node/12231670993,kfc,49.5011713,5.9455711,,,,,KFC,,2026-09-09,,LU,,k-2caf03ca9011b,anchor
+134726,osm,node/12745146362,mcd,49.0441165,-122.7809959,,,Surrey,2355 160 Street,McDonald's,,2025-04-10,,CA,,m-3d9bd8e378c63,linked
+136854,osm,node/13547087501,mcd,48.4486242,13.4372109,,,,70 Linzer Straße,McDonald's,,2026-07-03,,DE,,m-7a18059fd7755,outside_locator
+138798,osm,node/1441961352,mcd,47.5934094,12.1767208,AT,,Kufstein,4 Rosenheimer Straße,McDonald's,,2026-08-14,,AT,,m-ebc00508d2deb,linked
+139728,osm,node/1714276622,mcd,47.6981591,8.6339445,,,Schaffhausen,,McDonald's,,2024-04-30,,CH,,m-71733d2e8dd5a,linked
+140155,osm,node/1854394145,mcd,46.2431031,6.0948662,,,,,McDonald's,,2026-09-02,,CH,,m-df35f61d22bf3,outside_locator
+144316,osm,node/338658878,mcd,47.6594449,9.1768058,DE,,Konstanz,4 Bahnhofplatz,McDonald's,,2026-09-14,,CH,,,country_conflict
+144672,osm,node/3556024976,mcd,29.1734640,48.0987730,,,,,ماكدونالدز,,2025-01-03,,KW,,m-6bf1c5251ee57,anchor
+147197,osm,node/4509342977,mcd,29.1436971,48.1292128,,,,Salem Sabah Al Salem Al Sabah Street,ماكدونالدز,,2024-11-18,,KW,,m-2995ab7033890,anchor
+148390,osm,node/4845816522,kfc,6.6602940,100.3206698,,,,,KFC,,2019-09-26,,TH,,k-6082c1c27298d,outside_locator
+148467,osm,node/4874445167,mcd,42.5077991,1.5249557,,,Andorra la Vella,,McDonald's,,2025-06-01,,AD,,m-6d024f2a36258,anchor
+148487,osm,node/4880244328,mcd,42.5085636,1.5334241,,,Andorra la Vella,105 Avigunda Meritxell,McDonald's,,2024-04-20,,AD,,m-cd3b365c75633,anchor
+149952,osm,node/5473728608,mcd,47.9711429,7.7227894,DE,,Schallstadt,5 Am Schulacker,McDonald's,,2024-11-30,,DE,,m-92c5d87b527d2,linked
+151459,osm,node/6274445094,kfc,13.6630774,102.5466508,,,,,KFC,,2024-06-12,,KH,,k-3b90e799c3993,anchor
+152773,osm,node/690708669,mcd,42.5437882,1.7319424,,,Pas de la Casa,,McDonald's,,2023-12-01,,FR,,m-f97014e85ada1,outside_locator
+153194,osm,node/7053217755,mcd,47.6757226,9.1523551,DE,,Konstanz,1 Opelstraße,McDonald's,,2025-08-08,,DE,,m-2455fadc1c7b7,linked
+154590,osm,node/7843646131,mcd,24.2224882,55.7819370,,,,,ماكدونالدز,,2023-08-29,,OM,,m-cc2f1b31b9cae,anchor
+154632,osm,node/7843656883,mcd,24.2743399,55.7785091,,,,,McDonald's,,2023-03-30,,OM,,m-adf05717a2721,anchor
+155601,osm,node/8555108543,mcd,49.6235159,6.0487962,,,,,McDonald's,,2026-04-10,,LU,,m-b2f06235db250,linked
+156445,osm,node/9138623572,mcd,45.2120752,-67.2744301,,,,,McDonald's,,2025-12-11,,CA,,m-e050a3720a784,linked
+159515,osm,way/110600348,mcd,48.0240465,7.5851380,DE,,Breisach am Rhein,23 Zur Rheinbrücke,McDonald's,,2023-07-03,,FR,,,country_conflict
+159587,osm,way/1110653946,mcd,32.5719353,-116.6255640,,,,,McDonald's,,2022-11-06,,US,,m-e983f3bd1bdad,outside_locator
+159761,osm,way/1124396138,mcd,47.1518575,9.5114609,LI,,Vaduz,110 Landstrasse,McDonald's,,2026-09-07,,LI,,m-256d4a56a2afe,anchor
+160646,osm,way/120449770,mcd,49.6503580,6.1286084,LU,,Bereldange,1A Rue du Pont,McDonald's,,2026-11-20,,LU,,m-05701e2f4bdef,anchor
+161542,osm,way/1268224760,mcd,27.4467947,-99.4773473,US,TX,Laredo,4719 South US Highway 83,McDonald's,,2024-05-09,,MX,,,country_conflict
+161543,osm,way/1268224917,mcd,27.4746043,-99.4760464,US,TX,Laredo,2502 Highway 83,McDonald's,,2024-05-09,,MX,,,country_conflict
+162231,osm,way/1327811870,mcd,47.6304327,8.5822112,,,Lottstetten,6 Kreuzäcker,McDonald's,,2026-07-04,,CH,,m-ef0b38b8101c0,outside_locator
+163651,osm,way/146480938,kfc,49.5456527,5.8047174,,,,,KFC,,2026-08-08,,BE,,k-d0e54bbe18b29,anchor
+163776,osm,way/1477002039,mcd,48.9936774,-122.7337041,,WA,Blaine,747 Grant Avenue,McDonald's,,2026-02-12,,CA,,m-69f5c50ab4a22,outside_locator
+164045,osm,way/151338072,mcd,49.5233488,6.0065858,,,,,McDonald's,,2023-10-03,,LU,,m-cf8b492f8acfe,linked
+165066,osm,way/167269615,mcd,49.0294682,7.9617871,,,,,McDonald's,,2024-07-15,,DE,,m-6ec8a1e2e48b0,outside_locator
+165561,osm,way/184935712,mcd,49.4763119,5.9553625,,,,,McDonald's,,2024-07-15,,LU,,m-03afc53c99d66,anchor
+166069,osm,way/201086855,mcd,49.1025971,8.0107986,DE,,Bad Bergzabern,1g Kapeller Straße,McDonald's,,2025-11-12,,DE,,m-76f0efded6d09,linked
+167631,osm,way/24956870,mcd,48.3949907,13.3117841,DE,,Pocking,1 Bürgermeister-Wenig-Straße,McDonald's,,2025-03-13,,DE,,m-0b2ef2f653c26,linked
+168024,osm,way/26270661,mcd,47.5542161,7.9306753,DE,,Bad Säckingen,1 Tullastraße,McDonald's,,2025-12-16,,CH,,,country_conflict
+168151,osm,way/26669846,mcd,47.5763090,7.7963634,DE,,Rheinfelden (Baden),2 Großmattstraße,McDonald's,,2025-09-18,,DE,,m-d1b7da5113a39,linked
+169791,osm,way/319995592,mcd,42.5050763,1.5279733,,,Andorra la Vella,49 Avinguda de Tarragona,McDonald's,,2025-10-01,,AD,,m-a41c363bdb036,anchor
+170137,osm,way/331418385,mcd,49.8588496,6.1404796,,,Ingeldorf,1A Route d'Ettelbruck,McDonald's,,2023-10-03,,LU,,m-2e71ca252c33c,linked
+170950,osm,way/364913053,mcd,49.5473446,5.8054697,,,,,McDonald's,,2026-09-18,,BE,,m-d54485e4384f6,outside_locator
+173932,osm,way/465993998,mcd,47.4181167,9.6718451,AT,,Lustenau,102 Sägerstraße,McDonald's,,2025-08-17,,AT,,m-9f10c898d1ed7,linked
+174234,osm,way/474215927,mcd,50.4002902,3.6591877,,,,,McDonald's,,2026-08-30,,BE,,m-abcedc22748ea,outside_locator
+174720,osm,way/493936405,mcd,2.5210744,101.7999939,,,Port Dickson,,McDonald's,,2026-07-06,,MY,1,m-1c2b223b90491,linked
+174825,osm,way/498338571,mcd,45.1841350,-67.2831912,,,,,McDonald's,,2024-02-06,,CA,,m-5893eeb0029d1,outside_locator
+175364,osm,way/526067920,mcd,49.6390918,5.8870884,,,,,McDonald's,,2025-07-24,,LU,,m-a0d3804aa7f7a,anchor
+175638,osm,way/537018065,mcd,31.7749909,-106.5019304,,TX,El Paso,2401 North Mesa Street,McDonald's,,2024-05-09,,US,,m-35056f0835ce0,linked
+175814,osm,way/54424360,mcd,49.6207598,6.0697689,LU,,Strassen,168 Route d'Arlon,McDonald's,,2023-11-04,,LU,,m-9335eef902af3,linked
+178353,osm,way/66298657,mcd,47.4906671,9.7052164,AT,,Hard,6 Rheinstraße,McDonald's,,2025-08-17,,AT,,m-d50a8774322fa,linked
+179650,osm,way/734026336,kfc,27.5061654,-99.4723877,,TX,Laredo,2319 Guadalupe Street,KFC,,2023-11-26,,US,,k-fc4f9283a403c,linked
+180952,osm,way/81532143,mcd,49.5180474,5.7537679,,,,,McDonald's,,2026-08-30,,FR,,m-051516037c49f,linked
+180970,osm,way/81622618,mcd,47.4472856,9.6531609,CH,,St. Margrethen SG,1 Neugrütstrasse,McDonald's,,2026-09-19,,AT,,,country_conflict
+181487,osm,way/85333825,mcd,47.5481185,9.7271713,DE,,Lindau (Bodensee),38 Robert-Bosch-Straße,McDonald's,,2025-08-17,,AT,,,country_conflict
+181539,osm,way/858986027,mcd,47.6187388,12.1998452,DE,,Kiefersfelden,2 Kaiserreich-Straße,McDonald's,,2024-10-07,,AT,,,country_conflict
+182129,osm,way/907502668,mcd,50.3979547,3.7660167,,,Élouges,160 Rue de la Grande Veine,McDonald's,,2025-07-24,,BE,,m-42a653447b085,linked
+182249,osm,way/916702128,mcd,49.5466761,6.3635623,LU,,Remich,5 Route de l'Europe,McDonald's,,2024-02-06,,DE,,,country_conflict
+183832,overture,01cbd166-54dd-417a-ad71-ef1d52966c37,mcd,31.7558193,-106.4864801,US,US-TX,El Paso,217 E Paisano,McDonald's,0.9902192950248718,2026-12-07,,MX,,,country_conflict
+184068,overture,02c36993-7418-4965-b1df-c8f5196bb5d2,mcd,42.5079376,1.5249866,AD,,Andorra la Vella,11 Avinguda Meritxell,McDonald's Andorra,0.9961016237735748,2026-11-02,,AD,,m-6d024f2a36258,linked
+184895,overture,0623f9cc-e4c3-4a07-9fe1-56bd9ca8772d,mcd,47.5480629,9.7271219,DE,,Lindau (Bodensee),Robert-Bosch-Straße 38,McDonald's,0.9992597210407257,2026-12-07,,AT,,,country_conflict
+185827,overture,09d077ad-c9a0-4b98-b54d-49ef1958d82d,mcd,49.6390075,5.8869749,BE,,Arlon,Rue de Grass 97,McDonald's,0.9997705787420272,2026-12-07,,LU,,,country_conflict
+187393,overture,0fe3be7a-d5a2-46ee-82df-b5eb53be3a28,mcd,49.0443511,-122.7810827,CA,CA-BC,Surrey,(Wal-Mart) 2355 - 160th St.,McDonald's,0.9999474739789963,2026-12-07,,CA,,m-3d9bd8e378c63,linked
+188111,overture,1292fe60-710a-494c-b811-6937b57906a4,mcd,47.4907138,9.7051869,AT,,Hard,Rheinstraße 6,McDonald's,0.999709216952324,2026-12-07,,AT,,m-d50a8774322fa,linked
+188451,overture,13cd225b-f5ca-4e42-8caf-df2a5042963a,mcd,29.5505711,34.9606213,IL,,,"אנטיב 8, אילת",מקדונלד'ס,0.8,2026-12-02,,JO,1,,country_conflict
+189853,overture,190556b5-21e5-4d79-97f0-a48ce5e55a9b,kfc,13.6630360,102.5463050,TH,,Sa Kaeo,"45/15-18 Km.5 Fang Khwa Lae Khlong Luek Road, Aranyaprathet",KFC,0.8,2026-12-02,,KH,,,country_conflict
+190513,overture,1ba0b5a8-9892-4dbd-9c38-8c83ec132390,mcd,49.4762505,5.9554659,FR,,Audun-le-Tiche,Rue du Luxembourg,McDonald's,0.9995716683864594,2026-12-07,,LU,,,country_conflict
+191190,overture,1e4b429c-9d0a-4295-873e-f3e1a084e623,mcd,31.7750701,-106.5020469,US,US-TX,El Paso,2401 N Mesa St,McDonald's,0.9902192950248718,2026-12-07,,US,,m-35056f0835ce0,linked
+192370,overture,229706b3-8672-4569-8a02-6c9f63a0472c,mcd,7.7387045,98.7709507,TH,,กระบี่,Unnamed Road,McDonald's PP Island,0.9965440034866333,2026-12-07,,,,,off_land
+193454,overture,26b2e3f0-7f31-4185-9721-96dfbaa06e25,mcd,47.1520085,9.5112955,LI,LI-11,Vaduz,Landstrasse 110,McDonald's Restaurant,0.85,2025-07-07,,LI,,m-256d4a56a2afe,linked
+194182,overture,297e36ad-de5b-46a1-a588-8f2035e9e3ae,mcd,47.4180811,9.6719100,AT,,Lustenau,Sägerstraße 102,McDonald's Lustenau,0.9973284782171249,2026-12-07,,AT,,m-9f10c898d1ed7,linked
+196548,overture,322b2863-25c3-4e9c-9368-a6c403bf0c85,mcd,46.2431899,6.0948577,FR,,Ferney-Voltaire,"ZA du bois Candice, Route de Meyrin",McDonald's,0.9995528403520584,2026-12-07,,CH,,,country_conflict
+197650,overture,35f38852-b682-445f-bc39-0b752a8ab131,mcd,47.6595169,9.1767881,DE,,Konstanz,Bahnhofplatz 4,McDonald's,0.9999984784990549,2026-12-07,,CH,,,country_conflict
+197885,overture,36da66b9-7070-4cba-af52-a41ebe1a2966,mcd,49.0293351,7.9620361,FR,,Wissembourg,35 Allée des Peupliers,McDonald's,0.9999981145499348,2026-12-07,,DE,,,country_conflict
+198258,overture,383c1602-fb9f-42d9-9830-d5889377efa5,mcd,49.6115516,6.1295989,LU,,Luxembourg,2 Rue de la Poste,McDonald's,0.9999902801814675,2026-12-07,,LU,,m-cc9b18214aeed,linked
+199190,overture,3b8dccc5-18c2-4339-bb5c-68a8cc90c7bd,mcd,47.4905518,9.7051574,AT,AT-8,HARD,RHEINSTRAßE 6,"Mcdonald's Hard, Rheinstraße",0.983745276927948,2026-11-23,,AT,,m-d50a8774322fa,linked
+200065,overture,3ea0d00c-da89-4071-a629-2badcacd4dbd,mcd,48.9936960,-122.7336596,US,US-WA,Blaine,747 Grant Ave,McDonald's,0.9639434814453125,2026-12-07,,CA,,,country_conflict
+201494,overture,43902ea4-161a-468e-8b17-475f152c5f02,mcd,45.2121089,-67.2740449,CA,CA-NB,St Stephen,9316 Route 3,McDonald's,0.9999697320222855,2026-12-07,,CA,,m-e050a3720a784,linked
+202122,overture,45bb77fb-beda-4c3f-b7cd-3fc6683f1b94,mcd,50.4004284,3.6589457,FR,,Quiévrechain,187 b Avenue Jean Jaures,McDonald's,0.9996102265119553,2026-12-07,,BE,,,country_conflict
+202237,overture,461ccbc2-d524-4381-b783-230ae027ea66,mcd,47.5934668,12.1768368,AT,,Kufstein,Rosenheimer Str. 4,McDonald's,0.9997909531593323,2026-12-07,,AT,,m-ebc00508d2deb,linked
+202462,overture,46d549fc-c897-406e-a935-b8935430aad7,mcd,29.5541680,34.9656740,IL,,,"קאמפן 8, אילת",מקדונלד'ס,0.8,2026-12-02,,JO,,,country_conflict
+202613,overture,47634116-073b-425b-850e-9370a623f1ae,mcd,49.5472916,5.8053585,FR,,Mont-Saint-Martin,"1, avenue de l'Europe",McDonald's,0.9984664201736451,2026-12-07,,BE,,,country_conflict
+202876,overture,4862f24f-3a9e-434a-aa4a-09da8d4db2d8,mcd,47.6755934,9.1524969,DE,,Konstanz,Opelstraße 1,Mc Donalds Konstanz Industriegebiet,0.8042879104614258,2026-11-02,,DE,,m-2455fadc1c7b7,linked
+202941,overture,488ff4c9-a6dc-4743-b93f-6dab9c4006ab,mcd,48.9935410,-122.7336790,US,WA,Blaine,747 Grant Ave,McDonald's,0.9583381414413452,2026-10-14,,CA,,,country_conflict
+204337,overture,4d5cf14a-2efb-403f-a577-c2d38bd671aa,kfc,20.4180643,99.8848952,TH,,Chiang Rai,"129 Moo 4, Wiang Phang Kham SubDistrict",KFC,0.9408125400543212,2026-12-02,,TH,,k-6336ead16bbfc,linked
+206524,overture,54f9c5c2-9f7d-4be4-9035-07b948e0b024,mcd,49.8587476,6.1404368,LU,,Erpeldange,1A Route d'Ettelbruck,McDonald's,0.9999941204342246,2026-12-07,,LU,,m-2e71ca252c33c,linked
+209682,overture,5fbf7393-b60d-401d-901c-eef1be5fa04d,mcd,27.4745500,-99.4761139,US,US-TX,Laredo,2502 Hwy 83,McDonald's,0.990515947341919,2026-12-07,,MX,,,country_conflict
+209693,overture,5fc83810-2cea-4581-a383-b165b3ea2451,mcd,47.9711628,7.7226851,DE,DE-BW,Schallstadt,A5 Raststätte Breisgau Ost,McDonald's,0.9985,2026-12-10,,DE,,m-92c5d87b527d2,linked
+210734,overture,63615f43-13e1-482b-9926-f8a4fdbfc043,mcd,27.4649150,-99.4609610,US,US-TX,Laredo,3320 Lomas Del Sur Blvd,Mcdonald's 3320 Lomas Del Sur,0.77,2026-09-22,,US,,m-795d60e462324,linked
+212031,overture,679d077a-7761-4eec-ac11-a93d583c8784,mcd,49.6207845,6.0699037,LU,,Strassen,168 Route d'Arlon,McDonald's,0.9999958029687405,2026-12-07,,LU,,m-9335eef902af3,linked
+212090,overture,67c9ac91-bca4-4c59-a4e3-f461761948d9,mcd,2.7307951,101.9354100,MY,MY-05,Seremban,,McDonald's Seremban Town DT,0.77,2026-10-04,,MY,,m-5ebb82a9895d5,outside_locator
+212149,overture,67fd197b-8bcc-4d0c-bc5e-31c393d55b4d,kfc,13.6630277,102.5465128,TH,,อรัญประเทศ,3446,เคเอฟซี,0.8145502209663391,2026-12-07,,KH,,,country_conflict
+212211,overture,6830454f-2b3e-4e92-8ecf-425acce86ce3,kfc,49.5006237,5.9460088,FR,,Esch-Sur-Alzette,14 Av. du Rock'n'Roll Esch-Sur-Alzette 4361,KFC,0.9880659791231156,2026-11-29,,LU,,,country_conflict
+212579,overture,69595773-caa4-4d30-b2e7-83bf2a0bea50,mcd,48.4485455,13.4370839,AT,,Schärding,Linzer Str. 70,McDonald's Schärding,0.9785649418830872,2026-12-07,,DE,,,country_conflict
+214147,overture,6e940a10-8c99-4efd-a5a1-abcd429816de,mcd,29.5664000,34.9596000,IL,,,"הסתת 20, אילת",מקדונלד'ס,0.8,2026-12-02,,JO,,,country_conflict
+214896,overture,70e75572-51ce-4eee-98c3-d8934704fe57,mcd,32.5719815,-116.6255682,MX,,Tecate,"Av. Pascual Ortiz Rubio,",McDonald's,0.9985717207193374,2026-12-07,,US,,,country_conflict
+217034,overture,77d6eda3-3db4-44fa-915e-53d9d6a669b8,mcd,2.5210780,101.8000577,MY,,Port Dickson,25 Persiaran Waterfront,McDonald's,0.999771209359169,2026-12-07,,MY,1,m-1c2b223b90491,linked
+217195,overture,785f96d2-28a8-4adb-8a77-82ae76a44668,mcd,49.6503301,6.1284767,LU,,Bertrange,1a Rue du Pont,McDonald's,0.9999960474288464,2026-12-07,,LU,,m-05701e2f4bdef,linked
+217221,overture,786d1d35-a100-4778-9172-c5047e9eb299,kfc,13.6772343,102.5542337,TH,,อรัญประเทศ,Big C,KFC Big C Aranyaprathet,0.988667631149292,2026-11-02,,KH,,,country_conflict
+217621,overture,79a91918-e1d5-4b80-8061-8e871a6d6259,mcd,29.5508428,34.9669548,IL,,,"שופרון 3, אילת",מקדונלד'ס,0.8,2026-12-02,,JO,1,,country_conflict
+221746,overture,869e2c33-c4a1-40c7-855a-e92b94eebd14,kfc,13.6631158,102.5463933,TH,,อรัญประเทศ,45/15-18 Km.5 Fang Khwa Lae Khlong Luek Road Aranyaprathet,KFC,0.8273698091506958,2026-12-07,,KH,,,country_conflict
+223350,overture,8b641bfa-6ce3-4a90-b6bd-c0187d544b4f,mcd,29.5501500,34.9541880,IL,,,"הפלמ""ח 1, אילת",מקדונלד'ס,0.8,2026-12-02,,IL,1,m-89b18ddfe6ba6,linked
+225262,overture,9168201d-692b-4f98-b61c-6510e4f28990,mcd,42.4492500,1.4818900,AD,,Sant Julià de Lòria,CFWJ+QM,McDonald's,0.9655,2025-10-15,,AD,,m-e7a004aee5749,anchor
+225337,overture,919d96ad-79e9-4b8d-a246-164d0b4ab074,kfc,20.4434186,99.8811983,TH,,Chiang Rai Province,"44/1 Village No. 7, Mae Sai Subdistrict",KFC,0.8,2026-12-02,,MM,,,country_conflict
+225458,overture,92064240-3e85-4d7e-a65c-4af4cb762e6d,kfc,26.3261983,89.4541240,IN,IN-WB,Cooch Behar,"Ward No 5, PRM Marketcity, Nripendra Narayan Rd, opp. ACDC Club",KFC,0.9996492153406143,2026-12-07,,IN,,k-4bc7747a480b4,linked
+227486,overture,986894f6-86ca-483d-b690-29a14d3801e1,mcd,27.4536253,-99.4745070,US,US-TX,Laredo,4401 HIGHWAY 83 S (Walmart),McDonald's,0.9647542834281921,2026-12-07,,MX,,,country_conflict
+228148,overture,9a7b34f0-fcc1-4170-b568-c0899dc4cf1f,mcd,1.6503154,103.5986294,MY,,Kulai,"5688, Jalan Matahari 34/10",McDonald's Petron Bandar Indahpura DT,0.2568083107471466,2026-12-07,,MY,,m-04d512a13dc38,outside_locator
+228524,overture,9ba25b6c-5b4a-4656-b732-81eaf3978be7,mcd,50.3977653,3.7658913,BE,,Dour,Rue de la Grande Veine 160,McDonald's,0.9991867506504059,2026-12-07,,BE,,m-42a653447b085,linked
+230458,overture,a16a7282-20c4-4dbb-8ade-ad94df8128eb,mcd,29.1737206,48.0986033,KW,,الأحمدى,"next to Bairaq Mall, The Gate Mall, Fintas",McDonald's,0.5439539551734924,2026-12-07,,KW,,m-6bf1c5251ee57,linked
+230791,overture,a255b876-98ba-43bd-adbb-daf4c6100cf4,mcd,49.1026265,8.0107952,DE,,Bad Bergzabern,Klingweg 1 g,McDonald's,0.9999954805931449,2026-12-07,,DE,,m-76f0efded6d09,linked
+233566,overture,aa4503e7-f10e-4a4e-8a65-2704bdb976d5,kfc,24.8641849,92.3696224,IN,,,"CR Palace, Karimganj Silchar Road, Karimganj, 788710",KFC,0.8,2026-12-02,,BD,,,country_conflict
+234120,overture,abeb9abe-e037-4583-b296-64ec6a887ac1,mcd,45.1840363,-67.2831843,US,US-ME,Calais,191 North St,McDonald's,0.9688677191734314,2026-12-07,,CA,,,country_conflict
+234746,overture,adc7ddaa-590e-44de-b4eb-5d86e0bc352a,mcd,47.6981008,8.6340703,CH,,Schaffhausen,Vorstadt 19,McDonald's,0.9999721535921097,2026-12-07,,CH,,m-71733d2e8dd5a,linked
+236641,overture,b31a0e3f-54d3-4556-b008-453f02afd4d5,mcd,32.5719940,-116.6255970,MX,,TIJUANA,,TECATE,0.8319697409868241,2026-12-02,,US,,,country_conflict
+240158,overture,bd16ce29-f3ae-4ff5-83b7-6f35dacd1c88,mcd,49.5467971,6.3637738,LU,,Remich,5 Route de l'Europe,McDonald's,0.9999985976856947,2026-12-07,,DE,,,country_conflict
+240447,overture,bde2cd3d-d936-4da7-b0b0-b69de7311ff1,kfc,49.5457244,5.8047030,FR,,Mont-Saint-Martin,"Pole Europe, ZAC des 3 Frontières",KFC,0.999270164847374,2026-12-07,,BE,,,country_conflict
+240631,overture,be69bf34-4e21-4b4d-9eb7-1ab9e27cdbc2,mcd,48.3949622,13.3118383,DE,,Pocking,Bürgermeister-Wenig-Straße 1,McDonald's,0.9998029472231865,2026-11-02,,DE,,m-0b2ef2f653c26,linked
+240778,overture,bed48732-aaf4-4fa6-a494-6bad54a34a51,mcd,49.5180410,5.7537670,FR,,Longwy,Avenue de l'Aviation,McDonald's,0.9995565938949585,2026-12-07,,FR,,m-051516037c49f,linked
+241708,overture,c162ee1d-e48f-47f0-8411-2fb81b6a4d39,mcd,47.4474178,9.6531862,CH,CH-SG,Sankt Margrethen,Neugrütstrasse 1,McDonald's,0.9999989157328293,2026-12-07,,AT,,,country_conflict
+245276,overture,cafdb48b-71f5-4441-8085-14dfdd1e66bc,kfc,6.6605369,100.3207389,MY,,Padang Besar,"No. 19, Ground Floor, Kedai PKENPS, 8, Jalan Masjid",KFC,0.9979757984876633,2026-12-07,,TH,,,country_conflict
+246013,overture,ccfc88d0-6cb1-496d-a6e4-215de3ff25d2,kfc,27.4736756,-99.4764300,US,TX,Laredo,2602 S. Zapata Hwy,KFC,0.9902192950248718,2026-10-12,,MX,,,country_conflict
+248907,overture,d4f3652e-e5e9-4064-9434-af5ae57c5d06,mcd,42.5426627,1.7327290,AD,AD-03,Encamp,"Plaça dels Coprínceps, 23",McDonald's,0.9992515732944012,2026-12-07,,FR,,,country_conflict
+249138,overture,d57fa38c-e4cb-4a11-b428-e436e5ee49d7,kfc,27.5063289,-99.4724060,US,US-TX,Laredo,2319 Guadalupe,KFC,0.9902192950248718,2026-12-07,,US,,k-fc4f9283a403c,linked
+251762,overture,dc9ddac3-6138-4ce1-8a75-f561b95c5b20,mcd,27.4468673,-99.4773393,US,US-TX,Laredo,4719 S Us Hwy 83,McDonald's,0.9902192950248718,2026-12-07,,MX,,,country_conflict
+252147,overture,dd9bc529-2afa-46e0-a229-282e71ed7b12,mcd,47.6756477,9.1524012,DE,,Konstanz,Opelstraße 1,McDonald's,0.9999972860568762,2026-12-07,,DE,,m-2455fadc1c7b7,linked
+252153,overture,dd9f57a2-27a2-4c36-b0ea-fd5e03664bc4,kfc,26.8573607,89.3815000,IN,,,"Md Nizamuddin Alam HJ Complex, NS Road, Jaigaon, Alipurduar, 736182",KFC,0.8,2026-12-02,,BT,,,country_conflict
+253129,overture,e04602c0-a1de-4be5-a29e-607f8a875f27,mcd,49.5234077,6.0068229,LU,,Mondercange,3 Rue du Brill,McDonald's,0.9999977184477449,2026-12-07,,LU,,m-cf8b492f8acfe,linked
+253573,overture,e16fb3be-f50e-468c-aefd-ec4d3f32da73,mcd,48.0240905,7.5850943,DE,,Breisach am Rhein,Zur Rheinbrücke 23,McDonald's,0.9999836185872555,2026-12-07,,FR,,,country_conflict
+253727,overture,e1d472c8-d583-42ef-a7af-f41a20d9878a,mcd,49.6237343,6.0489823,LU,,Bertrange,286 Route d'Arlon,McDonald's,0.9999958889040351,2026-12-07,,LU,,m-b2f06235db250,linked
+254639,overture,e43d277a-f783-4ea8-b209-e9501f03ae2a,mcd,47.5543046,7.9304593,DE,,Bad Säckingen,Tullastraße 1,McDonald's,0.9999970479920507,2026-12-07,,CH,,,country_conflict
+255587,overture,e6b99168-706d-401f-a334-6765aa6de57a,mcd,8.5146962,-82.6223660,PA,,La Concepción,3ra Nte 201-1,McDonald's | Bugaba,0.85,2025-09-19,,PA,,m-ffbfe1039e92f,linked
+255962,overture,e7bb4e24-0b90-496c-ba72-40561236dec6,mcd,47.6312080,8.5835846,DE,DE-BW,Lottstetten,6 Kreuzäcker,McDonald's,0.999655,2026-12-10,,CH,,,country_conflict
+257669,overture,ec25921b-e7bd-443b-b57c-6e967d2de692,mcd,42.5051785,1.5279833,AD,,Andorra la Vella,"Avinguda De Tarragona, 49",McDonald's,0.9993569658696652,2026-12-07,,AD,,m-a41c363bdb036,linked
+257905,overture,ecbe66c5-f0c7-4f21-b77c-b7c2fcfab705,mcd,47.6188055,12.1999093,DE,,Kiefersfelden,A93,McDonald's,0.9999972565069795,2026-12-07,,AT,,,country_conflict
+258982,overture,efa8cdae-f7f6-49e9-be8e-40facfac16c6,mcd,46.2296397,6.1069181,CH,CH-GE,Meyrin,Rte de l'Aéroport 13,McDonald's,0.9999860302363601,2026-12-07,,CH,,m-c33e4ab688ada,linked
+259182,overture,f044f588-6ec4-4593-9c02-fcdd6fb9e13c,mcd,29.1437876,48.1292081,KW,,الأحمدى,"Facing Aleya and Galeya, Salem Sabah Al Salem Al Sabah St",McDonald's,0.9814662754535675,2026-12-07,,KW,,m-2995ab7033890,linked
+259893,overture,f229d8b0-140a-4eaa-b097-878f367c4ccc,mcd,47.5763201,7.7964339,DE,,Rheinfelden (Baden),Großmattstraße 2,McDonald's,0.9999985702332854,2026-12-07,,DE,,m-d1b7da5113a39,linked
+260272,overture,f32458a6-a400-4c52-898e-9356c51026ef,kfc,6.6704480,100.3241170,TH,,Songkhla,"14/15 Siri Mongkhol Road, Padang Besar",KFC,0.954,2026-12-02,,TH,,k-9b10581ecdc7c,linked
+264292,overture,fd9c0eea-cd32-4257-8dd2-1675a86c5d16,mcd,8.5385000,-82.8382800,PA,,Panamá,,Frontera,0.8,2026-12-02,,CR,,,country_conflict
+264475,overture,fe191a3a-c356-4093-9c4e-1cfdafbfa8e6,mcd,27.4647810,-99.4609460,US,TX,Laredo,3320 Lomas Del Sur Boulevard,McDonald's,0.8,2026-10-14,,US,,m-795d60e462324,linked

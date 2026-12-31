@@ -1,0 +1,91 @@
+.island-link.zero-link{padding:4px 10px 4px 4px;gap:10px}
+.main-stage .zero-link>span{width:78px;height:47px;background:var(--scarlet)}
+.zero-link b{font-size:14px;letter-spacing:.01em}
+.zero-link b small{font-size:12px;letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(max-width:1290px){
+  .main-stage>.zero-link{left:38%}
+  .main-stage .zero-link>span{width:54px;height:40px}
+}
+/* Leave the enamel pin and both dishes visible on the first frame. */
+.zero .short-screen span{position:absolute;bottom:9%;right:5%}
+.zero .satara-actions a{white-space:nowrap}
+.zero .satara-actions a:first-of-type{margin-left:auto;margin-right:clamp(5px,2.5cqw,25px)}
+.zero .satara-actions a:last-of-type{color:var(--accent)}
+.zero[data-cinema=wide] .zero-notes{display:none}
+
+.zero-notes{container-type:inline-size;min-width:0}
+.zero-heading{
+  padding:clamp(8px,3.5cqw,16px) var(--pad) 0;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;color:var(--ink)
+}
+.inside .zero-heading h3{
+  display:flex;align-items:baseline;gap:7px;margin:0;
+  font:700 clamp(15px,4.1cqw,19px)/1.2 var(--font)
+}
+.zero-heading b{
+  font:810 clamp(35px,10.5cqw,48px)/1 var(--western);letter-spacing:-.06em;color:var(--accent)
+}
+.zero-heading>div{display:flex;gap:clamp(10px,3.8cqw,18px)}
+.zero-heading button{
+  min-width:44px;min-height:44px;display:grid;align-content:center;gap:2px;
+  font:650 14px/1.25 var(--font);border-radius:5px
+}
+.zero-heading time{font:12px/1.25 var(--mono);color:var(--dim)}
+.zero-heading button[aria-current]{box-shadow:inset 0 -2px var(--accent);border-radius:0}
+.zero-heading button[aria-current] time{color:var(--ink);font-weight:600}
+@media(hover:hover) and (pointer:fine){
+  .zero-heading button:hover,.zero-heading button:hover time{color:var(--accent)}
+}
+.zero .pair-gallery{padding-block:10px 15px}
+.zero .pair-result{margin:15px 0 10px}
+.zero .pair-gallery .pair-result h3{font-size:clamp(18px,5.1cqw,22px);letter-spacing:-.01em}
+.zero .pair-search{max-width:100%}
+.zero .pair-stub button{font-weight:720;border:0;border-bottom:1px solid var(--hair);min-height:40px}
+.zero .pair-result:focus-visible{outline-offset:3px;border-radius:3px}
+.zero .pair-address{margin:8px 0 0}
+.zero .pair-stub a{line-height:1.35}
+.zero .pair-stub button:enabled svg{color:var(--accent)}
+.zero .pair-gallery .pair-story{font-size:14px;line-height:1.58;margin:12px 0 6px}
+.zero .pair-note{font-size:13px}
+.zero .pair-empty{min-height:303px}
+.zero .pair-nav button:hover{color:var(--accent)}
+@container(max-width:370px){
+  .zero .satara-actions a:first-of-type{margin-right:0}
+  .zero .satara-actions a:first-of-type svg{display:none}
+  .zero .pair-gallery .pair-story{font-size:13px}
+  .zero .pair-note{font-size:12px}
+  .zero .pair-result{margin-top:12px}
+  .zero .sheet-title{padding-inline:15px}
+}
+@container(max-width:326px){
+  .zero .satara-actions .satara-subtitles>svg{display:none}
+  .zero-heading>div{gap:6px}
+  .zero-heading button{font-size:13px}
+  .zero-heading b{font-size:31px}
+}
+/* On desktop the film and its evidence read as facing pages. The right
+   column scrolls independently so a long address cannot move the video. */
+@media(min-width:944px) and (min-height:546px){
+  .sheet.satara.zero:not([data-cinema]){
+    width:min(95vw,1280px,calc((95dvh - 240px)*16/9 + 415px));
+    --gap:24px
+  }
+  .zero:not([data-cinema]) .satara-body{--pad:24px}
+  .zero:not([data-cinema]) .satara-scroll{
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,36%,442px);
+    min-height:0;overflow:hidden
+  }
+  .zero:not([data-cinema]) .satara-projector{
+    display:block;container-type:inline-size;min-width:0;background:#191817
+  }
+  .zero:not([data-cinema]) .zero-notes{
+    height:0;min-height:100%;overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-color:var(--stroke) transparent
+  }
+  .zero:not([data-cinema]) .zero-heading{padding-top:18px}
+  .zero:not([data-cinema]) .pair-gallery{padding-block:13px 18px}
+  .zero:not([data-cinema]) .pair-result{margin:18px 0 12px}
+  .zero:not([data-cinema]) .pair-stub{padding-block:14px 7px}
+  .zero:not([data-cinema]) .pair-story{margin-top:16px}
+  .zero:not([data-cinema]) .pair-address{font-size:14px}
+}

@@ -141,7 +141,10 @@ void main(){
     vec2 d=rot.xy-from.xy;
     float t=wing.x;
     float lead=current>0.?1.-step(.5,abs(current-ceil(seq))):0.;
-    offset=vec2(-d.y,d.x)/max(length(d),1.e-8)*width*wing.y*(1.+.83*lead);
+    // Gold needs a slightly stronger edge on the pale terrain. The host
+    // passes the wider underlay only in the daylight pass.
+    float extra=pass<-.5?light*brand*.44*scale/(2.*radius):0.;
+    offset=vec2(-d.y,d.x)/max(length(d),1.e-8)*(width-extra)*wing.y*(1.+.83*lead);
     rot=mix(from,rot,t);
     at=mix(startSeq,seq,t);
     distancePx=mix(fract(startSeq)==0.?0.:startAlong,radiansAlong,t)*radius;
@@ -331,7 +334,7 @@ export function initPlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,
         const pixels=lineWidth(view);
         gl.uniform1f(path.radius,view.size*baseRadius*view.zoom);
         if(!view.adaptive){
-          gl.uniform1f(path.pass,-1);gl.uniform1f(path.width,(pixels+1)/view.size);
+          gl.uniform1f(path.pass,-1);gl.uniform1f(path.width,(pixels+(view.dim?1:1.44))/view.size);
           gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,meshes[1].n);
         }
         gl.uniform1f(path.pass,0);gl.uniform1f(path.width,pixels/view.size);
@@ -474,7 +477,7 @@ function simplePlanet(canvas:HTMLCanvasElement,seq:Stop[],repaint:()=>void,onErr
           const dashed=i===4?seq[view.step]?.brand==='kfc':i%2;
           const alpha=routeOpacity(view)*(i===4?1:i<2?.32:.86);
           ctx.lineWidth=lineWidth(view)*ratio*(view.print?1.82:i===4?1.8:1);
-          const underlay=ratio*(view.print?1.5:1);
+          const underlay=ratio*(view.print?1.5:view.dim||dashed?1:1.44);
           ctx.lineWidth+=underlay;
           ctx.globalAlpha=(view.dim?.66:dashed?(view.print?.65:.4):.85)*alpha;
           ctx.strokeStyle=view.dim?'#060d13':dashed?'#750615':'#592e01';

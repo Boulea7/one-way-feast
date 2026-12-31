@@ -352,7 +352,7 @@ def audit_changes(chosen, original, nearby, closure):
         if r['action'] == 'move':
             moves.append({k: r.get(k, '') for k in REMOVE})
     expect((closure['country'], closure['brand'], closure['status']) == ('PR', 'kfc', 'suspended')
-           and closure['effective_date'] == '2026-11-02' and closure['checked_date'] == '2026-12-29',
+           and closure['effective_date'] == '2026-11-02' and closure['checked_date'] == '2026-12-31',
            'Puerto Rico suspension review')
     for uid, p in original.items():
         if p['country'] == closure['country'] and p['brand'] == closure['brand']:

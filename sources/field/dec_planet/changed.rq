@@ -1,0 +1,13 @@
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?updated ?version ?coord ?key ?value WHERE {
+ VALUES ?place {
+  <https://www.openstreetmap.org/way/44172000>
+  <https://www.openstreetmap.org/node/14531134877>
+  <https://www.openstreetmap.org/node/6136462268>
+  <https://www.openstreetmap.org/node/12647263603>
+  <https://www.openstreetmap.org/node/2788528228>
+ }
+ ?place ?key ?value ; geo:hasGeometry/geo:asWKT ?coord ; <https://www.openstreetmap.org/meta/timestamp> ?updated ; <https://www.openstreetmap.org/meta/version> ?version .
+ VALUES ?key { osmkey:name osmkey:amenity osmkey:disused:amenity osmkey:disused:name osmkey:disused:brand osmkey:building osmkey:addr:housenumber osmkey:addr:street osmkey:construction osmkey:end_date osmkey:opening_date osmkey:access osmkey:brand osmkey:old_name }
+}

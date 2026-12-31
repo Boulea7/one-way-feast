@@ -1,0 +1,30 @@
+world,source,source_id,brand,lat,lon,country,region,city,address,name,confidence,updated,ref,geo_country,coastal,id,disposition
+14436,atp,atp:I1nutokkMP8TQJY5joUyFgFisfg=,kfc,41.7099726,12.6373798,IT,,Roma,via Nettunense km 6.500,KFC Ariccia,,2026-12-06,1852,IT,,k-7fe72f0f80f24,anchor
+16534,atp,atp:Ku7YuAnmgfCQT_axA12tSIpxew0=,kfc,40.7480312,14.4668615,IT,,Napoli,Via Plinio,KFC Torre Annunziata - C.C. Maximall Pompeii,,2026-12-06,1263,IT,,k-0c576196ced7a,anchor
+20241,atp,atp:PY_G4LnOqVqELohPHixiKgpTU4s=,kfc,45.4471360,8.5977891,IT,,Novara,Via Ugo Porzio Giovanola 7,KFC Novara - C.C. San Martino 2,,2026-12-06,1158,IT,,k-3b4a3e9c42621,anchor
+29805,atp,atp:atjMFaNrabYKvQgu88C-Y1QWbbw=,kfc,42.4720905,14.2017324,IT,,Pescara,Corso Vittorio Emanuele II 378,KFC Pescara,,2026-12-06,1628,IT,,k-824bc75d47e73,anchor
+30257,atp,atp:bWI-MjLAqDLLNT2K9NfFM7nXtQ4=,kfc,38.1184930,13.3603351,IT,,Palermo,Piazza San Domenico 8/9,KFC Palermo - piazza San Domenico,,2026-12-06,1231,IT,,k-5539ec4eb24cf,anchor
+38937,atp,atp:mvLZKY0kpLqGKfHporwGX7F5Flg=,kfc,45.5605964,9.1518711,FR,,Paderno Dugnano,Via Strada Statale 35 dei Giovi Paderno Dugnano 20037,KFC,,2026-11-24,PTOCODE1,IT,,,country_conflict
+43244,atp,atp:sWfWMni_OzrtCVnUaI9LtYQA8nY=,kfc,43.3305740,11.3205309,IT,,Siena,Piazzale Rosselli 25,KFC Siena - Galleria PortaSiena,,2026-12-06,1211,IT,,k-51b2b13ab07d5,anchor
+44532,atp,atp:uF56u2TP6u_szTSwoqnFzWl9e2w=,kfc,41.7946190,12.2514450,IT,,Fiumicino,"T1 - Partenze, piano 1",KFC - Aeroporto Fiumicino,,2026-12-06,837,IT,,k-e8b81a8bfaf38,anchor
+119037,fsq,62b9b58ab5fd823c4e1b12b9,kfc,41.7954750,12.2560700,IT,Lazio,Fiumicino,Terminal 1,KFC,,2026-07-27,,IT,,k-a26fccb09a8d6,linked
+122317,fsq,6691534e46abff6b2fe23673,kfc,45.4468740,8.6009800,IT,Piemonte,Novara,,KFC,,2026-02-28,,IT,,k-49a908056122e,linked
+122881,fsq,673639d9c3e6321795bae362,kfc,43.3307230,11.3231160,IT,,siena,"Piazzale Rosselli, Centro Commerciale Galleria Porta, 53100 Siena SI",Kfc,,2025-10-15,,IT,,k-d27c02515fd41,linked
+123307,fsq,679e926b1c045f59f53ba184,kfc,38.1185070,13.3631760,IT,Sicilia,Palermo,"Piazza S. Domenico, 11",Kfc,,2026-07-26,,IT,,k-165f44734ea29,linked
+123568,fsq,67e15f17bc77c96d82f6dfef,kfc,42.4718930,14.2043990,IT,Abruzzo,Pescara,Corso Vittorio II 378,Kfc,,2026-07-03,,IT,,k-57eabde25261b,linked
+125316,fsq,6980ef9d95c11a334e763e0f,kfc,41.7138860,12.6316980,IT,Lazio,Ariccia,,Kfc,,2026-02-11,,IT,,k-35afc7078678b,linked
+126616,fsq,69e120f39c3dbc566589d363,kfc,40.7482000,14.4708370,IT,Campania,Torre Annunziata,,Kfc,,2026-04-16,,IT,,k-b3cb890ac46df,linked
+131042,osm,node/11446725834,kfc,41.7952038,12.2561675,,,,,KFC,,2025-04-28,,IT,,k-a26fccb09a8d6,anchor
+136793,osm,node/13520376001,kfc,41.7138549,12.6316610,,,,Via Nettunense,KFC,,2026-05-11,,IT,,k-35afc7078678b,anchor
+136955,osm,node/13607787201,kfc,38.1184673,13.3631232,,,,Piazza San Domenico,KFC,,2026-02-28,,IT,,k-165f44734ea29,anchor
+137305,osm,node/13766105923,kfc,40.7476504,14.4700441,,,Torre Annunziata,56 Via Plinio,KFC,,2026-06-11,,IT,,k-b3cb890ac46df,anchor
+152724,osm,node/6879266112,kfc,45.4468662,8.6013070,,,,,KFC,,2025-06-23,,IT,,k-49a908056122e,anchor
+155608,osm,node/8560415318,kfc,42.4719925,14.2043247,,,Pescara,378 Corso Vittorio Emanuele Secondo,KFC,,2026-11-09,,IT,,k-57eabde25261b,anchor
+160334,osm,way/1177684545,kfc,43.3306881,11.3230992,,,,,KFC,,2026-09-21,,IT,,k-d27c02515fd41,anchor
+195052,overture,2cb89eff-e93d-4b89-93fe-b1e93468d898,kfc,42.4720905,14.2017324,IT,,Pescara,Corso Vittorio Emanuele II 378,KFC,0.954,2026-12-02,,IT,,k-824bc75d47e73,linked
+198307,overture,3863fc16-c015-4b5a-8f4e-8a98fb06d7a7,kfc,41.7099726,12.6373798,IT,,Roma,via Nettunense km 6.500,KFC,0.8,2026-12-02,,IT,,k-7fe72f0f80f24,linked
+212689,overture,69ab201c-0794-4377-bdfa-79b56d9196b6,kfc,45.4468394,8.6004602,IT,IT-21,NOVARA,VIA UGO PORZIO GIOVANOLA 7,Kfc,0.96,2026-11-23,,IT,,k-3b4a3e9c42621,linked
+237463,overture,b55e4e6d-9405-4402-aaba-bd287cab35e0,kfc,38.1184930,13.3603351,IT,,Palermo,Piazza San Domenico 8/9,KFC,0.954,2026-12-02,,IT,,k-5539ec4eb24cf,linked
+238155,overture,b768a70e-8e69-4551-90e6-eca981c67b3d,kfc,41.7946190,12.2514450,IT,,Fiumicino,"T1 - Partenze, piano 1",KFC,0.954,2026-12-02,,IT,,k-e8b81a8bfaf38,linked
+249849,overture,d778b80b-b1f2-4ee9-8bc3-eb62cfd553bd,kfc,43.3305740,11.3205309,IT,,Siena,Piazzale Rosselli 25,KFC,0.954,2026-12-02,,IT,,k-51b2b13ab07d5,linked
+253375,overture,e0e3ca31-cea4-4d51-beeb-df43e242f963,kfc,40.7480312,14.4668615,IT,,Napoli,Via Plinio,KFC,0.8,2026-12-02,,IT,,k-0c576196ced7a,linked

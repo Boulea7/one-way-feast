@@ -1,7 +1,7 @@
 import {useMemo,useState,useEffect,useRef,useId} from 'react';
 import {ArrowLeft,ChevronDown,ChevronLeft,ChevronRight,MapPin,Play,Search,SlidersHorizontal,X} from 'lucide-react';
 import {type Data,type Edition,type EditKind,type Route,type Stop,countryName,fmt,locationName,names,normalize} from './data';
-import {actionLabel,latestNotes,neighborhood,reviewCases,type ReviewCase} from './review';
+import {actionLabel,latestNotes,mexicoNotes,neighborhood,reviewCases,type ReviewCase} from './review';
 import {SiteMap} from './SiteMap';
 import {EvidenceLinks} from './EvidenceLinks';
 import {shopLabel} from './nearby';
@@ -99,11 +99,13 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
   const [area,setArea]=useState('');
   const [query,search]=useState('');
   const batch=useMemo(()=>list.filter(latestNotes),[list]);
-  const [recent,limit]=useState(false);
+  const oldBatch=useMemo(()=>list.filter(mexicoNotes),[list]);
+  type Period='all'|'new'|'mx';
+  const [recent,limit]=useState<Period>(()=>field&&oldBatch.some(r=>r.entry.id===chosen)?'mx':'all');
   const [expanded,expand]=useState(false),facetId=useId();
   const filters=Number(route!=='both')+Number(filter!=='all')+Number(!!area);
-  const singleArea=field&&recent;
-  const pool=field&&recent?batch:list;
+  const singleArea=field&&recent==='mx';
+  const pool=singleArea?oldBatch:field&&recent==='new'?batch:list;
   const areas=useMemo(()=>[...new Set(pool.map(q=>q.point.cc))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'zh-Hans')),[pool]);
   const terms=normalize(query.trim()).split(/\s+/);
   const matches=pool.filter(q=>(route==='both'||q.point.brand===route)&&(!area||q.point.cc===area)
@@ -126,21 +128,22 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
     const jumped=previous.current!==chosen;
     previous.current=chosen;
     if(selected===chosen)return;
-    const target=field&&jumped&&features.some(s=>s.id===chosen)&&batch.find(r=>r.entry.id===chosen);
+    const target=field&&jumped&&list.find(r=>r.entry.id===chosen);
     if(!target){select(selected);return}
     if(series)setStreet(false);
+    if(!pool.includes(target))limit(mexicoNotes(target)?'mx':'all');
     if(route!=='both'&&route!==target.point.brand)choose('both');
     if(area&&area!==target.point.cc)setArea('');
     if(filter!=='all'&&filter!==target.entry.action)show('all');
     if(!terms.every(t=>target.search.includes(t)))search('');
-  },[field,chosen,selected,select,batch,series,route,area,filter,query]);
+  },[field,chosen,selected,select,list,pool,series,route,area,filter,query]);
   const pick=(delta:number)=>select(results[(idx+delta+results.length)%results.length].entry.id);
   const menu=(['all',...kinds.filter(k=>pool.some(q=>q.entry.action===k))] as const).map(k=>{
     const n=k==='all'?matches.length:matches.filter(q=>q.entry.action===k).length;
     return <button key={k} aria-pressed={filter===k} onClick={()=>show(k)}>{k==='all'?'全部':actionLabel[k]} <b>{n}</b></button>;
   });
   const reset=()=>{searchBox.current?.focus();show('all');setArea('');choose('both');search('');select(pool[0].entry.id)};
-  function period(latest:boolean){
+  function period(latest:Period){
     if(latest===recent)return;
     choose('both');show('all');setArea('');search('');
     limit(latest);expand(false);
@@ -149,13 +152,13 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
   function scope(enabled:boolean){
     show('all');setArea('');choose('both');search('');
     if(enabled&&!doors.has(selected))select(doorIds[0]);
-    limit(false);expand(false);
+    limit('all');expand(false);
     setStreet(enabled);
     requestAnimationFrame(()=>head.current?.focus());
   }
   const survey=field&&item?mexicoSheets.get(item.entry.id):undefined;
   const link=survey?.match,wrong=survey?.case===misplaced;
-  const multi=!!item?.paired&&item.after&&batch.filter(r=>r.paired&&r.after?.point.id===item.after?.point.id).length>1;
+  const multi=!!item?.paired&&item.after&&list.filter(r=>r.paired&&r.after?.point.id===item.after?.point.id).length>1;
   const local=item&&<LocalMap key={item.entry.id} item={item} active={active} near={comparison}/>;
   const effect=comparison&&<div className="rv-effect">
     <span>距复核版最近同品牌站<b>{comparison.km<1?<>{fmt(comparison.km*1000)} <small>米</small></>:<>{fmt(comparison.km,2)} <small>公里</small></>}</b></span>
@@ -168,10 +171,11 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
     </div>:<>
     <div className="rv-switch">
       {field?<div className="rv-period" role="group" aria-label="补漏版变动范围">
-        <button aria-pressed={!recent} onClick={()=>period(false)}>累计 <b>{fmt(list.length)}</b></button>
-        <button aria-pressed={recent} onClick={()=>period(true)} aria-label={'本次墨西哥核查 '+fmt(batch.length)+' 条变动'} title="墨西哥 · 与 v1.8.0 相比">本次<span className="rv-region"> · 墨西哥</span> <b>{fmt(batch.length)}</b></button>
+        <button aria-pressed={recent==='all'} onClick={()=>period('all')}>累计 <b>{fmt(list.length)}</b></button>
+        <button aria-pressed={recent==='new'} onClick={()=>period('new')} aria-label={'本次核查 '+fmt(batch.length)+' 条变动'} title="与 v1.8.1 相比">本次 <b>{fmt(batch.length)}</b></button>
+        <button aria-pressed={singleArea} onClick={()=>period('mx')} aria-label={'上一期墨西哥核查 '+fmt(oldBatch.length)+' 条变动'} title="墨西哥篇 · v1.8.1">墨西哥 <b>{fmt(oldBatch.length)}</b></button>
       </div>:<strong>复核版 · {fmt(list.length)} 条变动</strong>}
-      <button onClick={swap}>{field?'上轮复核':'本轮查漏'}<ChevronRight/></button>
+      <button onClick={swap}>{field?'复核版':'本轮查漏'}<ChevronRight/></button>
     </div>
     {field&&onMexico?<div className="rv-mexico" role="group" aria-label="墨西哥街景与核查案例">
       <button className="island-link" onClick={()=>onMexico(selected||features[0].id)} aria-label="播放墨西哥微缩街景短片，24 秒">
@@ -276,7 +280,7 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
       <span>复核版最近旧站 #{fmt(comparison.nearest+1)}<small>{coords(comparison.point)}</small></span>
       <span>{locationName(comparison.point)}<small>{title(comparison.point)}</small></span><MapPin/>
     </button>}
-    <p className="fine">{field&&recent&&`本次列出墨西哥核查的 ${batch.length} 条记录。`}站号取自各版本「两家一起」的预设路线。{comparison?'按复核版的原顺序单独补入此站，比较所有相邻站之间和两端的插入成本，取最小值。各点的增量不能相加。增量按球面短弧计算，不代表街道上的实际绕行距离。':'图中连线只比较参考坐标，不能据此判断门店搬迁或行程节省的距离。旧版仍可查看移出的记录。'}</p>
+    <p className="fine">{singleArea?'此处只列墨西哥篇的 37 条记录。':field&&recent==='new'?'本次核查共十批，含墨西哥后续的 11 组同店归并。':''}站号取自各版本「两家一起」的预设路线。{comparison?'按复核版的原顺序单独补入此站，比较所有相邻站之间和两端的插入成本，取最小值。各点的增量不能相加。增量按球面短弧计算，不代表街道上的实际绕行距离。':'图中连线只比较参考坐标，不能据此判断门店搬迁或行程节省的距离。旧版仍可查看移出的记录。'}</p>
     {onMexico&&topics}
     <button className="rv-back" onClick={back}><ArrowLeft/>{returnText||'比较六个版本'}</button>
   </div>;

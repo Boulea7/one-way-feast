@@ -144,11 +144,11 @@ def market_deltas(active, baseline=BASE):
     for b in BRANDS[:2]:
         counts = count_markets(active.values(), b)
         result[b] = changes_by_market(film, active.values(), b)
-        # The KFC opening in Andorra postdates the benchmark. Its map
-        # count starts at zero, its undisclosed company count stays null.
+        # KFC in Andorra and Norway is missing from the comparison.
+        # Preserve a null company count and separate the later map additions.
         for k, n in counts.items():
             if (b, k) not in markets:
-                expect((b, k) == ("kfc", "AD") and result[b].get(k) == n,
+                expect(b == "kfc" and k in {"AD", "NO"} and result[b].get(k) == n,
                        f"Unmatched market for {b} {k}")
         for (brand, country), before in markets.items():
             if b == brand:

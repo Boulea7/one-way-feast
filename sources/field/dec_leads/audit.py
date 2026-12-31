@@ -1,4 +1,4 @@
-"""Verify a deliberately small, non-routing sample of mainland McDonald's leads."""
+"""Replay the v1.8.1 parcel sample and track the subsequent commercial-site decisions."""
 import argparse
 import hashlib
 import itertools
@@ -15,6 +15,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 from sources.cn import disclosures as public
 from sources.cnroad.audit import accepted_name_hashes, check, local, norm
+from sources.field.base181 import stops
 from sources.field.chinam.audit import CAMPAIGN, digest, notices, table
 from sources.field.dec_east.audit import read, emit, maps
 from tools.verify import distance
@@ -152,16 +153,20 @@ def run():
     lookup = defaultdict(list)
     for row in read(cn/'notice-lookup.csv'):
         lookup[row['name_sha256']].append((row['city'],int(row['page']),int(row['row']),row['link_codes']))
+    # Preserve the earlier screen. Its 15 candidate centres were added in a later batch.
+    sites = HERE.parent / 'dec_sites'
     other = defaultdict(set)
     for name in ('review.csv','evidence.csv','cases.csv'):
         for path in (ROOT/'sources').rglob(name):
-            if path.parent != HERE:
+            if path.parent not in (HERE, sites):
                 for row in read(path):
                     other[row.get('notice_name_sha256')].add(path.relative_to(ROOT).as_posix())
+    previous = [r for r in stops() if r['brand']=='mcd']
+    old_ids = {p['id'] for p in previous}
     added = {r['source_id']:r['id'] for stage in ('revised','fieldcheck')
-             for r in read(ROOT/'data'/stage/'extra.csv') if r['brand']=='mcd'}
-    pools = {name:[r for r in read(ROOT/'data'/path) if r['brand']=='mcd']
-             for name,path in [('route','fieldcheck/stops.csv'),('input','inputs/world.csv.gz')]}
+             for r in read(ROOT/'data'/stage/'extra.csv') if r['id'] in old_ids}
+    pools = {'route': previous, 'input': [r for r in read(ROOT/'data/inputs/world.csv.gz')
+                                         if r['brand']=='mcd']}
     rows, buildings = [], []
     for field in ('host','notice_name_sha256','gift_row','campaign_row'):
         check(len({x[field] for x in items}) == len(items), field)
@@ -221,7 +226,26 @@ def run():
     check(counts == {'已有':2,'可能':15,'相冲突':3}, counts)
     for name, data in [('evidence',rows),('buildings',buildings)]:
         emit(HERE/(name+'.csv'), list(data[0]), data, args.write)
-    print(dict(counts), '新增路线点 0')
+    cases = {r['id']:r for r in read(sites/'evidence.csv')}
+    accepted = {r['source_id']:r for r in read(sites/'extra.csv') if r['brand']=='mcd'}
+    follow = []
+    for r in rows:
+        host = r['host']
+        if r['status'] != '可能':
+            check(host not in accepted, 'Unexpected duplicate or rejected landmark ' + host)
+            continue
+        new = accepted[host]
+        identity = cases[new['id']]
+        check(new['id'] not in old_ids and new['precision'] == 'block'
+              and all(str(r[k]) == new[k] for k in ['lat', 'lon', 'city', 'radius_m'])
+              and identity['notice_name_sha256'] == r['notice_name_sha256']
+              and (identity['notice_page'], identity['notice_row']) == (str(r['page']), str(r['row'])), host)
+        follow.append(dict(city=r['city'], landmark=r['landmark'], host=host,
+                           case=identity['case'], id=new['id'], flags=new['flags'],
+                           prior_km=r['route_km'], prior_id=r['route_id'], notice_url=r['notice_url']))
+    check(len(follow) == len({v['id'] for v in follow}) == 15, 'Parcel follow-up')
+    emit(HERE/'followup.csv', list(follow[0]), follow, args.write)
+    print('v1.8.1', dict(counts), 'v1.9.0 另批收录地块参考点', len(follow))
 
 
 if __name__ == '__main__':

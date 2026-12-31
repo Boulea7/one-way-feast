@@ -100,3 +100,21 @@ def test_private_metadata(tmp_path, monkeypatch):
             pack.review(path.name, path)
     path.write_bytes(gzip.compress(b"https://example.org/"))
     pack.review(path.name, path)
+
+
+def test_zero_pairs_follow_the_link_in_the_data_guide(tmp_path):
+    import json
+
+    pairs = pack.ROOT / pack.PAIRS
+    records = json.loads(pairs.read_text())
+    sources = {stop["file"]: pack.ROOT / stop["file"]
+               for group in records for stop in group["stops"]}
+    data = {pack.PAIRS: pairs, **sources}
+    pack.verify_pairs(data)
+    ref = records[0]["stops"][0]["file"]
+    with pytest.raises(ValueError, match="Missing pair source"):
+        pack.verify_pairs({k: v for k, v in data.items() if k != ref})
+    short = tmp_path / "stub"
+    short.write_text("")
+    with pytest.raises(ValueError, match="Stale pair citation"):
+        pack.verify_pairs({**data, ref: short})

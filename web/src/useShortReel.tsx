@@ -55,11 +55,17 @@ export function useShortReel({view,file,title,seconds,captions}:Options,mark:Ree
     const el=player.current!;
     if(film&&mark.autoplay){
       mark.autoplay=false;
+      // The shelf offers a replay in the final three frames. Keep exact
+      // tail-frame links intact until a deliberate play from the shelf.
+      if(mark.t>=seconds-.125)mark.t=0;
       if(el.error)el.load();
       void el.play().catch(()=>{/* Keep the play button available. */});
     }
-    return ()=>el.pause();
-  },[film,mark]);
+    return ()=>{
+      if(film&&el.readyState&&!el.ended)mark.t=el.currentTime;
+      el.pause();
+    };
+  },[film,mark,seconds]);
   function show(autoplay:boolean){
     if(autoplay){start(true);fail(false)}
     mark.autoplay=autoplay;

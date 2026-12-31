@@ -1,0 +1,16 @@
+city,landmark,host,case,id,flags,prior_km,prior_id,notice_url
+沈阳市,曙光大厦,way/1458470373,75,add-5ee3fe35d4eab,fieldcheck|block|check,1.691456,add-7561be2c92848,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%B2%88%E9%98%B3%E5%B8%82&page=5
+北京市,金隅嘉品Mall,way/435820000,54,add-bbec35b426cba,fieldcheck|block,1.871641,m-d37f14697424d,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%8C%97%E4%BA%AC%E5%B8%82&page=18
+肇庆市,尚东又一城,way/1540731618,80,add-2ddf477fd20a3,fieldcheck|block,42.657659,m-5e6924f05d50a,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E8%82%87%E5%BA%86%E5%B8%82
+揭阳市,揭阳天虹购物中心,way/1009229668,543,add-7309e74a5def4,fieldcheck|block,9.082059,m-ba4debc725c81,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%8F%AD%E9%98%B3%E5%B8%82
+昆明市,和谐广场,way/301483749,549,add-f298169f5993c,fieldcheck|block,1.273063,m-b0ceeb2be5426,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%98%86%E6%98%8E%E5%B8%82&page=3
+成都市,华地财富广场,way/608034381,64,add-f6f95cd2e99f9,fieldcheck|block,14.133502,add-38ad243957122,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%88%90%E9%83%BD%E5%B8%82&page=4
+成都市,金色校园广场,way/1270060495,66,add-817cca93c241a,fieldcheck|block,2.754185,m-9d93d42e0c0be,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%88%90%E9%83%BD%E5%B8%82&page=8
+东莞市,林润智谷,way/1482521891,485,add-1b77c09628d63,fieldcheck|block,3.086661,m-e17a252af81b2,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E4%B8%9C%E8%8E%9E%E5%B8%82&page=10
+杭州市,赞成太和广场,way/526835901,559,add-fafb3ce2ba5b4,fieldcheck|block,1.871635,m-305f95a7404ed,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%9D%AD%E5%B7%9E%E5%B8%82&page=8
+宁波市,申菱广场,way/1473204473,682,add-5c11cae4d786e,fieldcheck|block|check,49.375386,m-08a9a6439478d,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%AE%81%E6%B3%A2%E5%B8%82&page=2
+日照市,芒果时代广场,way/1037276201,548,add-49b4d31fde093,fieldcheck|block,3.283319,m-6ed6ddbe9858d,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%97%A5%E7%85%A7%E5%B8%82
+廊坊市,大拇指广场,way/1062237124,243,add-2f542c6eadf7d,fieldcheck|block|check,1.707676,m-d69991b667f93,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%BB%8A%E5%9D%8A%E5%B8%82&page=4
+廊坊市,方舟购物广场,way/1448621042,62,add-b5a48b9e3b699,fieldcheck|block,5.991435,m-c8a8740364cfd,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%BB%8A%E5%9D%8A%E5%B8%82&page=2
+巴中市,万达广场,way/1377286376,58,add-cbb9f889c85f7,fieldcheck|block,5.237398,m-11516772bf22b,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%B7%B4%E4%B8%AD%E5%B8%82
+呼和浩特市,维多利万悦城,way/1344074250,722,add-847e8c87ff88b,fieldcheck|block|check,3.643864,m-cdd7b148ec0e0,https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%91%BC%E5%92%8C%E6%B5%A9%E7%89%B9%E5%B8%82&page=2

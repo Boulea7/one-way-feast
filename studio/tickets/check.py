@@ -28,8 +28,8 @@ for j, p in enumerate(doc.pages):
     urls = [a.get_object() for a in p["/Annots"]]
     assert len(urls) == 5
     assert [link["/A"]["/URI"] for link in urls[3:]] == [
-        "https://github.com/Boulea7/one-way-feast/blob/v1.8.1/NOTICE.txt",
-        "https://github.com/Boulea7/one-way-feast/tree/v1.8.1/data/fieldcheck",
+        "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/NOTICE.txt",
+        "https://github.com/Boulea7/one-way-feast/tree/v1.9.0/data/fieldcheck",
     ]
     for i, key in enumerate(keys if not j else keys[::-1]):
         expected = (
@@ -46,7 +46,7 @@ for j, p in enumerate(doc.pages):
 # Check the rendered page independently of the generator and its summary.
 reverse = doc.pages[1].extract_text().replace(" ", "")
 front = doc.pages[0].extract_text().replace(" ", "")
-assert all("V1.8.1" in page and "2026.12.29" in page for page in (front, reverse)), "Stale print edition"
+assert all("V1.9.0" in page and "2026.12.31" in page for page in (front, reverse)), "Stale print edition"
 published = json.loads(Path("data/fieldcheck/summary.json").read_text())["routes"]
 assert all(f'{published[key]["gap_ceiling_pct"]:.2f}%' in reverse for key in keys), "Stale gap"
 labels = {"both": "两家一起", "mcd": "麦当劳", "kfc": "肯德基"}

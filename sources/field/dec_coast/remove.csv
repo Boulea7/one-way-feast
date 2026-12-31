@@ -1,0 +1,3 @@
+id,reason,url,same_as,action,review_file,second_url
+m-b2f06235db250,Bertrange 的 La Belle Étoile 与 Bereldange 是两家店。保留前者的点，订正混用的名称。Overture 写 286 号，品牌定位器写 290 号，官网列同一商场。保留核对标记。,https://mcdonalds.lu/fr/contacts/,,edit,sources/field/dec_coast/review.csv|sources/field/dec_coast/inputs.csv|sources/field/dec_coast/areas.csv|sources/field/dec_coast/places.geojson,https://www.openstreetmap.org/node/8555108543
+m-ba8526a39c1db,两份定位器在 Remich 的 5 Route de l’Europe 附近相距 8 米。官网门牌及细化地图均支持卢森堡。保留原坐标和站号，修正国家标记。,https://mcdonalds.lu/fr/contacts/,,edit,sources/field/dec_coast/review.csv|sources/field/dec_coast/inputs.csv|sources/field/dec_coast/areas.csv|sources/field/dec_coast/places.geojson,https://mcdonalds.lu/fr/restaurants/mcdonalds-remich/

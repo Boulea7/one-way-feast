@@ -1,0 +1,22 @@
+id,brand,lat,lon,country,region,city,address,name,sources,evidence,ref,flags,reason
+k-0c1591925db1c,kfc,22.5149636,88.3932579,IN,IN-WB,Kolkata,"Acropolis, 1858/1 Rajdanga Main Road",KFC Acropolis,overture|fsq,2,,near|check,outside_locator
+k-1e9b185312761,kfc,-29.7747283,30.9992741,ZA,ZA-KZN,Newlands East,N2 Petroport,KFC,overture|fsq,3,,check,outside_locator
+k-2db9d0623d8c6,kfc,13.0738558,80.2216204,IN,,Chennai,"Nelson Manikam Rd, Shop No 4, No 627, Ampa Skywalk Mall No 1, Poonamalee High Rd",KFC,osm|overture,2,,inferred,outside_locator
+k-2e11e99bad684,kfc,18.2848801,73.8756580,IN,IN-MH,Pune,"Shop No 7, Ground Floor, Chainage No 813,NH 4, Kelawade, Shivapur",KFC,overture|fsq,2,,check,outside_locator
+k-422483c43cb82,kfc,28.4391855,77.0420766,IN,Haryana,Gurgaon,"Food Court, Medanta Hospital, sec 38",KFC,fsq,1,,single|check,outside_locator
+k-435736b7d7947,kfc,37.2859787,-5.9372951,ES,ES-SE,Dos Hermanas,"4. Local 2, 14 Avenida Ingeniero José Luis Prats",KFC,osm|overture,3,,near|inferred,outside_locator
+k-46cb19cb9585a,kfc,18.5909457,73.7478906,IN,IN-MH,Hinjawadi,"S No, 21/2, Hinjewadi - Wakad Rd, beside Fortune Inn Hotel",KFC,osm|overture|fsq,3,,inferred,outside_locator
+k-552fbda27e3b3,kfc,28.4396641,77.0401835,IN,IN-HR,Gurugram,"Food Court, Medanta Medicity Hospital, Sector 58",KFC,osm|overture,2,,inferred,outside_locator
+k-5954e5e86f41b,kfc,10.9908890,76.4449180,IN,IN-KL,Palakkad,"Ground Floor,Kunthipuzha",KFC,overture|fsq,2,,check,outside_locator
+k-66575270605c7,kfc,15.4816540,78.4859160,IN,IN-AP,Nandyal,Premises No 25/684/319,KFC,overture|fsq,2,,check,outside_locator
+k-8b4e710954089,kfc,17.4205564,78.4554640,IN,TG,Hyderabad,"S No 3/1, Counter No 4, L&T Mall Erramanzil Metro Station",KFC,overture|fsq,2,,check,outside_locator
+k-a44436a7fb328,kfc,30.7010621,76.7281428,IN,IN-PB,Mohali,"SCO 09 & 10, Commercial Chunk,Site No 5, Phase 8, Downtown",KFC,overture|fsq,2,,check,outside_locator
+k-b45a2fdaf30f1,kfc,17.4527055,78.4433242,IN,Telangana,Hyderabad,"11, 4th Floor, Sarath City Capital Mall, Gachibowli Miyapur Rd, Kondapur, Near White Field Rd",KFC,overture|fsq,2,,check,outside_locator
+k-c065b43349e82,kfc,50.1136727,8.6952959,DE,DE-HE,Frankfurt am Main,Hanauer Landstraße 7,"KFC Frankfurt, Zoopassage",overture|fsq,3,,check,outside_locator
+k-d64377c9a9f63,kfc,22.7848219,86.1800049,IN,,Jamshedpur,"Unit Number RT 01A P & M Mall, South Park, Outer Circle Road, Bistupur",KFC,overture,1,,single|check,outside_locator
+k-d9900882b9da9,kfc,40.4054017,-3.7067412,ES,,Madrid,"Calle de la Ribera de Curtidores, 43",Restaurante KFC,overture,1,,single|check,outside_locator
+k-ea72ba4488fee,kfc,-25.8092070,29.4606830,ZA,ZA-MP,Middelburg,"31 Dolerite Cres, Middelburg Retail City",KFC Middelburg Lifestyle Centre,overture,1,,single|check,outside_locator
+k-ee664513a9f6f,kfc,12.8942117,77.5682087,IN,IN-KA,Bengaluru,"GF, Jayachamarajendra Industrial Layout,1st Stage, Kanakapura Road",KFC,overture|fsq,2,,check,outside_locator
+k-eee4bd9db616a,kfc,17.4576111,78.3619224,IN,Telangana,Hyderabad,"Gr Flr, Sarath City Capital Mall",KFC,fsq,1,,single|check,outside_locator
+m-89a24397f25a9,mcd,8.2926886,-62.7413826,VE,Bolívar,Ciudad Guayana (Puerto Ordaz),Avenida Las Américas,McDonald's,osm|overture,2,,,outside_locator
+m-c15d50f8b4b18,mcd,10.5034568,-66.9171669,VE,,Caracas,Avenida Oeste 6,McDonald's,osm,2,,single|near|displaced|inferred,outside_locator

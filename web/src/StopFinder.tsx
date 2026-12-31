@@ -3,7 +3,7 @@ import {Input} from '@base-ui/react/input';
 import {Button} from '@base-ui/react/button';
 import {findStops,pageFor,pageSize} from './storeSearch';
 import {Collapsible} from '@base-ui/react/collapsible';
-import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Ruler, Search, SearchX, TriangleAlert, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, Flag, MapPinned, Film, Ruler, Search, SearchX, TriangleAlert, X} from 'lucide-react';
 import {addressHint} from './addresses';
 import {type AddressRow, type Data, type Stop, doubts, fmt, cityLabel, locationName, names, normalize, sources, REPO} from './data';
 import {update} from './additions';
@@ -166,6 +166,7 @@ const cautions:Record<string,string>={
 const flags:Record<string,string>={hours_unclear:'品牌目录未注明当前是否营业',shared_pin:'商场不同楼层共用坐标，未计楼层间距离',fieldcheck:'本轮查漏',revised:'复核版',poi:'餐厅参考点',block:'街区参考点',railway:'铁路场站',access_unknown:'进入条件待查',event:'活动点待查',question:'标注存疑',expanded:'扩展版增补',building:'建筑参考点',added:'首批补站',single:'单一来源',near:'附近有同品牌门店',displaced:'来源间有位置偏差',coast:'海岸附近',inferred:'按坐标补全地区',check:'建议核实营业状态',restricted:'准入受限',corrected:'位置或资料已校正'};
 
 type InfoProps={
+  pair?:{title:string;open:()=>void};
   measure?:()=>void;
   address?:AddressRow;showAddress:()=>void;
   seq:Stop[];acc:Float64Array;at:number;links:Data['links'];
@@ -173,7 +174,7 @@ type InfoProps={
   setStart:()=>void;go:(i:number)=>void;review:()=>void;showCase:()=>void;
 };
 
-export function StoreInfo({measure,address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
+export function StoreInfo({measure,pair,address,showAddress,seq,acc,at,setStart,go,links,extra,review,changes,showCase}:InfoProps) {
   const s=seq[at];
   const link=links[s.brand+'/'+s.cc],marker=branchRefs.get(s.id),warning=branchWarnings.get(s.id);
   const clue=doubts.get(s.id);
@@ -207,6 +208,10 @@ export function StoreInfo({measure,address,showAddress,seq,acc,at,setStart,go,li
       <p>{seq[twin].brand===s.brand?'同一商场的不同楼层各有一家店。':'两个品牌在地图上共用一个位置。'}这里按两站计，未计店内或楼层之间的距离。</p>
       <button onClick={()=>go(twin)}>看第 {fmt(twin+1)} 站的{names[seq[twin].brand]}<ChevronRight aria-hidden="true"/></button>
     </div>}
+    {pair&&<button className="sf-measure" onClick={pair.open}>
+      <Film aria-hidden/><span>零米，要走多久？<span>{pair.title} · 查看两店依据</span></span>
+      <ChevronRight aria-hidden/>
+    </button>}
     {clue&&<div className="sf-warning">
       <strong><TriangleAlert aria-hidden="true"/>记录存疑 · {clue.tag}</strong><p>{clue.info}</p>
       <button onClick={review}>跳过这站，看看里程差多少<ChevronRight aria-hidden="true"/></button>

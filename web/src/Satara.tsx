@@ -146,7 +146,7 @@ export function Satara({data,mark,film,showFilm,go,review}:Props){
         }}>核对门牌和距离<ChevronDown/></button>
         <div id={details} hidden={!extra}>
           <p>肯德基列出 02 号铺。这段公路从 NH4 改为 NH48。图上两个方向的道路按地图中心线绘制，路宽和短片中的建筑为示意。</p>
-          {plan.next?.id==='m-1044bc6267c28'&&<p>再下一站是 Bhor 的麦当劳，球面距离 {fmt(plan.afterKm,2)} 公里。</p>}
+          {plan.next?.city&&<p>再下一站是 {plan.next.city} 的{names[plan.next.brand]}，球面距离 {fmt(plan.afterKm,2)} 公里。</p>}
           <div className="satara-coords">
             {plan.stops.map(({stop:p})=><div key={p.id}><RouteSymbol brand={p.brand}/><b>{names[p.brand]}</b>
               <span>{p.lat.toFixed(6)}° N</span><span>{p.lon.toFixed(6)}° E</span></div>)}

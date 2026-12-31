@@ -1,4 +1,4 @@
-"""Build the v1.8.1 archives and standalone ticket PDF. No uploads.
+"""Build the v1.9.0 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -24,6 +24,7 @@ from tools.verify import expect
 SUMS = "SHA256SUMS"
 TICKETS = "one-way-feast-tickets.pdf"
 DATA = "data/fieldcheck/"
+PAIRS = "web/src/pair-records.json"
 REQUIRED = {
     *routes.trips.LICENSES, "requirements.txt", "data/revised/stops.csv",
     "studio/satara/measure.py", "report/satara.jpg", "report/mx.jpg",
@@ -32,7 +33,29 @@ REQUIRED = {
     "tests/test_package_fieldcheck.py", "solver/followup/README.md", "solver/followup/run.py",
     "solver/followup/polish.py", "solver/followup/test_run.py", "solver/followup/island.py",
     "tests/test_directory_reviews.py", "sources/br/candidates.csv", "sources/br/malls.csv", "sources/br/review.csv",
+    "sources/field/base181.py", PAIRS,
     *(f"sources/field/dec_{batch}/{name}" for batch, files in {
+        "coast": "README.md audit.py areas.csv india.csv inputs.csv places.ql places.geojson "
+                 "regions.ql review.csv extra.csv remove.csv",
+        "italia": "README.md audit.py inputs.csv places.ql places.geojson review.csv extra.csv remove.csv",
+        "near": "README.md audit.py alternatives.csv inputs.csv places.ql places.geojson review.csv "
+                "extra.csv remove.csv",
+        "binjiang": "README.md audit.py checks.csv citations.csv documents.csv evidence.csv "
+                    "exclusions.csv extra.csv government-files.csv places.geojson review.csv sites.ql",
+        "cross": "README.md audit.py checks.csv documents.csv evidence.csv extra.csv places.geojson "
+                 "remove.csv review.csv",
+        "direct": "README.md audit.py checks.csv documents.csv evidence.csv extra.csv places.geojson "
+                  "review.csv",
+        "leads": "README.md audit.py buildings.csv evidence.csv followup.csv geometry.csv snapshot.json",
+        "mexico_id": "README.md audit.py denue.csv distances.csv matches.csv places.geojson remove.csv "
+                     "review.csv streets.ql",
+        "planet": "README.md audit.py changed.csv changed.rq checks.csv delta.csv.gz evidence.csv "
+                  "extra.csv flags.csv flags.rq norway.csv norway.rq other.rq recent.rq remove.csv "
+                  "review.csv sites.csv sites.rq snapshot.json",
+        "sites": "README.md audit.py checks.csv documents.csv evidence.csv extra.csv mapcheck.py "
+                 "places.geojson receipts.py review.csv",
+        "szm": "README.md SZ.ql audit.py checks.csv documents.csv evidence.csv extra.csv places.geojson "
+               "remove.csv review.csv",
         "assignment": "README.md audit.py assignment.json",
         "bank": "README.md audit.py screen.csv summary.json",
         "gallery_k": "README.md audit.py review.csv places.geojson checks.csv citations.csv "
@@ -101,6 +124,25 @@ def verify_web(web, data):
            "Rebuild docs/tour.js for the current fieldcheck edition")
 
 
+def verify_pairs(data):
+    # A link from the data guide should resolve even without the film kit.
+    groups = json.loads(data[PAIRS].read_bytes())
+    citations, seen = {}, set()
+    for group in groups:
+        expect(len(group["stops"]) == 2, "Expected a pair of stores")
+        for stop in group["stops"]:
+            ref, number = stop["file"], stop["line"]
+            expect(ref in data, f"Missing pair source in data archive: {ref}")
+            if ref not in citations:
+                citations[ref] = data[ref].read_text(encoding="utf-8-sig").splitlines()
+            lines = citations[ref]
+            expect(1 <= number <= len(lines) and any(key and key in lines[number - 1]
+                   for key in (stop["id"], stop.get("key"))), f"Stale pair citation: {ref} line {number}")
+            expect(stop["id"] not in seen, f"Duplicate store in pair gallery: {stop['id']}")
+            seen.add(stop["id"])
+    expect(len(groups) == 49 and len(seen) == 98, "Incomplete Zero Metres gallery")
+
+
 def manifests():
     untracked = subprocess.check_output(
         ["git", "ls-files", "-zo", "--exclude-standard", "--", "data", "report", "sources",
@@ -114,6 +156,7 @@ def manifests():
         for row in routes.fieldcheck.read(data[DATA + name], ["review_file"]):
             for ref in row["review_file"].split("|"):
                 expect(ref in data, f"Missing evidence in data archive: {ref}")
+    verify_pairs(data)
     for files in (data, web):
         for name, path in files.items():
             review(name, path)

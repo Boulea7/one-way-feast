@@ -10,14 +10,14 @@
   .reading .track-prefix{display:none}
   .odometer .reading{font-size:clamp(10.5px,7.15cqi,11.5px);gap:3px;letter-spacing:-.02em}
 }
-@container trip-track (max-width:155px){
-  .reading .station-cue .track-current{display:none}
+@container trip-track (max-width:172px){
   .odometer .reading{font-family:var(--font);font-variant-numeric:tabular-nums}
 }
 @container trip-track (max-width:132px){
-  .deck .odometer .reading{font-size:10px;letter-spacing:-.035em;gap:2px}
+  .deck .odometer .reading{font-size:10.5px;letter-spacing:-.025em;gap:2px}
   .reading .station-cue{gap:1px}
-  .reading .station-cue svg{width:10px}
+  .reading .station-cue svg{width:9px}
+  .reading .track-unit,.reading .track-current{word-spacing:-.25em}
 }
 @media(max-width:820px){
   .odometer .reading{font-size:clamp(10.5px,7.15cqi,11.5px)}

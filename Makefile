@@ -69,7 +69,7 @@ reviewed:
 	$(PYTHON) solver/refine_bound/test_refine.py
 	$(PYTHON) solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
 
-FIELD_BATCHES = address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
+FIELD_BATCHES = binjiang coast cross direct italia mexico_id near planet sites szm address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
 
 .PHONY: fieldcheck field-areas field-export
 fieldcheck:
@@ -105,6 +105,8 @@ field-areas:
 	$(PYTHON) sources/field/dec_recheck/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_gallery_m/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
 	$(PYTHON) sources/field/dec_zhuhai/audit.py --boundaries "$(FIELD_AREAS_CACHE)"
+	@for f in binjiang cross sites szm; do \
+		$(PYTHON) sources/field/dec_$$f/audit.py --boundaries "$(FIELD_AREAS_CACHE)" || exit 1; done
 	FEAST_DIRECTORY_ALL=1 node --test web/tests/directory-gap.test.mjs
 
 field-export:

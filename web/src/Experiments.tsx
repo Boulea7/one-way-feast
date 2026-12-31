@@ -1,7 +1,7 @@
 import {type ReactNode, useMemo, useState} from 'react';
 import {Toggle} from '@base-ui/react/toggle';
 import {ToggleGroup} from '@base-ui/react/toggle-group';
-import {byGap,difference,marketName,marketReport,reports} from './quarter';
+import {byGap,difference,marketName,marketReport,reports,regionReport,regions,type Region} from './quarter';
 import {chapters,type ChapterSelect,type Chapter} from './bookmarks';
 import {Tabs} from '@base-ui/react/tabs';
 import {Collapsible} from '@base-ui/react/collapsible';
@@ -240,22 +240,32 @@ export function Research({data,b,custom,version,compare,roads,chapter,chooseChap
 }
 
 type CoverageProps=EditionProps&AddressView&NearbyView&{
+  scope:Region;chooseScope:(r:Region)=>void;
   fieldNotes:()=>void;updates:()=>void;notices:()=>void;directory:(id?:string)=>void;returnCq:boolean;questions:()=>void;review:()=>void;
 };
 const signed=(value:number)=>(value>0?'+':'')+fmt(value);
 const compared=(n:number,ref:number)=>n===ref?'与披露数相同':'比披露数'+(n<ref?'少 ':'多 ')+fmt(Math.abs(n-ref));
 
-function CoverageSummary({data,version,compare,fieldNotes,chooseChapter}:CoverageProps&ChapterSelect){
-  const routes=data.editions.stats[version].routes;
-  const count=routes.both.stops;
-  const max=Math.max(data.official.mcd,data.official.kfc,routes.mcd.stops,routes.kfc.stops);
+function CoverageSummary({data,version,compare,fieldNotes,chooseChapter,scope,chooseScope}:CoverageProps&ChapterSelect){
+  const summary=useMemo(()=>regionReport(data,version),[data,version]);
+  const {n:count,ref:total}=summary.both[scope];
+  const max=Math.max(...[summary.mcd[scope],summary.kfc[scope]].flatMap(({n,ref})=>[n,ref]));
   return <>
-    <EditionLine version={version} compare={compare}>{routes.both.areas} 个国家和地区</EditionLine>
-    <h3 className="ev-metric">地图共收录 <strong>{fmt(count)} <small>条门店记录</small></strong></h3>
-    <p>截至 2026 年 9 月 30 日，<a href="https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm" target="_blank" rel="noreferrer">麦当劳</a>和<a href="https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm" target="_blank" rel="noreferrer">肯德基</a>合计披露 {fmt(data.official.both)} 家门店。</p>
-    <figure className="ev-coverage">
+    <EditionLine version={version} compare={compare}>{data.editions.stats[version].routes.both.areas} 个国家和地区</EditionLine>
+    <h3 className="ev-metric" aria-live="polite" aria-atomic="true">{regions[scope]}收录 <strong>{fmt(count)} <small>条门店记录</small></strong></h3>
+    <p>2026 年 9 月末，<a href={scope==='global'?'https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm':reports.mcd} target="_blank" rel="noreferrer">麦当劳</a>和<a href={scope==='mainland'?'https://www.sec.gov/Archives/edgar/data/1673358/000119312526448295/yumc-20260930.htm':'https://www.sec.gov/Archives/edgar/data/1041061/000104106126000210/yum-20260930.htm'} target="_blank" rel="noreferrer">肯德基</a>的财报显示，{regions[scope]}共有 {fmt(total)} 家门店。</p>
+    <ToggleGroup<Region> className="ev-scope ev-regions" aria-label="地图记录与季度披露的差额" value={[scope]}
+      onValueChange={v=>{if(v[0])chooseScope(v[0])}}>
+      {(Object.keys(regions) as Region[]).map(key=>{
+        const {n,ref}=summary.both[key];
+        return <Toggle value={key} key={key} aria-label={regions[key]+'，'+compared(n,ref)}>
+          {regions[key]}<strong>{n===ref?'持平':(n<ref?'少 ':'多 ')+fmt(Math.abs(n-ref))}</strong>
+        </Toggle>;
+      })}
+    </ToggleGroup>
+    <figure className="ev-coverage" aria-label={regions[scope]+'分品牌门店对比'}>
       {(['mcd','kfc'] as const).map(brand=>{
-        const n=routes[brand].stops,ref=data.official[brand];
+        const {n,ref}=summary[brand][scope];
         return <div key={brand}>
           <div className="ev-caption"><RouteSymbol brand={brand}/><b>{names[brand]}</b><span>{compared(n,ref)}</span></div>
           <div className="ev-count">
@@ -267,12 +277,12 @@ function CoverageSummary({data,version,compare,fieldNotes,chooseChapter}:Coverag
         </div>;
       })}
     </figure>
-    <p><strong>两家合计，地图{compared(count,data.official.both)} 条记录。</strong>两份数据日期不同，漏记和重记可能抵消。这个差额无法说明具体漏了多少家。</p>
+    <p>{scope==='outside_mainland'?'内地以外的披露数用全球减去中国内地得出。':''}地图与财报日期不同，各地的漏记和重记也会相互抵消。<strong>差额无法说明具体漏了多少家。</strong></p>
     {version==='fieldcheck'&&<Topic icon={NotebookPen} title="查漏手记" action={fieldNotes}>查看本轮新增和移出的记录</Topic>}
     {version==='fieldcheck'&&<Topic icon={MapPinPlus} title="临平多一站，要多走多远？" action={()=>chooseChapter('sources')}>切换两条路线，比较绕行距离</Topic>}
     <div className="actions">
       <a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
-      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.8.1'}><Download/>下载成品</a>
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.9.0'}><Download/>下载成品</a>
     </div>
     <p className="fine">数据库按 ODbL 1.0 共享。© OpenStreetMap contributors · Overture Maps Foundation · Foursquare · All The Places。地形来自 Natural Earth。<a href="./NOTICE.txt" target="_blank" rel="noreferrer">许可与署名 ↗</a></p>
   </>;
@@ -291,8 +301,9 @@ function SourceReview({data,version,review,updates,questions,fieldNotes,director
       <FieldEvidence directory={directory} returnCq={returnCq}/>
       <h3>补漏版增减了哪些门店？</h3>
       <p>把门店目录、开放地图与品牌公告按地址和店号交叉核对。相对复核版，累计新增 {fmt(additions)} 站，合并 {fmt(duplicate)} 条重复记录，另移出 {fmt(dropped.length-duplicate)} 条记录，修订 {fmt(changes.length-additions)} 站资料。部分坐标只代表商场位置。</p>
-      <p>墨西哥两条街上的店，相距 316 米，各算一站。另一对记录相距 99 米，却只算一站。打开「查漏手记」选「墨西哥」，对照 37 组地图与名录，看看哪些证据改变了路线。</p>
-      <p>v1.7.0 复查了 <a href={REPO+'/tree/main/sources/field/dec_stores'} target="_blank" rel="noreferrer">26 份品牌目录</a>、小岛上的疑点和内地商场地址。波多黎各出现整批关店，84 个肯德基旧点暂时移出，原编号仍可追溯。</p>
+      <p>本次查漏新增 506 家，合并 27 条重复记录。曼谷暹罗百丽宫的两家麦当劳共用商场坐标，各有店号，分别在首层和五楼。打开「查漏手记」可以逐条查证。</p>
+      <p>上一期的墨西哥篇有个反例。韦拉克鲁斯两条记录相距 99 米，只能核实一个店号，暂算一站。</p>
+      <p>v1.7.0 复查了 <a href={REPO+'/tree/main/sources/field/dec_stores'} target="_blank" rel="noreferrer">26 份品牌目录</a>、小岛上的疑点和内地商场地址。波多黎各的 84 个肯德基旧点在全岛停业后暂时移出。12 月 30 日，<a href="https://www.elnuevodia.com/english/business/story/bankruptcy-court-approves-the-partial-sale-of-encanto-restaurants/" target="_blank" rel="noreferrer">法院批准部分资产出售</a>，尚无逐店复业的证据。</p>
       <Topic icon={NotebookPen} title="查漏手记" action={fieldNotes}>查证据、坐标和新旧站号</Topic>
     </>}
     {version==='revised'&&<>

@@ -1,27 +1,27 @@
 {
   "kfc": {
-    "n": 24685,
-    "lower_km": "490385.42879000000000",
-    "route_sha256": "6fe4105dc22930107cf47ba179fc16b22e0f334585158b0b7e669b7863503846",
-    "route_ceiling_km": "492801.49206971261981",
-    "gap_ceiling_pct": "0.50"
+    "n": 24898,
+    "lower_km": "492473.64250000000000",
+    "route_sha256": "d30f62935c0c81268bfee8c42ce7b67866251774bacf466d710ccd82649d427c",
+    "route_ceiling_km": "494677.74006852313437",
+    "gap_ceiling_pct": "0.45"
   },
   "mcd": {
-    "n": 42033,
-    "lower_km": "548528.82164000000000",
-    "route_sha256": "8ef0d321068d755ecfca4d7792f8dbb4cec921d3c51e69bc4c717d0f408b4311",
-    "route_ceiling_km": "553080.41063230025161",
-    "gap_ceiling_pct": "0.83"
+    "n": 42299,
+    "lower_km": "550009.32162000000000",
+    "route_sha256": "aea8e2372d06dad02fdb75c4b33dd3033021fe0a1d58838364b45bb3b76435d1",
+    "route_ceiling_km": "554659.50870785027024",
+    "gap_ceiling_pct": "0.85"
   },
   "both": {
-    "n": 66718,
-    "lower_km": "663310.84603000000000",
-    "route_sha256": "74ac01cacc6343e61664bad7274ab112c6731b994ef86031eb753f470a703ccd",
-    "route_ceiling_km": "667403.67771407443075",
-    "gap_ceiling_pct": "0.62"
+    "n": 67197,
+    "lower_km": "665024.99679000000000",
+    "route_sha256": "20c437739d4f38741a217c700b87da70974501b1fa1fbf469d5e073ab3ba0552",
+    "route_ceiling_km": "669195.37879050861102",
+    "gap_ceiling_pct": "0.63"
   },
   "optimal_saving_pct": [
-    "35.75",
-    "36.58"
+    "35.80",
+    "36.63"
   ]
 }

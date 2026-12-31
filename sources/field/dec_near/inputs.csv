@@ -1,0 +1,580 @@
+world,source,source_id,brand,lat,lon,country,region,city,address,name,confidence,updated,ref,geo_country,coastal,id,disposition
+424,atp,atp:-WVxsK2tMXLOlutPcs9zs4_EY4c=,mcd,25.0772482,121.2322312,TW,,,桃園市大園區航站南路9號第二航廈管制區C區4樓,麥當勞 · 桃園機場二,,2026-12-07,1030524,TW,,m-aa5f6e6606a18,anchor
+2004,atp,atp:1amlS3RMtpAay3ekCMybcFsD6g4=,kfc,13.8664910,100.4972530,TH,Thailand,Nonthaburi,"562 Central Rattanathibet 1/F Unit 109-110B Moo 8, Rattanathibeth Road, Tambon Bang Krasor",KFC · CENTRAL RATTABNATHIBETH,,2026-12-06,,TH,,k-e5a009b212b20,anchor
+2096,atp,atp:1itjm64yfL5C-MEDBrnlzks-rzc=,mcd,10.5040310,-66.9009710,VE,,Caracas,,Parque Caracas,,2026-12-07,VE-951,VE,,m-5182d7be2224b,anchor
+3237,atp,atp:3B96JQvbgNFpUUUeOd6pQ8grB00=,kfc,-33.7670837,150.8198023,AU,NSW,Mt Druitt,"Shop C2T, Luxford Road",KFC · Mt Druitt (Outside),,2026-12-06,6640,AU,,k-5944ea11d44eb,anchor
+3424,atp,atp:3R-Pm_v25EEyJOvjKQ_T9ztM_yM=,kfc,53.8097727,-101.2514983,CA,MB,The Pas,1260 Gordon Ave,KFC · 1260 Gordon Ave,,2026-12-06,2102,CA,,k-49756eb29a14f,anchor
+4175,atp,atp:4RPdGfYZOZaDbql-mrYAxI9JvQ0=,mcd,-23.6486940,-46.7576080,BR,,São Paulo,,SHOPPING CAMPO LIMPO - SEC,,2026-12-07,SEC,BR,,m-8c29363df6c14,anchor
+4753,atp,atp:5C7irolE3mrThPwr9iGpKtqew0E=,mcd,13.6441940,100.6799550,TH,,,"39 Moo 6, Bangna-Trad Road, Bangkaew, Bangphli, Samutprakarn 10540",McDonald's · Mega Bangna 1,,2026-12-07,5bd873baacc28a43f95c3af2,TH,,m-668cbcd4f2ee8,anchor
+4843,atp,atp:5KzTnvuHH3Ve_c9B4qDxlptdoSg=,mcd,-23.6231391,-46.6987483,BR,,São Paulo,,Piso Superior Shopping Morumbi - SCM,,2026-12-07,SCM,BR,,m-cf02ef5d24254,anchor
+5259,atp,atp:5vqVwnjjvnPb4wF_La9QfeGYxAY=,mcd,10.4854870,-66.8215780,VE,,Caracas,,Líder Mall,,2026-12-07,VE-955,VE,,m-a65d9c67620f3,anchor
+5335,atp,atp:60mb7RwVKTExFfkTrnQjWIUkL0Q=,kfc,50.1190005,8.7338891,DE,,Frankfurt,Hanauer Landstrasse 292,KFC,,2026-11-24,319,DE,,k-de0bea9469365,anchor
+5349,atp,atp:62glh1_Aqhd5T0ZNCUuWncV_cEs=,kfc,17.4191940,78.4485780,IN,,,"S No 3/1, Counter No 4, L&T Mall, Erramanzil, Hyderabad, 500082",KFC,,2026-12-06,66125,IN,,k-69bf924e43b91,anchor
+5727,atp,atp:6Zbay0SuXShiW1HBX31o5SQhxTw=,kfc,-29.7773641,30.9972930,ZA,KwaZulu-Natal,durban,"Total Petroport East N2, Newlands East",KFC · TOTAL PETROPORT N2 EAST,,2026-12-06,KSA882,ZA,,k-3d239f784a532,anchor
+7148,atp,atp:8Wn2J8tF-ByfvDBM4IHZn54fRjQ=,kfc,-33.7667194,150.8193906,AU,NSW,Mt Druitt,"Shop 101 Westfield Mt Druitt, Crn Luxford and Carlisle",KFC · Mt Druitt Mall,,2026-12-06,1110,AU,,k-86dc2a5534f2e,anchor
+7200,atp,atp:8aDc0CVx0SB9rSNTDyjRuKHMc7U=,kfc,1.4869250,110.3420000,MY,Sarawak,,"KIA, Level 3, L11, 93250 Kuching, Sarawak",KFC KIA,,2026-12-06,735,MY,,k-158b693be2c62,anchor
+7484,atp,atp:8yAKHvZ40V1MiJEJ5-wPSYZo0_Y=,kfc,33.7387590,75.1391660,IN,,,"Ground Floor, KP Road, New Basti, Anantnag, 192101",KFC,,2026-12-06,487568,IN,,k-7a85a28478fb6,anchor
+8340,atp,atp:A3r4PAzZ6uuKaPv3089VvEID1Po=,mcd,32.7932250,35.0385040,IL,,,"ההסתדרות 55, צומת לב המפרץ, חיפה",מקדונלד'ס · סינמול חיפה - מתחם המסעדות (כשר),,2026-12-07,17,IL,,m-e593da2fc5261,anchor
+8387,atp,atp:A95eJFQ2H48mgY5DMe2paArdj7U=,kfc,30.4202401,76.4340201,IN,,,"SCO 09 And SCO 10, Commercial Chunk Site No 5, Sector 62, Mohali, 160062",KFC,,2026-12-06,459893,IN,,k-218be35233dfe,anchor
+8708,atp,atp:AbV21WAPJVKcP0Koje7qbTl-saI=,mcd,51.2364900,-0.5764150,GB,,GUILDFORD,FRIARY CENTRE,McDonald's · Guildford Friary,,2026-12-07,8260692,GB,,m-15c94abab418f,anchor
+8815,atp,atp:AkeTyDQTeuF1OTkbb3eAQDwAl-g=,kfc,37.9400630,-1.1496640,ES,,,"C.C. Montevida L-6 y L7 30150, La Alberca, Murcia",KFC · La Alberca CC Montevida,,2026-11-24,34K198,ES,,k-75ba6154da849,anchor
+9002,atp,atp:AyzBbyHhDXaDYi2q4d8n8ZjCzGU=,mcd,14.5878500,121.1756000,PH,Rizal,Antipolo City,M.L. Quezon Cor. Oliveros St. Antipolo City,McDonald's Antipolo,,2026-12-07,35,PH,,m-d77b6abb31ec5,anchor
+10167,atp,atp:CX42ApbDM8ZMth3aWnoc1HJokpo=,kfc,44.1861153,-77.3957672,CA,ON,Belleville,336 Front Street,KFC · 336 Front Street,,2026-12-06,6502,CA,,k-fbf3c5ba724ae,anchor
+10383,atp,atp:Cp1c8vJ0y2wuHLj0Y7t4dBn3jFU=,kfc,38.0968280,-102.6190730,US,CO,Lamar,708 N Main St,KFC,,2026-12-06,,US,,k-4c88dce2370c1,anchor
+10633,atp,atp:D8dP5_l-VxQ3ojc2DNh6kux2YwE=,mcd,13.7459430,100.5344220,TH,,,"991 Rama 1 Road, Pathumwan, Bangkok 10330",McDonald's · Siam Paragon,,2026-12-07,6ab37ea91d1300009a0020fb,TH,,m-f1ba72b3d59c8,anchor
+10723,atp,atp:DFsDLskAbxsLOf3cPfLBc3x-MaY=,kfc,14.9733400,102.0973450,TH,Thailand,Nakhon Ratchasima,"24 Jomsurang Road, Nai Mueang SubDistrict",KFC · KLANG PLAZA 3TH FL,,2026-12-06,,TH,,k-76d96f093d0fc,anchor
+10731,atp,atp:DGfIo96il8Ej6ElOr6P4hgN5hiA=,kfc,-33.9226000,18.4225000,ZA,Western Cape,cape town,52 Adderley street,KFC · ADDERLEY STREET,,2026-12-06,KSA264,ZA,,k-dab08b4eae44f,anchor
+11507,atp,atp:EDLG934gK9rfuPGi26IJNpNtBN0=,mcd,31.2433120,34.7960210,IL,,,"שמריהו לוין 4, באר שבע",מקדונלד'ס · תחנה מרכזית באר שבע (כשר),,2026-12-07,50,IL,,m-f9ae59509232f,anchor
+11648,atp,atp:EQV1hY20DV2HA3J_JohBYYw7Uws=,mcd,32.7932660,35.0385470,IL,,,"ההסתדרות 55, צומת לב המפרץ, חיפה",מקדונלד'ס · סינמול חיפה - קומת בתי הקולנוע,,2026-12-07,182,IL,,m-9cb5fbdf39c28,anchor
+12910,atp,atp:G4Z2qa8bFOg3Wr7piZ5S6we_hs8=,kfc,28.5550838,77.0844015,IN,,,"Airport Arrival Food Court, Pillar No 17, Terminal 3, New Delhi, 110037",KFC,,2026-12-06,34960,IN,,k-c056273a93737,anchor
+13142,atp,atp:GNQAUU2TJ1DOkV0U6Xm1934BhYw=,kfc,38.0968280,-102.6190730,US,CO,Lamar,708 N Main St,KFC,,2026-12-06,,US,,k-4c88dce2370c1,linked
+13415,atp,atp:GizlDhkLhI8rCJc1G_YH9NTDzzE=,mcd,8.3150020,-62.7145090,VE,,Puerto Ordaz,,Pto Ordaz Orinokia,,2026-12-07,VE-961,VE,,m-4b78e66fc5755,anchor
+14051,atp,atp:H_NHN0gGzuxC0r7mEkXgbO2_rog=,mcd,52.3740250,4.8929820,NL,,Amsterdam,Nieuwendijk 212,McDonald's · Amsterdam Nieuwendijk 212,,2026-12-07,850005,NL,,m-d9db2f8ae3793,anchor
+14574,atp,atp:IDyrpkTe5C2y5tzi7JCi26CWxl0=,kfc,-33.9227000,18.4231000,ZA,Western Cape,cape town,"Shop 86, 9 Adderley street, Golden Acre Shopping Centre",KFC · CAPE TOWN CBD (GOLDEN ACRE),,2026-12-06,KSA316,ZA,,k-f436ac148c2f4,anchor
+15729,atp,atp:Jp13X-8ySbXvAtpEQw4BC-HVGUc=,kfc,53.8096352,-101.2515030,CA,MB,The Pas,1260 Gordon Avenue PO Box 307,KFC · 1260 Gordon Avenue PO Box 307,,2026-12-06,084-002,CA,,k-bd6d980bdc016,anchor
+15806,atp,atp:JwPTCH6Y1j88kUYWCXCoFF8A-Qw=,mcd,-13.5160120,-71.9784680,PE,,CUSCO,,CUSCO,,2026-12-07,CUS,PE,,m-d97690fd01265,anchor
+15918,atp,atp:K4Xgpn5_Gh36aJX5r-TrCOKj6fY=,mcd,39.5494000,2.7363500,ES,Islas Baleares,Palma,"Aeropuerto de Palma de Mallorca Local 4, Planta +2 Ampliacion C",McDonald's · Aeropuerto Palma III,,2026-12-07,1130,ES,,m-df88442b3b5e9,anchor
+16106,atp,atp:KLCkoLctmh2YyZzsyBMPNGp41oE=,kfc,41.6980000,2.8452000,ES,,,"AVDA. JUST I MARLES, 43-45, 17310, Lloret de Mar",KFC · Lloret Avd Just Marles,,2026-11-24,34K202,ES,,k-dedb080435278,anchor
+16325,atp,atp:KcvWmNfSoKszsSuuYjnnJ-OLOiw=,mcd,-23.6484510,-46.7578120,BR,,São Paulo,,Drive Campo Limpo Posto - CLP,,2026-12-07,CLP,BR,,m-ae7a6ae9db183,anchor
+16569,atp,atp:Kx9uhSUR5ylsaL4uGJjhqPIoPGI=,mcd,51.2360910,-0.5762610,GB,,GUILDFORD,13 FRIARY STREET,McDonald's · GUILDFORD - FRIARY STREET,,2026-12-07,8261589,GB,,m-7f32a62b2043c,anchor
+16774,atp,atp:LEAHHfTBkpFNqDDMR_coYMXjEiE=,mcd,8.9222700,-79.7052900,PA,,,,Westland Fc,,2026-12-07,P66,PA,,m-2acfdd2c40568,anchor
+16992,atp,atp:LXLocjNWxTrV5wkIFkKn-bnmrjU=,kfc,12.8261812,77.5135980,IN,,,"GF, Jayachamarajendra Industrial Layout, 1st Stage, Kanakapura Road, Yelachenahalli, Bengaluru, 560062",KFC,,2026-12-06,482030,IN,,k-928aaf17c5c66,anchor
+17542,atp,atp:MBjsflFslMKzJ5EjuZ-Rd_H1R4g=,mcd,-34.8093027,-58.4012890,AR,,Adrogué,"Av. Hipólito Yrigoyen 13298, B1846",AUTOMAC BOULEVARD SHOPPING,,2026-12-07,BA2,AR,,m-e47c299bd6045,anchor
+17559,atp,atp:MCqMWNy6qhHYjwNj-mZ7O-nwFzg=,mcd,-23.4890580,-46.5479160,BR,,Guarulhos,,Shopping Internacional Piso 2 - GS2,,2026-12-07,GS2,BR,,m-860f0e31deda3,anchor
+17581,atp,atp:MEgI9XHjWV_LnelsCgEx_7KYoR8=,kfc,-29.7772851,30.9973012,ZA,KwaZulu-Natal,durban,"N2 Total Petroport West, Newlands East",KFC · TOTAL PETROPORT N2 WEST,,2026-12-06,KSA883,ZA,,k-f5b633823fd2e,anchor
+17798,atp,atp:MW3fVdX5tsMEjo5LMDDnzH6eWq4=,kfc,13.8661803,100.4972870,TH,Thailand,Nonthaburi,"562, 566 Room No. G54, G54T-G55, G55T G Floor, Rattanathibet Road, Tambol Bang Krasaw, Amphur Mueang Nonthaburi",KFC · CENTRAL NORTHVILLE,,2026-12-06,,TH,,k-523115d9f9b46,anchor
+18055,atp,atp:MrK5UpMn_g5UtTE8Rve0aAXnMSM=,mcd,-34.8696910,-56.1697910,UY,,Montevideo,,NUEVO CENTRO EXTERIOR,,2026-12-07,NCE,UY,,m-cdebd6fd749cd,anchor
+19286,atp,atp:OMrO_m2ODlUCqTFHguUeWCepkhc=,mcd,14.6472892,-90.4777194,GT,,,Centro Comercial Metronorte,McDonald's · Metro Norte Food Court,,2026-12-07,10,GT,,m-3ae7efac39ff0,anchor
+19356,atp,atp:OThYQ8j26ppozkDrF4F52S06KcE=,mcd,31.2706984,32.3113982,EG,Port Said,Port Said,Tarh El baher St. In Front Of The Beach Mosque,McDonald's,,2026-12-07,Port-Said-2,EG,,m-215843de554f3,anchor
+19427,atp,atp:O_ptXTeafzEdUSiCsddJteKQfqY=,kfc,22.5146620,88.3921501,IN,,,"No 1842, Rene World, Rajdanga Main Road, Kolkata, 700107",KFC,,2026-12-06,34903,IN,,k-a3359676fa953,anchor
+20956,atp,atp:QQOHyUUbGzWFCA-1u1ktpjlpkq8=,mcd,53.4004500,-2.5950900,GB,,WARRINGTON,212 WINWICK ROAD,McDonald's · Winwick Road,,2026-12-07,8260298,GB,,m-de57189b77556,anchor
+21079,atp,atp:QaMWn8NZorxkOtAEP3atrsSniSU=,kfc,25.6342814,85.1062268,IN,,,"Unit Number RT 01A P & M Mall, South Park, Outer Circle Road, Bistupur, Jamshedpur, 831001",KFC,,2026-12-06,34978,IN,,k-c0d5c6ca931a6,anchor
+21466,atp,atp:R4Rjl18lvUqkMyjOVOVasQ9Je4I=,mcd,10.4854020,-66.8211270,VE,,Caracas,,La California,,2026-12-07,VE-950,VE,,m-ed0c4f8d9868a,anchor
+21489,atp,atp:R6k5Dgp60GvY36-WyDhUvBR_vMg=,mcd,35.5545419,139.7299658,JP,,,東京都大田区西糀谷４－１３－１７,マクドナルド · 糀谷駅前,,2026-12-07,423625100,JP,,m-351c7663ebf23,anchor
+21561,atp,atp:RCTHHJTOD_8XV4l0Jsrgp_VOsJs=,kfc,44.1856940,-77.3955200,CA,ON,Belleville,328 North Front Street,KFC · 328 North Front Street,,2026-12-06,1595,CA,,k-78abe5842c845,anchor
+21619,atp,atp:RGmd-XP2G8MqCz3JvRTS-jAQaOU=,kfc,-28.8718000,31.9003000,ZA,Kwa Zulu-Natal,esikawini,"Esikawini Mall, Mdlebe Ntshona Road",KFC · ESIKAWINI MALL,,2026-12-06,KSA415,ZA,,k-019b4accedd8f,anchor
+22223,atp,atp:S2AuuTDAwke2z73xCrLnO2ixk4E=,mcd,-23.5582700,-46.6593220,BR,,São Paulo,,SHOPPING CENTER 3 - SC3,,2026-12-07,SC3,BR,,m-c3011630e7554,anchor
+22248,atp,atp:S3ZEMknahU6uwzVYJJD1WYYpnOQ=,mcd,-22.8920200,-43.1246300,BR,,Niterói,,Bay Market - BAY,,2026-12-07,BAY,BR,,m-ea4c1c83d1381,anchor
+22420,atp,atp:SIWg_dmIBanyT44uyT1FArIkT08=,mcd,-34.8089811,-58.4012411,AR,,Buenos Aires,H. Yrigoyen 13200 Adrogué,Patio de Comidas Boulevard Shopping,,2026-12-07,BAS,AR,,m-c254dd446f70f,anchor
+22635,atp,atp:SZ66691lkAaNhDbr40R9Cph7adI=,mcd,39.5493464,2.7360927,ES,Islas Baleares,Mallorca,"Aeropuerto de Palma de Mallorca, Terminal Llegadas, Zona Tierra",McDonald's · Palma Tierra,,2026-12-07,1450,ES,,m-1151f1a1bb204,anchor
+22683,atp,atp:ScNbmzCI0bx3qgOee_0tnEX-1D4=,kfc,13.7451590,100.5298650,TH,Thailand,Bangkok,"444, 7th Floor, Phayathai Rd., Kwang Wangmai",KFC · MBK FL 7,,2026-12-06,,TH,,k-d44d9cea46402,anchor
+22805,atp,atp:SnY3gOLV324KL4cDMb4geyWGGIk=,kfc,-28.8719420,31.9005290,ZA,KZN,esikhawini,"Esikhawini Mall, Mdlebe Ntshona Road",KFC · ESIKHAWINI,,2026-12-06,KSA1552,ZA,,k-882aeeebd6044,anchor
+23159,atp,atp:TGl7A3fEGsv_5JMcrm190zh1Lks=,kfc,-34.0393066,18.6178936,ZA,Western Cape,cape town,"Shop No 184, The Promenade Centre, A.Z. Berman Avenue, Mitchell's Plain",KFC · PROMENADE DRIVE THRU,,2026-12-06,KSA399,ZA,,k-512a2bf6570d7,anchor
+23292,atp,atp:TR_gYrT0FP3WTJyh9P6a6eNVLuI=,kfc,17.4569191,78.3642920,IN,,,"GF, Sarath City Capital Mall, Miyapur Rd, Gachibowli, White Field Road, Kondapur, Hyderabad, 500084",KFC,,2026-12-06,64227,IN,,k-588da7d0acc97,anchor
+23333,atp,atp:TVXCLjyj6JocbSetAlcwDOv0P6o=,mcd,13.7459430,100.5344220,TH,,,"991 Siam Paragon 5th Floor, Rama 1 Road, Pathumwan, Bangkok 10330","McDonald's · Paragon Cineplex, 5Th Floor",,2026-12-07,6ab37eab1d1300009a002173,TH,,m-f1ba72b3d59c8,linked
+24088,atp,atp:UTKy_fQjotG3RsAm9KiuhZD2xHI=,kfc,17.0143386,81.8012684,IN,,,"No F1, 3rd Floor, Prasaditya Mall, Cyclone Colony, Rajahmundry, 533106",KFC,,2026-12-06,517116,IN,,k-f4322a98a4b2e,anchor
+24281,atp,atp:Uj7U4YC73OkYCX8CWbgHjTqDNTU=,mcd,-23.5660903,-46.6506009,BR,,São Paulo,,PAULISTA - PLT,,2026-12-07,PLT,BR,,m-859479b8c0e5e,anchor
+24358,atp,atp:UpSfwZ0Pz2XUatmAU4mO0leMiOc=,kfc,41.6977519,2.8455084,ES,,,"Passeig d'Agustí Font, 22, 17310 Lloret de Mar, Girona, Spain",KFC · Lloret Paseo Agustí Font 22,,2026-11-24,34K072,ES,,k-d705644d3d6f7,anchor
+24683,atp,atp:VDnbHt0vH8wdtDX9uQW0x76yva0=,kfc,17.2491865,80.1463188,IN,,,"H No 3/9/585/6, GF, Shara Estate Gate 2, Vanastalipuram, Balaji Nagar, Mansoorabad, Hyderabad, 500068",KFC,,2026-12-06,253587,IN,,k-2fd882c85230e,anchor
+26065,atp,atp:X3oY4-0yVBaIR7V4iw9t2gpbThc=,kfc,-25.7708974,29.4686836,ZA,Mpumalanga,middelburg,Spring and R35 Samora Machel drive,KFC · MIDDLEBURG LIFESTYLE,,2026-12-06,KSA1515,ZA,,k-c4ee5c1e1c66c,anchor
+26361,atp,atp:XSQF6FDP-WpvFsy6qivCdff0Qpo=,kfc,17.3458331,78.5685734,IN,,,"H No 3/9/585/6, Mansoorabad, Balaji Nagar, Vanasthalipuram, Hyderabad, 500068",KFC,,2026-12-06,487658,IN,,k-13940287e6f3d,anchor
+26415,atp,atp:XWVINBctWOpSxhK4tuvhZWU9Hqc=,kfc,-36.9514033,174.8918788,NZ,,Auckland,13 Springs Road,KFC East Tamaki,,2026-12-06,5639,NZ,1,k-91e48fd07bcad,anchor
+27186,atp,atp:YWOgPEsw6kq4aqB4nHYTDBwyCng=,mcd,8.3150060,-62.7145370,VE,,Pto Ordaz,,Pto Ordaz II Las Américas,,2026-12-07,VE-941,VE,,m-556c3e55582f2,anchor
+27275,atp,atp:YeF9yaA0r5v-8FAZZ7YVa-1aP6E=,mcd,-23.2000780,-45.8811290,BR,,São José dos Campos,,CENTERVALE PRAÇA ALIMENTAÇÃO - CVK,,2026-12-07,CVK,BR,,m-4c2746970c97a,anchor
+27507,atp,atp:YusBxCQ9-UJsbyPxeuX1gUA0skA=,kfc,-25.7710729,29.4687118,ZA,Mpumalanga,middelburg,182 Cowen Ntuli Street,KFC · MIDDELBURG EAST,,2026-12-06,KSA393,ZA,,k-dfdd568dd3f11,anchor
+27631,atp,atp:Z5BqgF5_dZXUTmA_PEUMsPAuLEg=,kfc,19.0837230,73.0165940,IN,,,"Shop No 7, Jio BP Fuel Station, NH 4, Khed Shivapur, Pune, 412205",KFC,,2026-12-06,481099,IN,,k-be9581f948d58,anchor
+27761,atp,atp:ZGZE9uO8Q7iLoG4R_fOooXWlrmY=,mcd,-34.8694780,-56.1696920,UY,,Montevideo,,NUEVO CENTRO PLAZA DE COMIDAS,,2026-12-07,NC2,UY,,m-63b1a7a1ba1ad,anchor
+27955,atp,atp:ZW2rTqeF7v-p4d9i8lINmJ8trrs=,kfc,12.8261772,77.5135985,IN,,,"Survey No 133, Ground Floor, Kanakapura Main Road, Bengaluru, 560082",KFC,,2026-12-06,306985,IN,,k-614666d9fae0e,anchor
+28119,atp,atp:ZkVAnP0BHwuIBVOE33t4Fr8UZzc=,kfc,13.7533100,100.5414200,TH,Thailand,Bangkok,"120/126 Room No. 1001, 1st Floor, Ratchaprarop Rd., Kwaeng Tanon Phayathai, Khet Ratchathewi",KFC · INDRA SQUARE,,2026-12-06,,TH,,k-47aa10c7b7fa5,anchor
+28413,atp,atp:_7Ol1ywC6y0yNN176a76i0v8OWY=,mcd,31.2435910,34.7957000,IL,,,"צומת אלי כהן, באר שבע",מקדונלד'ס · קניון עזריאלי הנגב (כשר),,2026-12-07,231,IL,,m-ed6eab7b79fee,anchor
+28558,atp,atp:_JQG3qQtIalXWo2MddSTWfBJY6o=,kfc,34.0307811,74.7990618,IN,,,"Ground Floor, KP Road, New Basti, Anantnag, 192101",KFC,,2026-12-06,174020,IN,,k-6d828480acbe6,anchor
+29364,atp,atp:aLoEJdq-uS5asQEB9VGry9bJl7U=,mcd,8.9226000,-79.7054200,PA,,,,Westland Fs,,2026-12-07,P70,PA,,m-5fe7d5b78dec8,anchor
+29878,atp,atp:azFvAA8rTfxsiapz9M4aP8AhtZg=,mcd,-34.5307250,-58.7034940,AR,,San Miguel,avenida presidente Arturo illia 3770,Automac Ruta 8 y 202,,2026-12-07,SMC,AR,,m-9080fddef88e2,anchor
+30037,atp,atp:bCvl-rjWn9fjt-evb78lnar0SbM=,kfc,38.0966886,-102.6193339,US,CO,Lamar,708 North Main Street,KFC,,2026-12-06,,US,,k-6e275f2a99172,anchor
+30159,atp,atp:bNWTxz9twBF-GEN7j90gAblo1-M=,kfc,37.2870630,-5.9380630,ES,,,Ribera de Curtidores 43,KFC · Madrid C Ribera Curtidores,,2026-11-24,34K203,ES,,k-a660df2002108,anchor
+30328,atp,atp:bbErfw_4wKQGA_9RGDhxY6Z56Ew=,mcd,-22.8920370,-43.1240740,BR,,Niterói,,Terminal Rodoviário - TRN,,2026-12-07,TRN,BR,,m-051542c278d7b,anchor
+31272,atp,atp:cnD7QwqgrLqCnvRHct_Qht8vzWc=,mcd,-22.9979430,-43.3583770,BR,,Rio de Janeiro,,Barra Shopping - BFC,,2026-12-07,BFC,BR,,m-043f15eeb3e5c,anchor
+31340,atp,atp:csWzMjd_UtKG27JeMlwqUElhlKs=,kfc,13.8583690,100.5369120,TH,Thailand,Nonthaburi,"No. 217 Room 1009 Fl.1, Nonthaburi",KFC · PANTIP NGAM WONG WAN,,2026-12-06,,TH,,k-ae6569dd42b70,anchor
+31957,atp,atp:dh432V0hCjnJaVONzIvEn6ErMS4=,kfc,50.1190108,8.7338623,DE,,Frankfurt,"Stadtmitte, Hanauer Landstraße 7",KFC,,2026-11-24,K627,DE,,k-da8e665a20c41,anchor
+32129,atp,atp:dutn0UGd_yFBG4W8OKScNeVTWMg=,kfc,17.4196010,78.4483010,IN,,,"No 1 & 2, Level 3, GVK One Mall, Road No 1, Banjara Hills, Hyderabad, 500034",KFC,,2026-12-06,35164,IN,,k-7da829f8ebf0f,anchor
+32533,atp,atp:eSnoVeC1zXsZbRhKVJRm9YKcTXk=,mcd,-22.9979430,-43.3582485,BR,,RIO DE JANEIRO,,PORTARIA C - BS3,,2026-12-07,BS3,BR,,m-2479c5cb44009,anchor
+32921,atp,atp:exm2hLu2MKPQfN_SlmyVxTYU3kE=,mcd,-23.5657310,-46.6506440,BR,,São Paulo,,Top Center Paulista - TPC,,2026-12-07,TPC,BR,,m-0084b431df4fc,anchor
+33107,atp,atp:fCM2NSTKarl7J3tGDBWcnYW8Cto=,mcd,52.3738000,4.8937070,NL,,Amsterdam,Damrak 92,McDonald's · Amsterdam Damrak 92,,2026-12-07,850073,NL,,m-ee874ab83a2e1,anchor
+33528,atp,atp:fnof0LVqyPHS482wM3_mLVed2qg=,kfc,-25.9589433,28.2020554,ZA,Gauteng,tembisa,"Shop UG64, Corner Aluminium Drive and Olifantsfontein Roads, Clayville, Igqagqa",KFC · MALL OF TEMBISA,,2026-12-06,KSA1371,ZA,,k-9093b5be3debd,anchor
+33889,atp,atp:gGPLaGum7fOUdVUg-YNaI1sVJAM=,mcd,-23.5621690,-46.5603160,BR,,São Paulo,,Praça de Alimentação - AFT,,2026-12-07,AFT,BR,,m-d0bba19a01f5d,anchor
+34054,atp,atp:gSurEpdjx0xikt6lgEtPOvhQi2E=,mcd,31.4429000,34.7642000,IL,,,"צומת בית קמה, בית קמה",מקדונלד'ס · בית קמה בתחנת פז (כשר),,2026-12-07,240,IL,,m-4f3ef1662de93,anchor
+34239,atp,atp:ghmZupiscpMAaPknNSvJDC5kYXA=,mcd,-23.5586400,-46.6592890,BR,,São Paulo,,Augusta - AUG,,2026-12-07,AUG,BR,,m-b41e3ceb0c09f,anchor
+34571,atp,atp:h6S3Ql-ISMYICo3xbxQsQKDj4g4=,kfc,12.9858299,74.8013154,IN,,,"Premises No 25/684/319, Padmavathi Nagar, Nandyal, 518501",KFC,,2026-12-06,373898,IN,,k-84e1569552ba6,anchor
+34810,atp,atp:hP-e5kM0unU-8O2bfmInUEVhEK4=,mcd,14.5879100,121.1757000,PH,Rizal,Antipolo City,P. Oliveros Corner M.L. Quezon St.,McDonald's Victory Park & Shop,,2026-12-07,236,PH,,m-aaeceb5da161c,anchor
+35304,atp,atp:i3LlREgqKskwOAMTB6SOLDt1Y-I=,kfc,52.5104715,13.3804306,DE,,Berlin,Potsdamer Platz The Playce / Arkaden,KFC,,2026-11-24,761,DE,,k-20e6e1051e840,anchor
+35316,atp,atp:i4GCpBpPAtE2ocLwHiZEjIgCpIg=,mcd,-23.6232200,-46.6986664,BR,,São Paulo,,Praça Alimentação Shopping Morumbi - SMO,,2026-12-07,SMO,BR,,m-a0abbbf3aec6d,anchor
+35684,atp,atp:iZOT0txp_OQZ9_89VyXxi_pAXgc=,mcd,-34.6039480,-58.4113480,AR,,Ciudad Autónoma de Buenos Aires,"Avenida Corrientes, 3247",Abasto-Planta baja,,2026-12-07,AB2,AR,,m-7e364e4442597,anchor
+36146,atp,atp:jAg03w2op1H9SCEshvQLwooKGSw=,mcd,-23.1999140,-45.8806520,BR,,São José dos Campos,,CENTERVALE DRIVE - SCV,,2026-12-07,SCV,BR,,m-b299c1cf66f50,anchor
+37610,atp,atp:l7Egf8-HTIlUJM3YHoOQt2G8mGE=,mcd,35.7641596,140.3842139,JP,,,千葉県成田市三里塚御料牧場１－１成田空港第一旅客ターミナル中央ビル４Ｆ,マクドナルド · 成田空港第１ターミナル,,2026-12-07,423624512,JP,,m-75bf5c8cb210e,anchor
+38243,atp,atp:lx-e7rsHoj-SCkSzgton3GH04Vg=,mcd,25.0767789,121.2321827,TW,,,桃園市大園區航站南路9號B2F(每日凌晨02:00-03:00停業),麥當勞 · 桃園機場一,,2026-12-07,1030432,TW,,m-34a8ee3020ebf,anchor
+38978,atp,atp:my1lYVabJ5QdRa64V9OpshGPj7c=,kfc,22.5147250,88.3922301,IN,,,"No 1858, Food Court, Acropolis Mall, Rajdanga Main Road, Kolkata, 700107",KFC,,2026-12-06,34953,IN,,k-e37453290ffe1,anchor
+39186,atp,atp:nG0I5ovDpUEq8hg2NKCny3r9D2I=,kfc,37.9399370,-1.1496870,ES,,,"PC Way. Avd. Ing. José Luis Prats, 3",KFC · Dos Hermanas PC Way,,2026-11-24,34K200,ES,,k-db49e7ed4917f,anchor
+39930,atp,atp:oBmb_KKon3z6-BzVdTZIb3UHnAI=,mcd,10.5040190,-66.9009350,VE,,Caracas,,Plaza Caracas,,2026-12-07,VE-916,VE,,m-c48d49a4d4f40,anchor
+40221,atp,atp:ob0uIVhYCK0gHA2XitO7h09OLfU=,mcd,31.4430990,34.7640490,IL,,,"צומת בית קמה, בית קמה",מקדונלד'ס · בית קמה,,2026-12-07,174,IL,,m-167ac3bc90948,anchor
+40418,atp,atp:osJFT0eG8kQwmg43RM0qqJkinXw=,mcd,53.4007220,-2.5954060,GB,,WARRINGTON,UNIT 4 KERFOOT STREET,McDonald's · WARRINGTON - KERFOOT STREET DK,,2026-12-07,8262352,GB,,m-8e6c1e95bcb7c,anchor
+40592,atp,atp:p5ogqHX2vCRZsSv0pJa417iU52U=,kfc,28.5545950,77.0845180,IN,,,"No D41, Delhi T3 Domestic Departure FC, IGIA, New Delhi, 110037",KFC,,2026-12-06,576749,IN,,k-29bbbc6358fb1,anchor
+41074,atp,atp:phMdvbWEmTHDW3b614Nl_OUX5GU=,kfc,17.0143410,81.8012659,IN,,,"No F1, Anala Venkatappa Rao Road, Cyclone Colony, Rajahmundry, 533106",KFC,,2026-12-06,489001,IN,,k-03e72db5135c6,anchor
+41141,atp,atp:pneA1ODJ9pjYLaBGt692xjKDM6U=,kfc,12.9726270,80.2215710,IN,,,"Ampa Skywalk Mall, Shop No 4, 1 Nelson Manikam Road, Aminjikarai, Chennai, 600029",KFC,,2026-12-06,295647,IN,,k-efd7c279a7b8d,anchor
+41178,atp,atp:prJ-E2iMDI-VYjVxFIUIFgbNV0A=,mcd,-34.5304641,-58.7029656,AR,,Malvinas Argentinas,Ruta 202 Y Ruta 8,Terrazas de Mayo- Patio de comidas,,2026-12-07,SM3,AR,,m-22d03cee77486,anchor
+41209,atp,atp:ptOKkqltCyS1IcELXt9-gC24HRE=,kfc,14.9736712,102.0975227,TH,Thailand,Nakhon Ratchasima Province,"716, 718 Ratchadamnoen Road, Nai Mueang Subdistrict",KFC · KORAT,,2026-12-06,,TH,,k-095208a12128c,anchor
+41482,atp,atp:qELMvTvein73weFgaIIsAbn2hNs=,kfc,-25.9588970,28.2020660,ZA,Gauteng,johannesburg,"Mall of thembisa, corner alumianium drive & olifantsfotein road, shop LG39A, mall of thembisa, clayville, Gauteng",KFC · MALL OF TEMBISA (INLINE),,2026-12-06,KSA1406,ZA,,k-2ba8b81cb66f8,anchor
+41549,atp,atp:qJEhkDbqFyQAir0yQ1sY4J-mmPE=,mcd,35.5544938,139.7297719,JP,,,東京都大田区西糀谷４－１３－１９,マクドナルド · 糀谷駅前ＡＮＮＥＸ,,2026-12-07,423625356,JP,,m-95bfea234220d,anchor
+41777,atp,atp:qb_MnnVpnqPmhaitdRQqpusg1fw=,kfc,25.6340320,85.1067140,IN,,,"3rd Floor, P & M Mall, Patliputra Colony, Patliputra Kurji Road, Patna, 800013",KFC,,2026-12-06,127854,IN,,k-5ccd5cf381dd9,anchor
+42277,atp,atp:rGhHgj46DuS1S2suD5bNL1K7YbI=,kfc,-27.6628580,153.0412275,AU,QLD,Browns Plains,25 Browns Plains Road,KFC · Browns Plains,,2026-12-06,9840,AU,,k-8b46c70e4c7da,anchor
+42661,atp,atp:rnVkh78jS0pec90AWmYqf7Ex58Q=,kfc,9.5563855,76.7846933,IN,,,"Ground Floor, Kunthipuzha, Mannarkkad, Palakkad, 678762",KFC,,2026-12-06,370036,IN,,k-52c7c60500fd2,anchor
+42878,atp,atp:s29A6V6qqnRl_KLehevq8N3LbIU=,mcd,13.6444020,100.6802340,TH,,,"39 Moo 6, Bangna-Trad Road, Bangkaew, Bangphli, Samutprakarn 10540",McDonald's · Mega Bangna 2,,2026-12-07,5bd87467acc28a3b5a29d71d,TH,,m-56e2eb952971b,anchor
+42936,atp,atp:s6WCKE3A0QaYoLuCrjA0Mh_HQ0A=,kfc,-36.9510890,174.8918610,NZ,,Wellington,55 Rongotai Road,KFC Kilbirnie,,2026-12-06,5552,NZ,1,k-41356f9cdac87,anchor
+43098,atp,atp:sJisCEJ75HgIjgHLwnkQ-iW6wtE=,kfc,9.5563472,76.7847775,IN,,,"Plackattu Building, Kottayam Kumily Road, Kanjirappally, Kottayam, 686506",KFC,,2026-12-06,473560,IN,,k-2d5d419501f90,anchor
+43591,atp,atp:szHWO9DQw37uNnsSSEhjSRUM1Ug=,kfc,13.7533620,100.5410220,TH,Thailand,Ratchathewi,"120/126, Ratchathewi",KFC · Indra Square Satellite,,2026-12-06,,TH,,k-6cdc28ff95273,anchor
+43738,atp,atp:tBiHHydEXmvUCTWM-0fWR75EEGw=,mcd,-23.4891520,-46.5480470,BR,,Guarulhos,,Shopping Internacional Praça de Alimentação - GSC,,2026-12-07,GSC,BR,,m-849f30e097057,anchor
+45230,atp,atp:v7JirYNvIUrAgnEpBV6BxLjvErg=,kfc,52.4026150,16.9134520,PL,,Poznań,Stanisława Matyi,KFC · Poznań Avenida,,2026-12-06,619,PL,,k-2dc9246dae4f8,anchor
+45318,atp,atp:vF0Q1VA7-zUdwKUQ0I39d-KaG1M=,kfc,13.7451203,100.5295378,TH,Thailand,Bangkok,"444 Mah Boonkrong Building 1/F, Phaythai Rd., Kwang Wangmai, Khet Pathumwan",KFC · MAHBOONKRONG,,2026-12-06,,TH,,k-48c39310f65ab,anchor
+45355,atp,atp:vICyfBBSgSLdFA1lDmPblxOrM14=,kfc,19.1347840,72.8326860,IN,,,"S No 21/2, Wakad Road, Hinjawadi, Pune, 411017",KFC,,2026-12-06,59013,IN,,k-9b6784aac0381,anchor
+45698,atp,atp:vjq8s0d1k0oEQGwOhz_ITrGDcGY=,kfc,52.5109350,13.3808490,DE,,Berlin,Mall of Berlin Leipziger Platz 12,KFC,,2026-11-24,706,DE,,k-64eb42c862c89,anchor
+46213,atp,atp:wRXw4pQZ0Fuqf4DdMA41JOZGixo=,kfc,52.4023400,16.9139990,PL,,Poznań,ul. Stanisława Matyi 2,KFC · Poznań City Center,,2026-12-06,1007,PL,,k-535a3c1566a44,anchor
+46471,atp,atp:wnCJaXsxukm2FjNTLH9fbzJSu7o=,mcd,-34.6037570,-58.4107570,AR,,Ciudad Autónoma de Buenos Aires,"Avenida Corrientes, 3247",Abasto-Patio de comidas,,2026-12-07,AB1,AR,,m-65f6936448ba1,anchor
+46558,atp,atp:wtXQZTQ3La_lpqbaE4ysdyVXH-I=,kfc,-27.6629000,153.0410000,AU,QLD,Browns Plains,"Shop F101, Grand Plaza Shopping Centre, 27-49 Browns Plains Road",KFC · Grand Plaza Food Court,,2026-12-06,9857,AU,,k-cf4e4d0c5ee25,anchor
+46841,atp,atp:xG18-dwdsCaKBqTxpmMMUflZWrE=,kfc,-34.0392076,18.6178979,ZA,Western Cape,cape town,"Shop No 90 (Mall Entrance 4), The Promenade Centre, A.Z. Berman Avenue, Mitchell's Plain",KFC · PROMENADE CENTRE,,2026-12-06,KSA770,ZA,,k-e8f8703585fac,anchor
+46968,atp,atp:xOYHRvZ9YAZ4DernRLBB-ssK0UU=,kfc,1.4867780,110.3417980,MY,Sarawak,,"L1L12 & L1L13, Level 1, Public Concourse, Kuching International Airport, Jalan Lapangan Terbang 93250 Kuching",KFC KIA 2,,2026-12-06,901,MY,,k-0dd4207d425c6,anchor
+47160,atp,atp:xesppg1c9zMN-HEV7-yr1Sd2GZg=,kfc,28.4250090,77.0393940,IN,,,"Shop No 28 & 29, Gr Flr, ILD Mall, ILD Trade Center, Sohna Road, Sector 47, Gurugram, 122018",KFC,,2026-12-06,34910,IN,,k-e2fe980cc64f1,anchor
+47475,atp,atp:y4SJnJ0NPi2ocTyDPXal4v03bFk=,mcd,14.6477585,-90.4779129,GT,,,"Km. 5 Carretera al Atlántico CA-9 Norte 10-44 Centro Comercial Metronorte Local 01, Zona 17",McDonald's · Metro Norte,,2026-12-07,56,GT,,m-1575bba7182f8,anchor
+47741,atp,atp:yQlAJWy1-nNBMMWDVhUJtLe9lZE=,mcd,-13.5156800,-71.9787430,PE,,Cuzco,,CUZCO,,2026-12-07,CUZ,PE,,m-01c92ea7d2270,anchor
+47750,atp,atp:yRa_Ve3dh805B0JrzEopDOI9CHE=,kfc,17.4569191,78.3642920,IN,,,"4th Floor, Sarath City Capital Mall, GachibowliMiyapur Rd, Whitefield, Kondapur, Hyderabad, 500084",KFC,,2026-12-06,82054,IN,,k-588da7d0acc97,linked
+47813,atp,atp:yWio0BcFRudUFzczrVmQdl5Ot-o=,kfc,28.4250095,77.0393937,IN,,,"Food Court, Medanta Medicity Hospital, Sector 58, Gurugram, 122001",KFC,,2026-12-06,34919,IN,,k-a2a77aaaf2ba3,anchor
+48313,atp,atp:zAvZc_dL4if793LmOZpJ6el7rNs=,mcd,35.7641596,140.3837689,JP,,,千葉県成田市三里塚御料牧場１－１成田空港第１旅客ターミナル中央ビル新館３,マクドナルド · 成田空港第１中央ゲートエリア,,2026-12-07,423624530,JP,,m-a0dc28079f4ac,anchor
+48349,atp,atp:zDbddWNk26NcldR99hye59agrqA=,kfc,13.8579726,100.5369630,TH,Thailand,Nonthaburi,"69/21 Moo.2 Ngamwongwan Rd., Bang Khen",KFC · PANTIP NGAMWONGWAN,,2026-12-06,,TH,,k-fe0db4eade479,anchor
+48683,atp,atp:zeqt_Zf9oMpgeQnuuw-wTy7D2YY=,mcd,-23.5621724,-46.5600001,BR,,São Paulo,,Anália Franco Orquídea - AFO,,2026-12-07,AFO,BR,,m-7dde72e8c1de1,anchor
+48818,atp,atp:zqJgOu6VO0xAFXnNbU3FgjmFC3g=,mcd,31.2706710,32.3112780,EG,,,"Elnouras Village, port said",McDonald's,,2026-12-07,PortSaid,EG,,m-9e03fcec5a30f,anchor
+48884,atp,atp:zv1mHbVoblciX9m4VYXzm_ASrVU=,mcd,13.7459430,100.5344220,TH,,,"991 Rama 1 Road, Pathumwan, Bangkok 10330",McDonald's · Siam Paragon 1,,2026-12-07,5bd64c17acc28a7a2e1bbf86,TH,,m-f1ba72b3d59c8,linked
+49238,fsq,1e1e35e0452b570d08be427d,kfc,52.5079820,13.3749200,DE,Berlin,Berlin,Alte Potsdamer Str. 7,KFC,,2026-07-25,,DE,,k-16e4cb7b0ceb7,linked
+49688,fsq,4a27db82f964a52035941fe3,mcd,52.3738645,4.8928546,NL,Noord-Holland,Amsterdam,Nieuwendijk 212,McDonald's,,2026-08-08,,NL,,m-d9db2f8ae3793,linked
+49689,fsq,4a27db82f964a52036941fe3,mcd,52.3738053,4.8936917,NL,Noord-Holland,Amsterdam,Damrak 92,McDonald's,,2026-08-04,,NL,,m-ee874ab83a2e1,linked
+50069,fsq,4aebe7add8bb4910076ea522,kfc,-33.4218310,-70.6085900,CL,Santiago,Providencia,"Av Nueva Providencia, 2226",Kentucky Fried Chicken - Paseo Las Palmas,,2016-05-01,,CL,,k-1a4e17c11be86,linked
+50748,fsq,4b23e8d9f964a520a05c24e3,mcd,-23.5587087,-46.6595919,BR,SP,São Paulo,"Av. Paulista, 2034",McDonald's,,2026-08-08,,BR,,m-b41e3ceb0c09f,linked
+52030,fsq,4b51f990f964a520885e27e3,mcd,51.2364900,-0.5764150,GB,Surrey,Guildford,The Friary Centre,McDonald's,,2026-08-06,,GB,,m-15c94abab418f,linked
+53112,fsq,4b5ec969f964a520af9829e3,kfc,-41.3179186,174.7956976,NZ,Wellington,Wellington,45 Rongotai Rd,KFC,,2026-07-29,,NZ,,k-98bba1b45aaa4,linked
+53258,fsq,4b6071ecf964a5205fe629e3,mcd,-23.6234744,-46.6991165,BR,SP,São Paulo,MorumbiShopping,McDonald's,,2026-08-08,,BR,,m-cf02ef5d24254,linked
+58270,fsq,4b9aef4ff964a520b2e435e3,mcd,35.7642150,140.3842170,JP,千葉県,成田市,三里塚御料牧場1-1,マクドナルド,,2026-08-09,,JP,,m-75bf5c8cb210e,linked
+58625,fsq,4b9e4072f964a52024d536e3,mcd,12.9723024,80.2196724,IN,Tamil Nadu,Chennai,Velachery Main Rd,McDonald's,,2026-02-23,,IN,,m-f68ec9e3e39a6,linked
+58743,fsq,4b9f8620f964a520ab2837e3,kfc,-6.2428392,106.8471353,ID,DKI Jakarta,Jakarta Selatan,Gedung Gelael Lt. 2,KFC,,2026-07-25,,ID,,k-b67cc3734ec54,linked
+59055,fsq,4ba2d2eaf964a520131c38e3,kfc,13.8572799,100.5374077,TH,Nonthaburi,Mueang Nonthaburi,Pantip Plaza Ngamwongwan,KFC (เคเอฟซี),,2026-02-24,,TH,,k-fe0db4eade479,linked
+60375,fsq,4baf8165f964a52058053ce3,mcd,-34.6034223,-58.4109175,AR,Buenos Aires C.F.,Buenos Aires,Abasto Shopping,McDonald's,,2026-07-31,,AR,,m-65f6936448ba1,linked
+60817,fsq,4bb4b66c6ebfc9b6e640edfa,mcd,35.5545490,139.7299910,JP,東京都,大田区,西糀谷4-13-17,マクドナルド,,2026-08-08,,JP,,m-351c7663ebf23,linked
+60881,fsq,4bb53d26ef159c74be8274f7,mcd,-23.5658931,-46.6507344,BR,SP,São Paulo,"Av. Paulista, 810",McDonald's,,2026-07-30,,BR,,m-0084b431df4fc,linked
+60974,fsq,4bb61f546edc76b0306c301c,mcd,-34.6035611,-58.4108928,AR,Ciudad de Buenos Aires,Balvanera,Abasto Shopping,McDonald's,,2026-07-05,,AR,,m-65f6936448ba1,linked
+63955,fsq,4bd42f6e9854d13a272aff4d,mcd,53.4005080,-2.5948868,GB,Warrington,Warrington,212 WINWICK ROAD,McDonald's,,2026-07-27,,GB,,m-de57189b77556,linked
+64389,fsq,4bd96bf70115c9b62b2f7780,kfc,50.1190844,8.7337968,DE,Hessen,Frankfurt am Main,Hanauer Landstr. 292,Kentucky Fried Chicken,,2026-07-30,,DE,,k-de0bea9469365,linked
+64930,fsq,4bde1193e75c0f47a5cdc603,mcd,10.4852239,-66.8213572,VE,Miranda,Caracas,"Av. Francisco de Miranda, La California Norte.",McDonald's,,2024-02-23,,VE,,m-ed0c4f8d9868a,linked
+65529,fsq,4be58ec7bcef2d7f26ed03e5,mcd,-23.5611352,-46.5603805,BR,SP,São Paulo,Shopping Anália Franco,McDonald's,,2026-07-19,,BR,,m-d0bba19a01f5d,linked
+65838,fsq,4be9758a9a54a593b7140b11,kfc,52.4027801,16.9138165,PL,Województwo wielkopolskie,Poznań,Matyi 2,KFC,,2026-04-17,,PL,,k-2dc9246dae4f8,linked
+66667,fsq,4bf3ff89370e76b0047bbd4a,kfc,24.4964678,54.3784828,AE,UAE,Abu Dhabi,Tourist Club Area,KFC,,2025-12-31,,AE,,k-ee3268caf6108,linked
+69184,fsq,4c1a2f744ff90f4754031149,kfc,-33.9225721,18.4224621,ZA,Western Cape,Cape Town,52 Adderley Street,KFC,,2026-02-18,,ZA,,k-dab08b4eae44f,linked
+69967,fsq,4c2a01e1ce3fc928fa926f88,mcd,31.2432537,34.7959634,IL,,Be'er Sheva,Be'er Sheva Central Bus Station,McDonald's (מקדונלד'ס),,2025-02-21,,IL,,m-f9ae59509232f,linked
+70174,fsq,4c2daa03987f20a1e2cf49aa,kfc,1.4871703,110.3423847,MY,Sarawak,Kuching,Kuching International Airport,KFC,,2026-07-31,,MY,,k-158b693be2c62,linked
+73850,fsq,4c72d8080e23b1f716e21edc,mcd,-13.5160859,-71.9788503,PE,Cusco,Cusco,Plaza de Armas de Cusco,McDonald's,,2026-08-04,,PE,,m-d97690fd01265,linked
+76663,fsq,4cc5c8c3bde8f04dff47b34b,mcd,10.4855637,-66.8206821,VE,Miranda,Caracas,"Av. Francisco de Miranda, C.C. Lider, Nivel Feria, Boleita Sur",McDonald's,,2025-08-16,,VE,,m-ed0c4f8d9868a,linked
+77629,fsq,4ce79851d99f721eac35ab73,kfc,6.9812440,79.9300508,LK,Western Province,Kiribathgoda,Kandy Road,KFC,,2023-11-13,,LK,,k-8a786222c8d95,linked
+77774,fsq,4cec5c1b8604a1cd6d62ecc0,mcd,31.2409395,121.4127874,CN,Shanghai,Putuo,Caoyang Rd | 曹杨路,McDonald's,,2026-07-31,,CN,,m-89789cf5cac6f,linked
+78389,fsq,4d06bdd9347da1cd0d8e378f,mcd,-34.5310026,-58.7033922,AR,Buenos Aires,San Miguel,Terrazas de Mayo Shopping,McDonald's,,2025-01-26,,AR,,m-9080fddef88e2,linked
+79912,fsq,4d47bfad56eab60c0bea3a86,kfc,13.7537811,100.5414597,TH,Bangkok,Ratchathewi,Indra Square,KFC (เคเอฟซี),,2026-01-24,,TH,,k-47aa10c7b7fa5,linked
+81004,fsq,4d7c129186cfa1439f79c2a0,mcd,-34.8082058,-58.4007719,AR,Buenos Aires,Adrogué,Boulevard Shopping,McDonald's,,2025-04-20,,AR,,m-c254dd446f70f,linked
+81111,fsq,4d81dd6b2ad9a14307e17a28,mcd,31.4431477,34.7642414,IL,ישראל,,צומת בית קמה,מקדונלדס בית קמה,,2025-02-21,,IL,,m-167ac3bc90948,linked
+82486,fsq,4db74342bd4191eaa51ee9bf,mcd,-23.6490083,-46.7574841,BR,SP,São Paulo,Shopping Campo Limpo,McDonald's,,2026-01-20,,BR,,m-8c29363df6c14,linked
+83687,fsq,4debd47c22713dd973b7f234,mcd,-23.6235334,-46.6991281,BR,SP,São Paulo,MorumbiShopping,McDonald's,,2026-08-09,,BR,,m-cf02ef5d24254,linked
+83949,fsq,4df87dd9e4cd2129701a25e0,mcd,29.3892459,47.9815773,KW,Al Asimah,Kuwait City,Souq Sharq Mall,McDonald's (ماكدونالدز),,2025-08-28,,KW,,m-5c2233ad7a5b8,linked
+83995,fsq,4dfb7ff1483b085eeda4851b,kfc,17.4191965,78.4482945,IN,Andhra Pradesh,Hyderabad,"GVK One, Banjara Hills",KFC,,2025-10-16,,IN,,k-69bf924e43b91,linked
+84315,fsq,4e0c65088877c535e46d4e2c,kfc,25.2966122,55.3967336,AE,Dubai,Dubai,EPPCO Al Qusais,KFC,,2025-05-12,,AE,,k-348b68dd96355,linked
+84511,fsq,4e1467ec88777cd5da3353e5,mcd,28.4802154,77.0803238,IN,Haryana,Gurgaon,MGF Metropolitan,McDonald's,,2025-07-22,,IN,,m-38a6fd3326395,linked
+85150,fsq,4e32da061f6e2137f936541a,kfc,24.0882975,32.8930689,EG,Muḩāfaz̧at Aswān,Aswān,Corniche El Nile,KFC,,2026-07-28,,EG,,k-4701e0f279dc8,linked
+85485,fsq,4e43eb357d8bee2823963bf7,mcd,-23.5619546,-46.5597061,BR,SP,São Paulo,Shopping Anália Franco,McDonald's,,2026-07-02,,BR,,m-7dde72e8c1de1,linked
+86666,fsq,4e4f517b1495fc2ca3fdde5d,kfc,-6.2438284,106.8477142,ID,DKI Jakarta,Jakarta Selatan,,KFC,,2024-08-06,,ID,,k-b67cc3734ec54,linked
+87814,fsq,4e8edf02490102ea52bacc4f,kfc,-29.7747283,30.9992741,ZA,KwaZulu-Natal,Newlands East,N2 Petroport,KFC,,2022-06-26,,ZA,,k-1e9b185312761,outside_locator
+88607,fsq,4ec5e1620aaf9c3cca778d72,mcd,25.0765618,121.2319040,TW,Taoyuan County,Dayuan Xiang,航站南路9號B2F,McDonald's,,2026-08-10,,TW,,m-34a8ee3020ebf,linked
+88731,fsq,4eceb2d0f5b9832ad8421849,mcd,-23.5579487,-46.6590281,BR,SP,São Paulo,Shopping Center 3,McDonald's,,2026-05-27,,BR,,m-c3011630e7554,linked
+89200,fsq,4eec77e761af1accad897244,kfc,7.2129825,79.8476355,LK,Western Province,Negombo,,KFC,,2025-04-28,,LK,,k-a9638d6e97205,linked
+90711,fsq,4f374029e4b0156e875abb48,kfc,22.5146680,88.3922303,IN,West Bengal,Kolkata,"1842, Rajdanga Main Rd",KFC,,2023-09-21,,IN,,k-e37453290ffe1,linked
+90990,fsq,4f43fcc3e4b0cd1afff17983,mcd,10.5041577,-66.9008266,VE,Distrito Capital,Caracas,Edificio Parque Caracas,McDonald's,,2026-06-30,,VE,,m-c48d49a4d4f40,linked
+91327,fsq,4f57794de4b0ae4d11aa5f5c,kfc,-33.4220952,-70.6087772,CL,Región Metropolitana,Providencia,"11 de Septiembre 2262, Providencia",KFC,,2026-06-09,,CL,,k-1a4e17c11be86,linked
+91346,fsq,4f590fe7e4b0d28c680b87a5,mcd,29.3891770,47.9817430,KW,Al Asimah,Al-Asimah,Souk Sharq,McDonald's,,2025-06-07,,KW,,m-5c2233ad7a5b8,linked
+93762,fsq,5027523ee4b08ea9140bd488,kfc,28.4247888,77.0387217,IN,Haryana,Gurgaon,"ILD Trade Center, Sector 47",KFC,,2026-02-10,,IN,,k-a2a77aaaf2ba3,linked
+95410,fsq,50b4cc59e4b0a5d718b6391c,kfc,6.9869539,79.8899132,LK,Western Province,Wattala,Thelangapatha Rd.,KFC,,2023-11-13,,LK,,k-adc35186d8629,linked
+95691,fsq,50c76193e4b0b353ebab52ce,mcd,23.0217781,72.5567400,IN,gujarat,ahmedabad,opp.parimal garden,McDonald's,,2026-02-19,,IN,,m-943a1d38a6e68,linked
+96350,fsq,50edfae4e4b0d4f6938d4c0e,kfc,-1.0298465,-79.4686609,EC,,,Av. 7 de Octubre,KFC,,2022-07-10,,EC,,k-8db0724ba7db5,linked
+96906,fsq,51209d7ae4b007500dec382f,kfc,28.4391855,77.0420766,IN,Haryana,Gurgaon,"Food Court, Medanta Hospital, sec 38",KFC,,2023-11-13,,IN,,k-422483c43cb82,outside_locator
+97714,fsq,515fd882e4b0a489e52842a2,kfc,32.0181350,120.8614205,CN,,,,KFC 肯德基,,2019-11-07,,CN,,k-6c898722e34fb,linked
+97847,fsq,516a94bde4b013b7649a8389,kfc,-6.2428913,106.8478300,ID,,,,KFC,,2020-12-18,,ID,,k-b67cc3734ec54,linked
+98877,fsq,51caeb9d498e6fad8b63a81b,mcd,13.6452106,100.6800397,TH,Samut Prakarn,Bang Phli,Megabangna,McDonald's (แมคโดนัลด์),,2026-07-27,,TH,,m-56e2eb952971b,linked
+98975,fsq,51d4c02a498e02f557e9ed45,mcd,-23.5655234,-46.6505985,BR,SP,São Paulo,Top Center Shopping,McDonald's,,2026-05-22,,BR,,m-0084b431df4fc,linked
+99015,fsq,51d8375b498e7018394da4bd,mcd,31.4430666,34.7642419,IL,,,,McDonald's,,2023-10-01,,IL,,m-167ac3bc90948,linked
+101332,fsq,52b4ded5498e3dec328f2ce8,mcd,-34.8699299,-56.1697897,UY,Montevideo,Montevideo,Nuevo Centro Shopping,McDonald's,,2026-03-13,,UY,,m-cdebd6fd749cd,linked
+102329,fsq,531dd930498e6f152b04d2a9,kfc,6.9868150,79.8901358,LK,,,,KFC,,2023-11-13,,LK,,k-adc35186d8629,linked
+102372,fsq,532328bd11d2391c0194ff4b,mcd,-34.6040037,-58.4114786,AR,Buenos Aires C.F.,Buenos Aires,Abasto Shopping,McDonald's,,2026-07-29,,AR,,m-7e364e4442597,linked
+102516,fsq,5331ffc8498e1455d3267e42,mcd,31.2704253,32.3112638,EG,Muḩāfaz̧at Būr Sa‘īd,Port Said,Atef El Sadat St.,McDonald's,,2026-02-08,,EG,,m-9e03fcec5a30f,linked
+103328,fsq,53904c37498efe9a0e70527a,kfc,29.3578510,48.0125606,KW,Kuwait,Daiya,Daiya,KFC | كنتاكي,,2026-04-08,,KW,,k-f63c6660e4603,linked
+103370,fsq,53944965498edbdef86b9374,mcd,29.3893150,47.9815910,KW,,,,McDonald's,,2023-09-27,,KW,,m-5c2233ad7a5b8,linked
+103527,fsq,53a9f465498e1e9a999704b9,kfc,29.3578740,48.0125140,KW,,,,كنتاكي KFC,,2021-10-20,,KW,,k-f63c6660e4603,linked
+104110,fsq,53fe10e2498e524aa27d9efa,mcd,-22.8920075,-43.1249541,BR,RJ,Niterói,Bay Market,McDonald's,,2025-06-06,,BR,,m-ea4c1c83d1381,linked
+104298,fsq,541cce95498ea8146be4c6f3,kfc,19.4491227,-99.1517262,MX,,,,Kentucky Fried Chicken,,2026-04-24,,MX,,k-9a3da245307e7,linked
+104466,fsq,54345eca498e25b500725415,kfc,19.4479395,-99.1520190,MX,,,Forum Buenavista,KFC,,2026-07-31,,MX,,k-9a3da245307e7,linked
+104589,fsq,544344fc498e7e5e627f9d7e,kfc,-6.2462926,106.8025610,ID,Jakarta,Jakarta Selatan,Jl. Wijaya 9 No. 4,KFC,,2025-12-25,,ID,,k-71442d2d4ec3b,linked
+104882,fsq,5467445d498e4869dab40c56,kfc,14.9734715,102.0969372,TH,,Nakhon Ratchasima,Klang Plaza Jomsurang,KFC (เคเอฟซี),,2025-09-16,,TH,,k-76d96f093d0fc,linked
+105869,fsq,55198a63498eed3a6b5f66ad,kfc,53.8096203,-101.2514409,CA,MB,The Pas,1260 Gordon Avenue,KFC,,2026-06-15,,CA,,k-49756eb29a14f,linked
+106303,fsq,5561c8a1498eb6f39fabf9b6,kfc,41.6976793,2.8452912,ES,Girona,Lloret De Mar,Avinguda Just Marles 1,KFC,,2026-05-24,,ES,,k-d705644d3d6f7,linked
+106954,fsq,55ed1a35498ed75c84a58d1f,kfc,9.8910733,-84.0813024,CR,,,San Rafael Abajo De Desamparados,KFC,,2026-07-24,,CR,,k-38b6406471376,linked
+108305,fsq,56c41579cd1072836335e29f,kfc,39.8830120,116.4497960,CN,,北京,劲松中街十字路口西南,KFC (肯德基),,2026-03-16,,CN,,k-6339a42bf73fb,linked
+109249,fsq,57909c91498e4bea00185f65,mcd,35.7641700,140.3836540,JP,千葉県,成田市,三里塚御料牧場1-1,マクドナルド,,2026-08-07,,JP,,m-a0dc28079f4ac,linked
+109605,fsq,57f11117cd102951e528687b,mcd,-23.5653125,-46.6510920,BR,,,,McDonald's,,2023-10-01,,BR,,m-0084b431df4fc,linked
+110116,fsq,585a523ad7b4732ed7d99e2a,kfc,-7.3840230,112.7748000,ID,East Java,Sidoarjo,Terminal 2,KFC,,2026-08-03,,ID,,k-e04e28fc65b68,linked
+110203,fsq,586aeab7561ded113a1dd68e,kfc,20.6769500,-103.3404700,MX,Jalisco,Guadalajara,plaza tapatía,KFC Plaza Tapatía,,2018-02-20,,MX,,k-e73d78c0d3b57,linked
+110474,fsq,58ae89fe126ae82dafffaa60,kfc,22.6321050,114.0214200,CN,Guangdong,Shenzhen,Walmart - Longhua,KFC (肯德基),,2023-05-11,,CN,,k-fe9f7f6d07849,linked
+110696,fsq,590a7c6b4a1cc00542149066,kfc,20.6767661,-103.3413130,MX,Jalisco,Guadalajara,Paseo Hospicio,KFC,,2026-07-27,,MX,,k-e73d78c0d3b57,linked
+110926,fsq,594e980ea6fe4d184f2aff8c,kfc,22.5150308,88.3932173,IN,West Bengal,Kolkata,Acropolis Mall,KFC,,2025-04-29,,IN,,k-0c1591925db1c,outside_locator
+111142,fsq,59956a8386f4cc46f33d9c65,kfc,53.9084556,27.5486942,BY,Минск,Минск,"просп. Победителей, 9",KFC,,2026-03-23,,BY,,k-230c039567d52,linked
+111986,fsq,5a8484234acb193b37a7dbc9,kfc,52.5100198,13.3802794,DE,Berlin,Berlin,Mall of Berlin Leipziger Platz 12,KFC,,2026-08-04,,DE,,k-64eb42c862c89,linked
+113151,fsq,5c03fd7f2b9844002ce457ed,kfc,31.4715190,74.3192860,PK,Punjab,Lahore,,KFC,,2021-06-25,,PK,,k-0807ec78b2b87,linked
+113568,fsq,5c5812631c675b002c68ac0c,mcd,25.0772400,121.2329220,TW,,Taoyuan,Terminal 2,McDonald's,,2026-06-19,,TW,,m-aa5f6e6606a18,linked
+113670,fsq,5c6956db35f983002c8261f8,kfc,17.3994660,97.0784760,MM,Mon State,Kin Pun Sakhan,,Kfc,,2020-01-29,,MM,,k-196ffcb47f0f5,linked
+113786,fsq,5c908f431de7650039f6795e,kfc,17.4576111,78.3619224,IN,Telangana,Hyderabad,"Gr Flr, Sarath City Capital Mall",KFC,,2024-03-24,,IN,,k-eee4bd9db616a,outside_locator
+114828,fsq,5dd86159bc94610008d90287,mcd,25.0770710,121.2326500,TW,,大園區,,麥當勞,,2026-08-04,,TW,,m-aa5f6e6606a18,linked
+115383,fsq,5e5518fafc85940008b7c258,kfc,17.4526700,78.4432900,IN,Telangana,Hyderabad,"11, 4th Floor, Sarath City Capital Mall, Gachibowli Miyapur Rd, Near White Field Rd",KFC,,2026-08-03,,IN,,k-b45a2fdaf30f1,outside_locator
+115544,fsq,5e7b323a62ff6a0008433006,kfc,-28.8718000,31.9003000,ZA,Kwazulu-Natal,Esikawini,"Esikawini Mall, Mdlebe Ntshona Road",KFC,,2024-11-02,,ZA,,k-019b4accedd8f,linked
+115844,fsq,5e7b36f151d39d0008be4b2b,kfc,-29.7746000,30.9995000,ZA,Kwazulu-Natal,Durban,Total Petroport East N2,KFC,,2022-06-26,,ZA,,k-1e9b185312761,outside_locator
+115845,fsq,5e7b36f214915200095c4a5a,kfc,-29.7774000,30.9973000,ZA,Kwazulu-Natal,Durban,Total Petroport West N2,KFC,,2022-06-26,,ZA,,k-3d239f784a532,linked
+116538,fsq,5f86d91efcd49f1f07f5bd42,mcd,51.2361027,-0.5768117,GB,England,Guildford,13 Friary St,McDonald's,,2026-06-15,,GB,,m-7f32a62b2043c,linked
+116546,fsq,5f88bf2e9ab4fe05780ca6d7,kfc,44.1858090,-77.3955640,CA,ON,Belleville,328 Front Street,KFC,,2026-08-03,,CA,,k-78abe5842c845,linked
+117066,fsq,606369b60b22d1659fc11a30,mcd,-34.6033294,-58.4107886,AR,AR,Buenos Aires,Avenida Corrientes 3247,McDonald's,,2025-06-28,,AR,,m-65f6936448ba1,linked
+117080,fsq,606369cefc923d44b5dff59d,mcd,-34.5308440,-58.7006040,AR,AR,Malvinas Argentinas,Ruta 202 Y Ruta 8,McDonald's,,2026-07-18,,AR,,m-22d03cee77486,linked
+117149,fsq,60636a49aeedf106bd4cc4e7,mcd,-34.8083431,-58.4013351,AR,AR,Adrogué,H. Yrigoyen 13200,McDonald's,,2024-06-03,,AR,,m-c254dd446f70f,linked
+117434,fsq,60a26fe32ee04c2a47aa74d9,kfc,-6.2462028,106.8016531,ID,Daerah Khusus Ibukota Jakarta,Kecamatan Kebayoran Baru,Jl. Melawai Raya,KFC Taman Melawai,,2026-07-02,,ID,,k-9c0606cd4ea6d,linked
+117895,fsq,614e02c4a9eb3a772a1b5f4b,kfc,53.9083500,27.5495770,BY,Minsk,Minsk,Победителей 7,KFC,,2026-07-21,,BY,,k-384e0a585df12,linked
+118888,fsq,627d297c1f78e52356d432dc,kfc,50.5154710,30.7832810,UA,Київська область,Бровари,"вул. Київська, 241",KFC,,2026-08-09,,UA,,k-2796922f3dfdd,linked
+119111,fsq,62be2a66651dd8212037ce19,kfc,53.8096328,-101.2516359,CA,MB,The Pas,1260 Gordon Ave,KFC,,2026-07-27,,CA,,k-49756eb29a14f,linked
+119337,fsq,6306632045482d225a0f5d3f,kfc,42.8755420,74.6189510,KG,Bishkek,Bishkek,Chuy Avenue,KFC,,2026-07-12,,KG,,k-91d9d9f4dd849,linked
+119781,fsq,63a3eab225987c44e3b72cb7,kfc,14.9736740,102.0978610,TH,จ.นครราชสีมา,เมืองนครราชสีมา,,KFC หน้าย่าโม,,2026-05-19,,TH,,k-095208a12128c,linked
+120475,fsq,6467080fc6675d4bd0d381e4,mcd,1.3013890,103.8363870,SG,,Singapore,"#01-05/06, Cineleisure Orchard",McDonald's,,2026-08-10,,SG,,m-3cff9fc45d6a6,linked
+120959,fsq,64fdebf2a8960f0a9debcc3e,kfc,17.4207530,78.4554120,IN,TG,Hyderabad,,KFC,,2025-02-21,,IN,,k-8b4e710954089,outside_locator
+121101,fsq,65266c23458fe2615853dabb,kfc,18.5910720,73.7480700,IN,Maharashtra,Pimpri-Chinchwad,"S No, HPVX+354, 21/2, Hinjawadi - Wakad Rd, beside Fortune Inn Hotel, Hinjawadi Village, Hinjawadi, Pune",KFC,,2025-02-15,,IN,,k-46cb19cb9585a,outside_locator
+122352,fsq,669bb0ef03849210b7fe7552,kfc,31.1183790,121.5728340,CN,Shanghai,Pudong,康沈路1638号,KFC 肯徳基,,2025-07-01,,CN,,k-715a2d3130ea9,linked
+122380,fsq,66a35ea40796e615a2f1ca77,mcd,35.5544865,139.7297404,JP,東京都,大田区,西糀谷4-13-19,マクドナルド,,2026-08-10,,JP,,m-95bfea234220d,linked
+122671,fsq,66fd3ee632247b206d9c5ac8,kfc,38.0966886,-102.6193339,US,CO,Lamar,708 N Main St,KFC,,2026-08-04,,US,,k-4c88dce2370c1,linked
+122826,fsq,6729369ae567844203d49a5a,kfc,52.0757700,23.7170340,BY,Brest Region,Brest,"Varshawskaja shasha, 11 • Гипермаркет Евроопт",Kfc,,2026-04-21,,BY,,k-10ec2c3cd0a73,linked
+123099,fsq,676d4716d5c6020d402ee7e5,kfc,13.7455930,100.5298750,TH,Bangkok,Wang Mai,MBK Center,KFC,,2026-06-20,,TH,,k-d44d9cea46402,linked
+123105,fsq,676e65731a0e15638ec62d65,kfc,17.2489070,80.1461600,IN,Telangana,Khammam,,Kfc,,2025-11-13,,IN,,k-2fd882c85230e,linked
+124190,fsq,6885a5d06c5552659a316a0f,kfc,42.8627350,130.3537820,CN,Цзилинь,延边朝鲜族自治州,,KFC,,2026-06-14,,CN,,k-04d5914aba75f,linked
+124220,fsq,688e5789df940b0365249dc4,kfc,-27.6622742,153.0412607,AU,QLD,Browns Plains,25 Browns Plains Rd,KFC,,2026-06-19,,AU,,k-8b46c70e4c7da,linked
+124389,fsq,68b3a5f7c44d031163cdd8b3,mcd,53.4003000,-2.5947900,GB,Cheshire,Warrington,Winwick Rd,Mcdonald'S Real Estate Llp,,2025-08-31,,GB,,m-de57189b77556,linked
+124466,fsq,68caef3154cf7f55f4c6bf35,mcd,-23.6483180,-46.7579667,BR,SP,São Paulo,"Estr. do Campo Limpo, 434",McDonald’s,,2026-07-30,,BR,,m-ae7a6ae9db183,linked
+124553,fsq,68e5b3aabce7d766952331c1,kfc,32.0692240,118.7688270,CN,江苏,南京市,中山北路107号,肯德基,,2025-10-31,,CN,,k-4576295762f1f,linked
+125421,fsq,698a65de1d5f3f1a8d2ebe29,kfc,-36.9514033,174.8918788,NZ,,Auckland,13 Springs Road,Kfc East Tamaki,,2026-08-06,,NZ,1,k-91e48fd07bcad,linked
+125739,fsq,69c0d15cc443a27136c29e96,kfc,12.9726310,80.2215710,IN,Tamil Nadu,Chennai,"Shop No 4, No 627, Ampa Skywalk Mall,,No 1 Nelson Manikam Rd",KFC,,2026-07-31,,IN,,k-efd7c279a7b8d,linked
+125768,fsq,69c0d1a88a9f3422b67ec1a7,kfc,12.8261420,77.5134681,IN,Karnataka,Bengaluru,"Survey No 133, Ground Floor",KFC,,2026-07-31,,IN,,k-614666d9fae0e,linked
+125925,fsq,69c0d3abe6d2cc48fd6f6502,kfc,10.9908890,76.4449180,IN,Kerala,Palakkad,"Ground Floor,Kunthipuzha",KFC,,2026-03-23,,IN,,k-5954e5e86f41b,outside_locator
+125928,fsq,69c0d3b27896c67f1ebd2787,kfc,15.4816540,78.4859160,IN,Andhra Pradesh,Nandyal,Premises No 25/684/319,KFC,,2026-03-23,,IN,,k-66575270605c7,outside_locator
+126018,fsq,69c0d4c0e22df815835dd34a,kfc,30.7010621,76.7281428,IN,Punjab,Mohali,"SCO 09 & 10, Commercial Chunk,Site No 5, Phase 8, Downtown",KFC,,2026-03-23,,IN,,k-a44436a7fb328,outside_locator
+126049,fsq,69c0d513e22df815835e004f,kfc,9.5563472,76.7847775,IN,Kerala,Kottayam,"Plackattu Building,Kottayam Kumily Road",KFC,,2026-03-23,,IN,,k-2d5d419501f90,linked
+126077,fsq,69c0d56de6d2cc48fd705d7c,kfc,18.2848801,73.8756580,IN,Maharashtra,Pune,"Shop No 7, Ground Floor, Chainage No 813,NH 4, Kelawade, Shivapur",KFC,,2026-03-23,,IN,,k-2e11e99bad684,outside_locator
+126186,fsq,69c0d6afb85346145af97ca7,kfc,12.8942117,77.5682087,IN,Karnataka,Bengaluru,"GF, Jayachamarajendra Industrial Layout,1st Stage, Kanakapura Road",KFC,,2026-03-23,,IN,,k-ee664513a9f6f,outside_locator
+126194,fsq,69c0d6ce7896c67f1ebe8ced,kfc,33.7387590,75.1391660,IN,Jammu And Kashmir,Anantnag,"Ground Floor,KP Road",KFC,,2026-08-03,,IN,,k-7a85a28478fb6,linked
+126201,fsq,69c0d6ddb5277d10b8450ac7,kfc,17.3458331,78.5685734,IN,Telangana,Hyderabad,"H No 3/9/585/6,Mansoorabad, Balaji Nagar",KFC,,2026-03-23,,IN,,k-13940287e6f3d,linked
+126207,fsq,69c0d6f6b85346145af99eba,kfc,17.0143410,81.8012659,IN,Andhra Pradesh,Rajahmundry,"No F1,Anala Venkatappa Rao Road",KFC,,2026-03-23,,IN,,k-03e72db5135c6,linked
+126859,fsq,6a02482e74edbe3879511479,kfc,50.1137306,8.6951328,DE,Hessen,Frankfurt,Hanauer Landstr. 7,KFC Zoo-Passage,,2026-07-31,,DE,,k-c065b43349e82,outside_locator
+127584,fsq,6a756492be958d27dfdf73b0,kfc,28.5545950,77.0845180,IN,Delhi,New Delhi,"No D41,Delhi T3 Domestic Departure FC",KFC,,2026-08-07,,IN,,k-29bbbc6358fb1,linked
+129040,osm,node/10159016972,kfc,18.5909457,73.7478906,,,,,KFC,,2023-07-18,,IN,,k-46cb19cb9585a,outside_locator
+129078,osm,node/10185714056,mcd,29.3898144,47.9814646,,,,,ماكدونالدز,,2026-05-15,,KW,,m-2ab8f27e06c35,anchor
+129176,osm,node/10231977836,mcd,51.2364472,-0.5763693,,,Guildford,,McDonald's,,2026-10-24,,GB,,m-15c94abab418f,linked
+129438,osm,node/10571653490,kfc,50.5156210,30.7830844,,,,241 Київська вулиця,KFC,,2026-11-30,,UA,,k-2796922f3dfdd,anchor
+129441,osm,node/10572340421,kfc,27.9848357,120.6305332,,,,,肯德基,,2023-08-30,,CN,,k-0c4bbf62ef6f3,anchor
+129983,osm,node/10914392542,mcd,1.3014838,103.8362294,SG,,Singapore,8 Grange Road,McDonald's,,2026-09-06,,SG,,m-3cff9fc45d6a6,anchor
+130961,osm,node/11402993576,kfc,14.9735893,102.0978291,,,,,KFC,,2023-12-09,,TH,,k-095208a12128c,linked
+131089,osm,node/11462666820,mcd,13.9605723,-89.1838198,,,,,McDonald's,,2023-12-28,,SV,,m-7b4dd8f2837c4,anchor
+131121,osm,node/11462666857,mcd,14.6470363,-90.4785436,,,,,McDonald's,,2023-12-28,,GT,,m-3ae7efac39ff0,linked
+131255,osm,node/11549930337,kfc,27.9851672,120.6305526,,,,,肯德基,,2024-02-04,,CN,,k-ce2f8a40fb7f7,anchor
+131269,osm,node/11559550289,kfc,24.0881263,32.8932373,,,,,دجاج كنتاكي,,2024-01-28,,EG,,k-4701e0f279dc8,anchor
+131434,osm,node/11653042802,kfc,28.4396641,77.0401835,,,,,KFC,,2025-12-16,,IN,,k-552fbda27e3b3,outside_locator
+131664,osm,node/11765575736,kfc,42.8627017,130.3532137,,,,,肯德基,,2025-12-25,,CN,,k-9278e34eba5fd,anchor
+131692,osm,node/11776420392,mcd,-34.6031064,-58.4111710,,,,,McDonald's,,2025-11-29,,AR,,m-65f6936448ba1,linked
+132966,osm,node/12242818129,kfc,20.6763625,-103.3412965,,,,4 INDEPENDENCIA SUR,KFC,,2026-03-24,,MX,,k-29f43319e34af,anchor
+133084,osm,node/12281710993,kfc,31.1178056,121.5727768,,,,,肯德基,,2024-10-23,,CN,,k-ba7be66e52ffd,anchor
+133800,osm,node/12306783574,kfc,-29.7772228,30.9973822,ZA,,Durban,N2,KFC,,2026-09-27,KSA883,ZA,,k-f5b633823fd2e,linked
+134880,osm,node/12810424543,kfc,38.0967047,-102.6188204,US,CO,Lamar,708 North Main Street,KFC,,2025-07-02,,US,,k-6e275f2a99172,linked
+135000,osm,node/12871176867,kfc,39.8826550,116.4497360,,,,,肯德基,,2025-05-28,,CN,,k-36926ad2458cd,anchor
+135075,osm,node/12925552743,kfc,52.4025005,16.9135123,,,,,KFC,,2025-06-19,,PL,,k-2dc9246dae4f8,linked
+135315,osm,node/13041581330,mcd,23.0218259,72.5569100,,,,,McDonald's,,2026-10-17,,IN,,m-943a1d38a6e68,anchor
+135521,osm,node/13121172974,kfc,42.8629622,130.3535969,,,,,肯德基,,2025-12-25,,CN,,k-04d5914aba75f,anchor
+135867,osm,node/13255293085,kfc,22.6317738,114.0205100,,,,,肯德基,,2025-10-25,,CN,,k-74a1ea1c460fb,anchor
+136089,osm,node/13298970496,kfc,22.5329577,113.8911934,,,,前海鸿荣源中心,肯德基,,2025-11-13,,CN,,k-7a6c73a91eeea,anchor
+136626,osm,node/13444679790,kfc,22.5326476,113.8911179,,,,,肯德基,,2026-01-10,,CN,,k-2820ffde80007,anchor
+137025,osm,node/13638977911,mcd,12.9719967,80.2198240,,,,,McDonald's,,2026-03-11,,IN,,m-63e79b3dc5c42,anchor
+137507,osm,node/13890672557,mcd,28.4803050,77.0804237,,,,,McDonald's,,2026-05-30,,IN,,m-38a6fd3326395,anchor
+137508,osm,node/13890672623,mcd,28.4807482,77.0804706,,,,,McDonald's,,2026-05-30,,IN,,m-be1ef5052fa03,anchor
+137793,osm,node/13987875607,kfc,30.6991813,117.2078300,,,,,肯德基(枞阳财富广场店),,2026-07-04,,CN,,k-3d477b4891d83,anchor
+137794,osm,node/13987875611,kfc,30.6991558,117.2081683,,,,,肯德基车速取餐点(枞阳财富广场店),,2026-07-04,,CN,,k-9e1ce37f10497,anchor
+138130,osm,node/14123874250,kfc,-36.9512328,174.8919726,,,,,KFC,,2026-08-25,,NZ,1,k-41356f9cdac87,linked
+138888,osm,node/14432835418,kfc,50.5156604,30.7826191,,,,,KFC-DRIVE,,2026-11-30,,UA,,k-85966c9a6c7c6,anchor
+138916,osm,node/14443604102,kfc,32.0709787,118.7717436,,,,湖南路,肯德基,,2026-12-02,,CN,,k-dae53c331c350,anchor
+138917,osm,node/14443604502,kfc,32.0695930,118.7693034,,,,中山北路,肯德基,,2026-12-02,,CN,,k-27f65d1c33eaa,anchor
+139023,osm,node/14488814516,mcd,1.3014664,103.8365758,,,,,McDonald's,,2026-12-14,,SG,,m-206ae2e6f95b1,anchor
+139327,osm,node/1569683672,kfc,-1.0299952,-79.4688199,,,,,Kfc,,2012-05-09,,EC,,k-b32d79137a286,anchor
+139564,osm,node/1666196066,kfc,31.1181102,121.5730712,,,,,肯德基,,2023-12-02,,CN,,k-715a2d3130ea9,anchor
+139664,osm,node/1700165181,mcd,13.7460373,100.5344255,,,,,McDonald's,,2026-07-11,,TH,,m-f1ba72b3d59c8,linked
+139746,osm,node/1719295857,kfc,25.2963128,55.3970973,,,,,دجاج كنتاكي,,2025-08-01,,AE,,k-73c365cf0e3b8,anchor
+139881,osm,node/1764114681,mcd,12.9723892,80.2198629,,,,"S.No. 330/12 Dr.Seetharaman Nagar,Velacherry Village",McDonald's,,2022-04-17,,IN,,m-f68ec9e3e39a6,anchor
+139921,osm,node/1773148233,mcd,10.5038759,-66.9009527,VE,Distrito Capital,Caracas,Avenida Este 0,McDonald's,,2026-06-09,,VE,,m-c48d49a4d4f40,linked
+140615,osm,node/1984425172,mcd,35.5545518,139.7299555,,,大田区,17,マクドナルド,,2025-10-15,,JP,,m-351c7663ebf23,linked
+140843,osm,node/2077854839,kfc,52.0758380,23.7173030,,,,,KFC,,2023-05-10,,BY,,k-570d4a3d4f27b,anchor
+140927,osm,node/2105558850,mcd,39.5492631,2.7360703,,,,,McDonald's,,2026-07-16,,ES,,m-1151f1a1bb204,linked
+141010,osm,node/2134258295,mcd,35.7642520,140.3842550,,,,,マクドナルド,,2025-11-27,,JP,,m-75bf5c8cb210e,linked
+141127,osm,node/2195123498,mcd,-23.5585802,-46.6593522,,,São Paulo,2034 Avenida Paulista,McDonald's,,2023-10-28,,BR,,m-b41e3ceb0c09f,linked
+141349,osm,node/2304332788,mcd,10.5034568,-66.9171669,,,Caracas,Avenida Oeste 6,McDonald's,,2026-09-07,,VE,,m-c15d50f8b4b18,outside_locator
+141521,osm,node/2374511580,kfc,7.2129327,79.8476413,,,,,KFC,,2025-11-07,,LK,,k-a9638d6e97205,anchor
+141524,osm,node/2375714084,kfc,7.2130722,79.8479032,,,,,KFC,,2023-03-06,,LK,,k-9764c3362417a,anchor
+142171,osm,node/2579526942,kfc,-29.7747655,30.9994401,ZA,,durban,,KFC,,2026-09-25,KSA882,ZA,,k-3d239f784a532,linked
+142263,osm,node/2610017683,kfc,24.4971952,54.3786190,,,,,دجاج كنتاكي,,2020-05-30,,AE,,k-38ca8ef6723cf,anchor
+142660,osm,node/2721722757,mcd,52.3738827,4.8928372,NL,,Amsterdam,212 Nieuwendijk,McDonald's,,2026-12-07,,NL,,m-d9db2f8ae3793,linked
+142662,osm,node/2721723343,mcd,52.3738048,4.8936825,NL,,Amsterdam,92 Damrak,McDonald's,,2024-10-30,,NL,,m-ee874ab83a2e1,linked
+143039,osm,node/2851349825,mcd,-23.2009136,-45.8810824,,,,,McDonald's,,2019-09-07,,BR,,m-4c2746970c97a,linked
+143457,osm,node/300289480,kfc,-33.9225594,18.4223914,ZA,,Cape Town,52 Adderley street,KFC,,2025-12-28,KSA264,ZA,,k-dab08b4eae44f,linked
+144283,osm,node/3365714254,mcd,14.5879475,121.1759121,,,,,McDonald's,,2026-04-27,,PH,,m-aaeceb5da161c,linked
+144551,osm,node/3483289204,kfc,32.0182072,120.8613832,,,,,肯德基,,2026-08-01,,CN,,k-6c898722e34fb,anchor
+144552,osm,node/3483289205,kfc,32.0179328,120.8608629,,,,,肯德基,,2026-08-01,,CN,,k-06f495813f106,anchor
+144937,osm,node/3685265163,kfc,24.0880896,32.8929261,,,,,دجاج كنتاكي,,2022-10-18,,EG,,k-d0588e93b0797,anchor
+145030,osm,node/3722664335,kfc,6.9867620,79.8900353,,,,350 Negombo-Colombo Main Rd,KFC,,2023-10-21,,LK,,k-adc35186d8629,anchor
+145123,osm,node/3763398421,mcd,-34.6035979,-58.4104505,AR,,Ciudad Autónoma de Buenos Aires,,McDonald's,,2025-11-29,,AR,,m-65f6936448ba1,linked
+145301,osm,node/3839364804,kfc,13.7444887,100.5298040,,,,444 ถนนพญาไท,KFC,,2026-10-01,,TH,,k-d44d9cea46402,linked
+145587,osm,node/3984004252,mcd,25.0766836,121.2320806,,,,,麥當勞,,2026-08-11,,TW,,m-34a8ee3020ebf,linked
+145801,osm,node/4081224108,kfc,30.6989595,117.2078484,,,,,肯德基,,2021-05-11,,CN,,k-3d477b4891d83,linked
+145981,osm,node/4152597829,kfc,-6.2458135,106.8021129,,,"Kebayoran Baru, South Jakarta",No.166 Jl. Melawai Raya,KFC,,2024-05-04,,ID,,k-71442d2d4ec3b,anchor
+146157,osm,node/4220717290,kfc,-1.0298411,-79.4686428,,,,Decima Tercera,KFC,,2020-01-14,,EC,,k-8db0724ba7db5,anchor
+146247,osm,node/4245894102,kfc,-6.2430250,106.8468052,,,South Jakarta,Kav.7 Jalan Letnan Jenderal MT Haryono,KFC,,2022-12-30,,ID,,k-1bbec9b51e6dd,anchor
+146974,osm,node/4447917632,kfc,-33.4222092,-70.6091167,CL,,Providencia,,KFC,,2023-12-11,,CL,,k-346aed6949c01,anchor
+147105,osm,node/448090339,kfc,-33.4218717,-70.6089346,CL,,Providencia,,KFC,,2026-10-15,,CL,,k-1a4e17c11be86,anchor
+147191,osm,node/4507463143,kfc,-7.3843884,112.7750109,,,,,KFC,,2019-05-26,,ID,,k-9cc37aabe85af,anchor
+147270,osm,node/4526371073,kfc,29.3578111,48.0126383,,,,,دجاج كنتاكي,,2022-10-22,,KW,,k-f63c6660e4603,anchor
+147472,osm,node/4578023170,mcd,-34.8697553,-56.1697170,,,,,McDonald's,,2023-06-10,,UY,,m-cdebd6fd749cd,linked
+147606,osm,node/4621932390,kfc,18.2940008,109.4369219,,,,,肯德基,,2026-08-01,,CN,,k-16a9710e53e04,anchor
+147800,osm,node/4674572791,kfc,13.7531338,100.5415953,,,,,KFC,,2017-02-08,,TH,,k-47aa10c7b7fa5,linked
+148161,osm,node/4774867027,kfc,33.6329567,73.0707432,,,,,کینٹکی فرائیڈ چکن,,2021-01-24,,PK,,k-da90303be9e4a,anchor
+148241,osm,node/4800795870,kfc,-6.2429495,106.8471499,,,,,KFC,,2022-10-14,,ID,,k-b67cc3734ec54,anchor
+148326,osm,node/4827968031,mcd,37.1967348,112.1648485,,,,,麦当劳,,2026-02-22,,CN,,m-47e3aa8dacfdb,anchor
+148380,osm,node/4843721021,kfc,39.8830417,116.4499799,,,,,肯德基,,2025-11-15,,CN,,k-6339a42bf73fb,anchor
+148482,osm,node/4879501301,kfc,-7.3838707,112.7749458,,,,,KFC,,2019-05-26,,ID,,k-e04e28fc65b68,anchor
+148547,osm,node/4905252631,mcd,37.1970021,112.1648284,,,,,麦当劳,,2026-02-22,,CN,,m-59f7b0afef99b,anchor
+148625,osm,node/493756978,mcd,29.3895438,47.9817194,,,,,ماكدونالدز,,2023-06-20,,KW,,m-5c2233ad7a5b8,anchor
+148660,osm,node/4953738096,kfc,25.2966806,55.3968311,,,,Damascus Street,دجاج كنتاكي,,2022-11-01,,AE,,k-348b68dd96355,anchor
+148689,osm,node/4964023947,mcd,-23.5660830,-46.6505200,,,São Paulo,810 Avenida Paulista,McDonald's,,2024-08-04,,BR,,m-859479b8c0e5e,linked
+148738,osm,node/4985329329,kfc,41.6976733,2.8454625,,,,Passeig d'Agustí Font,KFC,,2023-08-22,,ES,,k-d705644d3d6f7,linked
+148820,osm,node/5021277321,kfc,21.9416842,96.0930886,,,,73rd Street,KFC,,2017-08-08,,MM,,k-ffe6f0c0809df,anchor
+148977,osm,node/5094668324,kfc,21.9412096,96.0931523,,,,,KFC,,2017-09-10,,MM,,k-300be0eb99b06,anchor
+149110,osm,node/5141002555,kfc,53.9084494,27.5490572,BY,,Мінск,9 праспект Пераможцаў,KFC,,2024-11-06,,BY,,k-230c039567d52,anchor
+149166,osm,node/5165252845,kfc,33.6333600,73.0707040,,,,,کینٹکی فرائیڈ چکن,,2021-01-24,,PK,,k-d726dd947e952,anchor
+149256,osm,node/5200290809,kfc,6.9813023,79.9299469,,,,,KFC,,2023-03-10,,LK,,k-8a786222c8d95,anchor
+149690,osm,node/5353742124,kfc,24.4969973,54.3781442,,,,شارع زايد الأول,دجاج كنتاكي,,2023-07-11,,AE,,k-ee3268caf6108,anchor
+149852,osm,node/5425861316,kfc,6.9872220,79.8902935,,,,,KFC - Wattala,,2018-02-21,,LK,,k-57c5c32bea873,anchor
+149904,osm,node/5446838871,kfc,32.0708062,118.7722438,,,,,肯德基,,2026-03-19,,CN,,k-25b0cb4f3d576,anchor
+149905,osm,node/5446838895,kfc,32.0693290,118.7689323,,,,,肯德基,,2026-03-19,,CN,,k-4576295762f1f,anchor
+150221,osm,node/5622280681,kfc,17.4188116,78.4485887,,,,,KFC,,2025-02-17,,IN,,k-69bf924e43b91,linked
+150424,osm,node/5714662722,mcd,31.2411280,121.4131636,,,,,麦当劳,,2021-03-12,,CN,,m-e9229e6385763,anchor
+150616,osm,node/5831860185,kfc,18.2942181,109.4374332,,,,,肯德基,,2023-02-12,,CN,,k-a4b4e01e0b72d,anchor
+150912,osm,node/5981044016,mcd,31.4427420,34.7643922,,,בית קמה,,מקדונלד'ס,,2018-10-13,,IL,,m-4f3ef1662de93,linked
+152166,osm,node/661077498,mcd,-34.8082752,-58.4007118,,,,,McDonald's,,2025-01-24,,AR,,m-c254dd446f70f,linked
+152175,osm,node/6612275635,kfc,44.1857532,-77.3956181,,,,,KFC,,2026-09-03,,CA,,k-78abe5842c845,linked
+152221,osm,node/6632612225,mcd,10.5031430,-66.9158342,VE,Distrito Capital,Caracas,Avenida Oeste 6,McDonald's,,2026-06-09,,VE,,m-c15d50f8b4b18,outside_locator
+152423,osm,node/6743270185,kfc,41.6977269,2.8452007,,,,,KFC,,2023-08-05,,ES,,k-d705644d3d6f7,linked
+152813,osm,node/6926493886,mcd,31.2408048,121.4127485,,,,,麦当劳,,2021-03-12,,CN,,m-89789cf5cac6f,anchor
+153105,osm,node/7021192385,kfc,17.3997974,97.0782120,,,,,KFC,,2019-11-30,,MM,,k-196ffcb47f0f5,linked
+153576,osm,node/7190287987,kfc,17.3997275,97.0782251,,,,,KFC,,2020-02-06,,MM,,k-196ffcb47f0f5,anchor
+153671,osm,node/724239437,mcd,-34.6038775,-58.4115060,,,,,McDonald's,,2026-02-25,,AR,,m-7e364e4442597,linked
+153749,osm,node/7279386686,kfc,17.3998735,97.0785762,,,,,KFC,,2020-03-09,,MM,,k-bd2c094e45f56,anchor
+153855,osm,node/7350412621,kfc,31.4715076,74.3196270,,,,,کینٹکی فرائیڈ چکن,,2021-01-24,,PK,,k-b8cb9412aa31a,anchor
+153911,osm,node/7406349266,kfc,31.4713983,74.3193188,,,,,کینٹکی فرائیڈ چکن,,2021-01-24,,PK,,k-0807ec78b2b87,anchor
+153978,osm,node/7460374560,mcd,10.4863008,-66.8213125,,,Caracas,Avenida Francisco de Miranda,McDonald's,,2026-09-07,,VE,,m-a65d9c67620f3,linked
+154441,osm,node/7757530339,mcd,-22.9976939,-43.3580608,,,,,McDonald's,,2020-11-02,,BR,,m-2479c5cb44009,linked
+154455,osm,node/7757530354,mcd,-22.8922257,-43.1249882,,,,,McDonald's,,2022-03-31,,BR,,m-ea4c1c83d1381,linked
+154860,osm,node/7999257632,kfc,37.2859787,-5.9372951,,,,"4. Local 2, 14 Avenida Ingeniero José Luis Prats",KFC,,2025-11-01,,ES,,k-435736b7d7947,outside_locator
+154938,osm,node/8058462023,mcd,8.2926886,-62.7413826,VE,Bolívar,Ciudad Guayana (Puerto Ordaz),Avenida Las Américas,McDonald's,,2025-12-26,,VE,,m-89a24397f25a9,outside_locator
+155130,osm,node/8232462801,kfc,52.0757676,23.7169037,,,,,KFC Auto,,2025-11-10,,BY,,k-10ec2c3cd0a73,anchor
+155444,osm,node/8436218103,kfc,22.6315623,114.0207216,,,,,肯德基,,2023-04-05,,CN,,k-fe9f7f6d07849,anchor
+155457,osm,node/844674882,kfc,6.9807739,79.9299663,,,,,KFC,,2023-03-04,,LK,,k-7dc5b81416f9c,anchor
+155467,osm,node/8455774613,mcd,23.0221414,72.5567515,,,,,McDonald's,,2022-02-06,,IN,,m-f9918526acfdf,anchor
+156235,osm,node/900135534,mcd,-13.5158522,-71.9786834,,,,Plaza de Armas,McDonald's,,2025-10-31,,PE,,m-01c92ea7d2270,linked
+156360,osm,node/9081296900,mcd,-22.8917942,-43.1250530,,,,,McDonald's,,2022-03-31,,BR,,m-ea4c1c83d1381,linked
+156383,osm,node/9096638437,kfc,29.3580654,48.0122353,,,,,دجاج كنتاكي,,2024-08-20,,KW,,k-8c9221cac010e,anchor
+156979,osm,node/941574497,kfc,13.0738558,80.2216204,,,,,KFC,,2026-02-28,,IN,,k-2db9d0623d8c6,outside_locator
+156980,osm,node/941579777,mcd,13.0738689,80.2214299,,,,,McDonald's,,2026-02-28,,IN,,m-a274836ce4961,anchor
+157287,osm,node/9619978478,kfc,-33.7666655,150.8193931,,,,,KFC,,2026-12-17,,AU,,k-86dc2a5534f2e,linked
+157324,osm,node/9644994917,kfc,42.8756483,74.6190145,,,,,KFC,,2023-07-07,,KG,,k-91d9d9f4dd849,anchor
+157333,osm,node/9652995617,kfc,20.6766467,-103.3413542,,,,,KFC,,2024-02-14,,MX,,k-e73d78c0d3b57,anchor
+157425,osm,node/9706142974,mcd,-23.6238100,-46.6993835,,,,,McDonald's,,2022-04-30,,BR,,m-a0abbbf3aec6d,linked
+157464,osm,node/9726364169,kfc,-6.2461149,106.8016750,,,,,KFC,,2022-05-09,,ID,,k-9c0606cd4ea6d,anchor
+157488,osm,node/9744990436,kfc,53.9083400,27.5496380,,,,7 праспект Пераможцаў,KFC,,2026-07-24,,BY,,k-384e0a585df12,anchor
+161116,osm,way/1236763401,mcd,13.9604261,-89.1832859,,,,Troncal del Norte,McDonald's,,2025-05-22,,SV,,m-45a1676950b1a,anchor
+161360,osm,way/1258383633,mcd,53.4007162,-2.5957561,,,Warrington,Kerfoot Street,McDonald's,,2026-10-24,,GB,,m-8e6c1e95bcb7c,linked
+162086,osm,way/1314039933,kfc,9.8910315,-84.0811954,,,,,KFC,,2024-09-07,,CR,,k-38b6406471376,anchor
+164143,osm,way/1526648852,kfc,-2.0679087,-79.9319691,,,,,KFC,,2026-09-16,,EC,,k-1de036d1cf4d2,anchor
+164670,osm,way/1586322922,kfc,52.5079726,13.3740670,,,,,KFC,,2026-11-30,,DE,,k-16e4cb7b0ceb7,anchor
+164676,osm,way/1586863605,kfc,50.5156095,30.7832097,,,,241 Київська вулиця,KFC,,2026-11-30,,UA,,k-2796922f3dfdd,linked
+164705,osm,way/1590111976,kfc,52.5103485,13.3804559,,,Berlin,Leipziger Platz,KFC,,2026-12-05,,DE,,k-20e6e1051e840,linked
+165329,osm,way/176336942,mcd,-34.5308601,-58.7033029,,,,Avenida Presidente Arturo Umberto Illia,McDonald's,,2022-04-12,,AR,,m-9080fddef88e2,linked
+165749,osm,way/191518741,kfc,44.1857502,-77.3956226,,,Belleville,328 North Front Street,KFC,,2026-09-21,,CA,,k-78abe5842c845,linked
+167236,osm,way/235560682,mcd,14.5878788,121.1755917,,,,,McDonald's,,2026-04-27,,PH,,m-d77b6abb31ec5,linked
+167869,osm,way/257577165,kfc,-41.3178394,174.7958529,,,,55,KFC,,2026-12-17,,NZ,,k-98bba1b45aaa4,anchor
+170005,osm,way/32690489,mcd,53.4004596,-2.5948538,,,Warrington,212 Winwick Road,McDonald's,,2026-10-24,,GB,,m-de57189b77556,linked
+171953,osm,way/393488625,kfc,9.8913787,-84.0812524,,,,,KFC,,2023-01-23,,CR,,k-8dc89b3af46e5,anchor
+174407,osm,way/48013130,kfc,50.1190184,8.7338600,DE,,Frankfurt am Main,292 Hanauer Landstraße,KFC,,2024-11-23,,DE,,k-da8e665a20c41,linked
+176746,osm,way/57694005,mcd,51.2361121,-0.5767907,,,Guildford,13 Friary Street,McDonald's,,2026-10-24,,GB,,m-7f32a62b2043c,linked
+180749,osm,way/797674770,mcd,10.4854449,-66.8210768,,,Caracas,Avenida Francisco de Miranda,McDonald's,,2026-09-07,,VE,,m-ed0c4f8d9868a,linked
+181281,osm,way/837635172,mcd,14.6476606,-90.4769128,,,,,McDonald's,,2023-12-27,,GT,,m-3ae7efac39ff0,linked
+181320,osm,way/840731616,kfc,-2.0681063,-79.9324697,,,Guayaquil,28 de Agosto,KFC Pascuales,,2026-09-16,,EC,,k-a2827d5048b7a,anchor
+183136,osm,way/980744950,mcd,-22.8919939,-43.1240591,,,,,McDonald's,,2025-05-05,,BR,,m-051542c278d7b,linked
+184087,overture,02d2823b-d4ee-4f29-a991-620b916edbe1,kfc,-6.2460311,106.8017743,ID,,Jakarta Selatan,"Jl. Melawai Raya No.4, RT.3/RW.5",KFC Melawai Plaza,0.9990789946317673,2026-11-02,,ID,,k-9c0606cd4ea6d,linked
+184614,overture,04e58f66-08dd-49f5-bb7d-54b926fd215d,kfc,17.2494097,80.1463947,IN,IN-TS,Hyderabad,"H No 3/9/585/6, GF, Shara Estate Gate 2, Vanastalipuram, Balaji Nagar, Mansoorabad",KFC,0.97,2025-06-10,,IN,,k-2fd882c85230e,linked
+185154,overture,0723b089-ee0d-4bfd-8684-1dfc00f8450e,kfc,50.1190844,8.7337968,DE,,Frankfurt am Main,Hanauer Landstraße 292,KFC,0.9996597710847854,2026-12-07,,DE,,k-de0bea9469365,linked
+185614,overture,08f4b988-92aa-47c0-85ed-a4a47bf343b9,kfc,41.6978302,2.8453326,ES,,Lloret de Mar,"Passeig d'Agustí Font, 22",KFC,0.9999193795740604,2026-12-07,,ES,,k-d705644d3d6f7,linked
+185849,overture,09e8f836-f423-4888-9784-0da8b5dad4fd,kfc,39.8830120,116.4497960,CN,,北京,劲松中街十字路口西南,KFC (肯德基),0.77,2026-03-16,,CN,,k-6339a42bf73fb,linked
+186061,overture,0ac64bfd-a362-4969-bbd0-0426bc29aa9f,kfc,-33.4219208,-70.6089027,CL,,Providencia,Av. Nueva Providencia 2226,KFC,0.9995336606800557,2026-12-07,,CL,,k-1a4e17c11be86,linked
+186290,overture,0ba8fbcd-34e7-435d-a120-f8f92ac5a4f9,kfc,19.4484863,-99.1518699,MX,MX-CMX,Cuauhtémoc,Eje 1 Nte. 259 Int. 259,KFC,0.9955024808645249,2026-12-07,,MX,,k-9a3da245307e7,anchor
+186825,overture,0da02925-2927-4704-9914-b816a1e33ca8,kfc,33.6330546,73.0707383,PK,,تحصیل راولپنڈی شہر,"219-B, 224b Commercial Market Rd, opposite to Total Petrol Pump",KFC,0.8773462772369385,2026-12-07,,PK,,k-da90303be9e4a,linked
+187085,overture,0ea33e5d-4533-4909-9efa-883fe06bde66,mcd,-13.5159290,-71.9787605,PE,,Cusco,"Portal de Carnes, 254 - Plaza de Armas",McDonald's,0.9993606734871864,2026-12-07,,PE,,m-01c92ea7d2270,linked
+187634,overture,10be75d3-20f7-4b46-9060-accf79958630,kfc,7.2129761,79.8476967,LK,,Negombo,Colombo - Puttalam Rd,KFC,0.9418046474456787,2026-12-07,,LK,,k-a9638d6e97205,linked
+187888,overture,11b32424-f358-446d-9019-3ec80a19e672,kfc,12.9858299,74.8013154,IN,,,"Premises No 25/684/319, Padmavathi Nagar, 518501",KFC,0.8,2026-12-02,,IN,,k-84e1569552ba6,linked
+187939,overture,11e0033d-2883-4247-b191-1152505b98d6,mcd,-34.8082058,-58.4007719,AR,AR-B,Adrogué,Boulevard Shopping,McDonald's,0.77,2025-04-20,,AR,,m-c254dd446f70f,linked
+187967,overture,1200310f-a6c2-4d18-b6e7-4badf7c5d414,mcd,53.4004797,-2.5949180,GB,GB-ENG,Warrington,212 Winwick Road,McDonald's,0.9999785809516907,2026-12-07,,GB,,m-de57189b77556,linked
+188264,overture,1310341e-cb22-4a89-b6a3-cd1f3a0b9ff6,kfc,17.4205564,78.4554640,IN,,Hyderabad,"S No 3/1, Counter No 4, L&T Mall Erramanzil Metro Station",KFC,0.985229879617691,2026-12-07,,IN,,k-8b4e710954089,outside_locator
+189097,overture,1642a0a4-6220-43ff-b038-0320fbbd2f2b,mcd,8.3150020,-62.7145090,VE,,Puerto Ordaz,,Pto Ordaz Orinokia,0.8,2026-12-02,,VE,,m-4b78e66fc5755,linked
+190127,overture,1a0d9b56-619a-424a-b0c5-0d277cb7f756,mcd,35.5545419,139.7299658,JP,,,東京都大田区西糀谷4-13-17,マクドナルド,0.954,2026-12-02,,JP,,m-351c7663ebf23,linked
+191042,overture,1dcf12c8-423b-410f-b8a4-78b41a352b07,mcd,-34.5309713,-58.7034419,AR,,Los Polvorines,Av. Pres. Arturo Umberto Illia 30,McDonald's,0.9927835601568222,2026-12-07,,AR,,m-9080fddef88e2,linked
+191557,overture,1f9460cf-aae8-460e-ade2-0f12af89cb26,mcd,31.2706019,32.3113204,EG,,بورسعيد,ش طرح البحر - قرية النورس,McDonald's,0.9961109977960586,2026-12-07,,EG,,m-9e03fcec5a30f,linked
+191617,overture,1fc508e0-a7d9-409c-8c17-0e005638ecc0,kfc,52.0757700,23.7170340,BY,,Brest,"Varshawskaja shasha, 11 • Гипермаркет Евроопт",Kfc,0.77,2026-04-21,,BY,,k-10ec2c3cd0a73,linked
+192185,overture,21fb5768-f298-448e-b96e-5b565a644483,mcd,35.5545409,139.7300029,JP,,大田区,東京都大田区西糀谷4-13-17,McDonald's,0.883127748966217,2026-12-07,,JP,,m-351c7663ebf23,linked
+192490,overture,2305a22b-d5d2-4d99-a1fb-2a3c4cd0052b,mcd,25.0772703,121.2326866,TW,,桃園市,"Hangzhan S Rd, 9號第二航廈管制區C區4樓",McDonald's,0.9947093387842179,2026-12-07,,TW,,m-aa5f6e6606a18,linked
+193040,overture,25277ba8-0e54-4bc3-a179-041db286ea2f,mcd,-22.8920154,-43.1240098,BR,BR-RJ,Niterói,"AV. VISCONDE DO RIO BRANCO, 300",McDonald's,0.9974493044614792,2026-12-07,,BR,,m-051542c278d7b,linked
+194031,overture,28eaa78c-24b3-489b-9242-c9c03d0fabbf,mcd,13.7457481,100.5340648,TH,,กรุงเทพมหานคร,,,0.8081697225570679,2026-12-07,,TH,,m-f1ba72b3d59c8,linked
+195482,overture,2e66ea0d-66df-48bd-853d-ad7d93362274,kfc,37.9399356,-1.1496307,ES,ES-MU,Alberca Las Torres,C.C. Montevida,Restaurante KFC,0.97,2025-09-17,,ES,,k-db49e7ed4917f,linked
+196389,overture,3197d4eb-db76-49b0-bef7-10ab962180a5,kfc,25.2963966,55.3970293,AE,,دبي,FOURTH inside Eppco - Damascus Street,KFC,0.9697180527448654,2026-12-07,,AE,,k-73c365cf0e3b8,linked
+197461,overture,3553ccee-42ed-4e90-ae10-5e3eb438bf18,mcd,-23.5582959,-46.6592295,BR,BR-SP,São Paulo,"AVENIDA PAULISTA, 2064",McDonald's,0.9825136065483093,2026-12-07,,BR,,m-c3011630e7554,linked
+198592,overture,396ec9fd-6b0b-4a9c-a1dd-0f7f646b0171,kfc,30.4202401,76.4340201,IN,,,"SCO 09 And SCO 10, Commercial Chunk Site No 5, Sector 62, Mohali, 160062",KFC,0.8,2026-12-02,,IN,,k-218be35233dfe,linked
+198840,overture,3a4b8b1f-7da3-406e-911f-babbb69f30ea,mcd,-23.4890580,-46.5479160,BR,,Guarulhos,,Shopping Internacional Piso 2 - GS2,0.8,2026-12-02,,BR,,m-860f0e31deda3,linked
+198960,overture,3abebc1b-6f7d-45b3-b4d4-ca19eac169da,kfc,9.8910422,-84.0812812,CR,,San Rafael Abajo,Diagonal a la plaza comercial Lo Higuerones,KFC San Rafael Abajo,0.9887658715248108,2026-10-12,,CR,,k-38b6406471376,linked
+198993,overture,3ad58a31-dc13-4b24-b6ec-cdf35569af47,mcd,-23.1999140,-45.8806520,BR,,São José dos Campos,,CENTERVALE DRIVE - SCV,0.8,2026-12-02,,BR,,m-b299c1cf66f50,linked
+200040,overture,3e8df51d-312b-4e94-8f4a-672533795763,mcd,52.3737321,4.8930147,NL,,Amsterdam,Nieuwendijk 212,McDonald's,0.9999625882267952,2026-12-07,,NL,,m-d9db2f8ae3793,linked
+200433,overture,3ff20532-65c4-4db1-b52e-3a422d930339,mcd,-23.6235334,-46.6991281,BR,BR-SP,São Paulo,MorumbiShopping,McDonald's,0.77,2026-11-05,,BR,,m-cf02ef5d24254,linked
+201887,overture,44e447a5-298a-41fc-83f9-065e331eb277,mcd,31.2409395,121.4127874,CN,CN-SH,Putuo,Caoyang Rd | 曹杨路,McDonald's,0.77,2026-08-12,,CN,,m-89789cf5cac6f,linked
+202344,overture,4670ae74-7d1d-4224-a91c-59c2b56c4fee,mcd,-34.5304641,-58.7029656,AR,,Malvinas Argentinas,Ruta 202 Y Ruta 8,Terrazas de Mayo- Patio de comidas,0.954,2026-12-02,,AR,,m-22d03cee77486,linked
+202574,overture,47435f1b-15f0-4287-9c3f-f160bb85d7f8,mcd,-34.8696910,-56.1697910,UY,,Montevideo,,NUEVO CENTRO EXTERIOR,0.8,2026-12-02,,UY,,m-cdebd6fd749cd,linked
+203253,overture,49a1075a-76d7-4b7d-82d6-06b29c259c0c,kfc,-7.3831014,112.7747532,ID,,Sidoarjo,Terminal 2,KFC,0.9212772381305695,2026-10-12,,ID,,k-e04e28fc65b68,linked
+203565,overture,4a9e02c4-aa33-4e29-9c0f-5d1dee12c89b,kfc,-29.7774471,30.9973855,ZA,ZA-KZN,Newlands East,"N2, TotalEnergies Petroport East",KFC,0.9994921827316284,2026-12-07,,ZA,,k-3d239f784a532,linked
+203866,overture,4bb0505b-0f12-4a8d-bc02-edea08ab5c06,mcd,-23.6486445,-46.7576338,BR,BR-SP,São Paulo,"Estrada do Campo Limpo, 459",McDonald's,0.9929433804750443,2026-12-07,,BR,,m-8c29363df6c14,linked
+204139,overture,4c993ec0-1bec-48aa-aa3a-72c210cabec9,kfc,19.1347840,72.8326860,IN,,,"S No 21/2, Wakad Road, Hinjawadi, Pune, 411017",KFC,0.899227625131607,2026-12-02,,IN,,k-9b6784aac0381,linked
+204211,overture,4ce6b780-f512-43dc-87c5-9671f9758d25,kfc,22.7848219,86.1800049,IN,,Jamshedpur,"Unit Number RT 01A P & M Mall, South Park, Outer Circle Road, Bistupur",KFC,0.9047479629516602,2026-12-07,,IN,,k-d64377c9a9f63,outside_locator
+205003,overture,4fb965e5-4ab5-44c6-bec6-62c08d017790,kfc,37.2861344,-5.9368198,ES,,Dos Hermanas,"Avenida Ingeniero José Luis Prats, 6",KFC,0.9313158988952637,2026-11-30,,ES,,k-435736b7d7947,outside_locator
+205154,overture,503bbfc3-f7c6-4b88-abf3-a64f4b8e7ab8,kfc,53.8096071,-101.2513522,CA,CA-MB,The Pas,1260 Gordon Ave,KFC,0.9999681663095951,2026-12-07,,CA,,k-49756eb29a14f,linked
+205190,overture,505db7c4-3815-4dc6-8151-edbdefaae4ae,mcd,10.5041577,-66.9008266,VE,VE-A,Caracas,Edificio Parque Caracas,McDonald's,0.77,2026-06-30,,VE,,m-c48d49a4d4f40,linked
+205203,overture,50664426-21c5-44a3-954a-ddd13154c071,kfc,52.5079820,13.3749200,DE,DE-BE,Berlin,Alte Potsdamer Str. 7,KFC,0.77,2026-07-25,,DE,,k-16e4cb7b0ceb7,linked
+205484,overture,515b4b25-e77c-4c12-8d34-4b9b8942bc4f,mcd,8.9222700,-79.7052900,PA,,,,Westland Fc,0.8,2026-12-02,,PA,,m-2acfdd2c40568,linked
+205869,overture,52c1dcfc-4fe6-40c0-af36-0508759d94d1,mcd,35.7641596,140.3842139,JP,,,千葉県成田市三里塚御料牧場1-1成田空港第一旅客ターミナル中央ビル4F,成田空港第1ターミナル店,0.8,2026-11-07,,JP,,m-75bf5c8cb210e,linked
+206204,overture,53ebb12d-6120-4071-8e0c-f8956a5f703d,mcd,35.7641596,140.3837689,JP,,,千葉県成田市三里塚御料牧場1-1成田空港第1旅客ターミナル中央ビル新館3,成田空港第1中央ゲートエリア店,0.9411631107330323,2026-11-07,,JP,,m-a0dc28079f4ac,linked
+207153,overture,5721b37a-7bda-4590-975c-653e41f6ca28,mcd,35.7641972,140.3838239,JP,,成田市,千葉県成田市三里塚御料牧場1-1成田空港第1旅客ターミナル中央ビル新館3,McDonald's,0.9669728875160217,2026-11-02,,JP,,m-a0dc28079f4ac,linked
+207438,overture,58043f64-8ed0-4817-9d76-837c9a3c5626,mcd,-34.8694766,-56.1696968,UY,,Montevideo,"Hering, Avenida Doctor Luis Alberto de Herrera 3365",McDonald's,0.9355646967887878,2026-10-12,,UY,,m-63b1a7a1ba1ad,linked
+207549,overture,58505276-3c36-49e8-b85e-9a08a7c64f30,mcd,28.4804449,77.0803305,IN,IN-HR,Gurugram,"Ground Floor, MGF Metropolitan Mall M.G. Road. Gurugram- 122002",McDonald's,0.9993362912237644,2026-12-07,,IN,,m-38a6fd3326395,linked
+208526,overture,5bb9e5b3-a824-406e-99c2-804d58182d8b,mcd,13.7459058,100.5344743,TH,,กรุงเทพมหานคร,"ห้อง G - 01, 991 Rama I Rd",McDonald's,0.9845319628715515,2026-12-07,,TH,,m-f1ba72b3d59c8,linked
+208649,overture,5c2f1091-e639-4dd1-8ce9-9409270c3a17,kfc,-41.3179431,174.7956879,NZ,NZ-WGN,Wellington,55 Rongotai Rd,KFC Kilbirnie,0.9995683645009994,2026-12-07,,NZ,,k-98bba1b45aaa4,linked
+208667,overture,5c3b1c83-9e4a-4c50-8b19-85705238b532,kfc,12.9726310,80.2215710,IN,IN-TN,Chennai,"Shop No 4, No 627, Ampa Skywalk Mall, No 1 Nelson Manikam Rd, Poonamalee High Rd",KFC,0.9931,2025-06-10,,IN,,k-efd7c279a7b8d,linked
+209263,overture,5e50f8ea-c832-47b2-a9f6-b3b15d4f0991,kfc,9.5563472,76.7847775,IN,,,"Plackattu Building, Kottayam Kumily Road, Kanjirappally, Kottayam, 686506",KFC,0.954,2026-12-02,,IN,,k-2d5d419501f90,linked
+210126,overture,613006bd-aac1-47fc-a003-d4bf81680461,mcd,51.2361530,-0.5767094,GB,GB-ENG,Guildford,13 Friary Street,McDonald's,0.999810462397337,2026-12-07,,GB,,m-7f32a62b2043c,linked
+210916,overture,63fd8ca1-0fb8-4d6e-99c0-ac58343370e0,kfc,13.8665182,100.4973388,TH,,นนทบุรี,,เคเอฟซี เซ็นทรัลรัตนาธิเบศร์,0.593667209148407,2026-11-02,,TH,,k-e5a009b212b20,linked
+210952,overture,641dbe97-5d25-4018-88ec-fa117e32e121,mcd,-34.6041133,-58.4108578,AR,,Ciudad de Buenos Aires,"Abasto Shopping, Avenida Corrientes 3247",McDonald's,0.9970673424005508,2026-12-07,,AR,,m-65f6936448ba1,linked
+211403,overture,6595ff62-03b7-4033-9d8d-92c95d84f5e8,kfc,17.4527055,78.4433242,IN,,Hyderabad,"11, 4th Floor, Sarath City Capital Mall, Gachibowli Miyapur Rd, Kondapur, Near White Field Rd",KFC,0.9996202634692192,2026-12-07,,IN,,k-b45a2fdaf30f1,outside_locator
+211576,overture,662a1766-b2b3-4bb3-b05d-3f3c964d8e1b,kfc,24.4969922,54.3780899,AE,,Abu Dhabi,"Zayed The First Street, Electra Street, Next to Khaldiya Park",KFC,0.85,2024-07-09,,AE,,k-ee3268caf6108,linked
+211738,overture,66ab89f0-bf82-4386-8675-e34105133ef8,kfc,29.3578755,48.0123056,KW,,مدينة الكويت,Rashid Bin Ahmad Al Roumi,KFC,0.9990193773210049,2026-12-07,,KW,,k-8c9221cac010e,linked
+211796,overture,66daa436-9243-4c77-a26f-a44820c5030e,mcd,31.2432260,34.7960960,IL,,באר שבע,Be'er Sheva Central Bus Station,McDonald's (מקדונלד'ס),0.9972764523029327,2026-12-07,,IL,,m-f9ae59509232f,linked
+212513,overture,69230e6b-c0d3-4a1b-926a-d96bacbea434,kfc,50.1136727,8.6952959,DE,,Frankfurt am Main,Hanauer Landstraße 7,"KFC Frankfurt, Zoopassage",0.9864842569828034,2026-12-07,,DE,,k-c065b43349e82,outside_locator
+214144,overture,6e9047ec-7741-4436-b78d-fc12da0cb296,mcd,10.4854020,-66.8211270,VE,,Caracas,,La California,0.9169935941696167,2026-12-02,,VE,,m-ed0c4f8d9868a,linked
+214250,overture,6eec86a4-e38e-467f-a24c-ab3ae57c1201,kfc,14.9735569,102.0977898,TH,,นครราชสีมา,"716, 718 Ratchadamnoen Road",KFC Korat,0.9917125145196914,2026-12-07,,TH,,k-095208a12128c,linked
+216776,overture,76ef3f74-2b0c-474a-9644-adb95d03d394,kfc,-6.2429204,106.8471905,ID,,Jakarta Selatan,"MT Haryono St No.Kav 7, RT.1/RW.6",KFC,0.9979977247714996,2026-12-07,,ID,,k-b67cc3734ec54,linked
+217023,overture,77ccee85-f021-4156-be19-a1d2e340b669,mcd,-34.8093027,-58.4012890,AR,,Adrogué,"Av. Hipólito Yrigoyen 13298, B1846",AUTOMAC BOULEVARD SHOPPING,0.8,2026-12-02,,AR,,m-e47c299bd6045,linked
+218257,overture,7b9e4f64-d4fb-45fd-9986-ccef38c8c406,kfc,12.8261420,77.5134681,IN,IN-KA,Bengaluru,"Survey No 133, Ground Floor, Kanakapura Main Road",KFC,0.9931,2025-06-10,,IN,,k-614666d9fae0e,linked
+218361,overture,7bec2e24-7503-4109-bb85-3beb35648f42,kfc,38.0968222,-102.6190706,US,US-CO,Lamar,708 North Main Street,KFC,0.9199122190475464,2026-12-07,,US,,k-6e275f2a99172,linked
+219864,overture,809570c5-7bf8-47d8-b866-3d8409e2a7ac,kfc,1.4869575,110.3417183,MY,,Kuching,"KIA, Level 3, L11",KFC,0.9978606505393982,2026-12-07,,MY,,k-0dd4207d425c6,linked
+220705,overture,832a69d9-3863-4ebc-8c1c-58c0c6006ecb,kfc,31.4714100,74.3193032,PK,,تحصیل ماڈل ٹاؤن,"G, Link Road Block, Model",KFC,0.7932375073432922,2026-12-07,,PK,,k-0807ec78b2b87,linked
+221223,overture,84e01c17-7590-4ee5-a075-bcf21d8649e3,mcd,-23.6484510,-46.7578120,BR,,São Paulo,,Drive Campo Limpo Posto - CLP,0.8,2026-12-02,,BR,,m-ae7a6ae9db183,linked
+221505,overture,85c0ba21-2683-4a4b-9b03-5496fc5ae22e,kfc,50.5154452,30.7831913,UA,,Броварський район,"Kyivska St, 241",KFC,0.7235168218612671,2026-12-07,,UA,,k-2796922f3dfdd,linked
+221956,overture,873db1ac-9124-42bd-9e4e-841950afd813,kfc,53.9081866,27.5492768,BY,,Мінск,praspiekt Pieramožcaŭ 7,KFC,0.7746924757957458,2026-12-07,,BY,,k-384e0a585df12,linked
+222450,overture,88a71211-9149-4721-b38a-62e2aed6afc5,mcd,-22.9979430,-43.3582485,BR,,RIO DE JANEIRO,,PORTARIA C - BS3,0.8,2026-12-02,,BR,,m-2479c5cb44009,linked
+222870,overture,89f3bb3e-e23b-4844-a2dc-f22bde48c7d0,mcd,35.7641596,140.3837689,JP,,,千葉県成田市三里塚御料牧場1-1成田空港第1旅客ターミナル中央ビル新館3,マクドナルド,0.954,2026-12-02,,JP,,m-a0dc28079f4ac,linked
+223425,overture,8ba8a890-73a0-4929-9666-52c7049b4a51,kfc,13.8578091,100.5369714,TH,,นนทบุรี,No. 217 Room 1009 Fl.1 Nonthaburi,KFC,0.9946919556856155,2026-12-07,,TH,,k-ae6569dd42b70,linked
+223580,overture,8c2280e8-a457-4964-8bb6-a67fad42668b,kfc,24.0880801,32.8932386,EG,,أسوان,Kornish Al Nile,KFC,0.9964293497800827,2026-12-07,,EG,,k-4701e0f279dc8,linked
+225101,overture,90ec9835-77d9-447c-a0fb-4eb3eedf86c8,mcd,-34.8095067,-58.4010816,AR,,Adrogué,"Adrogué Ciudad Autónoma de Buenos Aires AR, Av. Hipólito Yrigoyen 13304",McDonald's,0.9634028673171997,2026-12-07,,AR,,m-e47c299bd6045,linked
+225258,overture,9162284d-45d2-442c-8337-a88637de04a6,kfc,50.1137080,8.6957224,DE,DE-HE,Frankfurt am Main,Hanauer Landstr. 7,Kentucky Fried Chicken,0.77,2026-02-12,,DE,,k-c065b43349e82,outside_locator
+225680,overture,92b9952b-8e7b-466b-9560-da9b62652edd,kfc,34.0307483,74.7992915,IN,,Anantnag,"Ground Floor, KP Road, New Basti",KFC,0.97,2025-06-10,,IN,,k-6d828480acbe6,linked
+225714,overture,92d55312-5b29-415a-9537-83e9aea3c4a0,kfc,-25.9590024,28.2021122,ZA,ZA-GP,Tembisa,"Cnr Aluminium Dr & Olifantsfontein Rd, Shop UG64, Mall of Tembisa",KFC Mall of Tembisa,0.9926100260019303,2025-10-15,,ZA,,k-9093b5be3debd,linked
+226265,overture,94a74541-4326-494a-86f2-11c26a09ce75,mcd,12.9723340,80.2197850,IN,IN-TN,Chennai,"S No 330/12, Grand Arcade Srijan, Dr Seetharaman Nagar, Velachery",McDonald's,0.9655,2020-12-15,,IN,,m-f68ec9e3e39a6,linked
+226652,overture,95cd615d-1ef7-4291-bea9-5b13dbab5525,kfc,6.9868147,79.8900263,LK,,Wattala,350 Negombo - Colombo Main Rd,KFC,0.9144172668457031,2026-12-07,,LK,,k-adc35186d8629,linked
+228455,overture,9b703e1a-c7aa-4009-a60e-3a7fd4d10942,mcd,53.4003000,-2.5947900,GB,GB-ENG,Warrington,Winwick Rd,Mcdonald'S Real Estate Llp,0.77,2025-08-31,,GB,,m-de57189b77556,linked
+228461,overture,9b734557-2faf-4d01-b2a1-41e1d6208f4f,mcd,14.5878042,121.1759215,PH,,Antipolo,P. Oliveros Corner M.L. Quezon S,McDonald's,0.9998065343379975,2026-12-07,,PH,,m-aaeceb5da161c,linked
+228785,overture,9c77ad71-0f67-41fd-9c79-65bb24c9770c,kfc,17.0143410,81.8012659,IN,,,"No F1, Anala Venkatappa Rao Road, Cyclone Colony, Rajahmundry, 533106",KFC,0.954,2026-12-02,,IN,,k-03e72db5135c6,linked
+229839,overture,9f8f2ea4-51da-41cd-97bb-8d8b95f002be,kfc,40.4054017,-3.7067412,ES,,Madrid,"Calle de la Ribera de Curtidores, 43",Restaurante KFC,0.85,2024-06-24,,ES,,k-d9900882b9da9,outside_locator
+229960,overture,9fed7d0c-0eda-4d64-91fd-dbea5a98c36f,kfc,17.4192744,78.4482881,IN,,Hyderabad,"Level 3, Gvk One Mall, No 1 & 2, Road No. 1",KFC,0.9993684995830059,2026-12-07,,IN,,k-69bf924e43b91,linked
+230792,overture,a256fe85-454b-4758-978a-b4c65e69c94b,kfc,30.7010621,76.7281428,IN,IN-PB,Mohali,"SCO 09 & 10, Commercial Chunk,Site No 5, Phase 8, Downtown",KFC,0.77,2026-03-23,,IN,,k-a44436a7fb328,outside_locator
+230858,overture,a28ff4a1-1832-4fce-a5bc-40f0180045b0,mcd,29.3896681,47.9812819,KW,,مدينة الكويت,"Al seif area Complex, Facing the sea - Souk",McDonald's,0.9962352197766304,2026-12-07,,KW,,m-2ab8f27e06c35,linked
+231292,overture,a3ceb1a7-fe2f-440f-ac78-22acd7e74064,mcd,39.5493464,2.7360927,ES,,Palma,"Diseminado Aeropuerto Son Sant Joan, 89",McDonald's,0.9931,2025-10-15,,ES,,m-1151f1a1bb204,linked
+232379,overture,a6f1a657-887a-4eb0-bb43-f85e04ebdeae,mcd,-23.4891520,-46.5480470,BR,,Guarulhos,,Shopping Internacional Praça de Alimentação - GSC,0.954,2026-12-02,,BR,,m-849f30e097057,linked
+233532,overture,aa2d6c01-5b8c-40ee-8eb7-157934773f4c,kfc,-25.8092070,29.4606830,ZA,ZA-MP,Middelburg,"31 Dolerite Cres, Middelburg Retail City",KFC Middelburg Lifestyle Centre,0.85,2025-10-15,,ZA,,k-ea72ba4488fee,outside_locator
+233635,overture,aa76e019-07a9-4b61-a633-32a31082a33f,mcd,32.7934274,35.0384830,IL,IL-HA,חיפה,"צומת לב המפרץ, Hahistadrut Ave 55",McDonald's - Cinema Mall Haifa,0.771213948726654,2026-12-07,,IL,,m-9cb5fbdf39c28,linked
+233775,overture,aae03336-f922-4aa4-a961-b261025d4c2c,kfc,-33.9225734,18.4225449,ZA,ZA-WC,Cape Town,"Shop 86, 9 Adderley street, Golden Acre Shopping Centre",Kfc Cape Town Cbd (Golden Acre),0.9998919382691384,2026-11-16,,ZA,,k-f436ac148c2f4,linked
+234072,overture,abc0a28d-215b-4078-91e8-bf71a011286c,kfc,52.5104715,13.3804306,DE,,Berlin,Potsdamer Platz The Playce / Arkaden,KFC,0.9892531570196151,2026-11-29,,DE,,k-20e6e1051e840,linked
+235434,overture,afcd1b4c-544f-4059-95d9-409d47276f08,kfc,-28.8718766,31.9004327,ZA,ZA-KZN,uMhlathuze,"Esikawini Mall, Mdlebe Ntshona Road",KFC,0.9998990228414536,2026-12-07,,ZA,,k-882aeeebd6044,linked
+235758,overture,b0af3795-eb75-4f25-b605-5f2acdca8cde,kfc,28.4244931,77.0390964,IN,IN-HR,Gurugram,"Gr Flr, ILD Mall, ILD Trade Center, Shop No, 28 & 29, Badshahpur Sohna Rd",KFC,0.9996852970957756,2026-12-07,,IN,,k-e2fe980cc64f1,linked
+236292,overture,b22815b1-0adb-4519-9d92-2674e06a655b,mcd,-23.5621690,-46.5603160,BR,,São Paulo,,Praça de Alimentação - AFT,0.8,2026-12-02,,BR,,m-d0bba19a01f5d,linked
+238163,overture,b76d3e4b-732f-4fcd-9763-a6f3ea9627ff,mcd,8.3150060,-62.7145370,VE,,Pto Ordaz,,Pto Ordaz II Las Américas,0.8,2026-12-02,,VE,,m-556c3e55582f2,linked
+238729,overture,b9087bf9-cd0f-4ace-a955-aa809aad7cc2,mcd,-34.6033220,-58.4109800,AR,,Ciudad Autónoma de Buenos Aires,"Avenida Corrientes, 3247",Abasto-Kosher,0.8,2026-12-02,,AR,,m-65f6936448ba1,linked
+239229,overture,ba7a47d6-7d89-4cc0-a5f6-fb81141ebeb0,mcd,-23.5619468,-46.5596318,BR,BR-SP,São Paulo,"Avenida Regente Feijó, 1739",McDonald's,0.9765310758352279,2026-12-07,,BR,,m-7dde72e8c1de1,linked
+239409,overture,bafe6ff5-d3fe-4d52-970b-e39daeeea18a,mcd,-23.5621724,-46.5600001,BR,,São Paulo,,Anália Franco Orquídea - AFO,0.8,2026-12-02,,BR,,m-7dde72e8c1de1,linked
+239498,overture,bb398766-f3b7-4052-aa2d-451b457340dc,kfc,13.7451203,100.5295378,TH,,Bangkok,"444 Mah Boonkrong Building 1/F, Phaythai Rd., Kwang Wangmai, Khet Pathumwan",KFC,0.954,2026-12-02,,TH,,k-48c39310f65ab,linked
+239828,overture,bc2e0556-ad04-41d3-a389-bdd78f0ad9b7,mcd,-34.6037570,-58.4107570,AR,,Ciudad Autónoma de Buenos Aires,"Avenida Corrientes, 3247",Abasto-Patio de comidas,0.8,2026-12-02,,AR,,m-65f6936448ba1,linked
+239858,overture,bc44375b-4d5c-4d5a-857a-2765b2d1457a,kfc,13.7533620,100.5410220,TH,,Ratchathewi,"120/126, Ratchathewi",KFC,0.954,2026-12-02,,TH,,k-6cdc28ff95273,linked
+239976,overture,bc9addc9-7171-4592-bc28-6e082f5e1302,mcd,-23.2000780,-45.8811290,BR,,São José dos Campos,,CENTERVALE PRAÇA ALIMENTAÇÃO - CVK,0.8,2026-12-02,,BR,,m-4c2746970c97a,linked
+240038,overture,bcbdeada-c2a2-406e-bf7f-cf31ca515d89,mcd,1.3015278,103.8363450,SG,,Singapore,"8 Grange Rd, #01-05/06 Cineleisure basement car park",McDonald's Cineleisure,0.9396747350692749,2026-11-02,,SG,,m-3cff9fc45d6a6,linked
+240098,overture,bcef23d1-293c-4fad-9d69-f7d281eff77c,kfc,19.0837230,73.0165940,IN,,,"Shop No 7, Jio BP Fuel Station, NH 4, Khed Shivapur, Pune, 412205",KFC,0.8,2026-12-02,,IN,,k-be9581f948d58,linked
+240686,overture,be905730-56a4-48a0-ba88-776083fc1a47,mcd,-23.5660903,-46.6506009,BR,,São Paulo,,PAULISTA - PLT,0.8,2026-12-02,,BR,,m-859479b8c0e5e,linked
+240773,overture,becee947-e3a9-4a3b-8044-3c179f49ad1b,mcd,23.0218196,72.5569316,IN,IN-GJ,Ahmedabad,"Shop No, Ground Floor, 1 & 2, opposite Parimal Cross Road",McDonald's,0.9979808146357536,2026-12-07,,IN,,m-943a1d38a6e68,linked
+241176,overture,bff4b536-ee4f-4532-804c-5edaca6f9ffe,mcd,-23.5658413,-46.6505974,BR,BR-SP,São Paulo,"AV. PAULISTA, 810",McDonald's,0.9989377391338349,2026-12-07,,BR,,m-0084b431df4fc,linked
+241472,overture,c0ca73db-8ab5-48cf-9df3-f7e16a4eff08,mcd,-22.8920370,-43.1240740,BR,,Niterói,,Terminal Rodoviário - TRN,0.8,2026-12-02,,BR,,m-051542c278d7b,linked
+241689,overture,c1566ee8-e998-4d81-a529-d32fd2cfd68f,kfc,12.8942117,77.5682087,IN,IN-KA,Bengaluru,"GF, Jayachamarajendra Industrial Layout,1st Stage, Kanakapura Road",KFC,0.77,2026-03-23,,IN,,k-ee664513a9f6f,outside_locator
+242274,overture,c2d91501-06d5-4ce3-98b3-aa9579a895d4,kfc,-29.7747283,30.9992741,ZA,ZA-KZN,Newlands East,N2 Petroport,KFC,0.77,2026-09-09,,ZA,,k-1e9b185312761,outside_locator
+242399,overture,c328c022-6503-4a01-8ced-b5e4b42ee9b2,mcd,-23.6231391,-46.6987483,BR,,São Paulo,,Piso Superior Shopping Morumbi - SCM,0.8,2026-12-02,,BR,,m-cf02ef5d24254,linked
+242597,overture,c3a7febf-c33d-4aba-a04c-56709c74af73,mcd,8.9226000,-79.7054200,PA,,,,Westland Fs,0.8,2026-12-02,,PA,,m-5fe7d5b78dec8,linked
+244053,overture,c7c2a510-8841-4559-9fa4-60f7a1be4950,mcd,8.2926922,-62.7413280,VE,,Ciudad Guayana,"Orinokia Mall, Feria OK",McDonald's,0.85,2025-09-19,,VE,,m-89a24397f25a9,outside_locator
+244241,overture,c8427c9c-f30b-4627-9874-da3a591da494,kfc,-27.6628550,153.0405814,AU,AU-QLD,Brisbane,"Food Court, Grand Plaza Shopping Centre, Shop F101/106 Grand Plaza Dr",KFC,0.9994772781610489,2026-12-07,,AU,,k-cf4e4d0c5ee25,linked
+246040,overture,cd0c3b48-3650-44ad-9068-268d3845502e,mcd,32.7932250,35.0385040,IL,,,"ההסתדרות 55, צומת לב המפרץ, חיפה",מקדונלד'ס,0.9579031109809876,2026-12-02,,IL,,m-e593da2fc5261,linked
+246272,overture,cdb526a1-f5db-4340-ad80-3f4d05b042ab,mcd,-23.5586400,-46.6592890,BR,,São Paulo,,Augusta - AUG,0.8,2026-12-02,,BR,,m-b41e3ceb0c09f,linked
+246337,overture,cdda2a0f-78dc-41eb-b0f1-4ceed76dd741,kfc,15.4816540,78.4859160,IN,IN-AP,Nandyal,Premises No 25/684/319,KFC,0.77,2026-03-23,,IN,,k-66575270605c7,outside_locator
+247958,overture,d24658fb-2fce-4868-a95d-94d314e6fc33,mcd,-34.5307250,-58.7034940,AR,,San Miguel,avenida presidente Arturo illia 3770,Automac Ruta 8 y 202,0.8,2026-12-02,,AR,,m-9080fddef88e2,linked
+249276,overture,d5e44a97-9c79-44fb-8f7d-1d199f49ad80,kfc,13.8664910,100.4972530,TH,,Nonthaburi,"562 Central Rattanathibet 1/F Unit 109-110B Moo 8, Rattanathibeth Road, Tambon Bang Krasor",KFC,0.954,2026-12-02,,TH,,k-e5a009b212b20,linked
+249472,overture,d66b46b3-e1c5-4202-8b45-d128b1b093d0,mcd,-23.6230397,-46.6989142,BR,BR-SP,São Paulo,"AV. ROQUE PETRONI JUNIOR, 1089",McDonald's,0.8638774156570435,2026-12-07,,BR,,m-cf02ef5d24254,linked
+249632,overture,d6dfe28d-34d0-44c5-8194-9785e9ca1a17,kfc,31.1183790,121.5728340,CN,CN-SH,Pudong,康沈路1638号,KFC 肯徳基,0.77,2025-07-01,,CN,,k-715a2d3130ea9,linked
+250133,overture,d83f5323-ca58-4b45-99ff-4e648ac5b019,mcd,10.4854870,-66.8215780,VE,,Caracas,,Líder Mall,0.8,2026-12-02,,VE,,m-a65d9c67620f3,linked
+250684,overture,d9b5681b-2682-4196-89b3-d306eb522820,kfc,13.0740434,80.2215961,IN,,Chennai,"Nelson Manikam Rd, Shop No 4, No 627, Ampa Skywalk Mall No 1, Poonamalee High Rd",KFC,0.8603833913803101,2026-12-07,,IN,,k-2db9d0623d8c6,outside_locator
+251345,overture,db869100-0eef-44c5-ae51-e2064dd6c3c9,kfc,10.9908890,76.4449180,IN,IN-KL,Palakkad,"Ground Floor,Kunthipuzha",KFC,0.77,2026-03-23,,IN,,k-5954e5e86f41b,outside_locator
+252531,overture,dea9ad19-ed80-4f56-88d9-0d8603e4b8e7,kfc,17.3458331,78.5685734,IN,,,"H No 3/9/585/6, Mansoorabad, Balaji Nagar, Vanasthalipuram, Hyderabad, 500068",KFC,0.954,2026-12-02,,IN,,k-13940287e6f3d,linked
+253451,overture,e1167fc4-8192-4787-a94e-fe76edd4f512,kfc,-34.0392554,18.6180590,ZA,ZA-WC,Mitchells Plain,"Shop No 90 (Mall Entrance 4), The Promenade Centre, A.Z. Berman Avenue, Mitchell's Plain",KFC,0.9876146852970124,2026-11-02,,ZA,,k-e8f8703585fac,linked
+253574,overture,e16fcf39-5a3b-4e07-a420-8a081ea3885b,kfc,-7.3836534,112.7743893,ID,,Sidoarjo,Terminal 2,KFC,0.6577271223068237,2026-12-07,,ID,,k-e04e28fc65b68,linked
+254798,overture,e4a804b2-1491-4281-901e-b3e9e2b56445,mcd,31.4428177,34.7641637,IL,,בית קמה,צומת,McDonald's,0.9940395137071609,2026-12-07,,IL,,m-4f3ef1662de93,linked
+254854,overture,e4c76f82-f5b2-4613-a50f-ed1668d65adf,mcd,-23.6232200,-46.6986664,BR,,São Paulo,,Praça Alimentação Shopping Morumbi - SMO,0.9667088437080383,2026-12-02,,BR,,m-a0abbbf3aec6d,linked
+254859,overture,e4cc3b61-fd2e-4561-a4cb-09913a34b6b0,kfc,-34.0394039,18.6179001,ZA,ZA-WC,Mitchells Plain,"Shop 90, The Promenade Centre, A Z Berman Dr",KFC Promenade (Mitchells Plain),0.9811426997184753,2026-12-07,,ZA,,k-512a2bf6570d7,linked
+255077,overture,e55775c8-765f-4300-a56b-a4be5435773b,kfc,17.4571006,78.3644251,IN,,Hyderabad,"4th floor, Sarath City Capital Mall, GachibowliMiyapur Rd",KFC,0.980949091911316,2026-12-07,,IN,,k-588da7d0acc97,linked
+255081,overture,e5588419-f3e0-4037-8f66-2bc93d588d29,mcd,-23.5587087,-46.6595919,BR,BR-SP,São Paulo,"Av. Paulista, 2034",McDonald's,0.77,2026-10-27,,BR,,m-b41e3ceb0c09f,linked
+255095,overture,e55ff79e-c67b-4536-86cc-3691cb2d7ad2,mcd,10.5040190,-66.9009350,VE,,Caracas,,Plaza Caracas,0.8,2026-12-02,,VE,,m-c48d49a4d4f40,linked
+255941,overture,e7ad3433-09ff-41d3-a779-5fed25210963,kfc,-36.9514033,174.8918788,NZ,,Auckland,13 Springs Road,KFC East Tamaki,0.954,2026-12-02,,NZ,1,k-91e48fd07bcad,linked
+256899,overture,ea396ed7-ef22-4d74-a5d9-f33f1e5ce150,mcd,-23.6486940,-46.7576080,BR,,São Paulo,,SHOPPING CAMPO LIMPO - SEC,0.8,2026-12-02,,BR,,m-8c29363df6c14,linked
+257058,overture,ea935cc6-e73e-460d-919e-caeeda2feb61,mcd,-34.6039480,-58.4113480,AR,,Ciudad Autónoma de Buenos Aires,"Avenida Corrientes, 3247",Abasto-Planta baja,0.8,2026-12-02,,AR,,m-7e364e4442597,linked
+257773,overture,ec6658f3-973c-48fa-986e-8f8cdcd75cfc,kfc,37.2860795,-5.9369116,ES,ES-SE,Dos Hermanas,CC Way Dos Hermanas,Restaurante KFC,0.9954625141329985,2025-09-17,,ES,,k-435736b7d7947,outside_locator
+258173,overture,ed7d06fc-ad8c-4d4e-b98d-bb039cea0ded,mcd,8.3149133,-62.7145221,VE,,Caroní,"Centro Comercial Orinokia, Locales PB-F-122a, PB-F-122B y PB-F-121,Puerto Ordaz",McDonald's,0.8085120320320129,2026-12-07,,VE,,m-4b78e66fc5755,linked
+258714,overture,eeeee201-fadd-45db-8f77-e34ac1691f64,kfc,18.5908824,73.7479651,IN,IN-MH,Hinjawadi,"S No, 21/2, Hinjewadi - Wakad Rd, beside Fortune Inn Hotel",KFC,0.9991145641803741,2026-12-07,,IN,,k-46cb19cb9585a,outside_locator
+258984,overture,efa99ce8-8f25-4418-b41e-4e696ed0cfd7,kfc,44.1862728,-77.3957910,CA,CA-ON,Belleville,328 North Front Street,KFC,0.9991594882488251,2026-12-07,,CA,,k-78abe5842c845,linked
+259152,overture,f02ab299-9e8f-4a9e-9cf6-551ec6d61001,kfc,28.4393455,77.0406982,IN,IN-HR,Gurugram,"Food Court, Medanta Medicity Hospital, Sector 58",KFC,0.9964295953512192,2026-12-07,,IN,,k-552fbda27e3b3,outside_locator
+260318,overture,f33c69ab-126c-4597-8b87-7f5c42e367db,kfc,-25.7710723,29.4687116,ZA,ZA-MP,Middelburg,182 Cowen Ntuli Street,KFC,0.998900158405304,2026-12-07,,ZA,,k-dfdd568dd3f11,linked
+260723,overture,f445041f-59d3-429f-81e0-5a1c2ef3810d,mcd,13.0736110,80.2213890,IN,IN-TN,Chennai,"No 1 Jn, Ampa Skywalk, 627 Poonamalle High Rd, Nelson Manickam Rd",McDonald's,0.9321030169725418,2020-12-15,,IN,,m-a274836ce4961,linked
+261515,overture,f6376041-427a-47b8-871e-23e8a0e83b38,kfc,25.6340320,85.1067140,IN,,,"3rd Floor, P & M Mall, Patliputra Colony, Patliputra Kurji Road, Patna, 800013",KFC,0.8,2026-12-02,,IN,,k-5ccd5cf381dd9,linked
+262170,overture,f8123b99-2b33-4f06-9550-2cf4212a4c08,kfc,-2.0679604,-79.9317968,EC,,Guayaquil,C. 28 N-O,KFC,0.9181765913963318,2026-12-07,,EC,,k-1de036d1cf4d2,linked
+262595,overture,f927dcc6-49fe-41ac-b9b0-562f18a0c3be,kfc,33.7387590,75.1391660,IN,,,"Ground Floor, KP Road, New Basti, Anantnag, 192101",KFC,0.954,2026-12-02,,IN,,k-7a85a28478fb6,linked
+262600,overture,f92b9de5-827c-48be-a65a-6a6e1f74c120,kfc,28.5545955,77.0845160,IN,IN-DL,Delhi,"No D41, Delhi T3",KFC,0.9938044004440307,2026-12-07,,IN,,k-29bbbc6358fb1,linked
+263949,overture,fcb480a0-ad79-4798-b500-b1a249c21e0b,kfc,18.2848801,73.8756580,IN,IN-MH,Pune,"Shop No 7, Ground Floor, Chainage No 813,NH 4, Kelawade, Shivapur",KFC,0.77,2026-03-23,,IN,,k-2e11e99bad684,outside_locator
+264271,overture,fd8e2909-c002-4730-bc70-393d8b0bba49,kfc,22.5149636,88.3932579,IN,IN-WB,Kolkata,"Acropolis, 1858/1 Rajdanga Main Road",KFC Acropolis,0.9996302318811416,2026-12-07,,IN,,k-0c1591925db1c,outside_locator
+264624,overture,fe7d4550-90d2-44d0-b547-8204fda312c6,kfc,21.9412395,96.0930579,MM,,မန္တလေး,"3 Movie Center, 73 Street, Between Mingalar Street 1, & Street",KFC The Move,0.8454155325889587,2026-12-07,,MM,,k-300be0eb99b06,linked
+264880,overture,ff10f713-d4c3-4cd3-8bd5-bba6b8e4a60f,kfc,-1.0298560,-79.4686589,EC,,Quevedo,Av. 7 de Octubre y y,KFC,0.9602993726730347,2026-12-07,,EC,,k-8db0724ba7db5,linked
+265096,overture,ffa8e9d9-0fec-4e35-8edd-25ffa65ed847,mcd,-34.8694780,-56.1696920,UY,,Montevideo,,NUEVO CENTRO PLAZA DE COMIDAS,0.8,2026-12-02,,UY,,m-63b1a7a1ba1ad,linked

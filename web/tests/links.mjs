@@ -30,6 +30,13 @@ export function registerLinkTests({api,data}){
       assert.equal(api.firstChapter(params({view,topic:'bad'})),undefined);
     }
     assert.equal(api.firstChapter(params({view:'coverage',topic:'roads'})),undefined);
+    for(const scope of ['global','mainland','outside_mainland']){
+      assert.equal(api.initialRegion(params({view:'coverage',scope})),scope);
+      assert.equal(api.initialRegion(params({view:'coverage',topic:'overview',scope})),scope);
+      assert.equal(api.initialRegion(params({view:'notices',scope})),'global');
+      assert.equal(api.initialRegion(params({view:'coverage',topic:'markets',scope})),'global');
+    }
+    assert.equal(api.initialRegion(params({view:'coverage',scope:'lookup'})),'global');
     const q={view:'questions',case:'id',studyRoute:'mcd',studyEdition:'record',skip:'aa,,bb'};
     assert.deepEqual(api.firstQuestion(params(q)),{id:'id',brand:'mcd',edition:'record',omitted:['aa','bb']});
     for(const bad of [{studyEdition:'fieldcheck'},{view:'fieldnotes'},{studyRoute:'x'}]){

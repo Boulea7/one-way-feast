@@ -30,9 +30,31 @@ function keyed(rows,key){
 
 export function registerEditionAudits({api,data,read,captureZip,close}){
   const csv=path=>records(read('../'+path+'.csv'));
-  test('the Mexico survey covers all 37 decisions, 16 additions, 2 corrections, 17 duplicate IDs and 2 exclusions',()=>{
+  test('the ten v1.9.0 audits account for all 561 decisions after Mexico',()=>{
     const {list}=api.reviewCases(data,true);
     const batch=list.filter(api.latestNotes);
+    const expected=['sites','binjiang','direct','szm','cross','planet','near','coast','italia']
+      .flatMap(dir=>csv('sources/field/dec_'+dir+'/extra')).concat(
+        ...['mexico_id','near','italia'].map(dir=>csv('sources/field/dec_'+dir+'/remove').filter(q=>q.action==='omit')));
+    assert.equal(list[0].entry.id,'add-265c0e1b6ca4d');
+    assert.equal(batch.length,561);
+    assert.deepEqual(new Set(batch.map(r=>r.entry.id)),new Set(expected.map(r=>r.id)));
+    assert.equal(batch.filter(r=>api.mexicoNotes(r)).length,0);
+    for(const [type,n] of Object.entries({add:506,omit:27,move:22,edit:6}))
+      assert.equal(batch.filter(r=>r.entry.action===type).length,n);
+    assert.equal(batch.filter(r=>r.point.cc==='NO'&&r.point.brand==='kfc').length,5);
+    const retired=batch.filter(r=>r.entry.action==='omit');
+    assert.equal(retired.filter(r=>r.after?.point.cc==='MX').length,11);
+    assert.equal(retired.filter(r=>r.after?.point.cc==='IT').length,7);
+    assert.ok(retired.every(r=>r.paired&&r.after?.point.id===r.entry.same_as));
+    for(const [brand,n] of Object.entries({mcd:267,kfc:239}))
+      assert.equal(batch.filter(r=>r.entry.action==='add'&&r.point.brand===brand).length,n);
+    assert.equal(batch.filter(r=>r.entry.action==='add'&&r.point.cc==='CN').length,450);
+  });
+
+  test('the Mexico survey covers all 37 decisions, 16 additions, 2 corrections, 17 duplicate IDs and 2 exclusions',()=>{
+    const {list}=api.reviewCases(data,true);
+    const batch=list.filter(api.mexicoNotes);
     const checks=keyed(csv('sources/field/dec_mexico/checks'),q=>q.id);
     const removed=csv('sources/field/dec_mexico/remove').filter(q=>q.action==='omit');
     const retired=csv('sources/field/dec_mexico/retired');
@@ -40,12 +62,12 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     assert.equal(removed.length,1);
     assert.equal(retired.length,18);
     assert.equal(paired.size,17);
-    assert.equal(list.length,874);
+    assert.equal(list.length,1435);
     assert.equal(batch.length,37);
     assert.equal(checks.size,18);
     assert.deepEqual(batch.map(r=>r.entry.id),api.mexicoIds);
     assert.deepEqual(new Set(api.mexicoIds),new Set([...checks.keys(),removed[0].id,...retired.map(p=>p.id)]));
-    assert.equal(list[0].entry.id,'add-a2fa8a247793f');
+    assert.equal(batch[0].entry.id,'add-a2fa8a247793f');
     for(const [brand,count] of [['mcd',3],['kfc',13]]){
       assert.equal(batch.filter(r=>r.entry.action==='add'&&r.point.brand===brand).length,count);
     }
@@ -96,7 +118,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const latest=list.filter(api.sataraNotes);
     const expected=keyed(['satara','gallery_k','gallery_m','brazil','zhuhai']
       .flatMap(dir=>csv('sources/field/dec_'+dir+'/extra')),r=>r.id);
-    assert.equal(list.filter(x=>!api.latestNotes(x)).length,837);
+    assert.equal(list.filter(x=>!api.latestNotes(x)&&!api.mexicoNotes(x)).length,837);
     assert.equal(latest.length,84);
     assert.deepEqual(new Set(latest.map(r=>r.entry.id)),new Set(expected.keys()));
     const fresh=latest.filter(r=>r.entry.action==='add');
@@ -203,6 +225,8 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       const rows=api.marketReport(data,edition);
       const pending=keyed(rows,r=>r.brand+'/'+r.cc);
       const scopes=['global','mainland','outside_mainland'];
+      const overview=api.regionReport(data,edition);
+      assert.deepEqual(Object.keys(api.regions),scopes);
       const totals=keyed(source.filter(r=>scopes.includes(r.scope)),r=>r.brand+'/'+r.scope);
       for(const r of source){
         if(scopes.includes(r.scope))continue;
@@ -231,6 +255,7 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
           // Count unmatched stops in the snapshot. They have no individual benchmark.
           const n=sum(part,'n'),ref=sum(part.filter(r=>r.ref!==null),'ref');
           assert.deepEqual([n,ref,n-ref],[+total.snapshot,+total.benchmark,+total.difference],key);
+          assert.deepEqual(overview[brand][scope],{n,ref},key);
           assert.equal(ref,scope==='global'?data.official[brand]:scope==='mainland'?cn:data.official[brand]-cn,key);
           if(scope==='global')assert.equal(n,data.editions.stats[edition].routes[brand].stops);
         }
@@ -248,7 +273,16 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const map=keyed(api.routeFor(data,'mcd','fieldcheck'),r=>r.id);
     const notes=new Set(data.editions.fieldcheck.changes.filter(p=>
       p.country==='CN'&&p.brand==='mcd'&&['add','move'].includes(p.action)).map(p=>p.id));
-    assert.equal(notes.size,124);
+    assert.equal(notes.size,362);
+    const edits=[...csv('sources/field/dec_cross/evidence').map(r=>r.id).filter(id=>id.startsWith('m-')),
+      'm-2584dbcaa1b97','m-70b27eb56697f'];
+    for(const id of edits){
+      const change=data.editions.fieldcheck.changes.find(p=>p.id===id);
+      assert.equal(change.action,'edit');
+      assert.equal(change.country,'CN');
+      notes.add(id);
+    }
+    assert.equal(notes.size,367);
     assert.equal(index.size,8619);
     assert.equal(details.length,8620);
     const used=new Set();
@@ -269,9 +303,13 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
         assert.ok(notes.delete(hit.note),hit.note);
       }
     }
-    assert.equal(used.size,221);
+    assert.equal(used.size,464);
     assert.equal(notes.size,0);
     for(const [query,city,page,row,id] of [
+      ['北京朝外','北京市',6,8,'m-70b27eb56697f'],
+      ['上海龙腾大道','上海市',29,6,'m-2584dbcaa1b97'],
+      ['秦皇岛万达','秦皇岛市',1,7,'add-265c0e1b6ca4d'],
+      ['潮州奎元广场','潮州市',1,8,'add-ccf67fa6c31ab'],
       ['石家庄中山东路北国','石家庄市',2,7,'add-04f96e4ae10a8'],
       ['天津吉利大厦','天津市',25,2,'add-611ec61a030a0'],
       ['上海黄浦华旭国际大厦','上海市',61,1,'add-590b09aff7055'],
@@ -324,9 +362,9 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       const {incoming,outgoing}=api.cityCorrections.get(city);
       assert.equal(ids.length-omitted.length+incoming.length-outgoing.length,row.count-row.before,city);
       if(city==='珠海市'){
-        assert.deepEqual(incoming,['m-3828bbfff262b']);
-        assert.ok(!ids.includes(incoming[0]));
-        assert.equal(row.count,22);
+        assert.deepEqual(incoming.slice().sort(),['m-08801277f42e4','m-178fdd002bee3','m-2fb0929f6edbd','m-3828bbfff262b']);
+        assert.ok(incoming.every(id=>!ids.includes(id)));
+        assert.equal(row.count,28);
         assert.equal(row.before,21);
       }else assert.deepEqual(incoming,[]);
       assert.deepEqual(outgoing,[]);
@@ -368,15 +406,15 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     }
   });
 
-  test('the address screen keeps every candidate, with five retired IDs, their successors and accurate plots',()=>{
+  test('the address screen keeps every candidate, with six retired IDs, their successors and accurate plots',()=>{
     const rows=csv('sources/field/dec_address/groups');
     const groups=api.addressBook(data);
     assert.equal(groups.length,134);
     assert.equal(groups.filter(g=>g.min<=300).length,23);
     assert.equal(groups.filter(g=>g.max<=300).length,22);
-    assert.equal(groups.filter(g=>g.merged).length,4);
+    assert.equal(groups.filter(g=>g.merged).length,5);
     const oldIDs=groups.flatMap(g=>g.members.filter(m=>m.index<0).map(m=>m.point.id)).sort();
-    assert.deepEqual(oldIDs,['k-1b8d3083567a1','k-6e24547387b91','m-1acf4e3ee9ee1','m-8bd915ec108fc','m-96fffaad48646']);
+    assert.deepEqual(oldIDs,['k-1b8d3083567a1','k-5ca6513df1344','k-6e24547387b91','m-1acf4e3ee9ee1','m-8bd915ec108fc','m-96fffaad48646']);
     assert.equal(groups[0].merged.id,'k-6e24547387b91');
     assert.equal(groups[0].merged.same_as,groups[0].key);
     assert.equal(groups[1].key,'m-7f27d78e67364');
@@ -428,9 +466,9 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       ['add-cb49ac0f78a85','m-65f6936448ba1','m-7e364e4442597']);
     assert.ok(abasto.example.reason.includes('三个铺号'));
     const local=preset.filter(p=>p.cc==='CN');
-    assert.equal(local.length,6441);
+    assert.equal(local.length,6894);
     assert.equal(new Set(local.map(p=>[p.lat,p.lon].join(','))).size,data.editions.fieldcheck.mainlandSites);
-    assert.equal(data.editions.fieldcheck.mainlandSites,6433);
+    assert.equal(data.editions.fieldcheck.mainlandSites,6847);
   });
 
   test('the radius experiment uses all accepted outlets and the actual nearest same-brand prior stop',()=>{
@@ -536,10 +574,12 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
     const [k,m]=plan.stops;
     assert.deepEqual(plan.stops.map(p=>p.stop.id),['k-f3ca6c8666228','add-596af33db984c']);
     assert.equal(k.index+1,m.index);
-    assert.equal(k.index+1,20582);
+    assert.equal(k.index+1,19654);
     assert.deepEqual(plan.stops.map(p=>p.stop.brand),['kfc','mcd']);
-    assert.equal(plan.next.id,'m-1044bc6267c28');
-    assert.ok(Math.abs(plan.afterKm-65.15323)<1e-6);
+    assert.equal(plan.next.id,'k-be9581f948d58');
+    assert.equal(plan.next.city,'Khed Shivapur');
+    assert.equal(plan.next.brand,'kfc');
+    assert.ok(Math.abs(plan.afterKm-63.518751046)<1e-6);
     assert.ok(Math.abs(plan.offset-45.04815839)<1e-6);
     assert.ok(Math.abs(plan.mapPoints[1][0]-plan.mapPoints[0][0]-plan.offset)<1e-6);
     assert.ok(plan.mapPoints.every(([,y])=>Math.abs(y)<1e-6));
@@ -590,10 +630,10 @@ export function registerEditionAudits({api,data,read,captureZip,close}){
       if(!places.has(key))places.set(key,[]);
       places.get(key).push(i);
     }
-    assert.equal(points.size,66718);
-    assert.equal(places.size,66708);
+    assert.equal(points.size,67197);
+    assert.equal(places.size,67148);
     const groups=[...places.values()].filter(g=>g.length>1);
-    assert.equal(groups.length,10);
+    assert.equal(groups.length,49);
     const pairs=groups.map(g=>{
       assert.equal(g.length,2);
       assert.equal(g[1]-g[0],1);

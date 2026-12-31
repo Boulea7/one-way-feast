@@ -11,6 +11,12 @@
 .mx-heading,.mx-label,.mx-figure,.mx-detail{display:flex;align-items:center}
 .mx-heading{justify-content:space-between;margin-bottom:13px;gap:12px}
 .inside .mx-heading h3{font-size:clamp(17px,3.5cqw,21px);font-weight:700;line-height:1.2;margin:0}
+.mx-heading h3 small{font:550 13px var(--mono);color:var(--dim);vertical-align:middle}
+.mx-current{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;
+  margin-top:11px;font:500 13px/1.5 var(--font);color:var(--dim)
+}
+.mx-current strong{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mx-heading>span{
   display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.08em;
   font:750 16px/1 var(--narrow);color:var(--ink)
@@ -37,7 +43,7 @@
 .mx-detail:before{content:"";width:23px;flex:none;border-top:3px solid var(--kfc)}
 .mx-records .mx-detail:before{border-top:2px dashed currentColor}
 .mx-cases button:hover :is(.mx-detail,.mx-label svg){color:var(--accent)}
-.inside .mx-notes p{margin:11px 0 0;font-size:13px;color:var(--dim);line-height:1.6;text-wrap:pretty}
+.inside .mx-notes p{margin:6px 0 0;font-size:13px;color:var(--dim);line-height:1.6;text-wrap:pretty}
 .mexico .satara-actions button span,.mexico .satara-actions a span{margin-left:-4px}
 .mexico[data-cinema=wide] .mx-notes{display:none}
 @media(max-width:1290px){
@@ -70,7 +76,8 @@
 }
 @media(max-height:630px) and (orientation:landscape){
   .mexico .mx-notes{container-type:inline-size}
-  .mx-notes .mx-heading{margin-bottom:9px}
+  .mx-notes .mx-heading{margin-bottom:7px}
+  .mx-current{margin-top:7px}
   .mx-notes .mx-cases{display:flex;flex-direction:column}
   .mx-notes .mx-cases:after{display:none}
   .mx-notes .mx-cases button{grid-template-columns:1fr auto;width:100%;padding:10px}

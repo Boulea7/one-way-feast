@@ -5,11 +5,11 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const {outputFiles:[js]}=await build({
-  stdin:{contents:'export * from "./data";export * from "./review";export * from "./door-maps";export * from "./additions";',
+  stdin:{contents:'export * from "./mexico-stops";export * from "./data";export * from "./review";export * from "./door-maps";export * from "./additions";',
     resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
   loader:{'.txt':'text'},platform:'browser',format:'esm',bundle:true,write:false
 });
-const {unpack,routeFor,reviewCases,latestNotes,mexicoSheets,sourceLinks,normalize}=await import(
+const {meridaVisit,mexicoFilm,unpack,routeFor,reviewCases,mexicoNotes,mexicoSheets,sourceLinks,normalize}=await import(
   'data:text/javascript;base64,'+Buffer.from(js.contents).toString('base64'));
 
 const read=file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8');
@@ -20,7 +20,7 @@ function published(){
     globalThis.window={FEAST:JSON.parse(read('docs/tour.js').match(/window\.FEAST=("[A-Za-z0-9+/=]+");/)[1])};
     const data=unpack(),{active,list}=reviewCases(data,true);
     const inMexico=seq=>new Map(seq.filter(p=>p.cc==='MX').map(p=>[p.id,p]));
-    return {live:inMexico(active),order:active.map(p=>p.id),notes:list.filter(latestNotes),
+    return {live:inMexico(active),order:active,notes:list.filter(mexicoNotes),
       brands:Object.fromEntries(['kfc','mcd'].map(b=>[b,inMexico(routeFor(data,b,'fieldcheck'))]))};
   }finally{
     if(previous===undefined)delete globalThis.window;else globalThis.window=previous;
@@ -152,17 +152,53 @@ test('Mexico · actual source coordinates agree with map pin roles, north and me
   }
 });
 
-test('Mexico · only the solid line in the short represents a leg of the combined itinerary',()=>{
+test('Mexico · the v1.8.1 camera survey records one consecutive leg and a separate DENUE comparison',()=>{
+  const {merida,veracruz}=JSON.parse(read('studio/mx/survey.json'));
+  assert.equal(mexicoFilm.edition,'v1.8.1');
+  assert.ok(read('studio/mx/build.py').includes("s['edition']='v1.8.1'"));
+  assert.deepEqual(mexicoFilm.merida,[{id:'k-9e349e20ce418',branch:'1129'},{id:'add-a2fa8a247793f',branch:'1397'}]);
+  assert.deepEqual(merida.points.map(p=>[p.id,p.visit]),[['k-9e349e20ce418',61300],['add-a2fa8a247793f',61301]]);
+  assert.deepEqual(veracruz.points.map(p=>[p.id,p.visit]),[['11786131',null],['12296890',60702]]);
+  for(const [shot,m] of [[merida,316.341949],[veracruz,99.038103]]){
+    close(shot.metres,m,.000001,'survey');
+    close(metres(...shot.points),m,.000001,'coordinates');
+  }
+  for(const p of merida.points)close(metres(p,live.get(p.id)),0,.01,p.id);
+  for(const p of veracruz.points)close(metres(p,signals.get(p.id)),0,.01,p.id);
+});
+
+test('Mexico · live route retains the two filmed shops and only one Veracruz stop',()=>{
   const a='k-9e349e20ce418',b='add-a2fa8a247793f',c='add-9a83db287d504';
   const merida=mexicoSheets.get(b),veracruz=mexicoSheets.get(c);
   assert.equal(merida.case,'9469356');
   assert.equal(merida.branch,'1397');
   assert.equal(veracruz.branch,'1439');
-  assert.ok(order.indexOf(a)>=0&&order.indexOf(c)>=0);
-  assert.equal(order.indexOf(b),order.indexOf(a)+1);
+  for(const id of [a,b,c])assert.equal(live.get(id).brand,'kfc',id);
+  assert.match(live.get(a).address,/Calle 67/);
+  assert.match(live.get(b).address,/Calle 65/);
+  assert.equal(live.get(c).ref,'12296890');
+  const i=order.indexOf(live.get(a)),j=order.indexOf(live.get(b));
+  assert.ok(i>=0&&j>=0&&order.includes(live.get(c)));
+  const visit=meridaVisit(order);
+  assert.equal(visit.index,Math.min(i,j));
+  assert.ok(visit.order.startsWith(i<j?'1129':'1397')&&visit.order.endsWith(i<j?'1397':'1129'));
+  if(Math.abs(i-j)===2&&order[visit.index+1].brand==='mcd')assert.match(visit.order,/→ 麦当劳 →/);
+  close(merida.distance,316.34,.005,'Mérida');
+  close(veracruz.distance,99.04,.005,'Veracruz');
   close(metres(live.get(a),live.get(b)),merida.distance,.01,'1129 → 1397');
   close(metres(signals.get(veracruz.case),signals.get('11786131')),veracruz.distance,.01,'DENUE');
   assert.equal([...live.values()].filter(p=>p.brand==='kfc'&&metres(p,live.get(c))<150).length,1);
+});
+
+test('Mexico · the live jump targets the earlier shop in either direction, with or without intermediate stops',()=>{
+  const a=live.get('k-9e349e20ce418'),b=live.get('add-a2fa8a247793f');
+  const m={id:'m-834a71e75f542',brand:'mcd'},other={id:'another',brand:'kfc'};
+  for(const [route,index,order] of [
+    [[a,b],0,'1129 → 1397'],[[other,b,a],1,'1397 → 1129'],
+    [[other,a,m,b],1,'1129 → 麦当劳 → 1397'],[[b,m,a],0,'1397 → 麦当劳 → 1129'],
+    [[a,other,b],0,'1129 → 肯德基 → 1397'],[[b,m,other,a],0,'1397 → 途经 2 站 → 1129']
+  ])assert.deepEqual(meridaVisit(route),{index,order});
+  for(const incomplete of [[],[a],[b],[{...a,brand:'mcd'},b]])assert.equal(meridaVisit(incomplete),null);
 });
 
 test('Mexico · Toluca 700 stays separate from 705 after the correction and a distant address twin remains',()=>{

@@ -17,7 +17,8 @@ from tools.verify import expect
 
 FILE = HERE / "notice-lookup.csv"
 FIELDS = "city page row name_sha256 link_codes".split()
-EVIDENCE = ("blank", "east", "extra", "first", "gallery_m", "north", "recheck", "west", "yellow")
+EVIDENCE = ("blank", "east", "extra", "first", "gallery_m", "north", "recheck", "west", "yellow",
+            "planet", "szm", "cross", "sites", "direct", "binjiang")
 
 
 def table(f):
@@ -90,6 +91,19 @@ def index_data():
             expect(positions.get(point) == r["notice_name_sha256"], "Notice changed for "+r['id'])
             expect(keys[point] not in refs and r['id'] in added, "Repeated or missing note")
             refs[keys[point]] = r['id']
+    # Two corrections of mixed-source addresses can also be linked by
+    # exact current disclosure names and the historical shop and street.
+    corrected = {p["id"]: p for p in table(HERE.parent / "field/dec_pairs/addresses.csv")}
+    for uid, city, page, row, shop, address in [
+        ("m-2584dbcaa1b97", "上海市", 29, 6, "龙腾大道", "龙腾大道 2121 号"),
+        ("m-70b27eb56697f", "北京市", 6, 8, "朝外", "昆泰国际中心 2728"),
+    ]:
+        pos = city, page, row
+        digest = sha256(("麦当劳" + city[:-1] + shop + "餐厅").encode()).hexdigest()
+        r = corrected[uid]
+        expect(r["city"] == city and r["name"] == "麦当劳 · " + shop and address in r["address"]
+               and positions[pos] == digest and keys[pos] not in refs, "Unexpected corrected address " + uid)
+        refs[keys[pos]] = uid
     # Anchor the five accepted shake-list venues, including the warning on
     # Tianjin's ambiguous link. No link is inferred from a map distance.
     by_item = {r["item"]: r for r in table(HERE.parent/"field/dec_shakes/screen.csv") if r["stage"] == "site"}
@@ -131,8 +145,8 @@ def index_data():
             anchors[keys[pos]] = next(iter(ids))
             if survey.startswith("field/dec_"):
                 refs[keys[pos]] = anchors[keys[pos]]
-    expect(len(set(refs.values()))==len(refs)==124, 'Missing note references')
-    expect(len(set(anchors.values()))==len(anchors)==221, 'Missing map references')
+    expect(len(set(refs.values()))==len(refs)==367, 'Missing note references')
+    expect(len(set(anchors.values()))==len(anchors)==464, 'Missing map references')
     return dict(digests=base64.b64encode(packed).decode('ascii'), multi=ambiguous,
                 notes=refs, stops=anchors)
 

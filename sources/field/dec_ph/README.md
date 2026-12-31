@@ -1,6 +1,6 @@
 # 菲律宾肯德基多出的 162 个编号从哪里来？
 
-[2026 年 9 月 30 日季度表](../../brand/quarter/fieldcheck.csv)列菲律宾肯德基 **475 家**。[12 月 27 日品牌目录快照](../dec_stores/directories.csv)列 **366 个标记**。[v1.8.1 补漏版](../../../data/fieldcheck/stops.csv)收录 **637 个编号**。三个数字的日期和统计口径不同。季报给出总量，[官网](https://www.kfc.com.ph/stores)展示可查询的分店，地图还保留历史来源中的地点。
+[2026 年 9 月 30 日季度表](../../brand/quarter/fieldcheck.csv)列菲律宾肯德基 **475 家**。[12 月 27 日品牌目录快照](../dec_stores/directories.csv)列 **366 个标记**。[v1.9.0 补漏版](../../../data/fieldcheck/stops.csv)收录 **637 个编号**。三个数字的日期和统计口径不同。季报给出总量，[官网](https://www.kfc.com.ph/stores)展示可查询的分店，地图还保留历史来源中的地点。
 
 - 366 个官网标记各有一个地图编号与其经纬度完全相同。364 个编号的来源含 AllThePlaces，另 2 个直接取自品牌目录。两边可能同源，坐标相同只能证明已有对应点，不能独立证实仍在营业。
 - 余下 271 个都是沿用的旧编号。其中 106 个含 OpenStreetMap 来源。另 165 个带 `check`，包括仅 Overture 的 104 个、Overture 和 Foursquare 共同收录的 56 个、仅 Foursquare 的 5 个。
@@ -27,9 +27,9 @@
 
 | 联合路线 | [目录标记](../dec_stores/markers.csv) | 品牌页面 | 纬度、经度 |
 |---:|---|---|---|
-| 3,679 | `mcd-PH353` | [麦当劳主路店 535](https://www.mcdonalds.com.ph/store-locator) | 11.9631000, 121.9265000 |
-| 3,680 | `mcd-PH34` | [麦当劳海滨店 1031](https://www.mcdonalds.com.ph/store-locator) | 11.9601500, 121.9254620 |
-| 3,681 | `PH316` | [肯德基半岛酒店店](https://www.kfc.com.ph/stores/kfc-boracay) | 11.9593778, 121.9259302 |
+| 3,678 | `mcd-PH353` | [麦当劳主路店 535](https://www.mcdonalds.com.ph/store-locator) | 11.9631000, 121.9265000 |
+| 3,679 | `mcd-PH34` | [麦当劳海滨店 1031](https://www.mcdonalds.com.ph/store-locator) | 11.9601500, 121.9254620 |
+| 3,680 | `PH316` | [肯德基半岛酒店店](https://www.kfc.com.ph/stores/kfc-boracay) | 11.9593778, 121.9259302 |
 
 麦当劳两家分店有不同编号，共用品牌查询入口。[复核表](../dec_stores/review.csv)列地址、场所旁证和品牌原始编号。[岛图](../dec_stores/map/)中的两段球面距离为 346.916 米和 99.834 米，共约 447 米。坐标为目录标记，不能据此确定入口或步行距离。上面的 637 个肯德基编号中仅含这三站里的 `PH316`。
 

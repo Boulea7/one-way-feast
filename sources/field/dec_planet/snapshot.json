@@ -1,0 +1,25 @@
+{
+  "index": "OpenStreetMap, PBF from https://planet.openstreetmap.org/pbf/planet-261214.osm.pbf, converted to RDF TTL using osm2rdf, with the updates until 2026-12-29 13:00 UTC",
+  "raw_sha256": {
+    "recent.csv": "82c720ed1dc8682e176fb5c417bf88f3f6aac4f308deeee30d303bb79d07bfc6",
+    "other.csv": "ae65d6e026dda274d1ca14699e3e00587af3a0565c5d8d5289a46df08417f640",
+    "norway.csv": "9479ee34081333657709acfe0a95929756308c39f49607f379ffb3d152b98eab",
+    "flags.csv": "c7a47ce03e4f6e55aaa379e033c9032ba3852ace4905437ad5fca54f5a05e71c",
+    "sites.csv": "afeae00d14282921d8eb36d505a41723a4322f43c4f398c4deb6d58f8645a7fc",
+    "changed.csv": "bb5562e5c506236dd9cde910183dfee393699c402d5d40818648f63ea955f474"
+  },
+  "saved_sha256": {
+    "recent.rq": "748038074573e91ade49ff80b59d07524e1c6484f659c129db31c365fb0978b3",
+    "other.rq": "fed66038f91a0770c5e6cec6a87e6bd4cb473ab7574a1f9d8e99997b3138eb93",
+    "norway.rq": "6f7fcc3e0eec8722131eb8934b0196ac25c8420726d34841eb46f38440c4b754",
+    "flags.rq": "189d65228f69bd2162595b60c5d2459373a0254be4f8b40f57988b8593bf9107",
+    "flags.csv": "c7a47ce03e4f6e55aaa379e033c9032ba3852ace4905437ad5fca54f5a05e71c",
+    "sites.rq": "39d83e41725ab4be2d77650d11a22a14a4e4f4487907698b1c748aea2c30ea40",
+    "sites.csv": "afeae00d14282921d8eb36d505a41723a4322f43c4f398c4deb6d58f8645a7fc",
+    "changed.rq": "ade85054d4180a1d9adff59412dbea0f59b82d5eb36cdec25cc603653b982c54",
+    "changed.csv": "bb5562e5c506236dd9cde910183dfee393699c402d5d40818648f63ea955f474",
+    "norway.csv": "8f49753d02af5bc3db62fed8565e052bfd67c858153838a99a3038fddeb768bb",
+    "delta.csv.gz": "63d872379b9b3713316a8948fac081745fe83ce61713fac45f6ea3f918b89a67"
+  },
+  "norway_restaurants_html_sha256": "64ebd8a72f2ef43be9f55d84b4a1cab2045cdf040bc3681c4d7f13b23d4388ec"
+}

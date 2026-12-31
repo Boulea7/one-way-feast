@@ -6,7 +6,6 @@
 .rv-fixed-area{color:var(--dim);font-size:14px;gap:5px;padding-inline:10px}
 .rv-fixed-area svg,.rv-filter-toggle svg{width:16px;height:16px}
 .rv-filter .rv-filter-toggle,.rv-actions:empty{display:none}
-.rv-region{margin-left:-4px}
 .rv-period{display:inline-flex;align-items:center;background:var(--chip);padding:3px;gap:2px;border-radius:12px}
 .rv-period button{min-height:38px;font-size:13px;gap:6px;line-height:1;color:var(--dim);padding-inline:13px;border-radius:9px;white-space:nowrap}
 .rv-period button b{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
@@ -44,7 +43,6 @@
 }
 @media(max-width:375px){
   .rv-period button{padding-inline:8px;gap:4px}
-  .rv-region{display:none}
 }
 @media(max-width:339px){
   .rv-period button{padding-inline:6px}
@@ -203,4 +201,15 @@
   .rv-facets>.rv-control:first-child{max-width:none}
   .rv-nav select{padding-inline:10px 27px}
   .rv-nav .rv-control>svg{right:8px}
+}
+@media(max-width:419px){
+  .rv-switch .rv-period button{font-size:12px;gap:3px;padding-inline:5px}
+  .rv-period button b{font-size:12px}
+  .rv-switch>button{white-space:nowrap}
+}
+@media(max-width:359px){
+  .rv-switch .rv-period{padding:2px;gap:0}
+  .rv-switch .rv-period button{padding-inline:6px}
+  .rv-switch .rv-period button:last-child b{display:none}
+  .rv-page:not(.rv-series) .rv-switch>button svg{display:none}
 }

@@ -1,0 +1,15 @@
+place,updated,version,coord,key,value
+https://www.openstreetmap.org/node/2788528228,2018-12-14T07:06:01,2,POINT(10.712834 59.927081),https://www.openstreetmap.org/wiki/Key:addr:housenumber,43
+https://www.openstreetmap.org/way/44172000,2026-12-29T11:12:37,12,"POLYGON((9.4885224 48.0213141,9.4889412 48.0211336,9.489041 48.021244,9.4886317 48.0214229,9.4885224 48.0213141))",https://www.openstreetmap.org/wiki/Key:addr:housenumber,45
+https://www.openstreetmap.org/node/6136462268,2020-03-15T07:17:07,2,POINT(10.777197 59.927011),https://www.openstreetmap.org/wiki/Key:addr:housenumber,133
+https://www.openstreetmap.org/node/6136462268,2020-03-15T07:17:07,2,POINT(10.777197 59.927011),https://www.openstreetmap.org/wiki/Key:addr:street,Trondheimsveien
+https://www.openstreetmap.org/node/2788528228,2018-12-14T07:06:01,2,POINT(10.712834 59.927081),https://www.openstreetmap.org/wiki/Key:addr:street,Kirkeveien
+https://www.openstreetmap.org/way/44172000,2026-12-29T11:12:37,12,"POLYGON((9.4885224 48.0213141,9.4889412 48.0211336,9.489041 48.021244,9.4886317 48.0214229,9.4885224 48.0213141))",https://www.openstreetmap.org/wiki/Key:addr:street,Herbertinger Straße
+https://www.openstreetmap.org/node/12647263603,2026-03-19T13:39:41,2,POINT(10.7772538 59.9269840),https://www.openstreetmap.org/wiki/Key:amenity,fast_food
+https://www.openstreetmap.org/node/14531134877,2026-12-29T11:14:27,7,POINT(9.5129292 48.0063434),https://www.openstreetmap.org/wiki/Key:amenity,fast_food
+https://www.openstreetmap.org/way/44172000,2026-12-29T11:12:37,12,"POLYGON((9.4885224 48.0213141,9.4889412 48.0211336,9.489041 48.021244,9.4886317 48.0214229,9.4885224 48.0213141))",https://www.openstreetmap.org/wiki/Key:building,retail
+https://www.openstreetmap.org/way/44172000,2026-12-29T11:12:37,12,"POLYGON((9.4885224 48.0213141,9.4889412 48.0211336,9.489041 48.021244,9.4886317 48.0214229,9.4885224 48.0213141))",https://www.openstreetmap.org/wiki/Key:disused:amenity,fast_food
+https://www.openstreetmap.org/way/44172000,2026-12-29T11:12:37,12,"POLYGON((9.4885224 48.0213141,9.4889412 48.0211336,9.489041 48.021244,9.4886317 48.0214229,9.4885224 48.0213141))",https://www.openstreetmap.org/wiki/Key:disused:brand,McDonald's
+https://www.openstreetmap.org/way/44172000,2026-12-29T11:12:37,12,"POLYGON((9.4885224 48.0213141,9.4889412 48.0211336,9.489041 48.021244,9.4886317 48.0214229,9.4885224 48.0213141))",https://www.openstreetmap.org/wiki/Key:disused:name,McDonald's
+https://www.openstreetmap.org/node/12647263603,2026-03-19T13:39:41,2,POINT(10.7772538 59.9269840),https://www.openstreetmap.org/wiki/Key:name,Fly Chicken
+https://www.openstreetmap.org/node/14531134877,2026-12-29T11:14:27,7,POINT(9.5129292 48.0063434),https://www.openstreetmap.org/wiki/Key:name,McDonald’s

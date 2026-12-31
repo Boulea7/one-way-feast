@@ -1,22 +1,43 @@
 # 哪些门店还没上图，哪些可能收错了？
 
-**[补漏版 v1.8.1](../data/fieldcheck/)收录 66,718 个门店编号，仍无法保证吃遍所有门店。** 两家品牌在 2026 年第三季度末合计披露 81,975 家，地图比这个数少 15,257 个。单看中国内地就少 16,261 个，其他市场合计多 1,004 个，抵消了部分差额。逐店比对才能区分漏收、重记、迁址以及不同日期的开关店。
+**[补漏版 v1.9.0](../data/fieldcheck/)收录 67,197 个门店编号，仍无法保证吃遍所有门店。** 两家品牌在 2026 年第三季度末合计披露 81,975 家，地图比这个数少 14,778 个。单看中国内地就少 15,808 个，其他市场合计多 1,030 个，抵消了部分差额。逐店比对才能区分漏收、重记、迁址以及不同日期的开关店。
 
 [看长滩岛漏掉的三家店](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=boracay) · [按地区看缺口](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=empty) · [改变肯德基查找半径](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=mainland)
 
 | 范围 | 影片版 | 补站版 | 扩展版 | 复核版 | 补漏版 | 三季度披露 | 补漏版减披露 | 数量比 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 全球肯德基 | 24,126 | 24,159 | 24,375 | 24,548 | **24,685** | 35,421 | −10,736 | 69.69% |
-| 全球麦当劳 | 41,717 | 41,719 | 41,828 | 41,867 | **42,033** | 46,554 | −4,521 | 90.29% |
-| 全球合计 | 65,843 | 65,878 | 66,203 | 66,415 | **66,718** | 81,975 | −15,257 | 81.39% |
-| 内地肯德基 | 3,162 | 3,162 | 3,227 | 3,265 | **3,333** | 14,307 | −10,974 | 23.30% |
-| 内地麦当劳 | 2,881 | 2,881 | 2,962 | 2,986 | **3,108** | 8,395 | −5,287 | 37.02% |
-| 内地合计 | 6,043 | 6,043 | 6,189 | 6,251 | **6,441** | 22,702 | −16,261 | 28.37% |
-| 内地以外合计 | 59,800 | 59,835 | 60,014 | 60,164 | **60,277** | 59,273 | +1,004 | 101.69% |
+| 全球肯德基 | 24,126 | 24,159 | 24,375 | 24,548 | **24,898** | 35,421 | −10,523 | 70.29% |
+| 全球麦当劳 | 41,717 | 41,719 | 41,828 | 41,867 | **42,299** | 46,554 | −4,255 | 90.86% |
+| 全球合计 | 65,843 | 65,878 | 66,203 | 66,415 | **67,197** | 81,975 | −14,778 | 81.97% |
+| 内地肯德基 | 3,162 | 3,162 | 3,227 | 3,265 | **3,546** | 14,307 | −10,761 | 24.79% |
+| 内地麦当劳 | 2,881 | 2,881 | 2,962 | 2,986 | **3,348** | 8,395 | −5,047 | 39.88% |
+| 内地合计 | 6,043 | 6,043 | 6,189 | 6,251 | **6,894** | 22,702 | −15,808 | 30.37% |
+| 内地以外合计 | 59,800 | 59,835 | 60,014 | 60,164 | **60,303** | 59,273 | +1,030 | 101.74% |
 
 [全球数据](../sources/brand/)和[内地数据](../sources/brand/mainland.csv)均截至 2026 年 9 月 30 日，全球已含内地。上表的「影片版」指 12 月 19 日冻结的 [84 秒原片底表](../data/)，[三分钟正片](https://boulea7.github.io/one-way-feast/?view=moon)采用 66,415 站的[复核版](../data/revised/)。**数量比只比较规模。** 地图在 12 月整理，与财报的日期和统计口径有差异。即使数量比超过 100%，也可能同时漏掉和重复收录门店。补入同一商场和偏远岛屿对路线的影响不同，不能按数量比推算里程。
 
-## 墨西哥多了 16 个新点，为什么总数少了 3 个？
+## v1.9.0 的 506 个新编号与 27 次归并
+
+在 [v1.8.1](https://github.com/Boulea7/one-way-feast/tree/v1.8.1/data/fieldcheck) 的 66,718 站上做了[十批核查](../data/fieldcheck/)。两个品牌合计新增 506 站，校正 22 个坐标，更正 6 条资料，另归并 27 个重复编号。中国内地新增 450 个编号，安徽枞阳归并一条，珠海由其他地区改归内地 4 条，净增 453 个。其余市场净增 26 个。
+
+| 相对上期 | 肯德基 | 麦当劳 | 合计 |
+| --- | ---: | ---: | ---: |
+| v1.8.1 编号 | 24,685 | 42,033 | 66,718 |
+| 新增 | 239 | 267 | 506 |
+| 归并 | −26 | −1 | −27 |
+| 校位，编号不变 | 17 | 5 | 22 |
+| 改资料，编号不变 | 1 | 5 | 6 |
+| v1.9.0 编号 | 24,898 | 42,299 | 67,197 |
+
+**能定位到哪里？** 新增的 506 站中，49 处采用餐厅参考点，174 处定位到建筑，283 处只定位到地块或设施。347 条带有 `check` 标记。其他记录也可能有误。[内地商场核查](../sources/field/dec_sites/)逐条检查了 749 条线索，在 408 个场地新增 431 站，另有 2 条已在[滨江批次](../sources/field/dec_binjiang/)计入，316 条暂缓。用[原文索引与地图核验脚本](../sources/field/dec_sites/mapcheck.py)可以复查各张轮廓图的来源。
+
+**零米能算两家吗？** [秦皇岛和曼谷的短片](https://boulea7.github.io/one-way-feast/?view=zero)展示了商场铺号、店号和楼层的区别。联合线有 49 组相同坐标，其中 48 组跨品牌。唯一同品牌的一组位于曼谷。[在意大利官网列出的 183 个店号](../sources/field/dec_italia/)中，有一条测试记录和一条同址别名待核。与 175 个旧编号核对后，保留 168 个旧编号，另补 13 个，合计 181 个。
+
+**很近也可能漏。** [同品牌 60 米筛查](../sources/field/dec_near/)覆盖前七批合并后的 67,166 站，共查出 108 对，涉及 215 个编号。逐项核对和追查后校正 20 处坐标，归并 9 个编号，找回印度海得拉巴的一家肯德基。两家店的参考点只相距约 24.63 米，有不同的楼层和铺号。[海岸与国界复查](../sources/field/dec_coast/)又从 65 条曾被位置规则排除的记录中补入 33 家，有一条与意大利店号交叠，只记一次。
+
+**怎么确定仍然有缺口？** 若强行假设两张表同日、口径相同，内地至少短缺 15,808 个编号，已经大于全球净差 14,778。实际资料跨越多个日期，开关店、旧地址、同商场多柜台和内部餐厅都会影响数字。肯德基在内地外合计多 238 个编号，麦当劳多 792 个。各市场的正负差额无法互相补店。
+
+## v1.8.1 墨西哥多了 16 个新点，为什么总数少了 3 个？
 
 [墨西哥企业名录](../sources/field/dec_mexico/)覆盖 32 个州级行政区。采用能按文件哈希复核的 2026 年 5 月存档，共 6,138,075 行。[11 月通报](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/denue/DENUE2026_11.pdf)总数已变为 6,148,247 行，本次未获得同等可复核的 11 月逐店快照。行业和名称初筛返回 1,791 条，进一步筛出 931 条品牌线索，其中 46 条距旧表最近同品牌站超过 1 公里。远距离是查漏的起点，仍须核对身份和门牌。
 
@@ -26,9 +47,9 @@
 | 麦当劳 | 395 | 3 | 0 | 2 | 0 | 396 |
 | 合计 | 1,129 | 16 | 17 | 2 | 2 | 1,126 |
 
-[梅里达](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-a2fa8a247793f)的两家肯德基在 65 街和 67 街，有两个店号。相隔约 316 米的两个点是联合路线上的相邻站。[韦拉克鲁斯](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-9a83db287d504)的两条名录记录相隔约 99 米，经营者和街区相同，只找到一个独立店号，暂计一家。查[暂缓记录](../sources/field/dec_mexico/other.csv)、[同号对照](../sources/field/dec_mexico/duplicates.csv)或看[微缩短片](https://boulea7.github.io/one-way-feast/?view=mexico)。
+[梅里达](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-a2fa8a247793f)的两家肯德基在 65 街和 67 街，有两个店号。相隔约 316 米的两个点在 v1.8.1 的联合路线上相邻。到 v1.9.0，梅里达市中心的一家麦当劳排在两者之间。[韦拉克鲁斯](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-9a83db287d504)的两条名录记录相隔约 99 米，经营者和街区相同，只找到一个独立店号，暂计一家。查[暂缓记录](../sources/field/dec_mexico/other.csv)、[同号对照](../sources/field/dec_mexico/duplicates.csv)或看[微缩短片](https://boulea7.github.io/one-way-feast/?view=mexico)。
 
-[百胜集团三季度对照表](../sources/brand/quarter/fieldcheck.csv)中的墨西哥肯德基为 617 家。地图仍多 113 个编号。核查期间与披露日期不一致，保留的点仍可能重复、迁走或已经停业。
+[百胜集团三季度对照表](../sources/brand/quarter/fieldcheck.csv)中的墨西哥肯德基为 617 家。v1.8.1 的地图多 113 个编号。此后[按店号再核](../sources/field/dec_mexico_id/)归并了 11 个旧编号，现为 719 家，多 102 个。核查期间与披露日期不一致，保留的点仍可能重复、迁走或已经停业。
 
 ## v1.8.0 怎样从 66,503 站变成 66,721 站？
 
@@ -44,7 +65,7 @@
 
 这一轮以 [v1.7.1 的 66,640 站](https://github.com/Boulea7/one-way-feast/tree/v1.7.1/data/fieldcheck) 为基准。三国新增 81 站，3 站采用餐厅参考点，46 站采用建筑参考点，32 站采用街区或设施参考点。72 站附有参考半径。参考点可用于规划，实际入口和营业状态仍需另查。
 
-- **印度麦当劳从 666 到 679。** [19 条线索](../sources/field/dec_satara/)中，13 条有足够依据补入，6 条暂缓。萨塔拉两家店的地址一份写 Wade，一份写 Khed，都提到地号 313/4。沿[联合路线](https://boulea7.github.io/one-way-feast/?view=satara)看，第 20,582 站肯德基与第 20,583 站麦当劳相距 45.05 米。上一版最近的麦当劳在 65.15 公里外。
+- **印度麦当劳从 666 到 679。** [19 条线索](../sources/field/dec_satara/)中，13 条有足够依据补入，6 条暂缓。萨塔拉两家店的地址一份写 Wade，一份写 Khed，都提到地号 313/4。沿[联合路线](https://boulea7.github.io/one-way-feast/?view=satara)看，第 19,654 站肯德基与第 19,655 站麦当劳相距 45.05 米。v1.7.1 中距萨塔拉新站最近的麦当劳在 65.15 公里外。
 - **巴西肯德基从 198 到 224。** [24 城 26 站](../sources/field/dec_brazil/)中，有 7 站距此前最近的肯德基超过 100 公里。[特雷西纳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-ea4346bb7f30d)就有 329 公里。换成找最近的另一品牌，在[伊瓜苏的商场](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-dc7faa8cc4326)，两站的参考点仅隔 7.43 米。这里的距离不能当成绕行增量。
 - **中国内地从 6,398 到 6,441。** 新增 [19 家肯德基](../sources/field/dec_gallery_k/)与 [23 家麦当劳](../sources/field/dec_gallery_m/)。额外的一个编号来自[珠海拱北的校位](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=m-3828bbfff262b)。历史点标在澳门，复查铺号后向珠海方向调整约 528 米，全球总量未变。另有[两个珠海旧点](../sources/field/dec_zhuhai/)只改地名。
 
@@ -56,7 +77,7 @@
 
 ### 一座岛，漏了三家店
 
-菲律宾长滩岛的[麦当劳主路店和海滨店](https://www.mcdonalds.com.ph/store-locator)分别是 535 和 1031 号店，[肯德基](https://www.kfc.com.ph/stores/kfc-boracay)位于半岛酒店一层。旧海岸线把这三处判到了陆地外。现在沿联合线第 3,679 至 3,681 站，主路店到海滨店约 347 米，再到肯德基约 100 米。[两段合计 447 米](../sources/field/dec_stores/map/)按门店参考点算球面距离，实际步行还要看道路和出入口。
+菲律宾长滩岛的[麦当劳主路店和海滨店](https://www.mcdonalds.com.ph/store-locator)分别是 535 和 1031 号店，[肯德基](https://www.kfc.com.ph/stores/kfc-boracay)位于半岛酒店一层。旧海岸线把这三处判到了陆地外。现在沿联合线第 3,678 至 3,680 站，主路店到海滨店约 347 米，再到肯德基约 100 米。[两段合计 447 米](../sources/field/dec_stores/map/)按门店参考点算球面距离，实际步行还要看道路和出入口。
 
 这一轮核对了 [26 份品牌官网目录](../sources/field/dec_stores/directories.csv)中的 3,339 行记录。从距离旧站超过 500 米的标记中补入 160 站，再从共用坐标、争用同一旧点等[二次复核](../sources/field/dec_stores/secondary.csv)中补入 16 站。另查[旧海岸线外的 84 条输入](../sources/field/dec_stores/coast.csv)，恢复 14 站。其中 7 站已计入前述 160 站，包括长滩岛三站。扣除重合后，这批共新增 **183 站**。
 
@@ -66,7 +87,7 @@
 
 [波多黎各肯德基官网](https://www.kfcpuertorico.com/es/store-locator)仍列 81 行，旧地图收录 84 个编号，三季度末[百胜披露](../sources/brand/quarter/fieldcheck.csv)为 83 家。[当地报道](https://www.primerahora.com/noticias/consumo/notas/kfc-cierra-todos-sus-restaurantes-en-puerto-rico/)记载 11 月 2 日全岛停业，[劳工部门公告](https://www.trabajo.pr.gov/docs/Prensa/2026-11-04%20Secretaria%20del%20Trabajo%20exhorta%20a%20empleados%20afectados%20por%20cierre%20de%20KFC%2C%20Taco%20Bell%20y%20Pizza%20Hut%20a%20reclamar%20sus%20derechos%20y%20solicitar%20beneficios%20disponibles.pdf#page=1)确认员工受影响。
 
-截至 12 月 29 日复核，我们按[暂停规则](../sources/field/dec_stores/suspension.csv)暂时移出当地全部 84 个肯德基旧编号，保留历史记录供复业后核查。当地 110 个麦当劳编号不变。此处地图与季报之差为 −83，不能把这 83 家都算作定位遗漏。
+12 月 30 日，[法院批准了部分资产出售协议](https://www.elnuevodia.com/english/business/story/bankruptcy-court-approves-the-partial-sale-of-encanto-restaurants/)。截至 12 月 31 日，仍未找到逐店恢复营业的证据。我们按[暂停规则](../sources/field/dec_stores/suspension.csv)暂时移出当地全部 84 个肯德基旧编号，保留历史记录供复业后核查。当地 110 个麦当劳编号不变。此处地图与季报之差为 −83，不能把这 83 家都算作定位遗漏。
 
 ### v1.7.0 中国内地补进哪些，又撤下哪一家？
 
@@ -77,32 +98,32 @@
 
 ### 5 公里内有肯德基，能算已经收录了吗？
 
-内地目录有 10,954 条名称指向餐厅的线索。逐条查找时，7,850 条线索能在 5 公里内找到至少一个肯德基编号，但多条线索可能都指向同一家店。规定每条线索、每个编号只能用一次，即使允许跨境配对，**最多也只能同时配成 3,084 对**。也就是说，7,850 条中至少有 4,766 条无法同时配上。还有 3,104 条在范围内没有候选。只允许内地编号参与时，上限降至 3,079 对。
+内地目录有 10,954 条名称指向餐厅的线索。逐条查找时，8,198 条线索能在 5 公里内找到至少一个肯德基编号，但多条线索可能都指向同一家店。规定每条线索、每个编号只能用一次，即使允许跨境配对，**最多也只能同时配成 3,297 对**。也就是说，8,198 条中至少有 4,901 条无法同时配上。还有 2,756 条在范围内没有候选。只允许内地编号参与时，上限降至 3,293 对。
 
-把半径放宽到 20 公里，有候选的线索增加 1,911 条，最多配对数只增加 135 对。[配对与上界核验](../sources/field/dec_assignment/)同时检查实际配法和覆盖全部候选关系所需的最少端点数。目录可能重复收录、沿用旧名或把副柜单列，坐标也有取整。这个上限只能说明距离配对的局限，不能用来估计漏店总数。
+把半径放宽到 20 公里，有候选的线索增加 1,784 条，最多配对数只增加 135 对。[配对与上界核验](../sources/field/dec_assignment/)同时检查实际配法和覆盖全部候选关系所需的最少端点数。目录可能重复收录、沿用旧名或把副柜单列，坐标也有取整。这个上限只能说明距离配对的局限，不能用来估计漏店总数。
 
 ## v1.6.1 筛过、仍待核的线索
 
-以下四项补查当时未改动 v1.6.0 的点表、站序或下界。临平的[两张对照地图](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=sources)已按 v1.8.1 站序重算，仍只作模拟。
+以下四项补查当时未改动 v1.6.0 的点表、站序或下界。临平的[两张对照地图](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=coverage&topic=sources)已按 v1.9.0 站序重算，仍只作模拟。
 
 | 样本 | 查到了什么 | 如何处理 |
 |---|---|---|
 | [重庆南岸、渝中食品许可](../sources/field/dec_cq/) | 76 篇公告涉及 6,295 行，筛出 22 条企业记录。去掉总部、管理、咖啡、轻食，再按证号归并，剩 10 个餐厅线索。 | 南坪上海城、民权路已有同址记录，另 8 处缺定位或同店依据。[上海城公示](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=directory&case=CHQ370)中发证日还晚于有效期。 |
-| [内地麦当劳旧址](../sources/field/dec_leads/) | 20 组中 2 组已收录，3 组区县不符，15 组仅能核到地块。 | 申菱广场地块质心离最近已收录麦当劳约 49.4 公里。仍缺楼栋和门牌定位，未把商场中心当店址。 |
-| [杭州临平银泰](../sources/field/dec_linping/) | 另一同名商场旁的两条输入共用一个旧坐标。三种门牌尚未厘清。 | [独立试算](../sources/field/dec_linping/result.json)遍历联合、麦当劳两线共 108,753 个插入位置（旧版为 108,440 个）。保持旧站先后次序时，最少分别多走 2.218 和 9.690 公里。肯德基线不变。 |
+| [内地麦当劳旧址](../sources/field/dec_leads/) | 20 组中 2 组已收录，3 组区县不符，15 组仅能核到地块。 | 15 组现均列入本期商场批次，仍缺具体门牌或楼栋，使用地块参考点。 |
+| [杭州临平银泰](../sources/field/dec_linping/) | 另一同名商场旁的两条输入共用一个旧坐标。三种门牌尚未厘清。 | [独立试算](../sources/field/dec_linping/result.json)遍历联合、麦当劳两线共 109,498 个插入位置（v1.8.1 为 108,753 个）。保持旧站先后次序时，最少分别多走 36.745 和 221.803 米。肯德基线不变。 |
 | [印度麦当劳州页](../sources/field/dec_india_followup/) | 239 个标记中，18 个距最近已收录麦当劳超过 500 米，3 项优先核实。 | 三个参考点均更新于 2020 年。Vapi 两处地址分开处理，仍需新店号及营业佐证。 |
 
 ## 从总数查到单店
 
 - [同季分市场表](../sources/brand/quarter/fieldcheck.csv)对照 152 个肯德基市场和 16 个麦当劳单列市场，其余麦当劳市场按合计核对。合并、近似对应和未单列地区分别标示。未单列不当零处理。
-- [麦当劳中国公示](https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo)按 314 个地区列出 8,620 行。[查店名](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=lookup)可以找到公示所在页。已有 221 行能[关联到地图编号](../sources/cn/lookup.py)，其中 98 个编号在复核版就已收录，[123 个相对复核版新增](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=added)。计入一个从澳门校位到珠海的原编号，扣除[长沙八一路店的重复记录](../sources/field/dec_pairs/)与天津旧点，内地麦当劳净增 122 个编号。
+- [麦当劳中国公示](https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo)按 314 个地区列出 8,620 行。[查店名](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=lookup)可以找到公示所在页。已有 464 行能[关联到地图编号](../sources/cn/lookup.py)，其中 104 个编号在复核版就已收录，[360 个相对复核版新增](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=notices&scope=added)。计入一个从澳门校位到珠海的原编号和 3 个改归珠海的麦当劳编号，扣除[长沙八一路店的重复记录](../sources/field/dec_pairs/)与天津旧点，内地麦当劳净增 362 个编号。
 - 按 [Overture 陆地边界逐点归区](../sources/field/dec_city/)，没有麦当劳地图点的地区从 [103 个、340 行公示](../sources/field/dec_city/revised.csv)降至 [52 个、117 行公示](../sources/field/dec_city/fieldcheck.csv)。其中[按空白地区补入的 20 个麦当劳点](../sources/field/dec_blank/)覆盖了此前空白的 18 个地区。另有两个内地麦当劳点未落入这 314 个地区。地区有点仍可能漏店。
 - [肯德基内地独立目录](../sources/regional/)的 15,725 个编号只有 10,794 组粗略坐标，同格可能含不同餐厅、甜品柜台或重复记录。可在[目录](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=directory)查看格点与最近站距离。没有把格点当成门店入口加入路线。
 - [门牌筛查](../sources/field/dec_address/)在米兰和后续同店归并前，对 66,547 个编号筛查出 134 组线索，涉及 290 个编号。米兰 Merlata Bloom 两条肯德基记录相距约 217 米，商场名和门牌一致。[肯德基意大利服务条款中的门店名单](https://www.kfc.it/termini-condizioni)和[商场目录](https://www.merlatabloommilano.com/la-nostra-offerta/food/kfc/)各列一家，暂按同店归并。
-- [后续核对](../sources/field/dec_identity/decisions.csv)还确认了两组同址线索。[法国 Bar-sur-Aube 的 1525 号店](https://www.mcdonalds.fr/restaurants/mcdonalds-bar-sur-aube/1525)有两个编号，归并其中一个。[印度 Mathura 餐厅](https://mcdindia.com/breakfast-stores/)的两个同址编号都带店名前缀，按公路里程和地块核对后，归入另一个已有编号。含米兰在内，三组共归并四个编号。按同样规则筛查最终点表，仍有 131 组、284 个编号。相同门牌可以对应不同铺位。
+- [后续核对](../sources/field/dec_identity/decisions.csv)还确认了两组同址线索。[法国 Bar-sur-Aube 的 1525 号店](https://www.mcdonalds.fr/restaurants/mcdonalds-bar-sur-aube/1525)有两个编号，归并其中一个。[印度 Mathura 餐厅](https://mcdindia.com/breakfast-stores/)的两个同址编号都带店名前缀，按公路里程和地块核对后，归入另一个已有编号。含米兰在内，三组共归并四个编号。本次又有两组各归并一个编号，另有一组在地址订正后不再匹配。按同样规则筛查本期点表，仍有 128 组、278 个编号。相同门牌可以对应不同铺位。
 - [复查定位器剩余的 65 条候选](../sources/field/dec_locator/decisions.csv)后，14 个市场补入 28 个编号，其中麦当劳 17 个、肯德基 11 个。另有 23 条可能对应已有门店，14 条待核，均未另计。布宜诺斯艾利斯的 [Abasto 商场](https://www.abasto-shopping.com.ar/)分列三个麦当劳铺号。原表已有 N03L018 和 N01L001 对应的两个编号，这次只补入 N03L009 的犹太洁食餐厅 AB3。
 - [毛里求斯两家品牌的定位器](../sources/field/dec_mu/)共列 49 个标记，35 个与旧站对应，补入 5 家麦当劳和 8 家肯德基。Goodlands 的肯德基对应关系待查。可用[两栋建筑的轮廓](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-6832341395909)对照 Tribeca 的两个门店，或查看[官网点为何偏离商场](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes&case=add-20c494823fb28)。距离只能用于筛选，分店身份仍要逐条核对。
-- **相对 66,415 站的复核版，累计净增 303 个编号。** 先前 v1.6.0 新增 248 个、移出 160 个，v1.6.1 沿用这批点位。v1.7.0 再增 205 个、移出 85 个，v1.7.1 新增 17 个，v1.8.0 新增 81 个，v1.8.1 新增 16 个、移出 19 个。累计新增 567 个编号，含上述定位器复查的 28 个和毛里求斯的 13 个。麦当劳新增 239 个，肯德基新增 328 个。按定位依据分，296 个使用餐厅参考点，178 个使用建筑参考点，93 个使用街区或设施参考点。其中 237 个有参考半径。累计移出 264 个编号，含归并的 149 个重复编号和暂移的 115 个其他编号。另订正 32 条资料、移动 11 个坐标，共 874 项变动。查[逐条证据](../data/fieldcheck/README.md)或[查漏手记](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes)。
+- **相对 66,415 站的复核版，累计净增 782 个编号。** 先前 v1.6.0 新增 248 个、移出 160 个，v1.6.1 沿用这批点位。v1.7.0 再增 205 个、移出 85 个，v1.7.1 新增 17 个，v1.8.0 新增 81 个，v1.8.1 新增 16 个、移出 19 个，v1.9.0 又新增 506 个、移出 27 个。累计新增 1,073 个编号，含上述定位器复查的 28 个和毛里求斯的 13 个。麦当劳新增 506 个，肯德基新增 567 个。按定位依据分，345 个使用餐厅参考点，352 个使用建筑参考点，376 个使用街区或设施参考点。其中 678 个有参考半径。累计移出 291 个编号，含归并的 176 个重复编号和暂移的 115 个其他编号。另订正 38 条资料、移动 33 个坐标，共 1,435 项变动。查[逐条证据](../data/fieldcheck/README.md)或[查漏手记](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=fieldnotes)。
 
 ## 地图写着肯德基，为什么仍要查？
 

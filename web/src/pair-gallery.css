@@ -1,0 +1,97 @@
+.pair-gallery{
+  container-type:inline-size;min-width:0;scroll-margin-top:14px;padding:12px var(--pad,16px);
+  color:var(--body);font:14px/1.5 var(--font)
+}
+.pair-tools,.pair-search,.pair-nav,.pair-stub strong,.pair-note{
+  display:flex;align-items:center;gap:7px
+}
+.pair-tools{justify-content:space-between}
+.pair-gallery svg{width:16px;height:16px}
+.pair-search{
+  min-width:0;max-width:272px;flex:1;height:38px;border:1px solid var(--hair);
+  border-radius:10px;padding-left:10px;color:var(--dim);gap:5px
+}
+.pair-search input:focus-visible{outline:0}
+.pair-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pair-search input{
+  font:inherit;color:var(--ink);width:100%;min-width:0;height:100%;
+  background:none;padding:0;border:0;outline:none
+}
+.pair-search input::placeholder{color:var(--dim);opacity:1}
+.pair-tools button{width:38px;height:40px;border-radius:10px;flex:none}
+.pair-nav{gap:1px;font:500 13px var(--mono);color:var(--ink);white-space:nowrap}
+.pair-nav svg{width:19px;height:19px}
+.pair-nav span{text-align:center;min-width:7ch}
+.pair-result{color:var(--dim);margin:10px 0}
+.pair-location{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.pair-location>span{font-size:12px;white-space:nowrap;letter-spacing:.01em}
+.pair-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Keep the centred cinema sheet and its search field steady on a miss. */
+.pair-empty{display:block;min-height:258px;padding-top:12px}
+.pair-gallery .pair-result h3{margin:0;font-size:clamp(17px,4.4cqw,21px);font-weight:700;line-height:1.3;color:var(--ink)}
+.pair-ticket{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--chip);
+  border-radius:12px;position:relative;isolation:isolate
+}
+.pair-stub{
+  --stripe:var(--mcd);position:relative;display:flex;flex-direction:column;
+  padding:11px clamp(10px,3cqw,20px) 6px;min-width:0;overflow-wrap:anywhere
+}
+.pair-stub[data-brand=kfc]{--stripe:var(--kfc)}
+.pair-stub:before{
+  content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--stripe);
+  border-radius:12px 0 0
+}
+.pair-stub+.pair-stub{border-left:1px dashed var(--stroke)}
+.pair-stub+.pair-stub:before{border-radius:0 12px 0 0}
+.pair-stub strong{font-size:16px;line-height:1.3;color:var(--ink);flex-wrap:wrap}
+.pair-stub strong small{margin-inline-start:auto;font:12px var(--mono);color:var(--dim)}
+.pair-stub img{width:27px;height:27px}
+.pair-address{font-size:14px;line-height:1.45;min-height:2.9em;margin:4px 0 0;font-weight:550}
+.pair-stub a{
+  color:var(--dim);font-size:13px;min-height:34px;gap:3px;margin-top:auto;
+  text-decoration:underline;text-decoration-color:var(--stroke);text-underline-offset:3px
+}
+.pair-stub a svg{width:14px;height:14px}
+.pair-stub button{
+  justify-content:space-between;min-height:38px;border-top:1px solid var(--hair);
+  font:650 14px var(--font);color:var(--ink);font-variant-numeric:tabular-nums
+}
+.pair-stub button:disabled{color:var(--dim);opacity:1}
+.pair-gallery .pair-story{min-height:3.1em;font-size:13px;line-height:1.55;margin:10px 0 5px}
+.pair-story span,.pair-note{color:var(--dim)}
+.pair-note{font-size:12px;gap:4px}
+.pair-note svg{width:14px;height:14px}
+@media(hover:hover){
+  .pair-tools button:enabled:hover{background:var(--hover)}
+  .pair-stub :is(button:enabled,a):hover{color:var(--accent)}
+}
+@media(pointer:coarse){
+  .pair-search input{font-size:16px}
+  .pair-search{height:44px}
+  .pair-tools button,.pair-stub button,.pair-stub a{min-height:44px}
+}
+@container(max-width:430px){
+  .pair-stub strong{font-size:15px;gap:5px}
+  .pair-stub img{width:24px;height:24px}
+  .pair-stub a{font-size:12px}
+  .pair-address{font-size:13px}
+  .pair-search input::placeholder{font-size:13px}
+  .pair-tools button{width:38px}
+  .pair-nav{font-size:12px}
+  .pair-empty{min-height:282px}
+}
+@container(max-width:375px){
+  .pair-gallery .pair-story{min-height:4.65em}
+}
+@container(max-width:345px){
+  .pair-search{padding-left:6px;gap:3px}
+  .pair-stub strong{gap:4px;font-size:14px}
+  .pair-stub strong small{font-size:11px}
+  .pair-stub img{width:21px;height:21px}
+  .pair-tools{gap:3px}
+  .pair-nav span{min-width:6ch}
+  .pair-stub{padding-inline:8px}
+  .pair-stub a{min-height:44px}
+  .pair-stub button{font-size:13px}
+}

@@ -63,7 +63,7 @@ export function Notices({data,back,byName,toggleName,branchText,setBranchText,lo
           !!cityCorrections.get(city)?.outgoing.length)&&<div className="notice-stops">
           {(['incoming','outgoing'] as const).map(direction=>cityCorrections.get(city)?.[direction].map(id=>
             <button key={id} onClick={()=>showNote(id)}>
-              <NotebookPen/>{direction==='incoming'?'校位移入':'校位移出'} · {notes.get(id)?.name.replace(/^麦当劳\s*·\s*/,'')}
+              <NotebookPen/>{direction==='incoming'?'更正后移入':'更正后移出'} · {notes.get(id)?.name.replace(/^麦当劳\s*·\s*/,'')}
             </button>))}
           {mode==='added'&&cityNotes.get(city)?.map(id=>{
             const stop=notes.get(id);

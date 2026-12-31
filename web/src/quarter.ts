@@ -1,5 +1,5 @@
 import raw from '../../sources/brand/quarter/quarter.json';
-import {type Brand, type Data, type Edition, countryName} from './data';
+import {type Brand, type Data, type Edition, type Route, countryName} from './data';
 import {marketsFor, routeFor} from './additions';
 
 type Mapping='grouped'|'proxy'|'direct'|'aggregate'|'unmatched'|'historical';
@@ -32,6 +32,28 @@ export function marketReport(data:Data,v:Edition,mode:Mode='quarter'):Row[]{
   rows.push({cc:'*',brand:'mcd',n:[...sums.mcd.values()].reduce((a,n)=>a+n,0),ref:raw.otherMcd,date,mapping:'aggregate'});
   for(const [cc,n] of sums.kfc)rows.push({cc,brand:'kfc',n,ref:null,date:null,mapping:'unmatched'});
   return rows;
+}
+
+export const regions={global:'全球',mainland:'中国内地',outside_mainland:'内地以外'} as const;
+export type Region=keyof typeof regions;
+
+// Start from the reported worldwide totals. Subtraction keeps all stops,
+// including those not broken out individually in the filings.
+export function regionReport(data:Data,version:Edition){
+  const {routes}=data.editions.stats[version];
+  const cn={mcd:0,kfc:0,both:0};
+  for(const [cc,b,n] of marketsFor(data,version)){
+    if(cc==='CN'){cn[b]+=n;cn.both+=n}
+  }
+  function count(brand:Route){
+    const n=routes[brand].stops,ref=data.official[brand];
+    const mainland=brand==='both'?data.mainlandOfficial:data.mainlandByBrand[brand];
+    return {
+      global:{n,ref},mainland:{n:cn[brand],ref:mainland},
+      outside_mainland:{n:n-cn[brand],ref:ref-mainland}
+    };
+  }
+  return {mcd:count('mcd'),kfc:count('kfc'),both:count('both')};
 }
 
 export function byGap(a:Row,b:Row){

@@ -19,74 +19,74 @@
     }
   },
   "nearest_mcd": {
-    "id": "m-d59d1597a229e",
-    "lon": 120.3821673,
-    "lat": 30.3485688,
-    "both_seq": 14214,
-    "single_seq": 9292,
-    "km": 11.726961952
+    "id": "add-a47ce6d912f3f",
+    "lon": 120.2964646,
+    "lat": 30.3985168,
+    "both_seq": 13184,
+    "single_seq": 9043,
+    "km": 2.991587819
   },
   "routes": {
     "both": {
-      "stops": 66718,
-      "positions": 66719,
+      "stops": 67197,
+      "positions": 67198,
       "before": {
+        "id": "add-c7977349ebd17",
+        "brand": "kfc",
+        "seq": 13185,
+        "lon": 120.2938428,
+        "lat": 30.4172798
+      },
+      "after": {
         "id": "k-9a0c224b5b37c",
         "brand": "kfc",
-        "seq": 13987,
+        "seq": 13186,
         "lon": 120.301441,
         "lat": 30.446217
       },
-      "after": {
-        "id": "k-88f6edbfbb127",
-        "brand": "kfc",
-        "seq": 13988,
-        "lon": 120.3614359,
-        "lat": 30.4262652
-      },
-      "insert_seq": 13988,
-      "old_km": 6.164840405,
-      "in_km": 2.336585992,
-      "out_km": 6.046739578,
-      "delta_km": 2.218485165,
-      "total_km": 667403.67771407,
-      "new_total_km": 667405.896199235,
+      "insert_seq": 13186,
+      "old_km": 3.299108829,
+      "in_km": 0.99926783,
+      "out_km": 2.336585992,
+      "delta_km": 0.036744993,
+      "total_km": 669195.378790504,
+      "new_total_km": 669195.415535497,
       "geometry": {
-        "nonzero_legs": 66708,
+        "nonzero_legs": 67148,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
         "overlaps_first": [],
         "tolerance_rad": 2e-10,
-        "zero_legs": 10
+        "zero_legs": 49
       }
     },
     "mcd": {
-      "stops": 42033,
-      "positions": 42034,
+      "stops": 42299,
+      "positions": 42300,
       "before": {
-        "id": "m-4cc9eca67b698",
+        "id": "add-a47ce6d912f3f",
         "brand": "mcd",
-        "seq": 9294,
-        "lon": 120.4462058,
-        "lat": 30.4426745
+        "seq": 9043,
+        "lon": 120.2964646,
+        "lat": 30.3985168
       },
       "after": {
         "id": "m-9139fa26c82f5",
         "brand": "mcd",
-        "seq": 9295,
+        "seq": 9044,
         "lon": 120.1175845,
         "lat": 30.8685521
       },
-      "insert_seq": 9295,
-      "old_km": 56.838826208,
-      "in_km": 14.302650421,
+      "insert_seq": 9044,
+      "old_km": 54.996409151,
+      "in_km": 2.991587819,
       "out_km": 52.226623918,
-      "delta_km": 9.690448132,
-      "total_km": 553080.410632297,
-      "new_total_km": 553090.101080429,
+      "delta_km": 0.221802586,
+      "total_km": 554659.508707847,
+      "new_total_km": 554659.730510433,
       "geometry": {
-        "nonzero_legs": 42032,
+        "nonzero_legs": 42298,
         "crossing_pairs": 0,
         "overlap_pairs": 0,
         "crossings_first": [],
@@ -113,5 +113,5 @@
     "campaign_row": 3745,
     "geometry_sha256": "0b5b5dd60f455be988b3c3d1576e901398ae34a9a50a11314d941aa366b45c9d"
   },
-  "stops_sha256": "6d7935b4d5fae55533ff9c5fd1acf84d5a617e9213f9584e470ac4b358a015c6"
+  "stops_sha256": "7306dd37b444f27f8476c899e7f69d97ef2da1e26ee7cdf4aa304c769cdee832"
 }

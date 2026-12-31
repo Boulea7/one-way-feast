@@ -19,7 +19,7 @@ DATE = "2026-09-30"
 MCD = "https://www.sec.gov/Archives/edgar/data/63908/000006390826000080/exhibit992-9302026.htm"
 KFC = "https://s2.q4cdn.com/890585342/files/content_files/Q3-26-Website-Data_IR-Website-Copy.xlsx"
 PROXIES = set("AG BQ GB KN KR KY MP PS SX TT VC".split())
-UNMATCHED = {"AD": "Andorra", "IM": "Isle of Man", "JE": "Jersey"}
+UNMATCHED = {"AD": "Andorra", "NO": "Norway", "IM": "Isle of Man", "JE": "Jersey"}
 FIELDS = "brand scope country market snapshot benchmark difference as_of mapping source".split()
 
 

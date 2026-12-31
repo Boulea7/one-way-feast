@@ -12,7 +12,7 @@
         "lon": "121.9265000",
         "name": "McDonald's Boracay Main Road",
         "ref": "mcdph_535",
-        "seq": 3679,
+        "seq": 3678,
         "url": "https://www.mcdonalds.com.ph/store-locator"
       },
       {
@@ -22,7 +22,7 @@
         "lon": "121.9254620",
         "name": "McDonald's Boracay Beachfront Station 2",
         "ref": "mcdph_1031",
-        "seq": 3680,
+        "seq": 3679,
         "url": "https://www.mcdonalds.com.ph/store-locator"
       },
       {
@@ -32,7 +32,7 @@
         "lon": "121.9259302",
         "name": "KFC BORACAY",
         "ref": "ce55c5bc-818e-dbd0-5f55-48477b8484ca",
-        "seq": 3681,
+        "seq": 3680,
         "url": "https://www.kfc.com.ph/stores/kfc-boracay"
       }
     ],

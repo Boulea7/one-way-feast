@@ -1,0 +1,5 @@
+place,qid,amenity,name,brand,country,city,region,street,house,ref,updated,coord,version,branch
+https://www.openstreetmap.org/node/10711495313,Q524757,fast_food,KFC,KFC,,,,,,,2026-12-28T12:13:39,POINT(10.7130068 59.9271927),4,
+https://www.openstreetmap.org/node/14480809710,Q524757,fast_food,KFC,KFC,,,,,,,2026-12-11T09:57:16,POINT(10.7709462 59.9474543),4,
+https://www.openstreetmap.org/node/14525178921,Q524757,fast_food,KFC,KFC,,,,,,,2026-12-27T11:04:45,POINT(10.752240 59.912620),1,Oslo City
+https://www.openstreetmap.org/node/14527864029,Q524757,fast_food,KFC,KFC,,,,,,,2026-12-28T09:23:12,POINT(10.835710 59.942640),1,Linderud

@@ -94,7 +94,7 @@
 }
 
 @container(min-width:601px){
-  .reel-row.shorts{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.55cqw,16px);align-items:start}
+  .reel-row.shorts{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.55cqw,16px);align-items:start}
   .shorts .reel strong{font-size:clamp(14px,1.7cqw,17px);text-wrap:pretty;letter-spacing:-.02em}
   .shorts .reel-play{left:9px}
   .shorts .reel-crop em{right:7px}

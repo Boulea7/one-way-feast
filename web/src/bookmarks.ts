@@ -9,6 +9,13 @@ export type Chapter=typeof chapters[keyof typeof chapters][number];
 export type ChapterSelect={chapter?:Chapter;chooseChapter:(c:Chapter)=>void};
 export type QuestionLink={id:string;brand:Route;edition:Edition;omitted:string[]};
 
+export function initialRegion(q:URLSearchParams){
+  const scope=q.get('scope'),topic=q.get('topic');
+  if(q.get('view')==='coverage'&&(!topic||topic==='overview')
+     &&(scope==='mainland'||scope==='outside_mainland'))return scope;
+  return 'global' as const;
+}
+
 export function initialRadius(q:URLSearchParams){
   const raw=q.get('metres');
   return q.get('view')==='coverage'&&q.get('topic')==='radius'&&raw!==null&&/^(0|[1-9]\d*0)$/.test(raw)&&Number(raw)<=1000?Number(raw):500;

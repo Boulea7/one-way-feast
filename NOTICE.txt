@@ -187,6 +187,26 @@ https://www.openstreetmap.org/copyright
 https://www.naturalearthdata.com/
 https://github.com/Boulea7/one-way-feast/tree/v1.8.1/studio/mx
 
+Field review, 31 December 2026 UTC and the short film “零米，要走多久？”
+The paths and pair viewer use selected and modified records. Map features
+and building outlines © OpenStreetMap contributors, ODbL 1.0. The China
+extract from OpenStreetMap France is dated 2026-12-29 00:31:38 UTC. The
+queries and individual review tables record other dates and sources.
+Public references include brand locators, landlords, merchant lists, local
+government records, historical directory entries and local reporting.
+A shared map coordinate does not establish a shared entrance or a walking
+distance. Storefronts, interiors, the lift, characters and food are
+original illustrations. No endorsement by the brands is implied.
+https://www.openstreetmap.org/copyright
+https://download.openstreetmap.fr/extracts/asia/china.osm.pbf
+https://github.com/Boulea7/one-way-feast/tree/v1.9.0/sources/field
+https://github.com/Boulea7/one-way-feast/blob/v1.9.0/web/src/pair-records.json
+
+The original score was generated with Sound for this film and mixed with
+original effects. The scene package includes the SIL Open Font Licenses
+for DM Sans, Barlow Condensed, IBM Plex Mono and Noto Sans SC.
+https://github.com/Boulea7/one-way-feast/tree/v1.9.0/studio/zero
+
 The two-sided A4 tickets use the same fieldcheck register and atlas art.
 Made with Natural Earth, 1:10m land. Font subsets and source files are
 credited in studio/tickets/README.md and docs/web-licenses.txt.

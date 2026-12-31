@@ -1,0 +1,1521 @@
+[
+  {
+    "city": "秦皇岛",
+    "venue": "万达广场",
+    "title": "秦皇岛 · 万达广场",
+    "story": "三个铺号分属两家店，麦当劳的名单列着1025和1026，肯德基的商户表写着1033。",
+    "caution": "铺号不能还原楼内布局和步行距离。",
+    "lat": 39.9512322,
+    "lon": 119.5705403,
+    "stops": [
+      {
+        "id": "add-265c0e1b6ca4d",
+        "brand": "mcd",
+        "address": "燕山大街以南 · 一层1025、1026铺",
+        "url": "https://www.mcdonalds.com.cn/news/20230629-LBS-Store",
+        "label": "麦当劳中国活动名单",
+        "file": "sources/field/dec_sites/documents.csv",
+        "line": 1107,
+        "key": "23:3044"
+      },
+      {
+        "id": "add-26779afcd061e",
+        "brand": "kfc",
+        "address": "西港路340号 · 1033铺",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/README.md#L13",
+        "label": "秦皇岛铺号核对记录",
+        "file": "sources/field/dec_sites/README.md",
+        "line": 13,
+        "key": "cm:216:12"
+      }
+    ]
+  },
+  {
+    "city": "潮州",
+    "venue": "奎元广场",
+    "title": "潮州 · 奎元广场",
+    "story": "麦当劳写C栋，肯德基写A区，两家的地址比地图上的广场轮廓更细。",
+    "caution": "地图未单独核实C栋。",
+    "lat": 23.6566555,
+    "lon": 116.6170066,
+    "stops": [
+      {
+        "id": "add-ccf67fa6c31ab",
+        "brand": "mcd",
+        "address": "C栋首层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L207",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 207,
+        "key": "add-ccf67fa6c31ab"
+      },
+      {
+        "id": "add-f505c391e9c4a",
+        "brand": "kfc",
+        "address": "潮州大道中段 · A区一层",
+        "url": "https://drivethruindex.com/restaurants/cn/gd/%E6%BD%AE%E5%B7%9E/kfc-XMN026",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 226,
+        "key": "site-357"
+      }
+    ]
+  },
+  {
+    "city": "曼谷",
+    "venue": "暹罗百丽宫",
+    "title": "曼谷 · 暹罗百丽宫",
+    "story": "首层商场店和五楼影院店各有一个麦当劳官方店号。",
+    "caution": "楼层来自商场目录和品牌资料。",
+    "lat": 13.745943,
+    "lon": 100.534422,
+    "stops": [
+      {
+        "id": "m-f1ba72b3d59c8",
+        "brand": "mcd",
+        "address": "首层 · Siam Paragon",
+        "url": "https://www.mcdonalds.co.th/storeLocations/6ab37ea91d1300009a0020fb?lang=en",
+        "label": "麦当劳泰国门店页",
+        "file": "sources/field/dec_stores/secondary.csv",
+        "line": 101,
+        "key": "mcd-TH231"
+      },
+      {
+        "id": "add-711076f5dd1f0",
+        "brand": "mcd",
+        "address": "五楼 · Paragon Cineplex",
+        "url": "https://www.mcdonalds.co.th/storeLocations/6ab37eab1d1300009a002173?lang=en",
+        "label": "麦当劳泰国门店页",
+        "file": "sources/field/dec_stores/secondary.csv",
+        "line": 114,
+        "key": "mcd-TH261"
+      }
+    ]
+  },
+  {
+    "city": "弗罗茨瓦夫",
+    "venue": "Wroclavia 购物中心",
+    "title": "弗罗茨瓦夫 · Wroclavia 购物中心",
+    "story": "商场目录把肯德基和麦当劳都列在二层，各自有独立的餐厅页面。",
+    "caution": "数字是目录页面编号，不能当作铺号。",
+    "lat": 51.0967152,
+    "lon": 17.0341503,
+    "stops": [
+      {
+        "id": "k-cbf7063415c64",
+        "brand": "kfc",
+        "address": "二层 · 商场目录 70271",
+        "url": "https://www.westfield.com/pl/poland/wroclavia/restauracje/kfc/70271",
+        "label": "Wroclavia 商场目录",
+        "file": "data/revised/README.md",
+        "line": 20,
+        "key": "Wroclavia"
+      },
+      {
+        "id": "m-ab687618473bc",
+        "brand": "mcd",
+        "address": "二层 · 商场目录 70272",
+        "url": "https://www.westfield.com/pl/poland/wroclavia/restauracje/mcdonalds/70272",
+        "label": "Wroclavia 商场目录",
+        "file": "data/revised/README.md",
+        "line": 20,
+        "key": "Wroclavia"
+      }
+    ]
+  },
+  {
+    "city": "高邮",
+    "venue": "吾悦广场",
+    "title": "高邮 · 吾悦广场",
+    "story": "肯德基名录和麦当劳公示都列出高邮吾悦，只有麦当劳资料给出门牌。",
+    "caution": "地图写海潮东路，路段待核。",
+    "lat": 32.7800389,
+    "lon": 119.4758039,
+    "stops": [
+      {
+        "id": "add-cea6102c8b17c",
+        "brand": "kfc",
+        "address": "名录编号 NJ1180",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/cnmalls/review.csv#L8",
+        "label": "分店名录核对记录",
+        "file": "sources/cnmalls/review.csv",
+        "line": 8,
+        "key": "NJ1180"
+      },
+      {
+        "id": "add-6cef0d5753966",
+        "brand": "mcd",
+        "address": "海潮路111号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L314",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 314,
+        "key": "add-6cef0d5753966"
+      }
+    ]
+  },
+  {
+    "city": "如皋",
+    "venue": "吾悦广场",
+    "title": "如皋 · 吾悦广场",
+    "story": "肯德基的店名里多了“新城”两字，沿惠政路核对，两家指向同一栋楼。",
+    "caution": "",
+    "lat": 32.3703298,
+    "lon": 120.5718979,
+    "stops": [
+      {
+        "id": "add-2be4ccdd47816",
+        "brand": "mcd",
+        "address": "仅确认到商场",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%8D%97%E9%80%9A%E5%B8%82&page=2",
+        "label": "麦当劳中国公示",
+        "file": "sources/cnroad/review.csv",
+        "line": 60,
+        "key": "way/818814748"
+      },
+      {
+        "id": "add-817153f9c6ae0",
+        "brand": "kfc",
+        "address": "惠政路5号",
+        "url": "https://drivethruindex.com/restaurants/cn/js/%E5%8D%97%E9%80%9A/kfc-SZH273",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 96,
+        "key": "site-130"
+      }
+    ]
+  },
+  {
+    "city": "溧阳",
+    "venue": "吾悦广场",
+    "title": "溧阳 · 吾悦广场",
+    "story": "两个铺号同属一家肯德基，麦当劳另有品牌公示。",
+    "caution": "交叉路有天目路和天目湖大道两种写法。",
+    "lat": 31.4061786,
+    "lon": 119.4581842,
+    "stops": [
+      {
+        "id": "add-13b52385e09ac",
+        "brand": "mcd",
+        "address": "未核到铺号",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%B8%B8%E5%B7%9E%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/cnroad/review.csv",
+        "line": 61,
+        "key": "way/764615519"
+      },
+      {
+        "id": "add-93f86209dd836",
+        "brand": "kfc",
+        "address": "永平大道 · 1009、2010铺",
+        "url": "https://drivethruindex.com/restaurants/cn/js/%E5%B8%B8%E5%B7%9E/kfc-NJ1179?lang=en",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_venues/kfc.csv",
+        "line": 9,
+        "key": "NJ1179"
+      }
+    ]
+  },
+  {
+    "city": "仙居",
+    "venue": "吾悦广场",
+    "title": "仙居 · 吾悦广场",
+    "story": "肯德基和麦当劳的店名都写了仙居，可以和黄岩的同名商场分开。",
+    "caution": "肯德基只确认到商场。",
+    "lat": 28.8486876,
+    "lon": 120.7165332,
+    "stops": [
+      {
+        "id": "add-47c33c6081a9f",
+        "brand": "kfc",
+        "address": "名录编号 HZ1237",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/cnmalls/review.csv#L13",
+        "label": "分店名录核对记录",
+        "file": "sources/cnmalls/review.csv",
+        "line": 13,
+        "key": "add-47c33c6081a9f"
+      },
+      {
+        "id": "add-c8ea030a5432d",
+        "brand": "mcd",
+        "address": "泰和中路1号 · 一层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L414",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 414,
+        "key": "add-c8ea030a5432d"
+      }
+    ]
+  },
+  {
+    "city": "孝义",
+    "venue": "万达广场",
+    "title": "孝义 · 万达广场",
+    "story": "麦当劳两期名单和肯德基分店页都指向这里，肯德基还写明了铺号。",
+    "caution": "麦当劳铺位未核。",
+    "lat": 37.1370187,
+    "lon": 111.7763027,
+    "stops": [
+      {
+        "id": "add-004d761d16372",
+        "brand": "kfc",
+        "address": "大众路与新安街口 · 一层1025铺",
+        "url": "https://drivethruindex.com/restaurants/cn/sx/%E5%90%95%E6%A2%81/kfc-TAY375",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 417,
+        "key": "add-004d761d16372"
+      },
+      {
+        "id": "add-78b0133357b44",
+        "brand": "mcd",
+        "address": "大众路与新安街口",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_yellow/extra.csv#L10",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_yellow/extra.csv",
+        "line": 10,
+        "key": "add-78b0133357b44"
+      }
+    ]
+  },
+  {
+    "city": "长治",
+    "venue": "万达广场",
+    "title": "长治 · 万达广场",
+    "story": "麦当劳旧名单和肯德基分店页写着同一个门牌，只有肯德基标了铺号。",
+    "caution": "地图未独立核实门牌。",
+    "lat": 36.2184111,
+    "lon": 113.1210617,
+    "stops": [
+      {
+        "id": "add-0074a59c78fb8",
+        "brand": "kfc",
+        "address": "英雄北路222号 · 一层1029铺",
+        "url": "https://drivethruindex.com/restaurants/cn/sx/%E9%95%BF%E6%B2%BB/kfc-TAY361",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 427,
+        "key": "add-0074a59c78fb8"
+      },
+      {
+        "id": "add-8552ba2a990e8",
+        "brand": "mcd",
+        "address": "英雄北路222号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_extra/extra.csv#L3",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_extra/extra.csv",
+        "line": 3,
+        "key": "add-8552ba2a990e8"
+      }
+    ]
+  },
+  {
+    "city": "锦州",
+    "venue": "万达广场",
+    "title": "锦州 · 万达广场",
+    "story": "麦当劳名单写松山新区科技路，肯德基还给出了同一座万达的门号。",
+    "caution": "门号仅供辨认。",
+    "lat": 41.0870993,
+    "lon": 121.1197081,
+    "stops": [
+      {
+        "id": "add-0290c26db80c0",
+        "brand": "kfc",
+        "address": "科技路21号 · 一楼3号门",
+        "url": "https://drivethruindex.com/restaurants/cn/ln/%E9%94%A6%E5%B7%9E/kfc-SY1103",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 426,
+        "key": "add-0290c26db80c0"
+      },
+      {
+        "id": "add-972b0002b065a",
+        "brand": "mcd",
+        "address": "松山新区科技路",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E9%94%A6%E5%B7%9E%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_north/extra.csv",
+        "line": 8,
+        "key": "add-972b0002b065a"
+      }
+    ]
+  },
+  {
+    "city": "萍乡",
+    "venue": "润达国际购物中心",
+    "title": "萍乡 · 润达国际购物中心",
+    "story": "麦当劳地址写润达国际，一家邻店也把自己的位置写成润达国际一层北出口肯德基旁。",
+    "caution": "北出口是邻店的方位描述。",
+    "lat": 27.6469492,
+    "lon": 113.8455993,
+    "stops": [
+      {
+        "id": "add-05dcb2e0a2467",
+        "brand": "kfc",
+        "address": "后埠街 · 一层",
+        "url": "https://gs.ctrip.com/html5/you/foods/fooddetail/714/17110692.html",
+        "label": "携程餐厅资料",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 18,
+        "key": "add-05dcb2e0a2467"
+      },
+      {
+        "id": "add-73c616e32c3ba",
+        "brand": "mcd",
+        "address": "德铭路199号",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E8%90%8D%E4%B9%A1%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 17,
+        "key": "add-73c616e32c3ba"
+      }
+    ]
+  },
+  {
+    "city": "上海",
+    "venue": "维璟印象城",
+    "title": "上海 · 维璟印象城",
+    "story": "肯德基旧资料还列过三层铺位，仍按一个分店编号计，麦当劳单独计一站。",
+    "caution": "肯德基具体楼层未确认。",
+    "lat": 31.1327996,
+    "lon": 121.3591442,
+    "stops": [
+      {
+        "id": "add-0ea9335f95e97",
+        "brand": "kfc",
+        "address": "七莘路1507号 · SH1080",
+        "url": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1080",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 2,
+        "key": "site-1"
+      },
+      {
+        "id": "add-4c139fba19f89",
+        "brand": "mcd",
+        "address": "七莘路1507号 · 地下一层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L283",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 283,
+        "key": "add-4c139fba19f89"
+      }
+    ]
+  },
+  {
+    "city": "汉中",
+    "venue": "新城吾悦广场",
+    "title": "汉中 · 新城吾悦广场",
+    "story": "麦当劳名单按街道指路，肯德基资料细到楼号和铺号，两家都写了汉中吾悦。",
+    "caution": "地图未核到C-10号楼。",
+    "lat": 33.0743323,
+    "lon": 106.9912471,
+    "stops": [
+      {
+        "id": "add-0f9df8c865203",
+        "brand": "kfc",
+        "address": "C地块C-10号楼 · 1055铺",
+        "url": "https://drivethruindex.com/restaurants/cn/sn/%E6%B1%89%E4%B8%AD/kfc-XIA385",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 421,
+        "key": "add-0f9df8c865203"
+      },
+      {
+        "id": "add-29824b61267b7",
+        "brand": "mcd",
+        "address": "西新街附近",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%B1%89%E4%B8%AD%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_yellow/extra.csv",
+        "line": 3,
+        "key": "add-29824b61267b7"
+      }
+    ]
+  },
+  {
+    "city": "阜新",
+    "venue": "万达广场",
+    "title": "阜新 · 万达广场",
+    "story": "两家分店记录都能对上区里公布的商场门牌，麦当劳旧资料另写兴工路53-5门。",
+    "caution": "沿用解放大街门牌。",
+    "lat": 42.0328114,
+    "lon": 121.6404374,
+    "stops": [
+      {
+        "id": "add-101c24ea74067",
+        "brand": "kfc",
+        "address": "解放大街甲17号",
+        "url": "https://drivethruindex.com/restaurants/cn/ln/%E9%98%9C%E6%96%B0/kfc-SY1130",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 8,
+        "key": "add-101c24ea74067"
+      },
+      {
+        "id": "add-728a749c8e317",
+        "brand": "mcd",
+        "address": "解放大街甲17号 · 一层",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E9%98%9C%E6%96%B0%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 7,
+        "key": "add-728a749c8e317"
+      }
+    ]
+  },
+  {
+    "city": "厦门",
+    "venue": "五缘湾乐都汇",
+    "title": "厦门 · 五缘湾乐都汇",
+    "story": "麦当劳名单写一层，肯德基分店页写一层L149，商户表还列过二层。",
+    "caution": "肯德基楼层资料有出入。",
+    "lat": 24.5149287,
+    "lon": 118.1554315,
+    "stops": [
+      {
+        "id": "add-1096d72182a3f",
+        "brand": "kfc",
+        "address": "金湖路101号 · 一层L149",
+        "url": "https://drivethruindex.com/restaurants/cn/fj/%E5%8E%A6%E9%97%A8/kfc-XMN107",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 212,
+        "key": "site-342"
+      },
+      {
+        "id": "add-b6924be43cfe9",
+        "brand": "mcd",
+        "address": "金湖路101号 · 一层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L297",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 297,
+        "key": "add-b6924be43cfe9"
+      }
+    ]
+  },
+  {
+    "city": "运城",
+    "venue": "万达广场",
+    "title": "运城 · 万达广场",
+    "story": "两家都指向禹西路旁的万达一层，1789号出自肯德基商户表。",
+    "caution": "分店页未列门牌。",
+    "lat": 35.0434564,
+    "lon": 111.0238497,
+    "stops": [
+      {
+        "id": "add-1330d244282c8",
+        "brand": "kfc",
+        "address": "禹西路1789号 · 一层",
+        "url": "https://drivethruindex.com/restaurants/cn/sx/%E8%BF%90%E5%9F%8E/kfc-TAY363",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 424,
+        "key": "add-1330d244282c8"
+      },
+      {
+        "id": "add-4dd0664da1a64",
+        "brand": "mcd",
+        "address": "盐湖区 · 一层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_yellow/extra.csv#L8",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_yellow/extra.csv",
+        "line": 8,
+        "key": "add-4dd0664da1a64"
+      }
+    ]
+  },
+  {
+    "city": "潜江",
+    "venue": "万达广场",
+    "title": "潜江 · 万达广场",
+    "story": "开业报道同时列了两个品牌，肯德基的分店资料还给出门号和铺号。",
+    "caution": "门号只对应肯德基。",
+    "lat": 30.3918863,
+    "lon": 112.8819324,
+    "stops": [
+      {
+        "id": "add-1e36917609ba1",
+        "brand": "mcd",
+        "address": "兴盛路140号",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%BD%9C%E6%B1%9F%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 20,
+        "key": "add-1e36917609ba1"
+      },
+      {
+        "id": "add-aeb5e7adc87b2",
+        "brand": "kfc",
+        "address": "1号门 · 1039铺",
+        "url": "https://drivethruindex.com/restaurants/cn/hb/%E6%BD%9C%E6%B1%9F/kfc-WH1159",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 21,
+        "key": "add-aeb5e7adc87b2"
+      }
+    ]
+  },
+  {
+    "city": "宜宾",
+    "venue": "万达广场",
+    "title": "宜宾 · 万达广场",
+    "story": "旧资料的区名有变化，两个品牌却都能在同一门牌下找到各自的铺号。",
+    "caution": "旧资料分别写翠屏和叙州。",
+    "lat": 28.7534233,
+    "lon": 104.6463255,
+    "stops": [
+      {
+        "id": "add-1f46961668c8b",
+        "brand": "kfc",
+        "address": "航天路南段7号 · 1B027铺",
+        "url": "https://drivethruindex.com/restaurants/cn/sc/%E5%AE%9C%E5%AE%BE/kfc-CDU283",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 419,
+        "key": "add-1f46961668c8b"
+      },
+      {
+        "id": "add-90cf93f2ec742",
+        "brand": "mcd",
+        "address": "航天路南段7号 · 1A023铺",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_recheck/extra.csv#L11",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_recheck/extra.csv",
+        "line": 11,
+        "key": "add-90cf93f2ec742"
+      }
+    ]
+  },
+  {
+    "city": "连云港",
+    "venue": "海州吾悦广场",
+    "title": "连云港 · 海州吾悦广场",
+    "story": "麦当劳公示点名海州吾悦，肯德基商户表和分店页还列了通灌南路。",
+    "caution": "未核入口。",
+    "lat": 34.5710093,
+    "lon": 119.1878177,
+    "stops": [
+      {
+        "id": "add-221789448cce7",
+        "brand": "kfc",
+        "address": "秦东门大街南侧 · 一层1035铺",
+        "url": "https://drivethruindex.com/restaurants/cn/js/%E8%BF%9E%E4%BA%91%E6%B8%AF/kfc-NJ1189",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 425,
+        "key": "add-221789448cce7"
+      },
+      {
+        "id": "add-6269bd7253603",
+        "brand": "mcd",
+        "address": "秦东门大街附近",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E8%BF%9E%E4%BA%91%E6%B8%AF%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_east/extra.csv",
+        "line": 9,
+        "key": "add-6269bd7253603"
+      }
+    ]
+  },
+  {
+    "city": "黄石",
+    "venue": "万达广场",
+    "title": "黄石 · 万达广场",
+    "story": "两家都在二楼，肯德基用门号指路，麦当劳写到了2016号。",
+    "caution": "没有单独定位1号门。",
+    "lat": 30.245725,
+    "lon": 115.0543292,
+    "stops": [
+      {
+        "id": "add-253773b5a972c",
+        "brand": "kfc",
+        "address": "1号门入口 · 二楼",
+        "url": "https://drivethruindex.com/restaurants/cn/hb/%E9%BB%84%E7%9F%B3/kfc-WHN076",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 413,
+        "key": "add-253773b5a972c"
+      },
+      {
+        "id": "add-903333e4ff5d3",
+        "brand": "mcd",
+        "address": "花湖大道30号 · 二楼2016号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L184",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 184,
+        "key": "add-903333e4ff5d3"
+      }
+    ]
+  },
+  {
+    "city": "宿州",
+    "venue": "埇桥万达广场",
+    "title": "宿州 · 埇桥万达广场",
+    "story": "两家都指向银河三路与拂晓大道交口，和淮海中路的CBD万达分开计。",
+    "caution": "地图楼体未标名称，位置据路口和公交站判断。",
+    "lat": 33.6558097,
+    "lon": 116.9448842,
+    "stops": [
+      {
+        "id": "add-2bc660680e520",
+        "brand": "kfc",
+        "address": "银河三路 · 一层1081A铺",
+        "url": "https://drivethruindex.com/restaurants/cn/ah/%E5%AE%BF%E5%B7%9E/kfc-NJ1057",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 26,
+        "key": "add-2bc660680e520"
+      },
+      {
+        "id": "add-8619ec3178dcd",
+        "brand": "mcd",
+        "address": "拂晓大道交口东北角 · 一层",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%AE%BF%E5%B7%9E%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 25,
+        "key": "add-8619ec3178dcd"
+      }
+    ]
+  },
+  {
+    "city": "南宁",
+    "venue": "青秀万达广场",
+    "title": "南宁 · 青秀万达广场",
+    "story": "同一个东葛路门牌下，肯德基的商户记录写一楼，麦当劳的活动名单写三楼。",
+    "caution": "",
+    "lat": 22.8331322,
+    "lon": 108.3661019,
+    "stops": [
+      {
+        "id": "add-2e58849e5cff7",
+        "brand": "kfc",
+        "address": "东葛路118号 · 一楼1033B铺",
+        "url": "https://drivethruindex.com/restaurants/cn/gx/%E5%8D%97%E5%AE%81/kfc-NNG074",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 254,
+        "key": "add-2e58849e5cff7"
+      },
+      {
+        "id": "add-5e1f0869bf395",
+        "brand": "mcd",
+        "address": "东葛路118号 · 三楼",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L405",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 405,
+        "key": "add-5e1f0869bf395"
+      }
+    ]
+  },
+  {
+    "city": "临沂",
+    "venue": "北城万达广场",
+    "title": "临沂 · 北城万达广场",
+    "story": "麦当劳店名写上海路，历史地址写孝河路，肯德基的分店资料也指向这座北城万达。",
+    "caution": "与蒙山大道的滨河万达分开计。",
+    "lat": 35.1078019,
+    "lon": 118.349615,
+    "stops": [
+      {
+        "id": "add-324bd4c4c12e5",
+        "brand": "mcd",
+        "address": "柳青街道孝河路80号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L363",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 363,
+        "key": "add-324bd4c4c12e5"
+      },
+      {
+        "id": "add-8cdfba4116028",
+        "brand": "kfc",
+        "address": "兰山区 · 一楼",
+        "url": "https://drivethruindex.com/restaurants/cn/sd/%E4%B8%B4%E6%B2%82/kfc-QG1167",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 411,
+        "key": "add-8cdfba4116028"
+      }
+    ]
+  },
+  {
+    "city": "马鞍山",
+    "venue": "万达广场",
+    "title": "马鞍山 · 万达广场",
+    "story": "两家都写太白大道，麦当劳旧名单还标了3200号。",
+    "caution": "地图只核到临街地块。",
+    "lat": 31.6615958,
+    "lon": 118.5004479,
+    "stops": [
+      {
+        "id": "add-3685c85bffc1f",
+        "brand": "kfc",
+        "address": "雨山区太白大道",
+        "url": "https://drivethruindex.com/restaurants/cn/ah/%E9%A9%AC%E9%9E%8D%E5%B1%B1/kfc-NJG490",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 41,
+        "key": "site-42"
+      },
+      {
+        "id": "add-e31a406155f77",
+        "brand": "mcd",
+        "address": "太白大道3200号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L183",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 183,
+        "key": "add-e31a406155f77"
+      }
+    ]
+  },
+  {
+    "city": "成都",
+    "venue": "龙泉万达广场",
+    "title": "成都 · 龙泉万达广场",
+    "story": "麦当劳店名和肯德基资料都提到永安路，麦当劳旧名单还写了创业北街的门牌。",
+    "caution": "肯德基楼层有分歧。",
+    "lat": 30.5691956,
+    "lon": 104.2675323,
+    "stops": [
+      {
+        "id": "add-392e64c0868ea",
+        "brand": "kfc",
+        "address": "龙泉驿区永安路北侧",
+        "url": "https://drivethruindex.com/restaurants/cn/sc/%E6%88%90%E9%83%BD/kfc-CDU277",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_venues/extra.csv",
+        "line": 7,
+        "key": "add-392e64c0868ea"
+      },
+      {
+        "id": "add-b3445b70f79bc",
+        "brand": "mcd",
+        "address": "创业北街8号 · 一层1012铺",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L428",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 428,
+        "key": "add-b3445b70f79bc"
+      }
+    ]
+  },
+  {
+    "city": "沭阳",
+    "venue": "万达广场",
+    "title": "沭阳 · 万达广场",
+    "story": "肯德基资料写北京南路，麦当劳两期名单也指向这条路旁的沭阳万达。",
+    "caution": "未定位入口。",
+    "lat": 34.0976448,
+    "lon": 118.7590817,
+    "stops": [
+      {
+        "id": "add-408a2a1016757",
+        "brand": "kfc",
+        "address": "北京南路",
+        "url": "https://drivethruindex.com/restaurants/cn/js/%E5%AE%BF%E8%BF%81/kfc-NJ1199",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 111,
+        "key": "add-408a2a1016757"
+      },
+      {
+        "id": "add-e3085d09f3ef0",
+        "brand": "mcd",
+        "address": "一层1032铺",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L408",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 408,
+        "key": "add-e3085d09f3ef0"
+      }
+    ]
+  },
+  {
+    "city": "淮北",
+    "venue": "万达广场",
+    "title": "淮北 · 万达广场",
+    "story": "都在一楼，麦当劳用1号门指路，肯德基写的是2号门。",
+    "caution": "门号来自地址，地图只核到商业地块。",
+    "lat": 33.9651347,
+    "lon": 116.8162398,
+    "stops": [
+      {
+        "id": "add-4be2fee571440",
+        "brand": "mcd",
+        "address": "南湖路 · 一楼1号门",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%B7%AE%E5%8C%97%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 10,
+        "key": "add-4be2fee571440"
+      },
+      {
+        "id": "add-c2007788108bf",
+        "brand": "kfc",
+        "address": "南湖路与桓谭路口 · 一层2号门",
+        "url": "https://drivethruindex.com/restaurants/cn/ah/%E6%B7%AE%E5%8C%97/kfc-NJ1119",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 422,
+        "key": "add-c2007788108bf"
+      }
+    ]
+  },
+  {
+    "city": "安阳",
+    "venue": "文峰万达广场",
+    "title": "安阳 · 文峰万达广场",
+    "story": "麦当劳公示写文峰万达，肯德基给出的中华路口也指向文峰区这栋楼。",
+    "caution": "肯德基铺号末尾有异写。",
+    "lat": 36.0865494,
+    "lon": 114.3853828,
+    "stops": [
+      {
+        "id": "add-5473c588fb969",
+        "brand": "mcd",
+        "address": "文峰区中华路附近",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%AE%89%E9%98%B3%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_yellow/extra.csv",
+        "line": 9,
+        "key": "add-5473c588fb969"
+      },
+      {
+        "id": "add-e26dda94b5cfe",
+        "brand": "kfc",
+        "address": "中华路与迎春东街口 · 一层",
+        "url": "https://drivethruindex.com/restaurants/cn/ha/%E5%AE%89%E9%98%B3/kfc-ZG1026",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 418,
+        "key": "add-e26dda94b5cfe"
+      }
+    ]
+  },
+  {
+    "city": "淮南",
+    "venue": "吾悦广场",
+    "title": "淮南 · 吾悦广场",
+    "story": "麦当劳用路口指路，肯德基地址里的两层铺位归在一个店号下。",
+    "caution": "未核实2号门位置。",
+    "lat": 32.6302707,
+    "lon": 117.0038561,
+    "stops": [
+      {
+        "id": "add-5f8610dfc6da2",
+        "brand": "kfc",
+        "address": "田家庵区洞山路 · 2号门",
+        "url": "https://drivethruindex.com/restaurants/cn/ah/%E6%B7%AE%E5%8D%97/kfc-NJ1121",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 412,
+        "key": "add-5f8610dfc6da2"
+      },
+      {
+        "id": "add-c0429b04cb14d",
+        "brand": "mcd",
+        "address": "洞山路与淮河大道口",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L336",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 336,
+        "key": "add-c0429b04cb14d"
+      }
+    ]
+  },
+  {
+    "city": "柳州",
+    "venue": "柳南万达广场",
+    "title": "柳州 · 柳南万达广场",
+    "story": "两家门牌相同，品牌公示和分店资料各列一家，地图上共用的地块半径约238米。",
+    "caution": "238米是地块范围指标。",
+    "lat": 24.2908518,
+    "lon": 109.3880584,
+    "stops": [
+      {
+        "id": "add-61f09d5c39741",
+        "brand": "mcd",
+        "address": "柳邕路263号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L333",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 333,
+        "key": "add-61f09d5c39741"
+      },
+      {
+        "id": "add-bcb6c0285b583",
+        "brand": "kfc",
+        "address": "柳邕路263号 · 一层",
+        "url": "https://drivethruindex.com/restaurants/cn/gx/%E6%9F%B3%E5%B7%9E/kfc-NNG089",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 267,
+        "key": "site-437"
+      }
+    ]
+  },
+  {
+    "city": "大连",
+    "venue": "甘井子万达广场",
+    "title": "大连 · 甘井子万达广场",
+    "story": "两个品牌都写虹韵路6号，麦当劳两期名单还把位置细化到了2号门。",
+    "caution": "未核实入口。",
+    "lat": 38.9483891,
+    "lon": 121.5342398,
+    "stops": [
+      {
+        "id": "add-6a191e7b80943",
+        "brand": "kfc",
+        "address": "虹韵路6号",
+        "url": "https://drivethruindex.com/restaurants/cn/ln/%E5%A4%A7%E8%BF%9E/kfc-DAL027",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 107,
+        "key": "add-6a191e7b80943"
+      },
+      {
+        "id": "add-b0eaf5b06f0a4",
+        "brand": "mcd",
+        "address": "虹韵路6号 · 2号门1B25",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L407",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 407,
+        "key": "add-b0eaf5b06f0a4"
+      }
+    ]
+  },
+  {
+    "city": "桂林",
+    "venue": "万象城",
+    "title": "桂林 · 万象城",
+    "story": "历史资料和地图写的区名有出入，两家店的商场名和门牌却都对得上。",
+    "caution": "",
+    "lat": 25.2656144,
+    "lon": 110.2647209,
+    "stops": [
+      {
+        "id": "add-7a0860dea9add",
+        "brand": "mcd",
+        "address": "红岭路1号 · 地下一层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L63",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 63,
+        "key": "add-7a0860dea9add"
+      },
+      {
+        "id": "add-b5f4f24aaf83c",
+        "brand": "kfc",
+        "address": "红岭路1号",
+        "url": "https://drivethruindex.com/restaurants/cn/gx/%E6%A1%82%E6%9E%97/kfc-NNG137",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 22,
+        "key": "site-23"
+      }
+    ]
+  },
+  {
+    "city": "桂林",
+    "venue": "高新万达广场",
+    "title": "桂林 · 高新万达广场",
+    "story": "两家写了不同的路名，地图上穿山东路43号这片商业区也紧邻环城南一路。",
+    "caution": "",
+    "lat": 25.2455115,
+    "lon": 110.3153374,
+    "stops": [
+      {
+        "id": "add-7d49067edc44a",
+        "brand": "kfc",
+        "address": "环城南一路",
+        "url": "https://drivethruindex.com/restaurants/cn/gx/%E6%A1%82%E6%9E%97/kfc-NNG080",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 21,
+        "key": "add-7d49067edc44a"
+      },
+      {
+        "id": "add-b4fe029b11c62",
+        "brand": "mcd",
+        "address": "穿山东路43号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L409",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 409,
+        "key": "add-b4fe029b11c62"
+      }
+    ]
+  },
+  {
+    "city": "淮安",
+    "venue": "吾悦广场",
+    "title": "淮安 · 吾悦广场",
+    "story": "麦当劳两期名单和肯德基资料都写凤里路，足以区分同名商场。",
+    "caution": "地图未核实1号门牌。",
+    "lat": 33.5545801,
+    "lon": 119.1174456,
+    "stops": [
+      {
+        "id": "add-7e938e5f62ae1",
+        "brand": "kfc",
+        "address": "凤里路1号",
+        "url": "https://drivethruindex.com/restaurants/cn/js/%E6%B7%AE%E5%AE%89/kfc-NJ1161",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 423,
+        "key": "add-7e938e5f62ae1"
+      },
+      {
+        "id": "add-9d227a41e107f",
+        "brand": "mcd",
+        "address": "凤里路附近",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%B7%AE%E5%AE%89%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_east/extra.csv",
+        "line": 13,
+        "key": "add-9d227a41e107f"
+      }
+    ]
+  },
+  {
+    "city": "南宁",
+    "venue": "江南万达广场",
+    "title": "南宁 · 江南万达广场",
+    "story": "麦当劳活动名单和肯德基分店页连门牌里的短横线都一致，两家各有记录。",
+    "caution": "未核楼层或铺位。",
+    "lat": 22.792862,
+    "lon": 108.3095016,
+    "stops": [
+      {
+        "id": "add-829051327f9c6",
+        "brand": "mcd",
+        "address": "亭洪路48-1号",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L406",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 406,
+        "key": "add-829051327f9c6"
+      },
+      {
+        "id": "add-bb37c7c5e06e5",
+        "brand": "kfc",
+        "address": "亭洪路48-1号",
+        "url": "https://drivethruindex.com/restaurants/cn/gx/%E5%8D%97%E5%AE%81/kfc-NNG097",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 6,
+        "key": "add-bb37c7c5e06e5"
+      }
+    ]
+  },
+  {
+    "city": "呼和浩特",
+    "venue": "维多利万悦城",
+    "title": "呼和浩特 · 维多利万悦城",
+    "story": "麦当劳旧名单标了路口东北角，肯德基商户表和区域名录也列出大学东街这座商场。",
+    "caution": "交叉路名有异写，未核铺号。",
+    "lat": 40.8196484,
+    "lon": 111.7269998,
+    "stops": [
+      {
+        "id": "add-847e8c87ff88b",
+        "brand": "mcd",
+        "address": "大学东街与丰州南路口东北侧",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L415",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 415,
+        "key": "add-847e8c87ff88b"
+      },
+      {
+        "id": "add-a294afd457753",
+        "brand": "kfc",
+        "address": "大学东街 · TJ1127",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L104",
+        "label": "分店名录核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 104,
+        "key": "add-a294afd457753"
+      }
+    ]
+  },
+  {
+    "city": "绵阳",
+    "venue": "涪城万达广场",
+    "title": "绵阳 · 涪城万达广场",
+    "story": "两家都在二层，肯德基另有一条金菊街的记录，凭2066铺可以认出是同一家。",
+    "caution": "",
+    "lat": 31.4553935,
+    "lon": 104.7175586,
+    "stops": [
+      {
+        "id": "add-8ade18b17cb50",
+        "brand": "kfc",
+        "address": "花园路9号 · 二层2066铺",
+        "url": "https://drivethruindex.com/restaurants/cn/sc/%E7%BB%B5%E9%98%B3/kfc-CDU190",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 227,
+        "key": "add-8ade18b17cb50"
+      },
+      {
+        "id": "add-dd68820cb1c6e",
+        "brand": "mcd",
+        "address": "花园路9号 · 二层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L410",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 410,
+        "key": "add-dd68820cb1c6e"
+      }
+    ]
+  },
+  {
+    "city": "许昌",
+    "venue": "万达广场",
+    "title": "许昌 · 万达广场",
+    "story": "肯德基和麦当劳都写了这两条路，麦当劳名单还提到2号门。",
+    "caution": "肯德基资料中的区名有出入。",
+    "lat": 34.0317336,
+    "lon": 113.8527819,
+    "stops": [
+      {
+        "id": "add-9ceee810fb92b",
+        "brand": "kfc",
+        "address": "魏文路与许都路口",
+        "url": "https://drivethruindex.com/restaurants/cn/ha/%E8%AE%B8%E6%98%8C/kfc-ZG1064",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 145,
+        "key": "site-213"
+      },
+      {
+        "id": "add-e1c203f196f79",
+        "brand": "mcd",
+        "address": "一楼 · 近2号门",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L182",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 182,
+        "key": "add-e1c203f196f79"
+      }
+    ]
+  },
+  {
+    "city": "开封",
+    "venue": "万达广场",
+    "title": "开封 · 万达广场",
+    "story": "两份地址把路名倒过来写，指向同一路口，肯德基还给了铺号。",
+    "caution": "",
+    "lat": 34.8019401,
+    "lon": 114.2639205,
+    "stops": [
+      {
+        "id": "add-9db40472fd79d",
+        "brand": "kfc",
+        "address": "第一大街与郑开大道口西南角 · 1030铺",
+        "url": "https://drivethruindex.com/restaurants/cn/ha/%E5%BC%80%E5%B0%81/kfc-ZG1062",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 14,
+        "key": "add-9db40472fd79d"
+      },
+      {
+        "id": "add-c1d4e6cc0fa67",
+        "brand": "mcd",
+        "address": "郑开大道与第一大街口 · 一层",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%BC%80%E5%B0%81%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 13,
+        "key": "add-c1d4e6cc0fa67"
+      }
+    ]
+  },
+  {
+    "city": "三明",
+    "venue": "永嘉天地",
+    "title": "三明 · 永嘉天地",
+    "story": "麦当劳两期名单和肯德基分店页都指向永嘉天地，区里的公示还把这里写作悦禾汇。",
+    "caution": "地图未细分8号楼和地下铺位。",
+    "lat": 26.2306565,
+    "lon": 117.5950507,
+    "stops": [
+      {
+        "id": "add-9dcdaec50eb94",
+        "brand": "mcd",
+        "address": "三元区新市南路",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E4%B8%89%E6%98%8E%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_first/extra.csv",
+        "line": 3,
+        "key": "add-9dcdaec50eb94"
+      },
+      {
+        "id": "add-c128859ffcb67",
+        "brand": "kfc",
+        "address": "新市南路99号 · 8号楼负一层",
+        "url": "https://drivethruindex.com/restaurants/cn/fj/%E4%B8%89%E6%98%8E/kfc-FZH115",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 416,
+        "key": "add-c128859ffcb67"
+      }
+    ]
+  },
+  {
+    "city": "平顶山",
+    "venue": "万达广场",
+    "title": "平顶山 · 万达广场",
+    "story": "麦当劳公示和肯德基名录各列一家，肯德基店内的咖啡柜台没有另算。",
+    "caution": "未定位入口。",
+    "lat": 33.7352527,
+    "lon": 113.3232494,
+    "stops": [
+      {
+        "id": "add-9f24f11e78886",
+        "brand": "mcd",
+        "address": "建设路附近",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E5%B9%B3%E9%A1%B6%E5%B1%B1%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_extra/extra.csv",
+        "line": 7,
+        "key": "add-9f24f11e78886"
+      },
+      {
+        "id": "add-a4d4245e7c3e9",
+        "brand": "kfc",
+        "address": "建设路中段南侧 · 一层1号门",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L420",
+        "label": "分店名录核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 420,
+        "key": "add-a4d4245e7c3e9"
+      }
+    ]
+  },
+  {
+    "city": "钦州",
+    "venue": "吾悦广场",
+    "title": "钦州 · 吾悦广场",
+    "story": "肯德基与店内咖啡柜台共用铺号，只计一家，麦当劳另有2号门的记录。",
+    "caution": "地图未定位2号门。",
+    "lat": 21.9427945,
+    "lon": 108.6275531,
+    "stops": [
+      {
+        "id": "add-a09cae4c62cb3",
+        "brand": "kfc",
+        "address": "安州大道口 · 1067-2、1068铺",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L386",
+        "label": "分店名录核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 386,
+        "key": "add-a09cae4c62cb3"
+      },
+      {
+        "id": "add-f97a645342856",
+        "brand": "mcd",
+        "address": "金海湾东大街 · 2号门",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L403",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 403,
+        "key": "add-f97a645342856"
+      }
+    ]
+  },
+  {
+    "city": "泸州",
+    "venue": "城北万达广场",
+    "title": "泸州 · 城北万达广场",
+    "story": "麦当劳店名多了“城北”二字，两家给出的路口完全相同。",
+    "caution": "",
+    "lat": 28.9147048,
+    "lon": 105.4168384,
+    "stops": [
+      {
+        "id": "add-ada12d3d0f21c",
+        "brand": "kfc",
+        "address": "金带路与红星路口",
+        "url": "https://drivethruindex.com/restaurants/cn/sc/%E6%B3%B8%E5%B7%9E/kfc-CDU273",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 25,
+        "key": "site-26"
+      },
+      {
+        "id": "add-b95341576e795",
+        "brand": "mcd",
+        "address": "金带路与红星路口 · 一层",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L68",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 68,
+        "key": "add-b95341576e795"
+      }
+    ]
+  },
+  {
+    "city": "蒙城",
+    "venue": "鲲鹏广场",
+    "title": "蒙城 · 鲲鹏广场",
+    "story": "肯德基给出1010铺，麦当劳的公示则明确标出得来速。",
+    "caution": "商业街分多栋，车道位置未核。",
+    "lat": 33.2492425,
+    "lon": 116.5516857,
+    "stops": [
+      {
+        "id": "add-bb9d2325e4cdb",
+        "brand": "kfc",
+        "address": "鲲鹏路 · 一层1010铺",
+        "url": "https://drivethruindex.com/restaurants/cn/ah/%E4%BA%B3%E5%B7%9E/kfc-AH1163",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 6,
+        "key": "add-bb9d2325e4cdb"
+      },
+      {
+        "id": "add-ee93bd96e5c5a",
+        "brand": "mcd",
+        "address": "鲲鹏路 · 得来速",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E4%BA%B3%E5%B7%9E%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 5,
+        "key": "add-ee93bd96e5c5a"
+      }
+    ]
+  },
+  {
+    "city": "廊坊",
+    "venue": "万达广场",
+    "title": "廊坊 · 万达广场",
+    "story": "和麦当劳同在万达的是金光道交口这家肯德基，新华路43号的明珠店另计。",
+    "caution": "1号门仅供辨认方位。",
+    "lat": 39.5210423,
+    "lon": 116.7008167,
+    "stops": [
+      {
+        "id": "add-bc141cfaa7311",
+        "brand": "mcd",
+        "address": "新华路 · 1号门附近",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L162",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 162,
+        "key": "add-bc141cfaa7311"
+      },
+      {
+        "id": "add-c2dc64140a272",
+        "brand": "kfc",
+        "address": "新华路与金光道交口",
+        "url": "https://drivethruindex.com/restaurants/cn/he/%E5%BB%8A%E5%9D%8A/kfc-TJN361",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 261,
+        "key": "site-425"
+      }
+    ]
+  },
+  {
+    "city": "遂宁",
+    "venue": "万达广场",
+    "title": "遂宁 · 万达广场",
+    "story": "同一个门牌下，肯德基用门号指路，麦当劳列出两个铺号。",
+    "caution": "",
+    "lat": 30.5332617,
+    "lon": 105.5923565,
+    "stops": [
+      {
+        "id": "add-c552d69d4bc44",
+        "brand": "kfc",
+        "address": "香林南路300号 · 2号门",
+        "url": "https://drivethruindex.com/restaurants/cn/sc/%E9%81%82%E5%AE%81/kfc-CDU245",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 24,
+        "key": "add-c552d69d4bc44"
+      },
+      {
+        "id": "add-f2c1f8d5b7b88",
+        "brand": "mcd",
+        "address": "香林南路300号 · 1010–1011铺",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E9%81%82%E5%AE%81%E5%B8%82",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_blank/extra.csv",
+        "line": 23,
+        "key": "add-f2c1f8d5b7b88"
+      }
+    ]
+  },
+  {
+    "city": "莆田",
+    "venue": "正荣时代广场",
+    "title": "莆田 · 正荣时代广场",
+    "story": "麦当劳只写到广场，肯德基还写了9号楼，整片商业区只取了一个点。",
+    "caution": "不能据此认定两店同楼。",
+    "lat": 25.4408659,
+    "lon": 119.0147465,
+    "stops": [
+      {
+        "id": "add-d46b113661d19",
+        "brand": "mcd",
+        "address": "东园路",
+        "url": "https://github.com/Boulea7/one-way-feast/blob/v1.9.0/sources/field/dec_sites/extra.csv#L350",
+        "label": "麦当劳门店核对记录",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 350,
+        "key": "add-d46b113661d19"
+      },
+      {
+        "id": "add-dc4bea2523f02",
+        "brand": "kfc",
+        "address": "东园路 · 9号楼",
+        "url": "https://drivethruindex.com/restaurants/cn/fj/%E8%8E%86%E7%94%B0/kfc-FZH045",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 35,
+        "key": "site-36"
+      }
+    ]
+  },
+  {
+    "city": "呼和浩特",
+    "venue": "赛罕万达广场",
+    "title": "呼和浩特 · 赛罕万达广场",
+    "story": "肯德基分店页写新华东街南侧，中信银行2017年商户表把麦当劳万达店列在同街26号。",
+    "caution": "活动名单写新华大街一层，区名也有差异，历史楼层和现址未实地核实。",
+    "lat": 40.8342182,
+    "lon": 111.7278152,
+    "stops": [
+      {
+        "id": "add-105e8e2d7d15d",
+        "brand": "kfc",
+        "address": "新华东街南侧 · TJN252",
+        "url": "https://drivethruindex.com/restaurants/cn/nm/%E5%91%BC%E5%92%8C%E6%B5%A9%E7%89%B9/kfc-TJN252",
+        "label": "肯德基分店资料（第三方）",
+        "file": "sources/field/dec_sites/extra.csv",
+        "line": 257,
+        "key": "add-105e8e2d7d15d"
+      },
+      {
+        "id": "add-fd2e8e33ae38c",
+        "brand": "mcd",
+        "address": "新华东街26号 · 一至二层（2017年）",
+        "url": "https://creditcard.ecitic.com/source/zh/userpage/youhui/120401/sh/huhehaote.pdf#page=6",
+        "label": "中信银行2017年商户表第6页",
+        "file": "sources/field/dec_sites/checks.csv",
+        "line": 748,
+        "key": "add-fd2e8e33ae38c"
+      }
+    ]
+  }
+]

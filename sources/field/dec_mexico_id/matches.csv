@@ -1,0 +1,50 @@
+id,source,source_id,address
+k-0c23253884d8f,fsq,4d5ed2ca196ba09312640656,Tecamachalco
+k-0c23253884d8f,osm,way/30290691,
+k-0da6450451687,fsq,4d0e75b81f58224b15974da9,Blvd. Mariano Escobedo #2920
+k-0da6450451687,osm,node/14077498266,
+k-0da6450451687,overture,a6792479-cd76-4823-901a-01208b55bf57,Blvd. Mariano Escobedo Ote. BOLI
+k-176b176e95a2e,fsq,4e0391edc65b8061424ee7c5,
+k-176b176e95a2e,osm,node/4325633590,Reforma
+k-176b176e95a2e,overture,846da5a1-bbf5-49e1-84bc-8df0e4a31cf8,Av. Juárez 2029 Int. 2049
+k-1e68990edfb0c,fsq,4e6a7c5ce4cdb3755199152a,San Cristóbal Ecatepec
+k-1e68990edfb0c,fsq,512e9991e4b0a50f85844171,Blvd. Insurgentes
+k-1e68990edfb0c,osm,node/2251390403,
+k-1e68990edfb0c,overture,11ef311a-c3f8-4ef5-8996-f7c69c7364b4,Av. Insurgentes 5
+k-205a0756d2802,fsq,a34439014df4418224ea6cd7,Perimetral Carlos Amaya 2125
+k-205a0756d2802,overture,ffe7a2f3-7714-40e3-8d03-9c871bad1e52,Perimetral Carlos Amaya 2125
+k-2db13ec4ba52c,osm,node/6070672828,
+k-2db13ec4ba52c,overture,561728da-1e47-41f3-a4d5-a3696b710c95,BLVD. FORJADORES DE PUEBLA #3401 LOCAL FS-4
+k-3968cfb5f609a,overture,ed591dd9-059c-45a5-8a75-3e21fd13d107,Camino Arenero 650
+k-54725c954d540,overture,59f13554-8119-4719-83d9-e8dd4af5e8d2,"AV DE LA CONCEPCION 22, FRACCIONAMIENTO HACIENDA SANTA FE,"
+k-5ca6513df1344,overture,dda97c25-3575-47d7-b0f9-ea35da37e727,Calle 39 Numero 319
+k-7912cef644577,overture,45c6d5f5-3db4-4f92-b7e2-cf1aa68a399c,Avenida Emilio Carranza 605
+k-843c918922dc2,fsq,5c40e064fdb9a7002c2a0d57,
+k-843c918922dc2,fsq,5c55c6e3c66666002c3ff765,
+k-843c918922dc2,osm,way/774674075,
+k-843c918922dc2,overture,c7c8c905-3e9a-4192-85d9-b1c48564290b,Calle 39 numero 319
+k-843c918922dc2,overture,ce80a2a5-abcc-47bf-a937-d7d2371e33ec,C. 39 No. 319
+k-8b1031c399622,fsq,4f24582ee4b0e120818f53dc,Carretera Federal México-Puebla
+k-8b1031c399622,overture,51b39dad-b42b-4c0e-9d8c-47ec63ab29cd,Carr Federal México-Puebla Km. 17.5
+k-9007007493dbb,fsq,601f21b3df108c4eb34e9ffb,
+k-9007007493dbb,overture,cb129f79-754f-4124-a85f-b95ecc0074e5,Av. Concepción 22
+k-a1ddaced40a97,overture,4104df94-797e-4d89-a8b0-7485407bfbae,Avenida De Los Bosques 234 Local 7
+k-aa1c96325aec7,overture,d1af558a-f852-4738-a166-5e01502a3898,Blvd. Forjadores De La Republica 3401
+k-ac9227002f31f,overture,58314385-b965-482d-82cd-86ba8aa74100,Blvd. Mariano Escobedo 2920
+k-bac96f3a9baf2,overture,e9437b9e-670f-4196-9dfc-a0b1dfb89fd7,Carretera Federal México-Puebla Km. 17.5
+k-bc4bb06ec53de,fsq,4d9f8049affda35d68e4a548,Blvd. Adolfo López Mateos 100
+k-bc4bb06ec53de,osm,way/419018504,
+k-bc4bb06ec53de,overture,c4f95be7-c95c-4a06-9826-921d67a34c83,"Blvd. Adolfo López Mateos No. 100, Manzana 1 Col"
+k-c383b4d998b0f,fsq,4ef4eab80e011df7b97c5c54,Carranza
+k-c383b4d998b0f,fsq,52eea72611d20b209517531d,
+k-c383b4d998b0f,osm,node/6255985031,
+k-c383b4d998b0f,overture,11e5a01a-4c50-4651-b2a7-4ff85f3992d9,Cap. Emilio Carranza 605
+k-ce7c9decd0349,fsq,4ee5041f0e011d5246b73fbb,Molinito
+k-ce7c9decd0349,osm,way/337105797,
+k-ce7c9decd0349,overture,f58f5af4-4f96-4539-b9dc-71fd6257ee7f,Cam. Arenero 650
+k-d81f4c85a46fc,fsq,4e5d8f2145dd2e4538be23b1,Adolfo Lopez Mateos
+k-d81f4c85a46fc,osm,way/931209669,
+k-d81f4c85a46fc,overture,0cf7e8ad-e82e-4628-aad8-55f1d3a9ee06,Centro Comercial Lopez Mateos Int. 2125
+k-d96130af0f14f,overture,4e6ff0fe-f18b-473a-a9a1-900c73d8c55a,"Blvd. Adolfo López Mateos No. 100 Mz 1 ,"
+k-ed120158647ba,overture,abae9f10-6c5f-4783-8902-10683f76e345,Avenida Insurgentes 5
+k-ef964558a5102,overture,11c7484d-f42a-4f8e-8fdb-fe5e4a17d802,Avenida Juarez 2049

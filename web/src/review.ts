@@ -31,6 +31,10 @@ export type ReviewCase={
 
 // Keep the previous update separately replayable. Edits retain their IDs.
 export function latestNotes({entry}:ReviewCase){
+  return /^sources\/field\/dec_(sites|szm|binjiang|planet|direct|cross|mexico_id|near|coast|italia)\//.test(entry.review_file);
+}
+
+export function mexicoNotes({entry}:ReviewCase){
   return entry.review_file.startsWith('sources/field/dec_mexico/');
 }
 
@@ -38,7 +42,9 @@ export function sataraNotes({entry}:ReviewCase){
   return /^sources\/field\/dec_(satara|gallery_[km]|brazil|zhuhai)\//.test(entry.review_file);
 }
 
-const highlights=[...mexicoIds,'add-596af33db984c','m-3828bbfff262b','add-dc7faa8cc4326','add-0bc7290c306be',
+const highlights=['add-265c0e1b6ca4d','add-26779afcd061e','add-91fed24f36e20','add-ccf67fa6c31ab',
+  'add-f505c391e9c4a','m-2fb0929f6edbd','add-3c5fc4ce2c0d8','add-0bdee7c10ec92',
+  'add-73aeb010bc6bf','add-ec25c3770093e','add-4bcec87072720','m-ba8526a39c1db',...mexicoIds,'add-596af33db984c','m-3828bbfff262b','add-dc7faa8cc4326','add-0bc7290c306be',
   'add-ea4346bb7f30d','add-6832341395909','add-20c494823fb28','add-e2f1f4c9989e9','add-cb49ac0f78a85','add-b268d3488b6df','add-9504e7df7e9b1','k-4c3d139cfe13f','m-ff01b67d9cb81','add-5b2caf2f94526','add-8172e4e756813','add-49e0962926d65','add-132f2e8b28e99',...doorIds];
 export function reviewCases(data:Data,field=false){
   const register=routeFor(data,'both',field?'revised':'record'), active=routeFor(data,'both',field?'fieldcheck':'revised');

@@ -1,4 +1,4 @@
-"""Recreate the pre-merge same-address screen and check Milan offline."""
+"""Replay the historical and v1.9.0 address screens independently, offline."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -9,6 +9,8 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
+from sources.field.base181 import FIELDS as REGISTER_FIELDS, fingerprint
+from sources.field.dec_stores.audit import baseline
 from tools.extra import csv_bytes, deliver
 from tools.revised_points import REMOVE, read
 from tools.verify import distance, expect, rows
@@ -20,7 +22,10 @@ ATP = {KEEP: ("atp:hFaiWg3tPgjMhVhepXU5XVflyOc=", "1901"),
 FSQ = "655f87485971ef05d4761e9d"
 OVERTURE = "e1614515-6702-40d7-98ad-4a6678401798"
 COLUMNS = "brand country min_m max_m ids".split()
-FIELDS = "id brand country address lat lon ref".split()
+FIELDS = REGISTER_FIELDS + ["ref"]
+HISTORICAL = "fd641cacf050c1e03d7eb23bfef833a0acf16087a3f7b50ff803add20e1fdb67"
+LATEST = "40bbc9ae1007b4dc844bc1c5e04cbaeababdcdca35f853f297bd574514c4a01c"
+MERIDA = ("k-5ca6513df1344", "k-843c918922dc2")
 
 
 def normalized(value):
@@ -61,58 +66,35 @@ def check_milan(pair):
         expect([meters(pair[x], raw[origin]) for x in (KEEP, OMIT)] == offsets, origin)
 
 
-def screen(stops):
-    # Restore the register as it stood when the screening was carried out.
-    # Later alias decisions both omit records and edit the spelling of addresses.
-    identities = {p["id"] for p in read(HERE.parent / "dec_identity/remove.csv", REMOVE)}
-    # Replay the inventory used when the screen was published. The island
-    # review relocates existing IDs and also suspends a market wholesale.
-    retouched = {p["id"] for p in read(HERE.parent / "dec_stores/remove.csv", REMOVE)}
-    retouched.update(p["id"] for p in read(HERE.parent / "dec_venues/remove.csv", REMOVE))
-    retouched.update(p["id"] for p in read(HERE.parent / "dec_gallery_m/remove.csv", REMOVE))
-    retouched.update(p["id"] for p in read(HERE.parent / "dec_zhuhai/remove.csv", REMOVE))
-    retouched.update(p["id"] for p in read(HERE.parent / "dec_mexico/remove.csv", REMOVE))
-    retouched.update(p["id"] for p in read(HERE.parent / "dec_mexico/retired.csv", REMOVE))
-    expect(not retouched & identities, "Reconcile overlapping evidence before replay")
-    later = identities | retouched
-    original = {p["id"]: p for p in read(DATA / "revised/stops.csv", FIELDS)
-                if p["id"] in later or p["id"] in ATP}
-    expect(len(identities) == 61 and later <= original.keys() and not later & ATP.keys(),
-           "Unmatched identity review")
-    pair = {sid: original[sid] for sid in ATP}
-    check_milan(pair)
-    buckets = defaultdict(list)
+def historical():
+    # v1.6.1 is reconstructed from the revised register and two pinned delta files.
+    # Undo only the three reviews separating it from the published screen.
+    register = baseline()
+    additions = list(rows(HERE.parent / "dec_mu/extra.csv"))
+    expect(len(additions) == 13 and all(r["action"] == "add" for r in additions), "Mauritius")
+    for r in additions:
+        expect(register.pop(r["id"]) == r, "Unexpected Mauritius addition " + r["id"])
+    aliases = {r["id"]: r["action"] for r in read(HERE.parent / "dec_identity/remove.csv", REMOVE)}
+    expect(Counter(aliases.values()) == {"omit": 56, "edit": 5}
+           and not aliases.keys() & ATP.keys() and OMIT not in register, "Alias inventory")
+    restore = set(aliases) | set(ATP)
+    original = {r["id"]: r for r in read(DATA / "revised/stops.csv", FIELDS) if r["id"] in restore}
+    expect(original.keys() == restore and all((sid in register) == (action == "edit")
+           for sid, action in aliases.items()), "Original ID membership")
+    expect(all(register[KEEP][k] == original[KEEP][k] for k in FIELDS), "Milan anchor")
+    check_milan(original)
+    register.update(original)
+    expect(len(register) == 66547 and fingerprint(register.values()) == HISTORICAL,
+           "Changed historical ID or address-screen metadata")
+    return register
 
-    def add(point):
+
+def group(register):
+    buckets = defaultdict(list)
+    for point in register.values():
         address = normalized(point["address"])
         if len(address) >= 8 and any(c.isdecimal() for c in address):
             buckets[point["brand"], point["country"], address].append(point)
-
-    # The Mauritius additions arrived after this screen and were never in its denominator.
-    subsequent = {p["id"] for p in rows(HERE.parent / "dec_mu/extra.csv")}
-    expect(len(subsequent) == 13 and not subsequent & original.keys(), "Mauritius additions")
-    subsequent.update(p["id"] for p in rows(HERE.parent / "dec_stores/extra.csv")
-                      if p["action"] == "add")
-    for phase in ("dec_venues", "dec_recheck", "dec_gallery_m", "dec_gallery_k", "dec_satara",
-                  "dec_brazil", "dec_mexico"):
-        subsequent.update(p["id"] for p in rows(HERE.parent / phase / "extra.csv") if p["action"] == "add")
-    expect(not subsequent & original.keys(), "Unrecognised change at an original site")
-    seen = set()
-    for point in read(stops, FIELDS):
-        sid = point["id"]
-        expect(sid not in seen, "Duplicate ID " + sid)
-        seen.add(sid)
-        if sid in pair:
-            expect(all(point[k] == pair[sid][k] for k in FIELDS), "Changed Milan point")
-        if sid != OMIT and sid not in later and sid not in subsequent:
-            add(point)
-    expect(KEEP in seen, "Missing retained Milan point")
-    screened = (seen - subsequent) | later | {OMIT}
-    expect(len(screened) == 66547, "Historical size of address screen")
-    # This screen precedes this batch's decision. Always replay the original anchor once.
-    add(pair[OMIT])
-    for sid in sorted(later):
-        add(original[sid])
 
     out = []
     near = full = 0
@@ -125,11 +107,57 @@ def screen(stops):
         full += hi <= .3
         out.append(dict(brand=brand, country=country, min_m=f"{lo*1000:.2f}",
                         max_m=f"{hi*1000:.2f}", ids="|".join(sorted(p["id"] for p in points))))
-    expect(Counter(r["brand"] for r in out) == {"mcd": 92, "kfc": 42}, "Group counts")
-    expect((near, full) == (23, 22), "Nearest / farthest pair threshold")
     expect(sum(r["country"] == "CN" for r in out) == 6, "Mainland groups")
-    expect(any(r["ids"] == KEEP + "|" + OMIT for r in out), "Missing Milan pair")
-    return out
+    groups = Counter(r["brand"] for r in out)
+    members = Counter(r["brand"] for r in out for _ in r["ids"].split("|"))
+    return out, (groups, members, near, full)
+
+
+def check_merida(register):
+    folder = HERE.parent / "dec_mexico_id"
+    candidate, keep = MERIDA
+    review, = (r for r in rows(folder / "review.csv") if r["candidate"] == candidate)
+    denue, = (r for r in rows(folder / "denue.csv") if r["id"] == review["denue"])
+    expect(review["decision"] == "merge" and review["keep"] == keep and review["branch"] == "1347"
+           and "local 13" in review["listed"] and "kfc-leandro-valle-1347" in review["second_url"]
+           and denue["id"] == "6415613" and denue["nom_estab"] == "KFC LEANDRO VALLE"
+           and denue["nom_vial"] == "39" and denue["numero_ext"] == "319"
+           and denue["num_local"] == "SN", "Merida shop and street")
+    location = dict(lat=denue["latitud"], lon=denue["longitud"])
+    expect(all(normalized(register[k]["address"]) == "calle39numero319" for k in MERIDA)
+           and meters(register[candidate], register[keep]) == "1672.07"
+           and [meters(register[k], location) for k in MERIDA] == ["1574.53", "101.76"],
+           "Merida DENUE comparison")
+
+
+def screen(stops):
+    original = historical()
+    table, counts = group(original)
+    expect(counts == ({"mcd": 92, "kfc": 42}, {"mcd": 204, "kfc": 86}, 23, 22),
+           "Historical address screen")
+    check_merida(original)
+    current = {}
+    for r in read(stops, FIELDS):
+        expect(r["id"] not in current, "Duplicate ID " + r["id"])
+        current[r["id"]] = r
+    expect(len(current) == 67197 and fingerprint(current.values()) == LATEST, "v1.9.0 register")
+    expect(all(current[KEEP][k] == original[KEEP][k] for k in FIELDS), "Changed Milan point")
+    latest, counts = group(current)
+    expect(counts == ({"mcd": 90, "kfc": 38}, {"mcd": 200, "kfc": 78}, 22, 21),
+           "Current address screen")
+    paired = {r["id"]: r["same_as"] for r in read(DATA / "fieldcheck/remove.csv", REMOVE)
+              if r["action"] == "omit" and r["same_as"]}
+    absent = {sid for r in table for sid in r["ids"].split("|") if sid not in current}
+    expect({k: paired[k] for k in absent} == {
+        OMIT: KEEP, MERIDA[0]: MERIDA[1], "k-1b8d3083567a1": "k-f1153ed07fd24",
+        "m-1acf4e3ee9ee1": "m-8c6f506e3e059", "m-8bd915ec108fc": "m-60756f3b3840e",
+        "m-96fffaad48646": "m-60756f3b3840e",
+    } and all(paired[k] in current for k in absent), "Address merge targets")
+    toluca = "k-17dc62d4997d9|k-cb45644c169f3"
+    unchanged = [r for r in table if not absent.intersection(r["ids"].split("|"))]
+    expect(len(unchanged) == 129 and latest == [r for r in unchanged if r["ids"] != toluca],
+           "Unexpected address-group changes")
+    return table
 
 
 if __name__ == "__main__":
@@ -139,4 +167,5 @@ if __name__ == "__main__":
     args = cli.parse_args()
     table = screen(args.stops)
     deliver(HERE / "groups.csv", csv_bytes(COLUMNS, table), args.write)
-    print(len(table), "same-address groups, 6 CN, 23 with a pair within 300 m, 4 groups with subsequent merges")
+    print("134 historical groups, 5 affected by merges, 1 by a corrected address. "
+          "v1.9.0: 128 groups, 278 IDs, 6 CN, 22 with a pair within 300 m.")

@@ -48,7 +48,7 @@
 
 这批编号与海岸复核的 84 条输入是两组独立数据。[波多黎各官网](https://www.kfcpuertorico.com/es/store-locator)仍列 81 行，其中 73 行有近邻，6 行远点均暂缓，`PR22` 和 `PR41` 共用坐标。网站上的记录和旧编号不能逐行等同。
 
-[当地报道](https://www.primerahora.com/noticias/consumo/notas/kfc-cierra-todos-sus-restaurantes-en-puerto-rico/)记载 2026 年 11 月 2 日全岛停业，[劳工部门公告](https://www.trabajo.pr.gov/docs/Prensa/2026-11-04%20Secretaria%20del%20Trabajo%20exhorta%20a%20empleados%20afectados%20por%20cierre%20de%20KFC%2C%20Taco%20Bell%20y%20Pizza%20Hut%20a%20reclamar%20sus%20derechos%20y%20solicitar%20beneficios%20disponibles.pdf#page=1)确认员工受影响。截至 12 月 29 日复核，[资产出售听证](https://web.caribbean.business/judge-fagone-sets-dec-30-hearing-on-proposed-sale-of-encanto-restaurants-kfc-and-taco-bell-assets/)尚待举行。[暂停规则](suspension.csv)仅针对旧表中地区为 `PR`、品牌为 `kfc` 的记录。保留编号供复业后逐店核查，未改动当地麦当劳。
+[当地报道](https://www.primerahora.com/noticias/consumo/notas/kfc-cierra-todos-sus-restaurantes-en-puerto-rico/)记载 2026 年 11 月 2 日全岛停业，[劳工部门公告](https://www.trabajo.pr.gov/docs/Prensa/2026-11-04%20Secretaria%20del%20Trabajo%20exhorta%20a%20empleados%20afectados%20por%20cierre%20de%20KFC%2C%20Taco%20Bell%20y%20Pizza%20Hut%20a%20reclamar%20sus%20derechos%20y%20solicitar%20beneficios%20disponibles.pdf#page=1)确认员工受影响。12 月 30 日，[法院批准了部分资产出售协议](https://www.elnuevodia.com/english/business/story/bankruptcy-court-approves-the-partial-sale-of-encanto-restaurants/)。截至 12 月 31 日，仍未找到逐店恢复营业的证据。[暂停规则](suspension.csv)仅针对旧表中地区为 `PR`、品牌为 `kfc` 的记录。保留编号供复业后逐店核查，未改动当地麦当劳。
 
 ## 离线复算
 

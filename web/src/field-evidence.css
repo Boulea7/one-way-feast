@@ -14,6 +14,7 @@
 .inset-rail{stroke-dasharray:3 3;stroke-width:1.4}
 .inset-street{opacity:.63}
 .inset-trunk{stroke-width:2}
+.inset-focus{fill:none;stroke:var(--ink);stroke-width:2}
 .inset-casing{stroke:var(--sheet);stroke-width:10}
 .inset-original{stroke:var(--dim);stroke-width:3;stroke-dasharray:4 7}
 .inset-to-k,.inset-to-m{stroke-width:6}

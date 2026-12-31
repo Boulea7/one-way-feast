@@ -11,6 +11,8 @@ type Props={
   tours:Record<Route,FlightMark>;
   island:()=>void;
   islandTime:number;
+  zero:()=>void;
+  zeroTime:number;
   mexico:()=>void;
   mexicoTime:number;
   satara:()=>void;
@@ -31,7 +33,7 @@ function Reel({name,title,label,seconds,position,select}:{
     name:string; title:string;label:string; seconds:number; position:number;select:()=>void;
   }){
   const hover=useRef<HTMLVideoElement>(null);
-  const preview=name==='ice'?'aurora':name==='satara'||name==='mx'?name+'-loop':null;
+  const preview=name==='ice'?'aurora':name==='satara'||name==='mx'||name==='zero'?name+'-loop':null;
   function playPreview(){
     const v=hover.current;
     if(!v||!preview||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -57,7 +59,7 @@ function Reel({name,title,label,seconds,position,select}:{
   </button>
 }
 
-export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,mexico,mexicoTime,satara,sataraTime}:Props){
+export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,zero,zeroTime,mexico,mexicoTime,satara,sataraTime}:Props){
   const t=marks.moon.t;
   const preview=useRef<HTMLVideoElement>(null);
   const chapter=useRef<HTMLDivElement>(null);
@@ -107,6 +109,8 @@ export function VideoLibrary({marks,tours,play,tour,memory,island,islandTime,mex
         <button className="quick-flights" onClick={flightsSection}>三条全球路线<ArrowDown/></button>
       </div>
       <div className="reel-row shorts">
+        <Reel name="zero" title="零米，要走多久？" label="秦皇岛 · 曼谷" seconds={32}
+          position={zeroTime} select={()=>{remember('zero');zero()}}/>
         <Reel name="mx" title="两家，还是一家？" label="墨西哥篇" seconds={24}
           position={mexicoTime} select={()=>{remember('mx');mexico()}}/>
         <Reel name="satara" title="45 米外的下一站" label="萨塔拉篇" seconds={20}

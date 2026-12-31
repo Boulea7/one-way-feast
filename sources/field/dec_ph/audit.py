@@ -41,17 +41,18 @@ def boracay(stops, markers):
     reviews = {r['key']: r for r in rows(STORES/'review.csv') if r['key'] in keys}
     result, legs = [], []
     previous = None
-    for seq, (key, ref) in enumerate(zip(keys, refs), 3679):
+    for key, ref in zip(keys, refs):
         marker, review = markers[key], reviews[key]
         brand = 'kfc' if key == 'PH316' else 'mcd'
         url = ('https://www.kfc.com.ph/stores/kfc-boracay' if brand == 'kfc'
                else 'https://www.mcdonalds.com.ph/store-locator')
         stop, = [s for s in stops if s['brand'] == brand and point(s) == point(marker)]
+        seq = int(stop['both_seq'])
         check(marker['ref'] == ref and marker['status'] == 'listed' and
               review['source_id'] == stop['ref'] == marker['market']+'-'+ref and
               review['decision'] == stop['action'] == 'add' and
               review['name'] == stop['name'] and review['url'] == stop['url'] == url and
-              int(stop['both_seq']) == seq, 'Changed island stop '+key)
+              (not result or seq == result[-1]['seq'] + 1), 'Changed island stop '+key)
         if previous:
             leg = metres(point(previous), point(stop))
             check(abs(leg - float(stop['both_leg_km'])*1000) < .000001, 'Island leg')
@@ -59,7 +60,9 @@ def boracay(stops, markers):
         result.append(dict(seq=seq, key=key, ref=ref, url=url,
                            **{f: stop[f] for f in ('id', 'lat', 'lon', 'name')}))
         previous = stop
-    visits = [(int(r['seq']), r['id']) for r in rows(DATA/'both.csv') if 3679 <= int(r['seq']) <= 3681]
+    first = result[0]['seq']
+    visits = [(int(r['seq']), r['id']) for r in rows(DATA/'both.csv')
+              if first <= int(r['seq']) < first + len(keys)]
     check(visits == [(r['seq'], r['id']) for r in result] and
           [round(x) for x in legs] == [347, 100], 'Changed island itinerary')
     return dict(stops=result, legs_m=legs, total_m=round(sum(legs), 6))

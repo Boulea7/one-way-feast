@@ -1,0 +1,168 @@
+row,code,relation,name
+588,FR-M,8645,Lorraine
+588,FR-54,51856,Meurthe-et-Moselle
+588,FR,2202162,France
+588,FR-GES,3792876,Grand Est
+1704,IL,1473946,ישראל
+1704,IL-D,1473952,מחוז הדרום
+2230,TH-81,1908779,จังหวัดกระบี่
+2230,TH,2067731,ประเทศไทย
+4336,DE,51477,Deutschland
+4336,DE-BY,2145268,Bayern
+7013,FR-01,7387,Ain
+7013,FR-V,8655,Rhône-Alpes
+7013,FR,2202162,France
+7013,FR-ARA,3792877,Auvergne-Rhône-Alpes
+7847,AD,9407,Andorra
+7847,AD-03,2804755,Encamp
+10031,TH-57,1908772,จังหวัดเชียงราย
+10031,TH,2067731,ประเทศไทย
+10618,US-TX,114690,Texas
+10618,US,148838,United States
+10816,IL,1473946,ישראל
+10816,IL-D,1473952,מחוז הדרום
+11475,LU-LU,407824,Canton Luxembourg
+11475,LU,2171347,Lëtzebuerg
+12715,DE,51477,Deutschland
+12715,DE-BW,62611,Baden-Württemberg
+12935,IN,304716,India
+12935,IN-AS,2025886,Assam
+13200,MY,2108121,Malaysia
+13200,MY-10,2932285,Selangor
+14773,PH,443174,Philippines
+14773,PH-AKL,1506745,Aklan
+14773,PH-06,3589982,Western Visayas
+16087,FR-59,7400,Nord
+16087,FR-O,8648,Nord-Pas-de-Calais
+16087,FR,2202162,France
+16087,FR-HDF,4217435,Hauts-de-France
+16342,US-TX,114690,Texas
+16342,US,148838,United States
+16633,PH,443174,Philippines
+16633,PH-AKL,1506745,Aklan
+16633,PH-06,3589982,Western Visayas
+18406,QA-DA,27332,الدوحة
+18406,QA,305095,قطر
+18406,QA,3832630,قطر (الكتلة الأرضية)
+18849,AD,9407,Andorra
+18849,AD-06,2804759,Sant Julià de Lòria
+19274,AT,16239,Österreich
+19274,AT-4,102303,Oberösterreich
+19703,IL,1473946,ישראל
+19703,IL-D,1473952,מחוז הדרום
+19747,LU-CA,407813,Canton Capellen
+19747,LU,2171347,Lëtzebuerg
+20215,FR-67,7415,Bas-Rhin
+20215,FR-A,8636,Alsace
+20215,FR,2202162,France
+20215,FR-GES,3792876,Grand Est
+20215,FR-6AE,12104207,Collectivité européenne d'Alsace
+20808,US-ME,63512,Maine
+20808,US,148838,United States
+21215,DE,51477,Deutschland
+21215,DE-BW,62611,Baden-Württemberg
+21363,LU-ES,1113898,Canton Esch-sur-Alzette
+21363,LU,2171347,Lëtzebuerg
+21970,IN,304716,India
+21970,IN-WB,1960177,West Bengal
+23056,PH,443174,Philippines
+23056,PH-AKL,1506745,Aklan
+23056,PH-06,3589982,Western Visayas
+24051,LU-DI,1113683,Canton Diekirch
+24051,LU,2171347,Lëtzebuerg
+24617,AD,9407,Andorra
+24617,AD-07,2804753,Andorra la Vella
+24665,US,148838,United States
+24665,US-WA,165479,Washington
+24751,LU-LU,407824,Canton Luxembourg
+24751,LU,2171347,Lëtzebuerg
+25330,KW,305099,الكويت
+25330,KW-AH,4579477,محافظة الأحمدي
+26412,AE,307763,الإمارات العربية المتحدة
+26412,AE-AZ,3766481,أبو ظبي
+26641,ID,304751,Indonesia
+26641,ID-RI,2390840,Riau
+27132,DE,51477,Deutschland
+27132,DE-BW,62611,Baden-Württemberg
+30180,MX,114686,México
+30180,MX-BCN,2589601,Baja California
+30505,SA,307584,السعودية
+30874,PA,287668,Panamá
+30874,PA-4,5740681,Chiriquí
+31885,TH,2067731,ประเทศไทย
+31885,TH-27,2934605,จังหวัดสระแก้ว
+32200,TH,2067731,ประเทศไทย
+32200,TH-27,2934605,จังหวัดสระแก้ว
+32308,IL,1473946,ישראל
+32308,IL-D,1473952,מחוז הדרום
+32999,US-TX,114690,Texas
+32999,US,148838,United States
+33391,LU-RM,407799,Canton Remich
+33391,LU,2171347,Lëtzebuerg
+33446,AD,9407,Andorra
+33446,AD-07,2804753,Andorra la Vella
+34544,BH,378734,البحرين
+34544,BH-17,2522303,المحافظة الشمالية
+35604,US-TX,114690,Texas
+35604,US,148838,United States
+36799,IT-82,39152,Sicilia
+36799,IT-SR,39155,Siracusa
+36799,IT,365331,Italia
+36841,DE,51477,Deutschland
+36841,DE-BY,2145268,Bayern
+37363,DE,51477,Deutschland
+37363,DE-BW,62611,Baden-Württemberg
+38086,FR-M,8645,Lorraine
+38086,FR-54,51856,Meurthe-et-Moselle
+38086,FR,2202162,France
+38086,FR-GES,3792876,Grand Est
+38791,BE,52411,België / Belgique / Belgien
+38791,BE-WAL,90348,Wallonie
+38791,BE-WLX,1412581,Luxembourg
+38937,IT-25,44879,Lombardia
+38937,IT-MI,44881,Milano
+38937,IT,365331,Italia
+39939,LU-LU,407824,Canton Luxembourg
+39939,LU,2171347,Lëtzebuerg
+40056,CH,51701,Schweiz / Suisse / Svizzera / Svizra
+40056,CH-SG,1687006,St. Gallen
+40320,MY,2108121,Malaysia
+40320,MY-09,4444918,Perlis
+43218,FR-M,8645,Lorraine
+43218,FR-57,51854,Moselle
+43218,FR,2202162,France
+43218,FR-GES,3792876,Grand Est
+44066,CY,307787,Κύπρος - Kıbrıs
+44066,CY-01,3264382,Επαρχία Λευκωσίας
+44066,CY-01,19378496,Nicosia District (de jure)
+44182,AE,307763,الإمارات العربية المتحدة
+44182,AE-AZ,3766481,أبو ظبي
+44484,LU-ES,1113898,Canton Esch-sur-Alzette
+44484,LU,2171347,Lëtzebuerg
+44649,LU-LU,407824,Canton Luxembourg
+44649,LU,2171347,Lëtzebuerg
+45729,LI,1155955,Liechtenstein
+45729,LI-11,1155956,Vaduz
+46907,US-TX,114690,Texas
+46907,US,148838,United States
+47435,CY,307787,Κύπρος - Kıbrıs
+47435,CY-01,3264382,Επαρχία Λευκωσίας
+47435,CY-01,19378496,Nicosia District (de jure)
+38937R,IT-25,44879,Lombardia
+38937R,IT-MI,44881,Milano
+38937R,IT,365331,Italia
+PaviaR,IT-PV,43483,Pavia
+PaviaR,IT-25,44879,Lombardia
+PaviaR,IT,365331,Italia
+1692R,EG,1473947,مصر
+1692R,EG-IS,3062184,الإسماعيلية
+13200R,MY,2108121,Malaysia
+13200R,MY-05,2939674,Negeri Sembilan
+26641R,MY,2108121,Malaysia
+26641R,MY-01,2939653,Johor
+33391R,LU-RM,407799,Canton Remich
+33391R,LU,2171347,Lëtzebuerg
+11475R,LU-LU,407824,Canton Luxembourg
+11475R,LU,2171347,Lëtzebuerg
+25330R,KW,305099,الكويت
+25330R,KW-AH,4579477,محافظة الأحمدي

@@ -1,0 +1,22 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
+SELECT ?place ?amenity ?name ?brand ?country ?city ?region ?street ?house ?ref ?updated ?coord ?version ?web ?branch WHERE {
+
+ VALUES ?amenity { "fast_food" "restaurant" }
+ ?place osmkey:amenity ?amenity ; geo:hasGeometry/geo:asWKT ?coord ; <https://www.openstreetmap.org/meta/timestamp> ?updated .
+ FILTER(?updated > "2026-12-26T23:00:00"^^xsd:dateTime && ?updated <= "2026-12-29T13:00:00"^^xsd:dateTime)
+ OPTIONAL { ?place <https://www.openstreetmap.org/meta/version> ?version }
+ OPTIONAL { ?place osmkey:website ?web }
+ OPTIONAL { ?place osmkey:branch ?branch }
+ ?place osmkey:name ?name .
+ MINUS { ?place osmkey:brand:wikidata ?any }
+ OPTIONAL { ?place osmkey:brand ?brand }
+ FILTER(REGEX(STR(?name), "^(Mc ?Donald['’‘`´ʼ]?s?|K[ .]?F[ .]?C|Kentucky Fried Chicken|Poulet Frit Kentucky|PFK|Macca's|麦当劳|麥當勞|肯德基|マクドナルド|ケンタッキー|맥도날드|دجاج كنتاكي|ماكدونالدز|كنتاكي|מקדונלד'ס|მაკდონალდსი|კეი ეფ სი|Макдоналдс|Макдональдз|แมคโดนัลด์|เคเอฟซี|مكدونالدز|КФС|Кей Еф Сі|МакДональдс|מקדונלדס)", "i") || REGEX(STR(?brand), "^(Mc ?Donald['’‘`´ʼ]?s?|K[ .]?F[ .]?C|Kentucky Fried Chicken|Poulet Frit Kentucky|PFK|Macca's|麦当劳|麥當勞|肯德基|マクドナルド|ケンタッキー|맥도날드|دجاج كنتاكي|ماكدونالدز|كنتاكي|מקדונלד'ס|მაკდონალდსი|კეი ეფ სი|Макдоналдс|Макдональдз|แมคโดนัลด์|เคเอฟซี|مكدونالدز|КФС|Кей Еф Сі|МакДональдс|מקדונלדס)", "i"))
+ OPTIONAL { ?place osmkey:addr:country ?country }
+ OPTIONAL { ?place osmkey:addr:city ?city }
+ OPTIONAL { ?place osmkey:addr:state ?region }
+ OPTIONAL { ?place osmkey:addr:street ?street }
+ OPTIONAL { ?place osmkey:addr:housenumber ?house }
+ OPTIONAL { ?place osmkey:ref ?ref }
+}
