@@ -102,7 +102,7 @@ done
 
 ## 另取地图、影片与工程
 
-从 [v1.9.1 发布页](https://github.com/Boulea7/one-way-feast/releases/tag/v1.9.1)下载 `feast-routes.zip`，或按 `report/exports.md` 在本目录自行生成。离线网页和 13 部影片在 `feast-offline.zip` 中。完整网页构建需另取 Git 仓库。
+从 [v1.9.2 发布页](https://github.com/Boulea7/one-way-feast/releases/tag/v1.9.2)下载 `feast-routes.zip`，或按 `report/exports.md` 在本目录自行生成。离线网页和 13 部影片在 `feast-offline.zip` 中。完整网页构建需另取 Git 仓库。
 
 [零米篇](https://boulea7.github.io/one-way-feast/?view=zero)的 4K 成片为 `one-way-feast-zero-4k.mp4`，独立 Blender 工程为 `one-way-feast-zero-studio.zip`。发布页的 `SHA256SUMS` 校验四个 ZIP、4K 影片和路线票 PDF。每个 ZIP 请解压到单独的目录。[墨西哥篇的 4K 影片和工程](https://github.com/Boulea7/one-way-feast/releases/tag/v1.8.1)保留在 v1.8.1。
 
