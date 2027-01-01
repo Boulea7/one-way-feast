@@ -22,7 +22,7 @@
 |---|---|---:|---:|---:|---|
 | [只吃肯德基](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | 夏威夷 Līhuʻe → 新西兰 Kaitaia | 25,185 | 495,840.70 km | 0.46% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=postcard) |
 | [只吃麦当劳](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | 夏威夷 ʻEleʻele → 毛里求斯 Port Louis | 42,481 | 555,406.07 km | 0.96% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=postcard) |
-| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 67,666 | 670,487.86 km | 0.70% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
+| [两家一起吃](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 夏威夷 ʻEleʻele → 毛里求斯 Rose Belle | 67,666 | 670,487.86 km | 0.63% | [路线票](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
 
 联合路线比两趟分开吃少走约 **380,758.91 公里**，缩短 36.22%。途中换了 30,802 次品牌。[最长一段](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg)从夏威夷到塔希提岛，约 4,160 公里。即使赶路不占时间，每天吃三家，也要 **61.6 年**。
 

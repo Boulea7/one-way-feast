@@ -15,13 +15,13 @@
   },
   "both": {
     "n": 67666,
-    "lower_km": "665876.06800000000000",
+    "lower_km": "666326.30898000000000",
     "route_sha256": "d6056b38ef6b877b7c230efcaef1b63511ff8874a90116203781abc473238d30",
     "route_ceiling_km": "670487.86421394666100",
-    "gap_ceiling_pct": "0.70"
+    "gap_ceiling_pct": "0.63"
   },
   "optimal_saving_pct": [
     "35.76",
-    "36.66"
+    "36.62"
   ]
 }
