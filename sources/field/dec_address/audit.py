@@ -1,4 +1,4 @@
-"""Replay the historical and v1.9.1 address screens independently, offline."""
+"""Replay the historical and v1.9.2 address screens independently, offline."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -24,7 +24,7 @@ OVERTURE = "e1614515-6702-40d7-98ad-4a6678401798"
 COLUMNS = "brand country min_m max_m ids".split()
 FIELDS = REGISTER_FIELDS + ["ref"]
 HISTORICAL = "fd641cacf050c1e03d7eb23bfef833a0acf16087a3f7b50ff803add20e1fdb67"
-LATEST = "81612aa75e9bcf844742bbc31b2f6d81b2073319b333f57b6d4fc595209e3dd0"
+LATEST = "f4ea640e45fb12b236654798326c995b0832ca46adff5372b3e3bf19bf9f4616"
 MERIDA = ("k-5ca6513df1344", "k-843c918922dc2")
 
 
@@ -140,7 +140,7 @@ def screen(stops):
     for r in read(stops, FIELDS):
         expect(r["id"] not in current, "Duplicate ID " + r["id"])
         current[r["id"]] = r
-    expect(len(current) == 67458 and fingerprint(current.values()) == LATEST, "v1.9.1 register")
+    expect(len(current) == 67666 and fingerprint(current.values()) == LATEST, "v1.9.2 register")
     expect(all(current[KEEP][k] == original[KEEP][k] for k in FIELDS), "Changed Milan point")
     latest, counts = group(current)
     expect(counts == ({"mcd": 90, "kfc": 38}, {"mcd": 200, "kfc": 78}, 22, 21),
@@ -168,4 +168,4 @@ if __name__ == "__main__":
     table = screen(args.stops)
     deliver(HERE / "groups.csv", csv_bytes(COLUMNS, table), args.write)
     print("134 historical groups, 5 affected by merges, 1 by a corrected address. "
-          "v1.9.1: 128 groups, 278 IDs, 6 CN, 22 with a pair within 300 m.")
+          "v1.9.2: 128 groups, 278 IDs, 6 CN, 22 with a pair within 300 m.")

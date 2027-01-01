@@ -4,7 +4,7 @@
 
 [![Watch Postmarked Moon, a three-minute journey through the reviewed register](docs/moon-en.jpg)](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)
 
-**[Watch with English captions](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)** · [Explore the globe](https://boulea7.github.io/one-way-feast/) · [4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k.mp4) · [Blender studio kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-moon.zip) · [All thirteen films](https://boulea7.github.io/one-way-feast/?view=watch) · [Offline atlas and films](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/feast-offline.zip) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
+**[Watch with English captions](https://boulea7.github.io/one-way-feast/?view=moon&lang=en)** · [Explore the globe](https://boulea7.github.io/one-way-feast/) · [4K dual-audio master](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/one-way-feast-moon-4k.mp4) · [Blender studio kit](https://github.com/Boulea7/one-way-feast/releases/download/v1.5.0/feast-moon.zip) · [All thirteen films](https://boulea7.github.io/one-way-feast/?view=watch) · [Offline atlas and films](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.2/feast-offline.zip) · [All releases](https://github.com/Boulea7/one-way-feast/releases)
 
 [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Sources and data licences](NOTICE.txt)
 
@@ -14,15 +14,15 @@ We also solved a geometric version. Each stop ID must occur exactly once. A leg 
 
 ## Choose a journey
 
-Each leg takes the destination's symbol. McDonald’s gets gold lines and circles, KFC red dashes and squares. The [v1.9.1 register](data/fieldcheck/) has **67,458 stop IDs at 67,389 distinct coordinates**. All three presets are within 1% of their respective shortest possible lengths for those coordinates.
+Each leg takes the destination's symbol. McDonald’s gets gold lines and circles, KFC red dashes and squares. The [v1.9.2 register](data/fieldcheck/) has **67,666 stop IDs at 67,594 distinct coordinates**. All three presets are within 1% of their respective shortest possible lengths for those coordinates.
 
 | Route | Stops | Distance | Maximum gap to optimum | Save |
 |---|---:|---:|---:|---|
-| [KFC](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | 25,141 | 495,725.53 km | 0.44% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=postcard) |
-| [McDonald’s](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | 42,317 | 554,674.72 km | 0.84% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=postcard) |
-| [Both](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 67,458 | 669,900.91 km | 0.63% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
+| [KFC](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc) | 25,185 | 495,840.70 km | 0.46% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=kfc&view=postcard) |
+| [McDonald’s](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | 42,481 | 555,406.07 km | 0.96% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=postcard) |
+| [Both](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 67,666 | 670,487.86 km | 0.70% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
 
-The combined route saves **380,499 km** (36.22%) compared with the two separate presets. It switches brands 30,734 times. The [longest leg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg) runs 4,160 km from Pāhoa, Hawaiʻi to Arue, Tahiti. At three stops a day, that’s 61.6 years without travel time.
+The combined route saves **380,758.91 km** (36.22%) compared with the two separate presets. It switches brands 30,734 times. The [longest leg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg) runs 4,160 km from Pāhoa, Hawaiʻi to Arue, Tahiti. At three stops a day, that’s 61.6 years without travel time.
 
 <p>
   <a href="https://boulea7.github.io/one-way-feast/?edition=fieldcheck&amp;route=both&amp;view=postcard"><img src="report/cards/both.png" width="32%" alt="Both"></a>
@@ -32,7 +32,7 @@ The combined route saves **380,499 km** (36.22%) compared with the two separate 
 
 [Print all three tickets on one A4 sheet](https://boulea7.github.io/one-way-feast/one-way-feast-tickets.pdf) in landscape at actual size. Flip on the short edge. Scan the front to open the route, or tap the map on the reverse for the longest leg. [Map sources and checks](studio/tickets/)
 
-[All routes in CSV, KML and GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/feast-routes.zip) · [Database and certificates](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.1/feast-data.zip) · [Compare six editions](https://boulea7.github.io/one-way-feast/?view=editions) · [Export guide](report/exports.md)
+[All routes in CSV, KML and GPX](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.2/feast-routes.zip) · [Database and certificates](https://github.com/Boulea7/one-way-feast/releases/download/v1.9.2/feast-data.zip) · [Compare six editions](https://boulea7.github.io/one-way-feast/?view=editions) · [Export guide](report/exports.md)
 
 ### How far is zero metres?
 
@@ -48,13 +48,13 @@ The film keeps its original 49 pairs. The gallery adds 20 more and shows [site o
 
 In [Guangzhou](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=directory&case=GZ3159), the store cited as GZ3159 and the nearest stop to its directory grid point are **340 m** apart. Each has unit number 101, on different streets. Looking up the code and choosing the nearest stop lead to different restaurants in **55 of 600** [comparisons](sources/regional/citations.md). Open either stop to check the address.
 
-The [v1.9.1 survey](data/fieldcheck/) adds **262** stops, including 241 in mainland China and 21 across Vietnam, India and the UAE. We set aside one unresolved record. Compared with [v1.9.0](https://github.com/Boulea7/one-way-feast/tree/v1.9.0/data/fieldcheck), the new journeys are **1,047.79 km** longer for KFC, **15.21 km** longer for McDonald’s and **705.53 km** longer for both. These differences include changes in visit order.
+The [v1.9.2 survey](data/fieldcheck/) adds **262** stops, including 241 in mainland China and 21 across Vietnam, India and the UAE. We set aside one unresolved record. Compared with [v1.9.0](https://github.com/Boulea7/one-way-feast/tree/v1.9.0/data/fieldcheck), the new journeys are **1,047.79 km** longer for KFC, **15.21 km** longer for McDonald’s and **705.53 km** longer for both. These differences include changes in visit order.
 
 ### Three McDonald’s markers under one roof
 
 [Explore Guangzhou South](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=stop&stop=m-9cb00632c895a). Three McDonald’s markers and three KFC markers fall inside the station outline. The two same-name McDonald’s points sit 221 m apart. The one between them may duplicate a shop or identify a delivery site. The brand lists four ticket-gate restaurants and two kiosks. The [six disclosures](sources/field/dec_labels/) stay separate from the pins since there is no reliable one-to-one match.
 
-Search now includes 253 OSM branch names and Chinese or English labels from 2,867 mapped areas. The original station names, cities and coordinates remain in the exports.
+Search now includes 253 OSM branch names and Chinese or English labels from 2,870 mapped areas. The original station names, cities and coordinates remain in the exports.
 
 ### Two outlets 316 m apart. What about two listings 99 m apart?
 
@@ -171,3 +171,5 @@ make PYTHON=.venv/bin/python web
 `make check` requires `coord-convert` to check the [academic sample](sources/academic/). The [regional coordinate comparison](sources/regional/) uses it too. [Data and provenance](data/), [film notes](studio/film/), [Blender timeline](studio/timeline/), [three tracking cameras](studio/journeys/), [original music](studio/score/) and [print atlas](studio/book/) are documented in Chinese. The creative workflow uses Blender 5.3, FFmpeg, macOS fonts and Apple Metal. The master has a synthetic Mandarin narrator, a separate music and effects track, and switchable Chinese and English subtitles.
 
 Contains © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The combined database and derived routes are released under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [NOTICE.txt](NOTICE.txt) for attribution and separate source terms. This independent study is unaffiliated with the restaurant brands.
+
+The Blender street-study scene, generated score and 8-second review preview are in [studio/feature/corners192](studio/feature/corners192/). The geometry is explanatory and does not measure indoor walking distance or certify an entrance.

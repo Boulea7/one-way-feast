@@ -6,6 +6,20 @@ ODbL 1.0 发布。可从下方仓库免费下载可机读的完整衍生数据�
 本项目筛选、清理并合并了多方数据，推定部分地区，计算访问顺序和球面距离。
 记录可能失效，路线仅作示意。再分发数据请随附本文件，公开展示地图请保留
 可见署名及数据获取途径。原始来源的许可与本项目代码和美术作品的授权分开。
+
+Version 1.9.2 additions
+-----------------------
+The v1.9.2 field register adds the `sources/field/dec_locator26/` review, the
+`dec_corners/` street samples and updated administrative labels. Locator input
+comes from All The Places, CC0 1.0. The five street samples use selected
+OpenStreetMap ways, buildings and parcels downloaded through Overpass on
+2026-12-31 UTC. The local geometry is simplified for a visual comparison and
+does not certify an entrance, floor plan, access permission or current opening.
+The L225 Tokyo sample intentionally retains an approximately 6 m coordinate
+offset. R004 in Lannilis, France is an inferred candidate from public permit and
+cadastre clues and remains marked for entrance verification. Attribution and
+ODbL terms for the OSM-derived geometry apply as described below.
+
 sources/regional/ 下的 BizLocationDB 免费版对照数据采用 CC BY 4.0，
 独立于上述 ODbL 主库。坐标已由上游保留两位小数，仅用于对照。
 
@@ -211,6 +225,21 @@ The original score was generated with Sound for this film and mixed with
 original effects. The scene package includes the SIL Open Font Licenses
 for DM Sans, Barlow Condensed, IBM Plex Mono and Noto Sans SC.
 https://github.com/Boulea7/one-way-feast/tree/v1.9.0/studio/zero
+
+Field review and relocation samples, v1.9.2
+The current register contains 67,666 stop IDs and 67,594 distinct map
+positions. The relocation sample and street diagrams in
+sources/field/dec_corners/ use dated Overpass building, parcel and road
+geometries, © OpenStreetMap contributors, ODbL 1.0. The locator review in
+sources/field/dec_locator26/ combines public brand directories, All The
+Places CC0 extracts, map objects and cited public records. The French R004
+site remains an inferred candidate and its entrance is not asserted.
+The route is a spherical straight-line research model and is not a road
+network or travel recommendation.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://www.alltheplaces.xyz/
+https://creativecommons.org/publicdomain/zero/1.0/
 
 Field review and site outlines, v1.9.1
 New building and parcel diagrams use modified data © OpenStreetMap

@@ -21,7 +21,7 @@ const b=point('k-0fd0561421a15','kfc',-33.7333333,150.9625);
 const c=point('same-pin','mcd',b.lat,b.lon);
 
 test('ribbon preserves the actual first and last stop without wrapping',()=>{
-  for(const count of [1,2,3,4,5,6,67197,67458]){
+  for(const count of [1,2,3,4,5,6,67197,67458,67666]){
     for(const at of new Set([0,Math.floor(count/2),count-1])){
       const wide=stationWindow(count,at,5),narrow=stationWindow(count,at,3);
       assert.equal(wide.length,Math.min(count,5));

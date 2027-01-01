@@ -280,6 +280,29 @@ def december_31():
     return added, held
 
 
+def year_end():
+    """Reconcile the late locator and counter audits against the 1.9.1 roster."""
+    updates, drops = [], []
+    for batch, adds, moves, edits, omitted in (
+        ('locator26', 177, 11, 0, 0), ('japan', 1, 1, 8, 19),
+        ('shopfront', 21, 0, 0, 0), ('counter', 28, 0, 0, 0)
+    ):
+        folder = FIELD / ('dec_' + batch)
+        additions = list(read(folder / 'extra.csv', EXTRA))
+        removals = list(read(folder / 'remove.csv', REMOVE)) if moves + edits + omitted else []
+        expect(Counter(p['action'] for p in additions) == Counter(add=adds, move=moves, edit=edits)
+               and Counter(p['action'] for p in removals) == Counter(omit=omitted, move=moves, edit=edits)
+               and {(p['id'], p['action']) for p in additions if p['action'] != 'add'} ==
+                   {(p['id'], p['action']) for p in removals if p['action'] != 'omit'}
+               and all(p['id'] == addition_id(p) for p in additions if p['action'] == 'add'), batch)
+        updates.extend(additions)
+        drops.extend(removals)
+    expect(Counter(p['brand'] for p in updates if p['action'] == 'add') == {'kfc': 48, 'mcd': 179}
+           and Counter(p['id'][0] for p in drops if p['action'] == 'omit') == {'k': 4, 'm': 15},
+           'Year-end brand deltas')
+    return updates, drops
+
+
 def build(folder, write=False):
     points, removed = december_27()
     review = FIELD / 'dec_stores'
@@ -326,6 +349,9 @@ def build(folder, write=False):
     later.extend(updates)
     withdrawn.extend(removals)
     updates, removals = december_31()
+    later.extend(updates)
+    withdrawn.extend(removals)
+    updates, removals = year_end()
     later.extend(updates)
     withdrawn.extend(removals)
     # All batches are relative to the film register. An earlier change may

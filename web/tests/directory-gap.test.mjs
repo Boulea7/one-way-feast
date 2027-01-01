@@ -93,9 +93,9 @@ function checkCitations(index,route){
   const [headers,...lines]=readFileSync(new URL('../../sources/regional/citations.csv',import.meta.url),'utf8').trim().split(/\r?\n/);
   const names=headers.split(',');
   const record=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[names[i],v])));
-  assert.equal(index.evidence.size,600);
-  assert.equal(index.references.size,600);
-  assert.equal(index.exceptions.length,55);
+  assert.equal(index.evidence.size,621);
+  assert.equal(index.references.size,621);
+  assert.equal(index.exceptions.length,64);
   assert.equal(index.exceptions[0].id,'GZ3159');
   assert.equal(record.length,index.evidence.size);
   const byCode=new Map(index.all.map(p=>[p.id,p]));

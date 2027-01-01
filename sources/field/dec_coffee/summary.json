@@ -1,0 +1,55 @@
+{
+  "raw_rows": 1896,
+  "groups": 1601,
+  "cities": 70,
+  "membership": {
+    "0+1": 281,
+    "0+1+2": 7,
+    "0": 1312,
+    "2": 1
+  },
+  "unique_notice_rows": 1522,
+  "status": {
+    "linked": 1466,
+    "unmatched": 79,
+    "link_conflict": 56
+  },
+  "batches": [
+    {
+      "batch": 0,
+      "file": "202512301843174628.pdf",
+      "pages": 53,
+      "rows": 1600,
+      "sha256": "abd605e8057a77b222046dfe83f11c2975522c5414dbec04ad8cf8e6e4f67378",
+      "wrapped_names": 98,
+      "wrapped_addresses": 317,
+      "linked": 1465,
+      "link_conflict": 56,
+      "unmatched": 79
+    },
+    {
+      "batch": 1,
+      "file": "202512301421411085.pdf",
+      "pages": 10,
+      "rows": 288,
+      "sha256": "bf6275b15c0c289e2afb842f8d4b8c2da4fe7676659a0ebbbde978cb91e93d98",
+      "wrapped_names": 14,
+      "wrapped_addresses": 53,
+      "linked": 270,
+      "link_conflict": 5,
+      "unmatched": 13
+    },
+    {
+      "batch": 2,
+      "file": "202512301422581336.pdf",
+      "pages": 1,
+      "rows": 8,
+      "sha256": "c326af767c063a06dcf54253bc19ebc6f7bb937b1e41beeb8f425f215b72de71",
+      "wrapped_names": 1,
+      "wrapped_addresses": 1,
+      "linked": 8,
+      "link_conflict": 0,
+      "unmatched": 0
+    }
+  ]
+}

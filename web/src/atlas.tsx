@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Dialog } from '@base-ui/react/dialog';
 import {
-  FileArchive, Ticket, MapPin, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CircleHelp,
+  Blocks, FileArchive, Ticket, MapPin, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CircleHelp,
   CirclePlay, Clapperboard, Database, NotebookPen, LayoutGrid, Globe2, Map as Chart, Moon, Pause, Play, Puzzle as PuzzleIcon,
   RotateCcw, Search, SkipBack, SkipForward, Sun, X, ChevronDown
 } from 'lucide-react';
@@ -57,8 +57,10 @@ import {TripTrack} from './TripTrack';
 import {customRoute} from './customRoute';
 import './trip-track.css';
 import './cinema.css';
+import {Corners} from './Corners';
+import {findSurvey,surveyFor} from './streets';
 
-const panels={zero:'零米，要走多久？',mexico:'两家，还是一家？',satara:'45 米外的下一站',boracay:'一座岛，漏了三家店',postcard:'我的环球路线票',absent:'未在当前路线找到这家店',moon:'从零米到月亮',review:'复核手记',fieldnotes:'查漏手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'六个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
+const panels={corners:'离得近，就是同一家？',zero:'零米，要走多久？',mexico:'两家，还是一家？',satara:'45 米外的下一站',boracay:'一座岛，漏了三家店',postcard:'我的环球路线票',absent:'未在当前路线找到这家店',moon:'从零米到月亮',review:'复核手记',fieldnotes:'查漏手记',roads:'冰岛八站 · 一条路',ice:'单程食旅',questions:'这站，要不要去？',watch:'放映厅',rail:'单程食旅',interlocking:'两处换线',editions:'六个版本，差在哪儿？',directory:'内地肯德基 · 区域目录',plates:'路线地图集',research:'能不能一次走完？',changes:'换多少次品牌？',updates:'多一家店，要绕多远？',coverage:'数据收录与缺口',game:'冰岛八站挑战',film:'单程食旅',vertical:'单程食旅',flight:'单程食旅',brazil:'单程食旅',search:'找一家门店',stop:'门店详情',rio:'一座商场，两个答案',notices:'麦当劳 · 中国内地公示'};
 type Panel=keyof typeof panels;
 const isMovie=(p:Panel|null):p is Movie=>p==='moon'||p==='film'||p==='vertical'||p==='brazil'||p==='rail'||p==='ice';
 const isFilm=(p:Panel|null)=>isMovie(p)||p==='flight';
@@ -183,6 +185,7 @@ function App({data}:{data:Data}){
       heading.current?.focus({preventScroll:true});
     }
   },[tab]);
+  const [corner,showCorner]=useState(()=>findSurvey(entry.get('view')==='corners'?entry.get('case'):null));
   const [caseId,setCaseId]=useState(()=>['fieldnotes','review'].includes(entry.get('view')||'')?entry.get('case')||'':'');
   const [rule,roadRule]=useState<Rule>(()=>modes.find(k=>k===entry.get('rule'))||'strict');
   const movies=useRef({moon:moonBookmark(entry),ice:{t:0,lang:'zh'},film:{t:0,lang:'zh'},vertical:{t:0,lang:''},brazil:{t:0,lang:'zh'},rail:{t:0,lang:'zh'}});
@@ -220,7 +223,7 @@ function App({data}:{data:Data}){
       route:which==='both'?'':which,from:custom?first.id:'',view:tab??(leg?'leg':''),stop:stopId,cut:tab==='flight'?cut:'',edition:version,
       pair:tab==='zero'?lastPair.current:'',
       clip:(tab==='boracay'&&islandFilm)||(tab==='satara'&&sataraFilm)?'1':'',
-      case:tab==='boracay'?islandId:tab==='directory'?directoryId:tab==='coverage'&&chapter==='radius'?radiusId:tab==='coverage'&&chapter==='addresses'?addressId:
+      case:tab==='corners'?corner.key:tab==='boracay'?islandId:tab==='directory'?directoryId:tab==='coverage'&&chapter==='radius'?radiusId:tab==='coverage'&&chapter==='addresses'?addressId:
         tab==='review'||tab==='fieldnotes'?caseId:q?.id||'',
       rule:tab==='roads'?rule:''};
     for(const [key,value] of Object.entries(values)){
@@ -242,7 +245,7 @@ function App({data}:{data:Data}){
       url.searchParams.delete('t');url.searchParams.delete('lang');
     }
     if(url.href!==location.href)history.replaceState(null,'',url);
-  },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId,islandId,islandFilm,sataraFilm,addressId,directoryId,cityQuery,cityMode,byName,chapter,study,radius,radiusId,coverageRegion]);
+  },[which,custom,first.id,tab,stopId,leg,cut,version,rule,caseId,corner,islandId,islandFilm,sataraFilm,addressId,directoryId,cityQuery,cityMode,byName,chapter,study,radius,radiusId,coverageRegion]);
   const gap=custom?Math.ceil((total/stats.lower_km-1)*1e4)/100:stats.gap_ceiling_pct;
   useLayoutEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light';
@@ -434,6 +437,7 @@ function App({data}:{data:Data}){
     }
   };
   const pages=[
+    {label:'街区对照',name:'街区对照',icon:<Blocks/>,click:()=>panel('corners')},
     {label:'查漏手记',name:'查漏手记',icon:<NotebookPen/>,click:()=>panel('fieldnotes')},
     {label:'路线地图集',name:'地图集',icon:<Chart/>,click:()=>panel('plates')},
     {label:'查看研究方法',name:'研究',icon:<BookOpen/>,click:()=>panel('research')},
@@ -569,7 +573,7 @@ function App({data}:{data:Data}){
           items={[
             {label:'保存环球路线票',icon:<Ticket/>,click:()=>panel('postcard')},
             {label:'当前行程 · CSV 压缩包',icon:<FileArchive/>,click:()=>downloadRoute(seq,acc,which,version)},
-            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.9.1/feast-routes.zip'}
+            {label:'补漏版三线 · KML / GPX / CSV',icon:<MapPin/>,href:REPO+'/releases/download/v1.9.2/feast-routes.zip'}
           ]}/>
       </div>
     </section>
@@ -612,6 +616,11 @@ function App({data}:{data:Data}){
             back={()=>returnChapter?panel('coverage',returnChapter):panel(cityBack?'notices':'editions')} apply={chooseVersion}/>
         </div>}
         {tab!=='review'&&tab!=='fieldnotes'&&<div className="inside" key={tab??'closed'}>
+          {tab==='corners'&&<Corners survey={corner} night={dark} select={k=>showCorner(findSurvey(k))}
+            visit={id=>{
+              const i=routeFor(data,'both','fieldcheck').findIndex(s=>s.id===id);
+              if(i>=0)chooseVersion('both','fieldcheck',i);
+            }}/>}
           {tab==='zero'&&<Zero data={data} mark={zeroMark.current} initialPair={initialPair}
             onPairChange={sharePair} go={i=>{setFromPair(true);chooseVersion('both','fieldcheck',i)}}/>}
           {tab==='mexico'&&<Mexico data={data} mark={mxMark.current} review={reviewMexico}
@@ -665,6 +674,7 @@ function App({data}:{data:Data}){
           {tab==='roads'&&<Roads rule={rule} change={roadRule} watch={resume==='ice'?undefined:()=>panel('ice')} puzzle={()=>panel('game')}/>}
           {tab==='search'&&<StoreSearch memory={search.current} seq={seq} at={at} choose={i=>seek(i,true,2.4)} start={start}/>}
           {tab==='stop'&&<StoreInfo showVenue={version==='fieldcheck'}
+            corner={version==='fieldcheck'&&surveyFor(current.id)?()=>{showCorner(surveyFor(current.id)!);panel('corners')}:undefined}
             pair={pairScene&&{title:pairScene.title,open:openPairScene}}
             measure={version==='fieldcheck'&&sataraIds.includes(current.id)?()=>panel('satara'):undefined}
             address={version==='fieldcheck'?data.editions.fieldcheck.addresses.find(r=>r[2].includes(current.id)):undefined}

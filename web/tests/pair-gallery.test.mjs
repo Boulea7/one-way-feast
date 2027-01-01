@@ -65,7 +65,7 @@ test('the original 49 pairs stay first, every pair retains two source records',(
       }
       assert.match(url,/^https:\/\//);
       if(url.startsWith('https://github.com/')){
-        const tags=pair.added?['v1.9.0','v1.9.1']:['v1.9.0'];
+        const tags=pair.added?['v1.9.0','v1.9.1','v1.9.2']:['v1.9.0'];
         assert.ok(tags.some(tag=>url==='https://github.com/Boulea7/one-way-feast/blob/'+tag+'/'+file+'#L'+line),url);
       }else assert.ok(row.includes(url),url);
     }
@@ -178,10 +178,10 @@ test('country totals count pairs once, require both IDs and follow live order',(
 
 const {models,projectVenue}=mod.exports;
 const buildings=[...new Set(models.values())];
-test('all 69 zero-length legs have surveyed, linked host outlines including both brands',()=>{
-  assert.equal(models.size,375);
-  assert.equal(buildings.length,306);
-  assert.equal(buildings.filter(x=>x.ids.length===2).length,69);
+test('all 72 zero-length legs have surveyed, linked host outlines including both brands',()=>{
+  assert.equal(models.size,424);
+  assert.equal(buildings.length,352);
+  assert.equal(buildings.filter(x=>x.ids.length===2).length,72);
   for(const {stops:[a,b]} of pairs){
     const m=models.get(a.id);
     assert.ok(m);

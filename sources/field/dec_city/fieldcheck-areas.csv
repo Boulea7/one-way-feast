@@ -55,7 +55,9 @@ add-0ab7bee1a35d6,宁波市,Ningbo
 add-0ac7696575a3c,杭州市,Hangzhou City
 add-0af81df8321be,哈尔滨市,Harbin
 add-0b2efbf4be5be,台州市,Taizhou
+add-0b3763bbbea00,上海市,Shanghai
 add-0b388a37139ba,长春市,Changchun City
+add-0b42c33e4cddc,杭州市,Hangzhou City
 add-0b661d9a1fbcc,烟台市,Yantai
 add-0b80dbf2f5dda,天津市,Tianjin
 add-0b9d2f8be7704,沈阳市,Shenyang City
@@ -162,6 +164,7 @@ add-1f46961668c8b,宜宾市,Yibin
 add-1f87b4bbff66a,东莞市,Dongguan
 add-1faafd0684b9a,哈尔滨市,Harbin
 add-1fbe98a6b1a41,济宁市,Jining
+add-1fd024da05a2c,上海市,Shanghai
 add-1ff2a561ffdfe,上海市,Shanghai
 add-1ff92efe6fd75,苏州市,Suzhou City
 add-2001c764f7676,合肥市,Hefei
@@ -173,6 +176,7 @@ add-20cbe8709c97f,合肥市,Hefei
 add-20e123fa35cc5,合肥市,Hefei
 add-21246d4518c62,苏州市,Suzhou City
 add-214f965edcb5a,抚顺市,Fushun City
+add-214ff37ffdd9c,佛山市,Foshan
 add-2187aa03fa5ca,延安市,Yan'an
 add-221789448cce7,连云港市,Lianyungang
 add-221918c95e440,衡阳市,Hengyang
@@ -188,7 +192,10 @@ add-2464c6b2c50da,广州市,Guangzhou City
 add-246968ade3c91,广州市,Guangzhou City
 add-249699048a868,杭州市,Hangzhou City
 add-253773b5a972c,黄石市,Huangshi
+add-253e6be8da485,上海市,Shanghai
 add-25c7df6a97df8,威海市,Weihai
+add-25fd4c2cd8ce3,上海市,Shanghai
+add-265a9c7019f20,杭州市,Hangzhou City
 add-265c0e1b6ca4d,秦皇岛市,Qinhuangdao
 add-26779afcd061e,秦皇岛市,Qinhuangdao
 add-26964222dfbcf,南京市,Nanjing City
@@ -243,6 +250,7 @@ add-3435fa7e95d8e,杭州市,Hangzhou City
 add-3436ec2040dd1,潍坊市,Weifang
 add-345af614dfdfd,许昌市,Xuchang
 add-345df5dae5087,武汉市,Wuhan
+add-34890a943a453,深圳市,Shenzhen
 add-34f0ea8e866e1,常州市,Changzhou
 add-34f786af905cf,杭州市,Hangzhou City
 add-34f7dd2429a4a,泉州市,Quanzhou
@@ -289,6 +297,7 @@ add-413a3c03159b4,青岛市,Qingdao
 add-4177616870e27,杭州市,Hangzhou City
 add-417eb0c84588b,长春市,Changchun City
 add-41a59a0b6716b,东莞市,Dongguan
+add-41b769fd83ceb,保定市,Baoding City
 add-41dfd14531a6f,三门峡市,Sanmenxia
 add-42561ac98573f,衡水市,Hengshui
 add-42a25a4f2e683,宁波市,Ningbo
@@ -307,6 +316,7 @@ add-45f7a7a3e9c26,雅安市,Ya'an
 add-4621a0f7a87d5,长春市,Changchun City
 add-4645aa77c3d0b,北京市,Beijing
 add-46aa4553ae526,上海市,Shanghai
+add-46bc5cf62f707,上海市,Shanghai
 add-46c9d489569d8,泉州市,Quanzhou
 add-470e1ff55f841,连云港市,Lianyungang
 add-4776ba69e0310,杭州市,Hangzhou City
@@ -322,11 +332,13 @@ add-49b4d31fde093,日照市,Rizhao
 add-49e1f3effebb0,潮州市,Chaozhou
 add-49fd5ba2b8c8e,上海市,Shanghai
 add-4a389de714d98,绍兴市,Shaoxing
+add-4a517ed75421a,上海市,Shanghai
 add-4a6c568a3030f,珠海市,Zhuhai
 add-4a77385a7d0c3,石家庄市,Shijiazhuang
 add-4a863da8951ed,广安市,Guang'an
 add-4a88c5d704bf4,泉州市,Quanzhou
 add-4ab4e4bf7adb5,惠州市,Huizhou
+add-4af2a5bfd4e2d,上海市,Shanghai
 add-4b2dc9da1080b,河源市,Heyuan
 add-4be2fee571440,淮北市,Huaibei
 add-4bef6a81ea6f4,杭州市,Hangzhou City
@@ -334,6 +346,7 @@ add-4c139fba19f89,上海市,Shanghai
 add-4c2eb4c501ec5,汕头市,Shantou
 add-4cdbbfb719f69,十堰市,Shiyan
 add-4ce13ebde8c36,成都市,Chengdu
+add-4cf81dabad0cb,上海市,Shanghai
 add-4d140c56281b0,重庆市,Chongqing
 add-4d9b6db6d220a,重庆市,Chongqing
 add-4dcdf45a19d30,上海市,Shanghai
@@ -346,6 +359,7 @@ add-4e1cccf1d26b8,合肥市,Hefei
 add-4ea497cbb5dfa,金华市,Jinhua
 add-4eeb9d21da006,济南市,Jinan
 add-4efc3b06928c4,上海市,Shanghai
+add-4f0d0ef615e50,佛山市,Foshan
 add-4f508b127ca81,阜阳市,Fuyang
 add-4f9bc226c9999,呼和浩特市,Hohhot City
 add-4fe35b3e578fb,丽水市,Lishui
@@ -385,6 +399,7 @@ add-5df04d08a8a16,吉林市,Jilin City
 add-5df2a3e1d8965,福州市,Fuzhou City
 add-5e1f0869bf395,南宁市,Nanning
 add-5e332c8d5b37d,拉萨市,Lhasa
+add-5e4290181b7d4,福州市,Fuzhou City
 add-5e5832a248603,江门市,Jiangmen
 add-5e7acf059d63d,徐州市,Xuzhou
 add-5ea9c90d2847c,上海市,Shanghai
@@ -396,6 +411,7 @@ add-5f0ebebf65317,重庆市,Chongqing
 add-5f8610dfc6da2,淮南市,Huainan
 add-5fa95b684c181,临沂市,Linyi
 add-5ff8ccc1713fb,成都市,Chengdu
+add-60234c1dac11b,广州市,Guangzhou City
 add-606dc2b891e24,上饶市,Shangrao
 add-6081311ea4f40,宁波市,Ningbo
 add-60cbcc2fa5691,杭州市,Hangzhou City
@@ -409,6 +425,7 @@ add-62c3070a884f0,宁波市,Ningbo
 add-62dee343fd812,潍坊市,Weifang
 add-62f1f78bf12b3,济南市,Jinan
 add-6321f871d6c26,广州市,Guangzhou City
+add-637969d0cf1de,上海市,Shanghai
 add-63a76ee084589,苏州市,Suzhou City
 add-63ac5534d4eb4,亳州市,Bozhou
 add-63acada44a4c1,宜昌市,Yichang
@@ -437,6 +454,7 @@ add-69c022fbd1eb5,武汉市,Wuhan
 add-6a191e7b80943,大连市,Dalian City
 add-6a4b356151d01,广州市,Guangzhou City
 add-6a5fc46a83108,大庆市,Daqing City
+add-6a7d9f4b9b446,上海市,Shanghai
 add-6a9418ed7ca01,天津市,Tianjin
 add-6ac2a30c88c90,杭州市,Hangzhou City
 add-6ac9dd26fdf0e,天津市,Tianjin
@@ -457,6 +475,7 @@ add-6eb4b453f4606,自贡市,Zigong
 add-6ed05a7b02e40,无锡市,Wuxi City
 add-6ef427405bb27,温州市,Wenzhou
 add-6f2aa81512a2b,惠州市,Huizhou
+add-6f2cc228365d0,上海市,Shanghai
 add-6f431c0c638be,上海市,Shanghai
 add-6fefeaf173058,南京市,Nanjing City
 add-70d331af88f00,杭州市,Hangzhou City
@@ -502,6 +521,7 @@ add-770c4c2838f76,杭州市,Hangzhou City
 add-7715d70591224,咸宁市,Xianning
 add-777dd33d0d62e,深圳市,Shenzhen
 add-78091f9891cd2,吉安市,Ji'an City
+add-784117dcb9e61,上海市,Shanghai
 add-78878421a209b,孝感市,Xiaogan
 add-78b0133357b44,吕梁市,Lüliang City
 add-78cd6e8592f98,合肥市,Hefei
@@ -529,6 +549,7 @@ add-7d49067edc44a,桂林市,Guilin
 add-7d62373db0da1,杭州市,Hangzhou City
 add-7dc8873f53caf,杭州市,Hangzhou City
 add-7e02b21e6ac0e,广州市,Guangzhou City
+add-7e31f00fada03,佛山市,Foshan
 add-7e39f81d28e78,包头市,Baotou City
 add-7e5a04ffeafee,南京市,Nanjing City
 add-7e7f0459f90b4,广州市,Guangzhou City
@@ -552,6 +573,7 @@ add-830b418e943aa,通辽市,Tongliao City
 add-83278ab24a799,上海市,Shanghai
 add-8333ba4f2c278,济南市,Jinan
 add-834d2155357ca,江门市,Jiangmen
+add-837402df57ad1,广州市,Guangzhou City
 add-83c62287622d1,益阳市,Yiyang
 add-84083ec867c5a,临沂市,Linyi
 add-844ec146c9732,成都市,Chengdu
@@ -598,6 +620,7 @@ add-8d53d3b98ad1e,海口市,Haikou City
 add-8d82f783823a7,海口市,Haikou City
 add-8d90d1b7e0e84,南宁市,Nanning
 add-8dc1ba3f09d71,长沙市,Changsha
+add-8dce5b94b11a8,杭州市,Hangzhou City
 add-8e054481f26a7,烟台市,Yantai
 add-8e4e2cf1a4647,北京市,Beijing
 add-8e7a046bf129b,重庆市,Chongqing
@@ -610,10 +633,12 @@ add-8ff7cd7795088,南宁市,Nanning
 add-9005312946dc4,长沙市,Changsha
 add-903333e4ff5d3,黄石市,Huangshi
 add-908ce9498002f,青岛市,Qingdao
+add-90939bd9b4a34,福州市,Fuzhou City
 add-90a8422210d60,包头市,Baotou City
 add-90c0084f39241,景德镇市,Jingdezhen
 add-90cf93f2ec742,宜宾市,Yibin
 add-90deff7ca74ab,北京市,Beijing
+add-9105a44f9262c,上海市,Shanghai
 add-911e4c9c1b2aa,哈尔滨市,Harbin
 add-91422c0a0b332,合肥市,Hefei
 add-916b93590838b,上海市,Shanghai
@@ -623,6 +648,7 @@ add-9262ea9966bec,六安市,Lu'an
 add-92811d8ca93aa,杭州市,Hangzhou City
 add-93055693aa2e6,厦门市,Xiamen
 add-930a9472d9f24,六安市,Lu'an
+add-9319c1d4a2553,北京市,Beijing
 add-93221eebb2bb7,苏州市,Suzhou City
 add-9349e9c3aa47f,杭州市,Hangzhou City
 add-936865ab9c2cf,乌鲁木齐市,Ürümqi
@@ -645,6 +671,7 @@ add-95bcf1211ae8c,宁波市,Ningbo
 add-95d78042b8fbd,北京市,Beijing
 add-95f2722ad1446,泸州市,Luzhou
 add-96002b6cc454b,海口市,Haikou City
+add-9621739ff2c40,杭州市,Hangzhou City
 add-9659fab56f4ab,龙岩市,Longyan City
 add-968bb18b8972a,唐山市,Tangshan
 add-9697be0327122,杭州市,Hangzhou City
@@ -678,10 +705,12 @@ add-9c5f917f956bf,重庆市,Chongqing
 add-9ceee810fb92b,许昌市,Xuchang
 add-9cfc9f3754007,石家庄市,Shijiazhuang
 add-9d227a41e107f,淮安市,Huai'an
+add-9d70fb47bad06,深圳市,Shenzhen
 add-9d7cfa6746942,福州市,Fuzhou City
 add-9db40472fd79d,开封市,Kaifeng
 add-9dcdaec50eb94,三明市,Sanming City
 add-9df2c1eb65434,杭州市,Hangzhou City
+add-9df621ede4c9b,上海市,Shanghai
 add-9ea8ebe87ec5c,台州市,Taizhou
 add-9f24f11e78886,平顶山市,Pingdingshan
 add-9f57e212d6610,佛山市,Foshan
@@ -715,6 +744,7 @@ add-a65b788abf8a0,孝感市,Xiaogan
 add-a66b1d16a2789,深圳市,Shenzhen
 add-a6d310388fbdd,泉州市,Quanzhou
 add-a6e8dfa3d99dc,苏州市,Suzhou City
+add-a7dc78f4fb238,上海市,Shanghai
 add-a7ea2e1257c60,焦作市,Jiaozuo
 add-a861b4bc91eb1,天水市,Tianshui Prefecture
 add-a871033e8a1ca,济宁市,Jining
@@ -737,6 +767,7 @@ add-ad1ab03641e7b,上海市,Shanghai
 add-ad99565aff12b,大连市,Dalian City
 add-ada12d3d0f21c,泸州市,Luzhou
 add-adb193c43ddd0,昆明市,Kunming
+add-adcd1ff480703,广州市,Guangzhou City
 add-ae65b014632a3,南京市,Nanjing City
 add-ae7610b035886,德州市,Dezhou
 add-ae9f87bb34ebe,广州市,Guangzhou City
@@ -756,6 +787,7 @@ add-b0fb85972d41c,福州市,Fuzhou City
 add-b12c4109f56b9,上海市,Shanghai
 add-b151fc3804e59,烟台市,Yantai
 add-b1eee429ec54a,南通市,Nantong
+add-b271916d451f5,杭州市,Hangzhou City
 add-b29c649e7f170,河源市,Heyuan
 add-b2fb2b7d78332,湛江市,Zhanjiang City
 add-b336aa4033904,天津市,Tianjin
@@ -781,6 +813,7 @@ add-b6a2239c381ee,昆明市,Kunming
 add-b6b3c20a17caf,武汉市,Wuhan
 add-b74f9f52a4ad5,深圳市,Shenzhen
 add-b79b55bd4530f,合肥市,Hefei
+add-b86177ccac16b,苏州市,Suzhou City
 add-b88e3763577b6,福州市,Fuzhou City
 add-b8a717ccb23b6,伊春市,Yichun City
 add-b914ca1208505,苏州市,Suzhou City
@@ -792,6 +825,7 @@ add-b97f1b8d8a095,苏州市,Suzhou City
 add-b9880df50821c,杭州市,Hangzhou City
 add-b9c2f63feef3b,中山市,Zhongshan
 add-ba144ad888d9c,天津市,Tianjin
+add-ba1c5e822bb06,北京市,Beijing
 add-ba3874f525e7a,杭州市,Hangzhou City
 add-ba5367e1631db,四平市,Siping City
 add-ba75d261b1c8b,杭州市,Hangzhou City
@@ -804,6 +838,7 @@ add-bbb6f7711bf95,合肥市,Hefei
 add-bbdcab6f862e3,杭州市,Hangzhou City
 add-bbec35b426cba,北京市,Beijing
 add-bc141cfaa7311,廊坊市,Langfang
+add-bc3b8540c2406,中山市,Zhongshan
 add-bc3ca6cfaf9f8,杭州市,Hangzhou City
 add-bca1c3c8dee6f,成都市,Chengdu
 add-bcb6c0285b583,柳州市,Liuzhou City
@@ -846,6 +881,7 @@ add-c3783e2f7e22f,常德市,Changde
 add-c387df84c3af9,长沙市,Changsha
 add-c3c7552612659,成都市,Chengdu
 add-c416d37e666ae,佛山市,Foshan
+add-c48fc52cf6ada,上海市,Shanghai
 add-c5163032408db,宁波市,Ningbo
 add-c54404b15b3d9,枣庄市,Zaozhuang
 add-c552d69d4bc44,遂宁市,Suining
@@ -853,6 +889,7 @@ add-c5677fb40218a,长春市,Changchun City
 add-c5879c3f49a9e,上海市,Shanghai
 add-c59cc640765fe,深圳市,Shenzhen
 add-c5d1da7b732ac,重庆市,Chongqing
+add-c5dbeb8e247f5,上海市,Shanghai
 add-c5e117b9e3f7d,上海市,Shanghai
 add-c5e6430a974ea,上海市,Shanghai
 add-c679f7d4dc37c,济南市,Jinan
@@ -872,6 +909,7 @@ add-c86d48899212c,上海市,Shanghai
 add-c881436f4d056,乌鲁木齐市,Ürümqi
 add-c8ea030a5432d,台州市,Taizhou
 add-c8fcb956690f3,聊城市,Liaocheng
+add-c9296f6da3fd6,杭州市,Hangzhou City
 add-c97021e5640d1,天津市,Tianjin
 add-c9ec35f298708,淮安市,Huai'an
 add-ca20c8641fd5b,镇江市,Zhenjiang
@@ -885,6 +923,7 @@ add-cbcca5d0bf8e7,厦门市,Xiamen
 add-cbe58adfdc850,武汉市,Wuhan
 add-cc3226af9ad6b,天津市,Tianjin
 add-cc55d98820e10,扬州市,Yangzhou City
+add-cc6e150fa940e,上海市,Shanghai
 add-ccbc8ea4c7f3f,西安市,Xi'an
 add-ccc6be51f84f0,中山市,Zhongshan
 add-ccf67fa6c31ab,潮州市,Chaozhou
@@ -905,6 +944,7 @@ add-d3094f5527bb4,金华市,Jinhua
 add-d3142b35ae319,石家庄市,Shijiazhuang
 add-d314aad6d1f50,佛山市,Foshan
 add-d46b113661d19,莆田市,Putian City
+add-d4abae3f69dcd,苏州市,Suzhou City
 add-d4f347ac5295f,重庆市,Chongqing
 add-d4fe716637f6d,绍兴市,Shaoxing
 add-d539e2f7ce447,成都市,Chengdu
@@ -942,10 +982,12 @@ add-dc4177f7b305c,宁波市,Ningbo
 add-dc469a480a2ed,福州市,Fuzhou City
 add-dc4bea2523f02,莆田市,Putian City
 add-dc8ab8308bb3e,天津市,Tianjin
+add-dc8c05028abf5,上海市,Shanghai
 add-dcb17c5a2b926,沈阳市,Shenyang City
 add-dcb2a7f546cf1,珠海市,Zhuhai
 add-dceae0fbf41f2,上海市,Shanghai
 add-dd4f0867f2a7d,桂林市,Guilin
+add-dd5700c12a0fd,中山市,Zhongshan
 add-dd6172880aa50,苏州市,Suzhou City
 add-dd68820cb1c6e,绵阳市,Mianyang
 add-de2a0db46bbf8,合肥市,Hefei
@@ -955,6 +997,7 @@ add-deb5f3f6d1cee,鹤壁市,Hebi
 add-ded436b43839b,遵义市,Zunyi
 add-df2dbbe1f75ba,苏州市,Suzhou City
 add-df473ec566047,北京市,Beijing
+add-df5b80b38a9ac,徐州市,Xuzhou
 add-df9f3dee244b6,温州市,Wenzhou
 add-dfc4666db6bc9,周口市,Zhoukou
 add-dfcee46554ac5,宁波市,Ningbo
@@ -986,6 +1029,7 @@ add-e57da0727788b,萍乡市,Pingxiang
 add-e5a2fc3530fb0,东莞市,Dongguan
 add-e5e35a5c1bd59,枣庄市,Zaozhuang
 add-e621fe1bb6de9,天津市,Tianjin
+add-e632a5fd9dad4,广州市,Guangzhou City
 add-e6368118fec92,玉林市,Yulin City
 add-e644505f790ae,台州市,Taizhou
 add-e6556bdcddc7f,金华市,Jinhua
@@ -1018,11 +1062,14 @@ add-edc82d2ed0c41,烟台市,Yantai
 add-edd09cc791c15,漳州市,Zhangzhou City
 add-edf8d8503f1c4,济南市,Jinan
 add-ee320b1f3e296,南宁市,Nanning
+add-ee482304258d5,济南市,Jinan
 add-ee93bd96e5c5a,亳州市,Bozhou
+add-eede9aee54897,上海市,Shanghai
 add-ef65128e48db3,佛山市,Foshan
 add-efb3502ef4f49,天津市,Tianjin
 add-efcc0cd63b29e,上海市,Shanghai
 add-efd77b00314d0,上海市,Shanghai
+add-f0054089ae5a8,深圳市,Shenzhen
 add-f027c57e75916,广州市,Guangzhou City
 add-f02fb1dbde06f,深圳市,Shenzhen
 add-f04ca948fc6af,杭州市,Hangzhou City
@@ -1081,9 +1128,11 @@ add-fc2ad8733d8d6,烟台市,Yantai
 add-fcd416e886303,武汉市,Wuhan
 add-fcf810433b461,杭州市,Hangzhou City
 add-fd2e8e33ae38c,呼和浩特市,Hohhot City
+add-fd68b45283d2c,徐州市,Xuzhou
 add-fd8490d142807,上海市,Shanghai
 add-fd8b50da2543e,江门市,Jiangmen
 add-fdb178d13302d,南京市,Nanjing City
+add-fe5d591e3ceef,上海市,Shanghai
 add-fe9018419210a,南通市,Nantong
 add-fee7e4b10a61a,三明市,Sanming City
 add-ff1d0672fbaf9,江门市,Jiangmen

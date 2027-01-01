@@ -1,7 +1,7 @@
 import {useMemo,useState,useEffect,useRef,useId} from 'react';
 import {ArrowLeft,ChevronDown,ChevronLeft,ChevronRight,MapPin,Play,Search,SlidersHorizontal,X} from 'lucide-react';
 import {type Data,type Edition,type EditKind,type Route,type Stop,countryName,fmt,locationName,names,normalize} from './data';
-import {actionLabel,latestNotes,zeroNotes,mexicoNotes,neighborhood,reviewCases,type ReviewCase} from './review';
+import {actionLabel,latestNotes,hostNotes,zeroNotes,mexicoNotes,neighborhood,reviewCases,type ReviewCase} from './review';
 import {SiteMap} from './SiteMap';
 import {EvidenceLinks} from './EvidenceLinks';
 import {shopLabel} from './nearby';
@@ -99,18 +99,20 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
   const [area,setArea]=useState('');
   const [query,search]=useState('');
   const batch=useMemo(()=>list.filter(latestNotes),[list]);
+  const hostBatch=useMemo(()=>list.filter(hostNotes),[list]);
   const zeroBatch=useMemo(()=>list.filter(zeroNotes),[list]);
   const oldBatch=useMemo(()=>list.filter(mexicoNotes),[list]);
-  type Period='all'|'new'|'zero'|'mx';
+  type Period='all'|'new'|'host'|'zero'|'mx';
   const [recent,limit]=useState<Period>(()=>{
     if(!field||!chosen)return 'all';
+    if(hostBatch.some(r=>r.entry.id===chosen))return 'host';
     if(oldBatch.some(r=>r.entry.id===chosen))return 'mx';
     return batch.some(r=>r.entry.id===chosen)?'new':'all';
   });
   const [expanded,expand]=useState(false),facetId=useId();
   const filters=Number(route!=='both')+Number(filter!=='all')+Number(!!area);
   const singleArea=field&&recent==='mx';
-  const pool=singleArea?oldBatch:field&&recent==='new'?batch:field&&recent==='zero'?zeroBatch:list;
+  const pool=singleArea?oldBatch:field&&recent==='new'?batch:field&&recent==='host'?hostBatch:field&&recent==='zero'?zeroBatch:list;
   const areas=useMemo(()=>[...new Set(pool.map(q=>q.point.cc))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'zh-Hans')),[pool]);
   const terms=normalize(query.trim()).split(/\s+/);
   const matches=pool.filter(q=>(route==='both'||q.point.brand===route)&&(!area||q.point.cc===area)
@@ -177,7 +179,8 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
     <div className="rv-switch">
       {field?<div className="rv-period" role="group" aria-label="补漏版变动范围">
         <button aria-pressed={recent==='all'} onClick={()=>period('all')}>累计 <b>{fmt(list.length)}</b></button>
-        <button aria-pressed={recent==='new'} onClick={()=>period('new')} aria-label={'本次核查 '+fmt(batch.length)+' 条变动'} title="与 v1.9.0 相比">本次 <b>{fmt(batch.length)}</b></button>
+        <button aria-pressed={recent==='new'} onClick={()=>period('new')} aria-label={'本次核查 '+fmt(batch.length)+' 条变动'} title="与 v1.9.1 相比">本次 <b>{fmt(batch.length)}</b></button>
+        <button aria-pressed={recent==='host'} onClick={()=>period('host')} aria-label={'场地篇核查 '+fmt(hostBatch.length)+' 条变动'} title="场地篇 · v1.9.1">场地 <b>{fmt(hostBatch.length)}</b></button>
         <button aria-pressed={recent==='zero'} onClick={()=>period('zero')} aria-label={'零米篇核查 '+fmt(zeroBatch.length)+' 条变动'} title="零米篇 · v1.9.0">零米 <b>{fmt(zeroBatch.length)}</b></button>
         <button aria-pressed={singleArea} onClick={()=>period('mx')} aria-label={'墨西哥篇核查 '+fmt(oldBatch.length)+' 条变动'} title="墨西哥篇 · v1.8.1">墨西哥 <b>{fmt(oldBatch.length)}</b></button>
       </div>:<strong>复核版 · {fmt(list.length)} 条变动</strong>}
@@ -286,7 +289,8 @@ export function Review({field,island,satara,onMexico,returnText,swap,data,chosen
       <span>复核版最近旧站 #{fmt(comparison.nearest+1)}<small>{coords(comparison.point)}</small></span>
       <span>{locationName(comparison.point)}<small>{title(comparison.point)}</small></span><MapPin/>
     </button>}
-    <p className="fine">{singleArea?'此处只列墨西哥篇的 37 条记录。':field&&recent==='new'?'本次新增 262 站，另移出阿联酋 1 条身份不明的记录。':
+    <p className="fine">{singleArea?'此处只列墨西哥篇的 37 条记录。':field&&recent==='new'?'本次新增 227 站，移动 12 站，修订 8 站，移出 19 条记录。':
+        field&&recent==='host'?'场地篇新增 262 站，另移出阿联酋 1 条身份不明的记录。':
         field&&recent==='zero'?'零米篇共十批，含墨西哥后续的 11 组同店归并。':''}站号取自各版本「两家一起」的预设路线。{comparison?'按复核版的原顺序单独补入此站，比较所有相邻站之间和两端的插入成本，取最小值。各点的增量不能相加。增量按球面短弧计算，不代表街道上的实际绕行距离。':'图中连线只比较参考坐标，不能据此判断门店搬迁或行程节省的距离。旧版仍可查看移出的记录。'}</p>
     {onMexico&&topics}
     <button className="rv-back" onClick={back}><ArrowLeft/>{returnText||'比较六个版本'}</button>

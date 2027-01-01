@@ -69,7 +69,7 @@ reviewed:
 	$(PYTHON) solver/refine_bound/test_refine.py
 	$(PYTHON) solver/refine_bound/refine.py --changes data/revised --routes data/revised --verify data/revised/bounds | diff -u data/revised/bounds.json -
 
-FIELD_BATCHES = host shanghai shvenues centres models binjiang coast cross direct italia mexico_id near planet sites szm address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
+FIELD_BATCHES = corners locator26 japan counter shopfront tianning coffee host shanghai shvenues centres models binjiang coast cross direct italia mexico_id near planet sites szm address andes assignment atp bank blank border brazil china co duplicates east extra first gallery_k gallery_m global id identity india kcn locator mexico mu mw north osm pairs ph recheck satara shakes small stores uk us venues west yellow zhuhai
 
 .PHONY: fieldcheck field-areas field-export
 fieldcheck:

@@ -31,6 +31,10 @@ export type ReviewCase={
 
 // Keep the previous update separately replayable. Edits retain their IDs.
 export function latestNotes({entry}:ReviewCase){
+  return /^sources\/field\/dec_(locator26|japan|counter|shopfront)\//.test(entry.review_file);
+}
+
+export function hostNotes({entry}:ReviewCase){
   return /^sources\/field\/dec_(host|shvenues|centres)\//.test(entry.review_file);
 }
 
@@ -47,6 +51,8 @@ export function sataraNotes({entry}:ReviewCase){
 }
 
 const highlights=[
+  'add-d8cc606374f2a','m-9ffdc24e2f3f4','add-f1206af8fa6e6','m-26fa89de7f45b','add-9ba7ee04786f4',
+  'add-9df621ede4c9b','add-0b3763bbbea00','add-e368765cf1594','add-90939bd9b4a34','add-952c51b99ad2c',
   'add-fd8490d142807','add-0c4a10973e68e','add-65b01b0d6bd3c','add-9b8732757e3df',
   'm-a6ed83b6d1f6f','add-ba721b1f138ed','add-6a4b356151d01','add-6321f871d6c26',
   'add-2c031d6def40c','add-e7cf3a951a465',

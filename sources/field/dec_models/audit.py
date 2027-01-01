@@ -36,6 +36,7 @@ def outlines():
     # Use the same snapshots as the survey papers in the order shown. If a
     # building was reviewed twice, favour the newer, 29 December China extract.
     for batch, name in [
+        ('shopfront', 'places'), ('counter', 'places'),
         ('models', 'international'), ('host', 'places'), ('shvenues', 'places'),
         ('sites', 'places'), ('recheck', 'places'), ('venues', 'sites'),
         ('centres/ae', 'places'), ('centres/india', 'places'), ('centres/vn', 'places'),
@@ -69,9 +70,9 @@ def local(poly, pin):
 def build():
     field = HERE.parent
     station = {r['id']: r for r in rows(ROOT / 'data/fieldcheck/stops.csv')}
-    new = {r['id'] for batch in ('shvenues', 'host', 'centres')
+    new = {r['id'] for batch in ('shvenues', 'host', 'centres', 'shopfront', 'counter')
            for r in rows(field / ('dec_' + batch) / 'extra.csv')}
-    expect(len(new) == 262 and new <= station.keys(), 'Survey roster')
+    expect(len(new) == 311 and new <= station.keys(), 'Survey roster')
     group = defaultdict(list)
     for r in station.values():
         group[float(r['lon']), float(r['lat'])].append(r)
@@ -86,7 +87,12 @@ def build():
                        (float(r['lon']), float(r['lat'])) == (item['lon'], item['lat']), 'Gallery pin')
             expect(len(ids) == 2 and ids not in catalogue, 'Duplicate gallery pair')
             catalogue.add(ids)
-    expect(len(pairs) == 69 and pairs == catalogue, 'Missing co-located group')
+    expect(len(pairs) == 72 and pairs == catalogue, 'Missing co-located group')
+    # Both tenants were new this round. Neither occurs in the other's 1.9.1 baseline.
+    jh = ('add-0b3763bbbea00', 'add-9df621ede4c9b')
+    k, m = (station[i] for i in jh)
+    expect(jh in pairs and k['ref'] == m['ref'] == 'way/1243362846'
+           and '1F-41' in k['address'] and '21&22' in m['address'], 'Jinhui tenant evidence')
     ways = outlines()
     result, skipped, outside = [], set(), {}
     for coords, g in group.items():
@@ -107,7 +113,7 @@ def build():
     print('Venue diagrams:', len(result), Counter(len(x[1]) for x in result),
           'without footprints:', sorted(skipped), 'outside (cm):', outside)
     expect(skipped == {'add-44f648551e8bf', 'add-adf60ecec5fac'}, 'Unexpected missing footprint')
-    expect(len(result) == len({x[0] for x in result}) == 306, 'Site count')
+    expect(len(result) == len({x[0] for x in result}) == 352, 'Site count')
     expect(set(outside) == {OVERSEAS['TH']} and 380 < outside[OVERSEAS['TH']] < 500,
            'Unexpected pin outside outline')
     return (json.dumps(result, separators=(',', ':')) + '\n').encode()

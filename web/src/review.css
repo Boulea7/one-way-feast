@@ -215,7 +215,7 @@
 }
 @media(max-width:535px){
   .rv-page:not(.rv-series) .rv-switch{gap:7px}
-  .rv-switch .rv-period{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:3px;gap:1px}
+  .rv-switch .rv-period{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:3px;gap:1px}
   .rv-switch .rv-period button{min-height:48px;padding:5px 1px;flex-direction:column;gap:4px}
   .rv-switch .rv-period button b{font:700 14px/1 var(--font);font-variant-numeric:tabular-nums}
   .rv-switch .rv-period button[aria-pressed=true] b{color:var(--mcd)}

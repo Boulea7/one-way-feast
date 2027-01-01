@@ -50,7 +50,7 @@ def check_areas(stops, comparison, english):
     areas = read(HERE / "areas.csv")
     members = read(HERE / "membership.csv")
     by_ref = {r["osm_version"]: r for r in areas}
-    expect(len(areas) == len(by_ref) == len({r["division_area_id"] for r in areas}) == 2867, "Area dictionary")
+    expect(len(areas) == len(by_ref) == len({r["division_area_id"] for r in areas}) == 2870, "Area dictionary")
     expect({r["id"] for r in members} == stops.keys() and len(members) == len(stops), "Incomplete label index")
     expect({m[l] for m in members for l in levels if m[l]} == by_ref.keys(), "Orphan relation")
     counts = Counter()
@@ -74,7 +74,7 @@ def check_areas(stops, comparison, english):
         elif key in comparison:
             zh = comparison[key]
             expect(labels.get(zh) == english[zh], "Area comparison " + key)
-    expect(counts == dict(zip(levels, (7129, 5708, 6967, 4013))), "Unexpected administrative counts")
+    expect(counts == dict(zip(levels, (7178, 5734, 7012, 4048))), "Unexpected administrative counts")
     print(f"{len(members)} search entries, {len(areas)} areas", dict(counts))
 
 
@@ -88,7 +88,7 @@ def audit(archive=None):
     empty = {k for k, p in stops.items() if not p["city"]}
     areas = read(CITY / "fieldcheck-areas.csv")
     labels = {e["id"]: e["division"] for e in areas}
-    expect(len(empty) == 3982 and labels.keys() <= stops.keys() and len(areas) == len(labels) == 7116,
+    expect(len(empty) == 3982 and labels.keys() <= stops.keys() and len(areas) == len(labels) == 7165,
            "Only index points with one unique assignment")
     missing = empty & labels.keys()
     expect(len(missing) == 3965 and len({labels[k] for k in missing}) == 227, "Missing cities")

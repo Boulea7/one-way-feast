@@ -282,7 +282,7 @@ function CoverageSummary({data,version,compare,fieldNotes,chooseChapter,scope,ch
     {version==='fieldcheck'&&<Topic icon={MapPinPlus} title="临平多一站，要多走多远？" action={()=>chooseChapter('sources')}>切换两条路线，比较绕行距离</Topic>}
     <div className="actions">
       <a className="action" target="_blank" rel="noreferrer" href={REPO+'/tree/main/data'}><FileText/>数据与来源</a>
-      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.9.1'}><Download/>下载成品</a>
+      <a className="soft" target="_blank" rel="noreferrer" href={REPO+'/releases/tag/v1.9.2'}><Download/>下载成品</a>
     </div>
     <p className="fine">数据库按 ODbL 1.0 共享。© OpenStreetMap contributors · Overture Maps Foundation · Foursquare · All The Places。地形来自 Natural Earth。<a href="./NOTICE.txt" target="_blank" rel="noreferrer">许可与署名 ↗</a></p>
   </>;
@@ -301,7 +301,7 @@ function SourceReview({data,version,review,updates,questions,fieldNotes,director
       <FieldEvidence directory={directory} returnCq={returnCq}/>
       <h3>补漏版增减了哪些门店？</h3>
       <p>把门店目录、开放地图与品牌公告按地址和店号交叉核对。相对复核版，累计新增 {fmt(additions)} 站，合并 {fmt(duplicate)} 条重复记录，另移出 {fmt(dropped.length-duplicate)} 条记录，修订 {fmt(changes.length-additions)} 站资料。部分坐标只代表商场位置。</p>
-      <p>本次新增 262 站，暂时移出阿联酋一条身份不明的记录。新增的 20 组同坐标门店都在中国内地。打开「查漏手记」可逐条查看编号、出处和定位范围。</p>
+      <p>本次新增 227 站，移动 12 站，修订 8 站，另移出 19 条记录。上海、深圳和闽侯各多了一组共用地图坐标的门店。打开「查漏手记」可逐条查看编号、出处和定位范围。</p>
       <p>零米篇新增 506 站，合并 27 条记录。曼谷暹罗百丽宫的两家麦当劳共用商场坐标，各有店号，分别在首层和五楼。</p>
       <p>墨西哥篇有个反例。韦拉克鲁斯两条记录相距 99 米，只能核实一个店号，暂算一站。</p>
       <p>v1.7.0 复查了 <a href={REPO+'/tree/main/sources/field/dec_stores'} target="_blank" rel="noreferrer">26 份品牌目录</a>、小岛上的疑点和内地商场地址。百胜在 9 月底披露波多黎各有 83 家肯德基。11 月 2 日全岛停业后，地图暂时移出当地 84 个旧编号。12 月 30 日，<a href="https://www.elnuevodia.com/english/business/story/bankruptcy-court-approves-the-partial-sale-of-encanto-restaurants/" target="_blank" rel="noreferrer">法院批准部分资产出售</a>。截至 12 月 31 日，尚无逐店复业的证据。</p>
@@ -419,7 +419,7 @@ function Mainland({data,version,compare,directory,notices,showMerge}:CoveragePro
       <OneToOne/>
     </>}
     {version==='fieldcheck'&&<Topic icon={MapPinPlus} action={()=>directory('GZ3159')} title="广州 · 两个 101 铺">
-      600 条店号引用里，有 55 条指向更远的站
+      621 条店号引用里，有 64 条指向更远的站
     </Topic>}
     <Topic icon={BookOpen} action={()=>directory()} title="中国内地肯德基目录">{fmt(data.directory.places.length)} 个编号 · 按距离筛选</Topic>
     <Topic icon={ListChecks} action={notices} title="中国内地麦当劳公示">{fmt(data.notices.length)} 个地区 · 查空白地区和累计补站</Topic>

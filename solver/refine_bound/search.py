@@ -5,6 +5,7 @@ import os
 import resource
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from contextlib import contextmanager
 from itertools import pairwise
@@ -93,8 +94,19 @@ def encode(points, doc, h=None):
 
 
 def invoke(binary, lines, *options):
-    out = subprocess.run([binary, *options], input=("\n".join(lines) + "\n").encode(),
-                         stdout=subprocess.PIPE, check=True).stdout
+    payload = ("\n".join(lines) + "\n").encode()
+    if options == ("seed",):
+        # price writes the MST before it reads the order. With two full
+        # pipes macOS can block both writers. A seekable stdin removes the
+        # circular wait without changing a byte of the pricing protocol.
+        with tempfile.TemporaryFile() as stream:
+            stream.write(payload)
+            stream.seek(0)
+            out = subprocess.run([binary, *options], stdin=stream,
+                                 stdout=subprocess.PIPE, check=True).stdout
+    else:
+        out = subprocess.run([binary, *options], input=payload,
+                             stdout=subprocess.PIPE, check=True).stdout
     return np.fromstring(out, dtype=np.int64, sep=" ")
 
 

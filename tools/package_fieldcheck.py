@@ -1,4 +1,4 @@
-"""Build the v1.9.1 archives and standalone ticket PDF. No uploads.
+"""Build the v1.9.2 archives and standalone ticket PDF. No uploads.
 
 Run from a Git checkout with --output DIR. Add --check for read-only validation
 against the current files, regenerated routes and external SHA256SUMS.
@@ -36,10 +36,19 @@ REQUIRED = {
     "solver/followup/polish.py", "solver/followup/test_run.py", "solver/followup/island.py",
     "tests/test_directory_reviews.py", "sources/br/candidates.csv", "sources/br/malls.csv", "sources/br/review.csv",
     "sources/regional/citations.py", "sources/regional/citations.csv", "sources/regional/citations.md",
-    "sources/field/base181.py", "sources/field/base190.py", PAIRS, SUPPLEMENT,
+    "sources/field/base181.py", "sources/field/base190.py", "sources/field/base191.py", PAIRS, SUPPLEMENT,
     *(f"sources/field/dec_centres/{country}/{name}" for country in ("india", "vn", "ae")
       for name in ("README.md", "verify.py", "places.geojson", "review.csv")),
     *(f"sources/field/dec_{batch}/{name}" for batch, files in {
+        "locator26": "README.md audit.py geometry.py fetch.py snapshot.py members.txt collections.csv "
+                     "delta.csv.gz stable.csv.gz trace.csv excluded.csv review.csv map.geojson map.ql "
+                     "parcels.geojson parcels.txt checks.csv extra.csv remove.csv",
+        "corners": "README.md audit.py blocks.json streets.ql",
+        "japan": "README.md audit.py announcement.csv crosswalk.csv extra.csv historic.csv remove.csv review.csv",
+        "counter": "README.md audit.py checks.csv documents.csv evidence.csv extra.csv places.geojson review.csv",
+        "shopfront": "README.md audit.py checks.csv evidence.csv extra.csv places.geojson review.csv",
+        "tianning": "README.md audit.py checks.csv months.csv records.csv sites.geojson",
+        "coffee": "README.md audit.py cities.csv index.csv summary.json",
         "host": "README.md audit.py checks.csv evidence.csv extra.csv neighbours.csv places.geojson review.csv",
         "shanghai": "README.md audit.py index.csv",
         "shvenues": "README.md audit.py checks.csv documents.csv evidence.csv extra.csv places.geojson review.csv",
@@ -169,12 +178,12 @@ def verify_pairs(data):
             link = stop["url"]
             if link.startswith("https://github.com/"):
                 expect(any(link == f"https://github.com/Boulea7/one-way-feast/blob/{tag}/{ref}#L{number}"
-                           for tag in ("v1.9.0", "v1.9.1")), error)
+                           for tag in ("v1.9.0", "v1.9.1", "v1.9.2")), error)
             else:
                 expect(link.startswith("https://") and link in row, error)
             expect(stop["id"] not in seen, f"Duplicate store in pair gallery: {stop['id']}")
             seen.add(stop["id"])
-    expect(len(groups) == 69 and len(seen) == 138, "Incomplete Zero Metres gallery")
+    expect(len(groups) == 72 and len(seen) == 144, "Incomplete Zero Metres gallery")
 
 
 def verify_survey():

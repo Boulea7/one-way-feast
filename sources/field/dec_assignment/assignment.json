@@ -1,44 +1,44 @@
 {
   "rows": 10954,
-  "stops": 25141,
-  "mainland": 3775,
+  "stops": 25185,
+  "mainland": 3796,
   "radii": [
     {
       "km": 0.5,
-      "isolated": 9274,
-      "competing": 302,
-      "paired": 1378,
-      "mainland_only": 1378
+      "isolated": 9263,
+      "competing": 304,
+      "paired": 1387,
+      "mainland_only": 1387
     },
     {
       "km": 1,
-      "isolated": 6691,
-      "competing": 1149,
-      "paired": 3114,
-      "mainland_only": 3114
+      "isolated": 6678,
+      "competing": 1143,
+      "paired": 3133,
+      "mainland_only": 3133
     },
     {
       "km": 2,
-      "isolated": 4880,
-      "competing": 2642,
-      "paired": 3432,
-      "mainland_only": 3431
+      "isolated": 4862,
+      "competing": 2639,
+      "paired": 3453,
+      "mainland_only": 3452
     },
     {
       "km": 5,
-      "isolated": 2533,
-      "competing": 4895,
-      "paired": 3526,
-      "mainland_only": 3522
+      "isolated": 2520,
+      "competing": 4887,
+      "paired": 3547,
+      "mainland_only": 3543
     },
     {
       "km": 20,
       "isolated": 889,
-      "competing": 6404,
-      "paired": 3661,
-      "mainland_only": 3626
+      "competing": 6383,
+      "paired": 3682,
+      "mainland_only": 3647
     }
   ],
   "directory_sha256": "8b90343c5a2c5ce8c1b629b4d651d13ed8e3cb23206cc4bd6546425e227dfe02",
-  "stops_sha256": "557c97c58bb8450b466512286a9f4ac74b29fb074260d0b42bd24ad669eeee81"
+  "stops_sha256": "b3d567c2a2a9fd03801d522f9542399dfe9dc1e481de07cc5813b34f60fb5264"
 }

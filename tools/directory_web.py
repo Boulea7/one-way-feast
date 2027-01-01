@@ -204,7 +204,7 @@ def directory():
     # No coordinates are copied in either direction. Keep an explicit ID pair.
     with (REGIONAL / "citations.csv").open(encoding="utf-8", newline="") as stream:
         citations = {r["code"]: r["station_id"] for r in csv.DictReader(stream)}
-    if (len(citations) != 600 or len(set(citations.values())) != len(citations)
+    if (len(citations) != 621 or len(set(citations.values())) != len(citations)
             or not citations.keys() <= {p[0] for p in places}):
         raise ValueError("Check the KFC citation ledger")
     return {"places": places, "comparisons": comparisons, "citations": citations}

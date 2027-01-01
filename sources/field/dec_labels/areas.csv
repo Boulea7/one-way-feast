@@ -1597,6 +1597,7 @@ r3218563@22,localadmin,鼓楼区,Gulou District,7a42f90f-d295-4544-9e93-13445cd1
 r3218564@12,localadmin,贾汪区,Jiawang District,460bc28f-cda2-4b5f-806e-450545e678ca
 r3218565@15,localadmin,沛县,Pei County,b3e7d291-d3cb-4c5c-a1d4-bc0f65c980cb
 r3218567@17,localadmin,泉山区,Quanshan District,ce36c78b-55a6-400c-829f-66161ab6c834
+r3218569@31,localadmin,铜山区,Tongshan District,c395c38b-85b6-447d-89c4-91d43bad12e6
 r3218571@19,localadmin,云龙区,Yunlong District,be34e7df-7a91-4aef-981d-877bcdeb4a78
 r3218572@43,county,徐州市,Xuzhou,80179636-fb5a-40e8-94d1-acb33740474f
 r3218862@9,localadmin,青田县,Qingtian County,4aff7737-7811-4ebd-b6ba-5ec2af97e358
@@ -2104,6 +2105,7 @@ r4866812@8,locality,荆公路街道,Jinggonglu Subdistrict,abfed2ee-2a07-4f01-94
 r4866858@9,locality,钟岭街道,Zhongling Subdistrict,d5a9a851-7af3-449d-b511-8ab5a7d93959
 r4866905@10,locality,上顿渡镇,Shangdundu,ae61a7cf-e708-4b64-bcb7-78adde481f0d
 r5117873@12,locality,方松街道,Fangsong,72fd0573-112b-4492-a964-8845d0869510
+r5325929@11,locality,洋泾街道,Yangjing Subdistrict,0f7e889e-aa92-4297-a566-c38421e249ce
 r5339226@22,localadmin,景洪市,Jinghong City,7e8cf8d0-7ba7-49bc-87a6-8cea49a73a18
 r5401262@12,localadmin,海棠区,Haitang District,e5d4c707-66d7-4873-8560-f1d159ac63d3
 r5401287@18,localadmin,吉阳区,Jiyang District,e7b09b27-7014-45a6-a11e-033f04a24aad
@@ -2730,6 +2732,7 @@ r9695288@6,locality,文冲街道,Wenchong Subdistrict,4ec6bf9a-36be-46c7-ad7f-6f
 r9695289@6,locality,黄埔街道,Huangpu Subdistrict,967a0c81-9296-44b9-9ed9-99b55222193e
 r9695291@7,locality,大沙街道,Dasha Subdistrict,b1e923ea-2ba2-466f-bab7-0868bfc1ab1b
 r9695292@6,locality,联和街道,Lianhe Subdistrict,2480f71a-fb02-4e94-983d-80360667d600
+r9695293@7,locality,萝岗街道,Luogang Subdistrict,53ae92ce-ab18-414e-9467-533be109ba1c
 r9695295@9,locality,龙湖街道,Longhu Subdistrict,2217eb53-260f-407a-a064-be734a6d7337
 r9746674@6,locality,后埠街道,Houbu Subdistrict,719ee81a-950e-4fcb-ae7e-930c4acfb612
 r9758249@3,locality,桥东街道,Qiaodong Subdistrict,da4e394c-6fd4-4148-9d3d-b0bef6390f99

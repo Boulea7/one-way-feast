@@ -1,0 +1,8 @@
+case_key,status,regional_id,branch,stop_id,osm_node,osm_area,reference
+T05-142,corroborated,NJG040,常润发餐厅,k-dabf285e92c16,node/9000659399,way/564901475,https://drivethruindex.com/restaurants/cn/js/%E5%B8%B8%E5%B7%9E/kfc-NJG040
+T09-110,corroborated,NJG852,丽华车速取餐厅,k-d3ef2b094d88a,node/14414944673,way/645448289,https://drivethruindex.com/restaurants/cn/js/%E5%B8%B8%E5%B7%9E/kfc-NJG852?lang=en
+T06-139,corroborated,NJ1358,广信悦动餐厅,k-e3bdf51cd2e02,node/14415177257,way/662531803,https://drivethruindex.com/restaurants/cn/js/%E5%B8%B8%E5%B7%9E/kfc-NJ1358?lang=en
+T04-148,direction_check,NJ1143,芳茂山服务区北餐厅,k-2e6b1335b35da,node/11771590826,way/744100990,https://drivethruindex.com/restaurants/cn/js/%E5%B8%B8%E5%B7%9E/kfc-NJ1143?lang=en
+T02-060,name_check,NJG135,泰富餐厅,k-5c8129a00d767,node/11184925514,way/1301761010,https://drivethruindex.com/restaurants/cn/js/%E5%B8%B8%E5%B7%9E/kfc-NJG135?lang=en
+T01-071,brand_unknown,,,,,,
+T09-036,brand_unknown,,,,,,

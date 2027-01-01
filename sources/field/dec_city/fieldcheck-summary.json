@@ -1,13 +1,13 @@
 {
   "mcd": {
-    "total": 3360,
-    "assigned": 3358,
+    "total": 3388,
+    "assigned": 3386,
     "outside": 2,
     "ambiguous": 0
   },
   "kfc": {
-    "total": 3775,
-    "assigned": 3758,
+    "total": 3796,
+    "assigned": 3779,
     "outside": 17,
     "ambiguous": 0
   },
@@ -16,11 +16,11 @@
   "zero_cities": 52,
   "zero_notice_rows": 117,
   "inputs": {
-    "stops.csv": "5c9627eeb7062174fa8ecb139c41cc5d4838c684a08fcb9e4026843f076ee199",
+    "stops.csv": "f00f4a10bae8d0a91b0d3a3d6147168cec9b3726a4702934f6ca5b5921c88f39",
     "disclosures.csv": "481b254d9b1a1a6f6c08f336d4e857f13d2d088b5e4b6c6b8999d84aeea9c27c",
     "segments.json": "55da9d0dcff1d509be9795514570262f84b43023ce5631da7494fcb8ed3c8803",
-    "extra.csv": "604b7705e65741ebeb4809953a2b119c4fdbce95b35c527b952c52cea75ac452",
-    "remove.csv": "1cb6d8c318eaeb69b190374ede3b83b16a346bbf7f708aab08a1f7a65e8a37b5",
+    "extra.csv": "d622d0495759de59b8f87e5c8ccb5a2bb12b22faf40a9a814c6375753354af2e",
+    "remove.csv": "b77b54ef7174b181c269e50b821849f479fd02111da85110465d41e1c44428bb",
     "revised/stops.csv": "04a003b0bf254f99eec6eb1d6f825271d13b8b8bda1bbff8ed88f9786bd8a586"
   }
 }

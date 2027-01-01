@@ -618,5 +618,98 @@
         "key": "add-479a71cd40e75"
       }
     ]
+  },
+  {
+    "city": "深圳",
+    "venue": "万致天地",
+    "title": "深圳 · 万致天地",
+    "story": "同一栋商场有两个名字。麦当劳的活动表写坂田万科广场，肯德基的地址写万致天地。两家都在东坡路 3 号。",
+    "caution": "麦当劳的两个铺号跨一、二层，肯德基写 B1-27。地图只给出楼体位置。",
+    "lat": 22.6309286,
+    "lon": 114.0640755,
+    "stops": [
+      {
+        "id": "add-34890a943a453",
+        "brand": "mcd",
+        "address": "坂田街道东坡路3号坂田万科广场L1S-01b，L2S-51b",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E6%B7%B1%E5%9C%B3%E5%B8%82&page=40",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_counter/extra.csv",
+        "line": 6,
+        "key": "add-34890a943a453"
+      },
+      {
+        "id": "add-09efe8068ed76",
+        "brand": "kfc",
+        "address": "龙岗区坂田街道杨美社区东坡路3号万致天地商业中心1栋B1-27",
+        "url": "https://drivethruindex.com/restaurants/cn/gd/%E6%B7%B1%E5%9C%B3/kfc-SZ2040",
+        "label": "分店地址 · SZ2040",
+        "file": "sources/field/dec_host/extra.csv",
+        "line": 10,
+        "key": "add-09efe8068ed76"
+      }
+    ]
+  },
+  {
+    "city": "上海",
+    "venue": "金汇天街",
+    "title": "上海 · 金汇天街",
+    "story": "南行港路 388 号。麦当劳占一层 21 和 22 号铺，肯德基在同一层的 41 号铺。",
+    "caution": "两个店号共用一个商场坐标。同层相隔多远，铺号不能给出答案。",
+    "lat": 30.9706344,
+    "lon": 121.5075085,
+    "stops": [
+      {
+        "id": "add-9df621ede4c9b",
+        "brand": "mcd",
+        "address": "南行港路388号1层21&22号商铺",
+        "url": "https://www.mcdonalds.com.cn/index/Quality/publicinfo/deliveryinfo?data%5BSearch%5D%5Bcity%5D=%E4%B8%8A%E6%B5%B7%E5%B8%82&page=36",
+        "label": "麦当劳中国公示",
+        "file": "sources/field/dec_counter/extra.csv",
+        "line": 17,
+        "key": "add-9df621ede4c9b"
+      },
+      {
+        "id": "add-0b3763bbbea00",
+        "brand": "kfc",
+        "address": "南行港路388号金汇天街1F-41",
+        "url": "https://drivethruindex.com/restaurants/cn/sh/%E4%B8%8A%E6%B5%B7/kfc-SH1173",
+        "label": "分店地址 · SH1173",
+        "file": "sources/field/dec_shopfront/extra.csv",
+        "line": 2,
+        "key": "add-0b3763bbbea00"
+      }
+    ]
+  },
+  {
+    "city": "闽侯",
+    "venue": "祥禾天地",
+    "title": "闽侯 · 祥禾天地",
+    "story": "乌龙江南大道 69 号，原高新万达广场。麦当劳的食品经营许可列 1F1029 号，肯德基地址列 1015 号。",
+    "caution": "这是 69 号地块的参考点。附近 79 号的得来速另计。",
+    "lat": 25.9999153,
+    "lon": 119.2216397,
+    "stops": [
+      {
+        "id": "add-90939bd9b4a34",
+        "brand": "mcd",
+        "address": "闽侯县南屿镇乌龙江南大道69号祥禾天地（原高新万达广场）1F1029号商铺",
+        "url": "https://www.minhou.gov.cn/xjwz/zwgk/zdlyxxgk/spaq/xzsp/202610/t20261010_5380279.htm",
+        "label": "闽侯县食品经营许可",
+        "file": "sources/field/dec_counter/extra.csv",
+        "line": 14,
+        "key": "add-90939bd9b4a34"
+      },
+      {
+        "id": "add-b0fb85972d41c",
+        "brand": "kfc",
+        "address": "闽侯县南屿镇乌龙江南大道69号祥禾天地（原高新万达广场）1015铺",
+        "url": "https://drivethruindex.com/restaurants/cn/fj/%E7%A6%8F%E5%B7%9E/kfc-FZ1003",
+        "label": "分店地址 · FZ1003",
+        "file": "sources/field/dec_host/extra.csv",
+        "line": 155,
+        "key": "add-b0fb85972d41c"
+      }
+    ]
   }
 ]
