@@ -22,7 +22,7 @@ Each leg takes the destination's symbol. McDonald’s gets gold lines and circle
 | [McDonald’s](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd) | 42,481 | 555,406.07 km | 0.96% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=mcd&view=postcard) |
 | [Both](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both) | 67,666 | 670,487.86 km | 0.70% | [Ticket](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&route=both&view=postcard) |
 
-The combined route saves **380,758.91 km** (36.22%) compared with the two separate presets. It switches brands 30,734 times. The [longest leg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg) runs 4,160 km from Pāhoa, Hawaiʻi to Arue, Tahiti. At three stops a day, that’s 61.6 years without travel time.
+The combined route saves **380,758.91 km** (36.22%) compared with the two separate presets. It switches brands 30,802 times. The [longest leg](https://boulea7.github.io/one-way-feast/?edition=fieldcheck&view=leg) runs 4,160 km from Pāhoa, Hawaiʻi to Arue, Tahiti. At three stops a day, that’s 61.6 years without travel time.
 
 <p>
   <a href="https://boulea7.github.io/one-way-feast/?edition=fieldcheck&amp;route=both&amp;view=postcard"><img src="report/cards/both.png" width="32%" alt="Both"></a>
